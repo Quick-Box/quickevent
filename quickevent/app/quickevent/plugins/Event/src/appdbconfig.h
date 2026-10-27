@@ -7,6 +7,7 @@
 #include "services/punchingtest/punchingtestconfig.h"
 #include "services/radiosender/radiosenderconfig.h"
 #include <plugins/Receipts/src/receiptsconfig.h>
+#include "dnsfinderconfig.h"
 
 #include <QDateTime>
 #include <QObject>
@@ -40,6 +41,10 @@ public:
 	void setPunchingTestConfig(int stage_id, const services::PunchingTestConfig &config);
 	const services::RadioSenderConfig &radioSenderConfig() const { return m_radioSenderConfig; }
 	void setRadioSenderConfig(const services::RadioSenderConfig &config);
+	const DnsFinderConfig &dnsFinderConfig() const { return m_dnsFinderConfig; }
+	void setDnsFinderConfig(const DnsFinderConfig &config);
+	/// Reads the DNS finder config again, other clients may have changed it
+	void reloadDnsFinderConfig();
 
 	static int loadDbVersion(const qf::core::sql::Connection &conn);
 private:
@@ -54,6 +59,7 @@ private:
 	std::map<int, services::PunchingTestConfig> m_punchingTestConfig;
 	EventConfig m_eventConfig;
 	services::RadioSenderConfig m_radioSenderConfig;
+	DnsFinderConfig m_dnsFinderConfig;
 
 	int m_dbVersion = 0;
 };
