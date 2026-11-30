@@ -144,23 +144,20 @@ int QxEventService::currentConnectionId()
 	return qf::core::sql::Connection::forName().connectionId();
 }
 
-QString QxEventService::eventctlShvPath(bool is_local_connection)
+QString QxEventService::eventctlShvPath()
 {
 	QString ret = "qx/qxeventd/eventctl";
-	if (is_local_connection) {
-		ret = "test/" + ret;
-	}
 	return ret;
 }
 
-QString QxEventService::eventApiShvPath(bool is_local_connection, int event_id)
+QString QxEventService::eventApiShvPath(int event_id)
 {
-	return QxEventService::eventctlShvPath(is_local_connection) + "/" + QString::number(event_id);
+	return QxEventService::eventctlShvPath() + "/" + QString::number(event_id);
 }
 
 QString QxEventService::eventApiShvPath() const
 {
-	return QxEventService::eventApiShvPath(qxSettings().isLocalBroker(), m_eventId);
+	return QxEventService::eventApiShvPath(m_eventId);
 }
 
 void QxEventService::onBrokerConnectedChanged(bool is_connected)
@@ -169,7 +166,7 @@ void QxEventService::onBrokerConnectedChanged(bool is_connected)
 		auto ss = qxSettings();
 		auto api_token = ss.apiToken().toStdString();
 		auto *rpc_call = shv::iotqt::rpc::RpcCall::create(m_rpcConnection)
-				->setShvPath(eventctlShvPath(ss.isLocalBroker()))
+				->setShvPath(eventctlShvPath())
 				->setMethod("openEventApiKey")
 				->setParams(RpcValue::Map { {"api_token", RpcValue(api_token)} });
 		connect(rpc_call, &shv::iotqt::rpc::RpcCall::maybeResult, this, [this](const ::shv::chainpack::RpcValue &result, const shv::chainpack::RpcError &error) {

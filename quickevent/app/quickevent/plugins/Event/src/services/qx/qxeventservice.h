@@ -42,8 +42,8 @@ public:
 	QString apiToken() const { return qxSettings().apiToken(); }
 	static int currentConnectionId();
 
-	static QString eventctlShvPath(bool is_local_connection);
-	static QString eventApiShvPath(bool is_local_connection, int event_id);
+	static QString eventctlShvPath();
+	static QString eventApiShvPath(int event_id);
 	QString eventApiShvPath() const;
 
 	int eventId() const;
