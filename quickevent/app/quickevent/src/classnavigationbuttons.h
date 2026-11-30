@@ -19,9 +19,9 @@ public:
 private:
 	void stepClass(int step);
 private:
-	QComboBox *m_cbxClasses;
-	QToolButton *m_btPrevClass;
-	QToolButton *m_btNextClass;
+	QComboBox *m_cbxClasses = nullptr;
+	QToolButton *m_btPrevClass = nullptr;
+	QToolButton *m_btNextClass = nullptr;
 };
 
 #endif // CLASSNAVIGATIONBUTTONS_H

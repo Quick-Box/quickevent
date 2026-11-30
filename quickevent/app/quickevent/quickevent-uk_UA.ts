@@ -1523,6 +1523,19 @@ If you continue, this flag will be removed</source>
     </message>
 </context>
 <context>
+    <name>ClassNavigationButtons</name>
+    <message>
+        <location filename="src/classnavigationbuttons.cpp" line="13"/>
+        <source>Previous class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/classnavigationbuttons.cpp" line="19"/>
+        <source>Next class</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Classes::ClassesPlugin</name>
     <message>
         <location filename="plugins/Classes/src/classesplugin.cpp" line="64"/>
@@ -8739,16 +8752,6 @@ Press refresh button to show imported data.</source>
         <location filename="plugins/Runs/src/runswidget.cpp" line="380"/>
         <source> &amp;Class </source>
         <translation> &amp;Група </translation>
-    </message>
-    <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="400"/>
-        <source>Previous class</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="406"/>
-        <source>Next class</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Runs/src/runswidget.cpp" line="414"/>
