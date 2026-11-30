@@ -486,10 +486,19 @@ void ClassesWidget::reloadCourseCodes()
 
 void ClassesWidget::importCourses(const QList<ImportCourseDef> &course_defs, const QList<quickevent::core::CodeDef> &code_defs)
 {
-	qf::gui::framework::MainWindow *fwk = qf::gui::framework::MainWindow::frameWork();
-	QString msg = tr("Delete all courses definitions for stage %1?").arg(selectedStageId());
-	bool delete_current = qfd::MessageBox::askYesNo(fwk, msg, false);
-	getPlugin<ClassesPlugin>()->createCourses(selectedStageId(), course_defs, code_defs, delete_current);
+	int stage_id = selectedStageId();
+	bool delete_current = false;
+	// ask only if deleteCourses() has something to delete: courses of this stage or unassigned ones
+	qf::core::sql::Query q;
+	q.exec("SELECT COUNT(*) FROM courses"
+		" LEFT JOIN classdefs ON classdefs.courseId=courses.id"
+		" WHERE classdefs.id IS NULL OR classdefs.stageId=" QF_IARG(stage_id));
+	if(q.next() && q.value(0).toInt() > 0) {
+		qf::gui::framework::MainWindow *fwk = qf::gui::framework::MainWindow::frameWork();
+		QString msg = tr("Delete all courses definitions for stage %1?").arg(stage_id);
+		delete_current = qfd::MessageBox::askYesNo(fwk, msg, false);
+	}
+	getPlugin<ClassesPlugin>()->createCourses(stage_id, course_defs, code_defs, delete_current);
 	reload();
 }
 
