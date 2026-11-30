@@ -23,6 +23,8 @@
 #include <QCryptographicHash>
 #include <QPointer>
 #include <QSaveFile>
+#include <QTemporaryDir>
+#include <QMessageBox>
 
 #include <algorithm>
 
@@ -479,13 +481,66 @@ void QxEventServiceWidget::verifyPulledEventDb(const std::shared_ptr<DbTransfer>
 			setMessage(tr("Event database pull error, cannot decompress downloaded data"), MessageType::Error);
 			return;
 		}
-		savePulledEventDb(download);
+		processPulledEventDb(download);
 	}, PULL_DB_SHA1_TIMEOUT_MSEC);
+}
+
+void QxEventServiceWidget::processPulledEventDb(const std::shared_ptr<DbTransfer> &download)
+{
+	setMessage(tr("Event database pulled OK"));
+	QMessageBox mbx(QMessageBox::Question, tr("Pull DB"),
+					tr("Event database %1 pulled OK.\n\n"
+					   "Import pulled data to the currently open event, or save it as a file?").arg(download->eventId),
+					QMessageBox::Cancel, this);
+	auto *bt_import = mbx.addButton(tr("Import to open event"), QMessageBox::AcceptRole);
+	auto *bt_save = mbx.addButton(tr("Save as file"), QMessageBox::AcceptRole);
+	mbx.setDefaultButton(bt_save);
+	mbx.exec();
+	if (mbx.clickedButton() == bt_import) {
+		importPulledEventDb(download);
+	}
+	else if (mbx.clickedButton() == bt_save) {
+		savePulledEventDb(download);
+	}
+	else {
+		setMessage();
+	}
+}
+
+void QxEventServiceWidget::importPulledEventDb(const std::shared_ptr<DbTransfer> &download)
+{
+	auto *event_plugin = getPlugin<EventPlugin>();
+	const QString event_name = event_plugin->eventDbName();
+	if (!qf::gui::dialogs::MessageBox::askYesNo(this, tr("Replace all data of the open event '%1' with the data pulled from the server?\n\n"
+			"Local changes not present on the server will be lost.").arg(event_name), false)) {
+		setMessage();
+		return;
+	}
+	QTemporaryDir tmp_dir;
+	if (!tmp_dir.isValid()) {
+		setMessage(tr("Cannot create temporary directory: %1").arg(tmp_dir.errorString()), MessageType::Error);
+		return;
+	}
+	const QString file_name = tmp_dir.filePath(QStringLiteral("pulled-event.qbe"));
+	{
+		QFile f(file_name);
+		if (!f.open(QFile::WriteOnly) || f.write(download->data) != download->data.size()) {
+			setMessage(tr("Cannot write file %1: %2").arg(file_name, f.errorString()), MessageType::Error);
+			return;
+		}
+	}
+	setMessage(tr("Importing event database"), MessageType::Progress);
+	ui->lblStatus->repaint();
+	if (event_plugin->replaceOpenEventData(file_name)) {
+		setMessage(tr("Event database imported to event '%1'").arg(event_name));
+	}
+	else {
+		setMessage(tr("Event database import error, see application log for details"), MessageType::Error);
+	}
 }
 
 void QxEventServiceWidget::savePulledEventDb(const std::shared_ptr<DbTransfer> &download)
 {
-	setMessage(tr("Event database pulled OK"));
 	const QString ext = QStringLiteral(".qbe");
 	QString file_name = qf::gui::dialogs::FileDialog::getSaveFileName(this, tr("Save event database as"), QStringLiteral("event-%1%2").arg(download->eventId).arg(ext), tr("Quick Event files *%1 (*%1)").arg(ext));
 	if (file_name.isEmpty()) {

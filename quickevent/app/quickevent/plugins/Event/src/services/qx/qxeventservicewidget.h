@@ -48,7 +48,9 @@ private:
 	void pullEventDb();
 	void pullEventDbChunk(const std::shared_ptr<DbTransfer> &download);
 	void verifyPulledEventDb(const std::shared_ptr<DbTransfer> &download);
+	void processPulledEventDb(const std::shared_ptr<DbTransfer> &download);
 	void savePulledEventDb(const std::shared_ptr<DbTransfer> &download);
+	void importPulledEventDb(const std::shared_ptr<DbTransfer> &download);
 private:
 	Ui::QxEventServiceWidget *ui;
 	bool m_dbTransferRunning = false;
