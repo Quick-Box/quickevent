@@ -154,7 +154,7 @@ void QxEventServiceWidget::startStopService()
 	}
 	// service is started when the broker connection exists, even if it is not connected yet
 	if (svc->rpcConnection()) {
-		svc->stop();
+		svc->setRunning(false);
 	}
 	else {
 		if (!saveSettings()) {
