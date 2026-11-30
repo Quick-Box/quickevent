@@ -19,6 +19,7 @@ class DockWidget;
 }
 
 namespace quickevent {  namespace core {  namespace si { class CheckedCard; }}}
+namespace quickevent::core::exporters { class IofResultsDelta; }
 
 namespace Relays {
 
@@ -48,7 +49,9 @@ public:
 	qf::core::utils::TreeTable nLegsResultsTable(const QString &where_option, int leg_count, int places, bool exclude_not_finish);
 	qf::core::utils::TreeTable nLegsClassResultsTable(int class_id, int leg_count, int places, bool exclude_not_finish);
 	QString startListIofXml30();
-	QString resultsIofXml30();
+	/// @param delta when set, only teams changed since the last committed export are exported (status="Delta"),
+	/// empty string is returned when nothing changed
+	QString resultsIofXml30(quickevent::core::exporters::IofResultsDelta *delta = nullptr);
 	QVariant startListByClassesTableData(const QString &class_filter, bool with_vacants);
 private:
 	Q_SLOT void onInstalled();

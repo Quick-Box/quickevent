@@ -216,6 +216,7 @@ OFeedClientWidget::OFeedClientWidget(QWidget *parent)
 		ui->processOfficeChangesOnOffButton->setChecked(svc->runOfficeChangesProcessing());
 		ui->uploadStartListOnOffButton->setChecked(svc->uploadStartList());
 		ui->uploadResultsOnOffButton->setChecked(svc->uploadResults());
+		ui->uploadResultsDeltaOnOffButton->setChecked(svc->uploadResultsDelta());
 		updateCredentialStatus(svc->credentialsValid() == 1);
 		connect(svc, &OFeedClient::credentialsStatusChanged, this, &OFeedClientWidget::updateCredentialStatus);
 	}
@@ -269,6 +270,12 @@ OFeedClientWidget::OFeedClientWidget(QWidget *parent)
 			svc->setUploadResults(checked);
 		}
 		updateTimerIndicators();
+	});
+	connect(ui->uploadResultsDeltaOnOffButton, &QAbstractButton::toggled, this, [this](bool checked) {
+		OFeedClient *svc = service();
+		if(svc) {
+			svc->setUploadResultsDelta(checked);
+		}
 	});
 	connect(ui->btContinueToSynchronization, &QPushButton::clicked, this, [this]() {
 		ui->tabWidget->setCurrentWidget(ui->tabSynchronization);
@@ -387,7 +394,7 @@ void OFeedClientWidget::onBtExportResultsXml30Clicked()
 	if(svc) {
 		saveSettings();
 		qfInfo() << OFeedClient::serviceName() + " [results - manual upload]";
-		svc->exportResultsIofXml3();
+		svc->exportResultsIofXml3(true);
 	}
 }
 

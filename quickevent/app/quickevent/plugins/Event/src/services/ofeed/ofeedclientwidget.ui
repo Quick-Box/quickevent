@@ -382,6 +382,40 @@
            </layout>
           </item>
           <item>
+           <layout class="QHBoxLayout" name="uploadResultsDeltaLayout">
+            <item>
+             <widget class="ToggleSwitch" name="uploadResultsDeltaOnOffButton">
+              <property name="toolTip">
+               <string>Automatic upload sends only results changed since the last successful upload (IOF XML ResultList status Delta). The first upload and the Export results button send complete results.</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="uploadResultsDeltaOnOffLabel">
+              <property name="text">
+               <string>Upload only changed results</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="uploadResultsDeltaHorizontalSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
            <widget class="QLabel" name="exportIntervalDescription">
             <property name="text">
              <string>Start list and results are uploaded automatically in this interval. The buttons below upload them immediately.</string>

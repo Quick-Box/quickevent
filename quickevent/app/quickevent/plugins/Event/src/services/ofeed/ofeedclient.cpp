@@ -259,24 +259,42 @@ void OFeedClient::stop()
 	m_runChangeFlushTimer->stop();
 	m_pendingRunChanges.clear();
 	m_pendingNewRuns.clear();
+	m_resultsDelta.reset();
 }
 
-void OFeedClient::exportResultsIofXml3()
+void OFeedClient::exportResultsIofXml3(bool full_list)
 {
 	if (m_resultsExportInProgress) {
 		qfDebug() << serviceName() << "results upload already in progress, skipping";
 		return;
 	}
-	m_resultsExportInProgress = true;
+
+	quickevent::core::exporters::IofResultsDelta *delta = nullptr;
+	if (uploadResultsDelta()) {
+		if (full_list) {
+			m_resultsDelta.reset();
+		}
+		delta = &m_resultsDelta;
+	}
+	else {
+		// do not keep stale state, if delta upload is switched on later
+		m_resultsDelta.reset();
+	}
 
 	int current_stage = getPlugin<EventPlugin>()->currentStageId();
 	bool is_relays = getPlugin<EventPlugin>()->eventConfig().isRelays();
 
 	QString str = is_relays
-					  ? getPlugin<RelaysPlugin>()->resultsIofXml30()
-					  : getPlugin<RunsPlugin>()->resultsIofXml30Stage(current_stage);
+					  ? getPlugin<RelaysPlugin>()->resultsIofXml30(delta)
+					  : getPlugin<RunsPlugin>()->resultsIofXml30Stage(current_stage, delta);
+	if (str.isEmpty()) {
+		qfDebug() << serviceName() << "no results changes, skipping upload";
+		return;
+	}
+	m_resultsExportInProgress = true;
 
-	sendFile(tr("results upload"), "/rest/v1/upload/iof", str, nullptr, [this]() {
+	auto on_success = delta ? std::function<void()>([this]() { m_resultsDelta.commit(); }) : std::function<void()>();
+	sendFile(tr("results upload"), "/rest/v1/upload/iof", str, on_success, [this]() {
 		m_resultsExportInProgress = false;
 	});
 }
@@ -1047,6 +1065,22 @@ void OFeedClient::setUploadResults(bool on)
 	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
 	auto cfg = config.ofeedConfig(current_stage);
 	cfg.uploadResults = on;
+	config.setOfeedConfig(current_stage, cfg);
+}
+
+bool OFeedClient::uploadResultsDelta()
+{
+	auto &config = getPlugin<EventPlugin>()->appDbConfig();
+	auto current_stage = config.eventConfig().currentStageId;
+	return config.ofeedConfig(current_stage).uploadResultsDelta;
+}
+
+void OFeedClient::setUploadResultsDelta(bool on)
+{
+	auto &config = getPlugin<EventPlugin>()->appDbConfig();
+	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
+	auto cfg = config.ofeedConfig(current_stage);
+	cfg.uploadResultsDelta = on;
 	config.setOfeedConfig(current_stage, cfg);
 }
 

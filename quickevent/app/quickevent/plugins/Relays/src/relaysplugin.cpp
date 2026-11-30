@@ -8,6 +8,7 @@
 #include <quickevent/core/utils.h>
 #include <quickevent/core/runstatus.h>
 #include <quickevent/core/classdef.h>
+#include <quickevent/core/exporters/iofresultsdelta.h>
 
 #include <qf/gui/framework/mainwindow.h>
 #include <qf/gui/framework/stackedcentralwidget.h>
@@ -684,8 +685,11 @@ QString datetime_to_string(const QDateTime &dt)
 	return quickevent::core::Utils::dateTimeToIsoStringWithUtcOffset(dt);
 }
 }
-QString RelaysPlugin::resultsIofXml30()
+QString RelaysPlugin::resultsIofXml30(quickevent::core::exporters::IofResultsDelta *delta)
 {
+	const QString full_status = RunsPlugin::iofResultListStatus(1); // relays have a single stage
+	const bool is_delta = delta && delta->begin(1, full_status);
+	bool has_changes = false;
 	QDateTime start00 = getPlugin<EventPlugin>()->stageStartDateTime(1);
 	qfDebug() << "creating table";
 	const auto &event_config = getPlugin<EventPlugin>()->eventConfig();
@@ -703,7 +707,7 @@ QString RelaysPlugin::resultsIofXml30()
 		"ResultList",
 		QVariantMap{
 			{"xmlns", "http://www.orienteering.org/datastandard/3.0"},
-			{"status", RunsPlugin::iofResultListStatus(1)}, // relays have a single stage
+			{"status", is_delta ? QStringLiteral("Delta") : full_status},
 			{"iofVersion", "3.0"},
 			{"creator", QStringLiteral("QuickEvent %1").arg(QCoreApplication::applicationVersion())},
 			{"createTime", datetime_to_string(QDateTime::currentDateTime())},
@@ -754,6 +758,7 @@ QString RelaysPlugin::resultsIofXml30()
 				QVariantList{"Name", tt_classes_row.value(QStringLiteral("className")) },
 			}
 		);
+		const QVariantList class_info = class_result;
 		qf::core::utils::TreeTable tt_teams = tt_classes_row.table();
 		for(int j=0; j<tt_teams.rowCount(); j++) {
 			QVariantList team_result{"TeamResult"};
@@ -991,9 +996,19 @@ QString RelaysPlugin::resultsIofXml30()
 				append_list(member_result, person_result);
 				append_list(team_result, member_result);
 			}
+			if (delta && !delta->isChanged(tt_teams_row.value(QStringLiteral("id")).toInt(), class_info, team_result)) {
+				continue;
+			}
 			append_list(class_result, team_result);
 		}
+		if (is_delta && class_result.count() == class_info.count()) {
+			continue; // no changes in class
+		}
+		has_changes = true;
 		append_list(result_list, class_result);
+	}
+	if (is_delta && !has_changes) {
+		return QString();
 	}
 	qf::core::utils::HtmlUtils::FromXmlListOptions opts;
 	opts.setDocumentTitle(tr("Relays IOF-XML 3.0 results"));
