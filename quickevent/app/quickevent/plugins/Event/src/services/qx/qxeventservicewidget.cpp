@@ -248,7 +248,7 @@ std::shared_ptr<QxEventServiceWidget::DbTransfer> QxEventServiceWidget::createDb
 	auto transfer = std::make_shared<DbTransfer>();
 	transfer->rpc = rpc;
 	transfer->eventId = event_id;
-	transfer->shvPath = QStringLiteral("%1/%2/%3").arg(QxEventService::eventctlShvPath(svc->qxSettings().isLocalBroker())).arg(event_id).arg(QString::fromLatin1(node_name)).toStdString();
+	transfer->shvPath = QStringLiteral("%1/%2/%3").arg(QxEventService::eventctlShvPath()).arg(event_id).arg(QString::fromLatin1(node_name)).toStdString();
 	transfer->metaData = RpcValue::Map{{QX_API_TOKEN_META_KEY, svc->apiToken().toStdString()}};
 	return transfer;
 }
