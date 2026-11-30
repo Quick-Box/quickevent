@@ -102,11 +102,38 @@
       </widget>
      </item>
      <item row="2" column="3">
-      <widget class="QComboBox" name="cbxEventDbMode">
-       <property name="toolTip">
-        <string>Event database mode on the server, the change is applied immediately</string>
-       </property>
-      </widget>
+      <layout class="QHBoxLayout" name="horizontalLayoutDbMode">
+       <item>
+        <widget class="QLineEdit" name="edEventDbMode">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="cbxNewEventDbMode">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="toolTip">
+          <string>Select new event database mode</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btSetEventDbMode">
+         <property name="toolTip">
+          <string>Change event database mode on the server</string>
+         </property>
+         <property name="text">
+          <string>Set</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </item>
      <item row="1" column="1" colspan="3">
       <widget class="QLineEdit" name="edApiToken"/>

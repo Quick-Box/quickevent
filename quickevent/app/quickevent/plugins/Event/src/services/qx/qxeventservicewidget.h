@@ -32,7 +32,8 @@ private:
 	bool saveSettings();
 	void startStopService();
 	void updateServiceStatus();
-	void onEventDbModeActivated(int index);
+	void setEventDbModeSelectorVisible(bool is_visible);
+	void requestEventDbModeChange(int index);
 	void setConnectionType();
 	QString brokerUrl() const;
 	struct DbTransfer;
