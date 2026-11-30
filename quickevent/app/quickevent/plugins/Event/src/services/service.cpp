@@ -37,10 +37,6 @@ Service::Service(const QString &name, QObject *parent)
 
 Service::~Service()
 {
-	bool is_running = status() == Status::Running;
-	ServiceSettings ss = settings();
-	ss.setAutoStart(is_running);
-	setSettings(ss);
 	saveSettings();
 }
 
@@ -102,9 +98,11 @@ void Service::setSettings(const QVariantMap &s)
 	}
 }
 
-static QString stageSettingKey(const QString &key, int stage_id)
+namespace {
+QString stageSettingKey(const QString &key, int stage_id)
 {
 	return key + '.' + QString::number(stage_id);
+}
 }
 
 QVariant Service::stageSetting(const QString &key, int stage_id) const
@@ -148,12 +146,37 @@ void Service::loadSettingsForEvent(const QString &event_name)
 
 void Service::setRunning(bool on)
 {
-	if(on && status() == Status::Stopped) {
+	if(on && !isStarted()) {
 		run();
 	}
-	else if(!on && status() == Status::Running) {
-		stop();
+	else if(!on) {
+		saveAutoStart(false);
+		if (isStarted()) {
+			stop();
+		}
 	}
+}
+
+void Service::setStatus(Status st)
+{
+	if(st == status())
+		return;
+	m_status = st;
+	if (st == Status::Running) {
+		saveAutoStart(true);
+	}
+	emit statusChanged(st);
+}
+
+void Service::saveAutoStart(bool on)
+{
+	ServiceSettings ss = settings();
+	if (ss.isAutoStart() == on) {
+		return;
+	}
+	ss.setAutoStart(on);
+	setSettings(ss);
+	saveSettings();
 }
 
 void Service::showDetail(QWidget *parent)

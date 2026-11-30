@@ -60,6 +60,7 @@ public:
 	Status status() const {return m_status;}
 	Q_SIGNAL void statusChanged(Status new_status);
 
+	// Start or stop the service on user request, the manual stop switches auto start off.
 	virtual void setRunning(bool on);
 	bool isRunning() const { return status() == Status::Running; }
 	// running or starting, a service can be Stopped while it is starting (e.g. connecting to a server)
@@ -81,17 +82,14 @@ protected:
 	// Called synchronously when the event is closed, before another event is opened.
 	// The service is bound to the closed event (settings, credentials, event DB), it is stopped.
 	virtual void onEventClose();
-	void setStatus(Status st)
-	{
-		if(st == status())
-			return;
-		m_status = st;
-		emit statusChanged(st);
-	}
+	// Running status switches auto start on, the service is started on the next event open then.
+	void setStatus(Status st);
 
 	virtual qf::gui::framework::DialogWidget *createDetailWidget();
 protected:
 	QVariantMap m_settings;
+private:
+	void saveAutoStart(bool on);
 private:
 	QString m_eventName;
 	Status m_status = Status::Unknown;
