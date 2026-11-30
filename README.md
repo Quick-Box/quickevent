@@ -139,6 +139,8 @@ To allow incoming connections, create a firewall rule:
 <!-- BUILD -->
 ## Build
 
+Required Qt6 modules: Core, Widgets, Gui, Sql, Xml, LinguistTools, PrintSupport, Svg, SerialPort, Multimedia, Network, Bluetooth, WebSockets, NetworkAuth. The `3rdparty/libshv` and `3rdparty/necrolog` submodules must be initialized.
+
 ### Linux Build QE3 (Qt6 version)
 ```
 git clone https://github.com/Quick-Event/quickbox.git

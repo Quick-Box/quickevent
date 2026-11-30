@@ -1,7 +1,5 @@
 cmake_minimum_required(VERSION 3.18.4)
 
-set(QF_WITH_LIBSHV OFF CACHE BOOL "Build with libshv")
-
 project(quickbox LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -36,17 +34,14 @@ if (NOT TARGET libnecrolog)
 	add_subdirectory(3rdparty/necrolog)
 endif()
 
-set(QF_QT_COMPONENTS Core Widgets Gui Sql Xml LinguistTools PrintSupport Svg SerialPort Multimedia Network Bluetooth)
+set(QF_QT_COMPONENTS Core Widgets Gui Sql Xml LinguistTools PrintSupport Svg SerialPort Multimedia Network Bluetooth WebSockets NetworkAuth)
 
-if (QF_WITH_LIBSHV)
-	set(LIBSHV_WITH_WEBSOCKETS ON)
-	set(LIBSHV_WITH_CLI_EXAMPLES OFF)
-	set(LIBSHV_WITH_GUI_EXAMPLES OFF)
-	set(LIBSHV_WITH_LDAP OFF)
-	set(BUILD_SHV_UTILS OFF)
-	set(QF_QT_COMPONENTS ${QF_QT_COMPONENTS} WebSockets NetworkAuth)
-	add_subdirectory(3rdparty/libshv)
-endif()
+set(LIBSHV_WITH_WEBSOCKETS ON)
+set(LIBSHV_WITH_CLI_EXAMPLES OFF)
+set(LIBSHV_WITH_GUI_EXAMPLES OFF)
+set(LIBSHV_WITH_LDAP OFF)
+set(BUILD_SHV_UTILS OFF)
+add_subdirectory(3rdparty/libshv)
 
 set(USE_QT6 ON)
 find_package(Qt6 REQUIRED COMPONENTS ${QF_QT_COMPONENTS})

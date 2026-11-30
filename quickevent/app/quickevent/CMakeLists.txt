@@ -286,11 +286,7 @@ set_source_files_properties("${REPORT_TR_SOURCE}" PROPERTIES HEADER_FILE_ONLY ON
 target_sources(quickevent PRIVATE "${REPORT_TR_SOURCE}")
 
 target_include_directories(quickevent PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(quickevent PUBLIC libquickeventcore libquickeventgui libqfgui libsiut)
-if (QF_WITH_LIBSHV)
-	target_link_libraries(quickevent PUBLIC libshviotqt)
-	target_compile_definitions(quickevent PRIVATE QF_WITH_LIBSHV)
-endif()
+target_link_libraries(quickevent PUBLIC libquickeventcore libquickeventgui libqfgui libsiut libshviotqt)
 
 # Extract version from appversion.h
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/src/appversion.h" APP_VERSION_H)
