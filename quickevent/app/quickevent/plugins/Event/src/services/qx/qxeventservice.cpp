@@ -283,6 +283,40 @@ void QxEventService::onEventDbModeChanged(const shv::chainpack::RpcValue &params
 	setEventDbMode(db_mode);
 }
 
+QStringList QxEventService::eventDbModes()
+{
+	// must match qxeventd EventDbMode
+	return {QStringLiteral("Archived"), QStringLiteral("ReadOnly"), QStringLiteral("Master"), QStringLiteral("Replica")};
+}
+
+void QxEventService::requestEventDbModeChange(const QString &db_mode, QObject *context, const std::function<void (const QString &)> &callback)
+{
+	if (!m_rpcConnection || !m_rpcConnection->isBrokerConnected() || m_eventId == 0) {
+		callback(tr("Event not opened on the server, start the service first"));
+		return;
+	}
+	auto *rpc_call = shv::iotqt::rpc::RpcCall::create(m_rpcConnection)
+			->setShvPath(eventApiShvPath())
+			->setMethod("setEventDbMode")
+			->setParams(RpcValue(db_mode.toStdString()))
+			// method is flagged UserIDRequired, the broker fills the ID in
+			->setUserId(std::string{})
+			->setExtraMetaData(RpcValue::Map{{"qx_api_token", apiToken().toStdString()}});
+	connect(rpc_call, &shv::iotqt::rpc::RpcCall::maybeResult, context, [this, event_id = m_eventId, db_mode, callback](const ::shv::chainpack::RpcValue &result, const shv::chainpack::RpcError &error) {
+		Q_UNUSED(result)
+		if (error.isValid()) {
+			callback(QString::fromStdString(error.message()));
+			return;
+		}
+		// eventDbModeChng signal will come as well, but do not rely on it
+		if (event_id == m_eventId) {
+			setEventDbMode(db_mode);
+		}
+		callback({});
+	});
+	rpc_call->start();
+}
+
 void QxEventService::setEventDbMode(const QString &db_mode)
 {
 	if (m_eventDbMode != db_mode) {

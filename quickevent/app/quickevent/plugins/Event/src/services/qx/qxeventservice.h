@@ -2,6 +2,8 @@
 
 #include "../service.h"
 
+#include <functional>
+
 namespace shv::iotqt::node { class ShvRootNode; }
 namespace shv::iotqt::rpc { class DeviceConnection; }
 namespace shv::chainpack { class RpcMessage; class RpcError; class RpcValue; }
@@ -51,6 +53,10 @@ public:
 	// the server applies recchng signals of this QE to its event DB only in Replica mode
 	bool isEventDbModeReplica() const { return m_eventDbMode == QLatin1String("Replica"); }
 	Q_SIGNAL void eventDbModeChanged(const QString &db_mode);
+	static QStringList eventDbModes();
+	// Ask the server to switch the event DB mode, callback gets empty string on success or error message.
+	// Only the event owner or a user with Service access level can change it.
+	void requestEventDbModeChange(const QString &db_mode, QObject *context, const std::function<void (const QString &error)> &callback);
 
 	shv::iotqt::rpc::DeviceConnection* rpcConnection() const { return m_rpcConnection; }
 

@@ -32,6 +32,7 @@ private:
 	bool saveSettings();
 	void startStopService();
 	void updateServiceStatus();
+	void onEventDbModeActivated(int index);
 	void setConnectionType();
 	QString brokerUrl() const;
 	struct DbTransfer;
@@ -50,6 +51,7 @@ private:
 private:
 	Ui::QxEventServiceWidget *ui;
 	bool m_dbTransferRunning = false;
+	bool m_dbModeChangeRunning = false;
 };
 
 }
