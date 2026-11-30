@@ -10,7 +10,7 @@ class QComboBox;
 class QCheckBox;
 class QTextStream;
 class QLabel;
-class QToolButton;
+class ClassNavigationButtons;
 
 namespace qf::core::model { class SqlTableModel; }
 namespace qf::gui { class ForeignKeyComboBox; }
@@ -79,9 +79,6 @@ private:
 
 	void updateClassComboBox();
 	void updateLegsComboBox();
-
-	void stepClass(int step);
-	void updateClassNavButtons();
 private:
 	enum class DrawMethod : int {Invalid = 0, RandomNumber,
 		EquidistantClubs, RandomizedEquidistantClubs, StageReverseOrder, Handicap,
@@ -89,8 +86,7 @@ private:
 
 	Ui::RunsWidget *ui;
 	qf::gui::ForeignKeyComboBox *m_cbxClasses = nullptr;
-	QToolButton *m_btPrevClass = nullptr;
-	QToolButton *m_btNextClass = nullptr;
+	ClassNavigationButtons *m_classNavigationButtons = nullptr;
 	QComboBox *m_cbxStage = nullptr;
 	QComboBox *m_cbxLeg = nullptr;
 	QAction *m_toolbarActionLabelLeg = nullptr;
