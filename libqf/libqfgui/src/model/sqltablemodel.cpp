@@ -16,7 +16,6 @@
 #include <QSqlIndex>
 #include <QSqlField>
 #include <QSqlDriver>
-#include <QJSValue>
 #include <QColor>
 #include <QSet>
 
@@ -164,7 +163,6 @@ bool SqlTableModel::postRow(int row_no, bool throw_exc)
 			int serial_ix = -1;
 			bool serial_ix_explicitly_set = false;
 			int primary_ix = -1;
-			QVariantMap qx_record;
 			for (const auto &fld : row_ref.fields()) {
 				i++;
 				if(fld.tableId() != table_id)
@@ -197,9 +195,8 @@ bool SqlTableModel::postRow(int row_no, bool throw_exc)
 					//if(v.isNull() && fld.isSerial())
 					//	v = 0;
 					new_fld.setValue(v);
-					//qfInfo() << "\t\t" << "val is QString:" << (v.metaType().id() == QMetaType::QString);
+					// qfInfo() << "append field:" << new_fld.name() << "-->" << new_fld.value().toString();
 					rec.append(new_fld);
-					qx_record[fld.shortName().toLower()] = v;
 				}
 			}
 
@@ -234,7 +231,8 @@ bool SqlTableModel::postRow(int row_no, bool throw_exc)
 						row_ref.setValue(serial_ix, insert_id);
 						row_ref.setDirty(serial_ix, false);
 						if (auto *app = qobject_cast<qf::gui::framework::Application*>(QApplication::instance()); app) {
-							app->qxSql()->emitRecInserted(table_id, insert_id.value<qint64>(), record_to_map(rec), this);
+							auto recmap = record_to_map(rec);
+							app->qxSql()->emitRecInserted(table_id, insert_id.value<qint64>(), recmap, this);
 						}
 					}
 					else {
@@ -254,7 +252,7 @@ bool SqlTableModel::postRow(int row_no, bool throw_exc)
 				}
 			}
 			else {
-				QString errs = tr("Error executing query: %1\n %2").arg(qs).arg(q.lastError().text());
+				QString errs = tr("Error executing query: %1\n %2").arg(qs, q.lastError().text());
 				if(throw_exc)
 					QF_EXCEPTION(errs);
 				else
@@ -268,7 +266,6 @@ bool SqlTableModel::postRow(int row_no, bool throw_exc)
 		QSqlDriver *sqldrv = sql_conn.driver();
 		for (const auto &table_id : tableIds(m_table.fields())) {
 			qfDebug() << "\ttableid:" << table_id;
-			QVariantMap qx_record;
 			QSqlRecord edit_rec;
 			int i = -1;
 			for (const auto &fld : row_ref.fields()) {
@@ -292,7 +289,6 @@ bool SqlTableModel::postRow(int row_no, bool throw_exc)
 				//	has_blob_field = true;
 				qfDebug() << "\tfield is null: " << sqlfld.isNull();
 				edit_rec.append(sqlfld);
-				qx_record[fld.shortName()] = v;
 			}
 			if(!edit_rec.isEmpty()) {
 				qfDebug() << "updating table edits:" << table_id;
@@ -633,10 +629,6 @@ QString SqlTableModel::replaceQueryParameters(const QString query_str)
 {
 	QString ret = query_str;
 	QVariant par_v = queryParameters();
-	if(par_v.userType() == qMetaTypeId<QJSValue>()) {
-		auto jsv = par_v.value<QJSValue>();
-		par_v = jsv.toVariant();
-	}
 #if QT_VERSION_MAJOR >= 6
 	if(par_v.typeId() == QMetaType::QVariantMap) {
 #else
@@ -911,4 +903,3 @@ QStringList SqlTableModel::tableIdsSortedAccordingToForeignKeys()
 }
 
 }
-

@@ -12,6 +12,8 @@
 #include <QVariantMap>
 #include <QSqlDriver>
 
+#include <functional>
+
 namespace qf::core::sql { class Query; class Connection; struct QxRecChng; }
 namespace qf::gui { class Action; }
 namespace qf::gui::framework { class DockWidget; }
@@ -82,6 +84,14 @@ public:
 	void editEvent();
 	bool closeEvent();
 	bool openEvent(const QString &event_name = QString());
+	using ProgressCallback = std::function<void(const QString &msg, int completed, int total)>;
+	/// Exports the currently open event to a SQLite database and returns the file content.
+	/// Returns empty array on failure, the reason is stored to \a error if it is not null.
+	/// \a progress is called before each export step, it is up to the caller to display it.
+	/// If \a consistent_snapshot is set, the tables cannot change while they are copied one by one.
+	/// On SQL server they are read in a REPEATABLE READ transaction, in single file mode the DB cannot change
+	/// while the app does not process events, so \a progress is not called then.
+	QByteArray eventQbeData(QString *error = nullptr, const ProgressCallback &progress = {}, bool consistent_snapshot = false);
 	void exportEvent_qbe();
 	void importEvent_qbe();
 
@@ -90,6 +100,10 @@ public:
 
 	bool isSqlServerConnected() const { return m_sqlServerConnected; }
 	Q_SIGNAL void sqlServerConnectedChanged(bool is_open);
+
+	qf::gui::Action* connectDbAction() const { return m_actConnectDb; }
+	qf::gui::Action* createEventAction() const { return m_actCreateEvent; }
+	qf::gui::Action* openEventAction() const { return m_actOpenEvent; }
 
 	Q_INVOKABLE void emitDbEvent(const QString &domain, const QVariant &data = QVariant(), bool loopback = true);
 	/// emitted only if loopback is not set
@@ -109,6 +123,10 @@ public:
 	DbSchema* dbSchema();
 	static int dbVersion();
 	static QString dbVersionString();
+	// SQL expression of the classdefs start mode, start mode not set is derived from event discipline and start interval
+	QString startModeSqlExpression() const;
+	// SQL condition for classdefs of classes with free start, that is without drawn start times
+	QString freeStartSqlCondition() const;
 
 	Q_SLOT void onInstalled();
 

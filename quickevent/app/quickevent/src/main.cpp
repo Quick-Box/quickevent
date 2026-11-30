@@ -4,8 +4,6 @@
 #include "appclioptions.h"
 
 #include <plugins/Core/src/coreplugin.h>
-#include <plugins/Event/src/eventplugin.h>
-#include <plugins/Event/src/dbschema.h>
 
 #include <quickevent/core/si/siid.h>
 #include <quickevent/core/og/timems.h>
@@ -18,8 +16,9 @@
 #include <qf/gui/framework/plugin.h>
 #include <qf/gui/framework/reportfilecache.h>
 
-#include <QtQml>
 #include <QLocale>
+#include <QSslSocket>
+#include <QTranslator>
 #include <QLibraryInfo>
 #include <QClipboard>
 #include <QDesktopServices>
@@ -226,7 +225,6 @@ int main(int argc, char *argv[])
 	qfInfo() << "========================================================";
 	qfInfo() << QDateTime::currentDateTime().toString(Qt::ISODate) << "starting" << QCoreApplication::applicationName() << "ver:" << QCoreApplication::applicationVersion();
 	qfInfo() << "Log tresholds:" << NecroLog::thresholdsLogInfo();
-	qfInfo() << "Open SSL:" << QSslSocket::sslLibraryBuildVersionString();
 
 	qRegisterMetaType<qf::core::LogEntryMap>();
 	quickevent::core::og::TimeMs::registerQVariantFunctions();
@@ -244,13 +242,8 @@ int main(int argc, char *argv[])
 			cli_opts.printHelp();
 		return EXIT_SUCCESS;
 	}
-	bool create_db_sql_script = false;
 	foreach(QString s, cli_opts.unusedArguments()) {
-		if (s == "--create-db-sql-script") {
-			create_db_sql_script = true;
-		} else {
-			qfWarning() << "Undefined argument:" << s;
-		}
+		qfWarning() << "Undefined argument:" << s;
 	}
 
 	// Uncaught exception is intentional here
@@ -263,6 +256,7 @@ int main(int argc, char *argv[])
 	qfInfo() << "Abort on exception:" << qf::core::Exception::isAbortOnException();
 	qfInfo() << "Application file:" << QCoreApplication::applicationFilePath();
 	qfInfo() << "Application dir:" << QCoreApplication::applicationDirPath();
+	qfInfo() << "Open SSL:" << QSslSocket::sslLibraryBuildVersionString();
 	qfInfo() << "========================================================";
 
 	QString lc_name;
@@ -325,31 +319,6 @@ int main(int argc, char *argv[])
 
 	main_window.setUiLanguageName(lc_name);
 	main_window.loadPlugins();
-	if (create_db_sql_script) {
-		auto *event_plugin = qobject_cast<Event::EventPlugin*>(main_window.plugin("Event", qf::core::Exception::Throw));
-		for (const auto &driver_name : {"SQLITE", "PSQL"}) {
-			QString file_name = QStringLiteral("create_db_%1.sql").arg(QString(driver_name).toLower());
-			QFile f(file_name);
-			if (!f.open(QFile::WriteOnly)) {
-				qfError() << "Cannot open file:" << f.fileName() << "for writing";
-			} else {
-				QFileInfo fi(f);
-				qfInfo() << "Writing file:" << fi.canonicalFilePath();
-				QVariantMap create_options;
-				create_options["schemaName"] = "{{eventId}}";
-				create_options["driverName"] = driver_name;
-				auto lines = event_plugin->dbSchema()->createDbSqlScriptQml(create_options);
-				QVariantMap replacements;
-				replacements["minDbVersion"] = Event::EventPlugin::dbVersion();
-				for (auto line : lines) {
-					line = qf::core::Utils::replaceCaptions(line, replacements);
-					f.write(line.toUtf8());
-					f.write(";\n");
-				}
-			}
-		}
-		return EXIT_SUCCESS;
-	}
 	main_window.show();
 	emit main_window.applicationLaunched();
 
@@ -364,7 +333,7 @@ int main(int argc, char *argv[])
 		};
 		qfInfo() << "REC-CHNG table:" << recchng.table
 				 << "op:" << qf::core::sql::QxRecChng::recopToString(recchng.op)
-				 << "id:" << recchng.id
+				 << "id:" << recchng.id.toString()
 				 << "record:" << dump_map(recchng.record);
 	});
 #endif

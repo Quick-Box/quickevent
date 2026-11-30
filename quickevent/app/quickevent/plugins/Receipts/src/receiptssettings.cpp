@@ -1,5 +1,19 @@
 #include "receiptssettings.h"
 
+QString ReceiptsSettings::receiptReportPath() const
+{
+	QString path = receiptPath();
+	for(const auto *name : {"receipts/Default", "receipts/Classic", "receipts/ClassicLottery"}) {
+		if(path == QLatin1String(name) + QLatin1String(".qml") || path == QLatin1String(name) + QLatin1String(".xml")) {
+			path = QLatin1String(name) + QLatin1String(".qrep");
+		}
+	}
+	if(path == QLatin1String("receipts/Classic.qrep")) {
+		return QStringLiteral("receipts/Default.qrep");
+	}
+	return path;
+}
+
 ReceiptsSettings::WhenRunnerNotFoundPrint ReceiptsSettings::whenRunnerNotFoundPrintEnum() const
 {
 	if(whenRunnerNotFoundPrint() == "ReceiptWithoutName")

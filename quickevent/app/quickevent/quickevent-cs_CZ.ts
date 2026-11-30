@@ -639,37 +639,37 @@
 <context>
     <name>CardReader::CardReaderPlugin</name>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="65"/>
+        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="64"/>
         <source>Card reader</source>
         <translation>Vyčítání SI čipů</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="146"/>
+        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="134"/>
         <source>skipping assign of SI: %1 to run_id: %2; start in future, this run cannot have this siid</source>
         <translation>přeskakuji přiřazení SI čipu: %1 k run_id: %2; start v budoucnosti, toto vyčtení nemůže patřit uvedenému run záznamu</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="151"/>
+        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="139"/>
         <source>Multiple reads of SI: %1</source>
         <translation>Opakované vyčtení SI čipu: %1</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="156"/>
+        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="144"/>
         <source>Multiple reads of SI: %1 with different finish time, manual assign required</source>
         <translation>Opakované vyčtení SI čipu: %1 s rozdílným cílovým časem. Je potřeba provést manuální přiřazení</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="162"/>
+        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="150"/>
         <source>More competitors with SI: %1, run1 id: %2, run2 id: %3</source>
         <translation>Více závodníků s SI: %1, run1 ID: %2, run2 ID: %3</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="168"/>
+        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="156"/>
         <source>Cannot find competitor with SI: %1</source>
         <translation>Nenalezen závodník s SI: %1</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="433"/>
+        <location filename="plugins/CardReader/src/cardreaderplugin.cpp" line="410"/>
         <source>Missing codes: %1</source>
         <translation>Chybějící kontroly: %1</translation>
     </message>
@@ -1528,12 +1528,12 @@ Pokud budete pokračovat, toto označení bude odebráno</translation>
 <context>
     <name>Classes::ClassesPlugin</name>
     <message>
-        <location filename="plugins/Classes/src/classesplugin.cpp" line="65"/>
+        <location filename="plugins/Classes/src/classesplugin.cpp" line="64"/>
         <source>Classes</source>
         <translation>Kategorie</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classesplugin.cpp" line="288"/>
+        <location filename="plugins/Classes/src/classesplugin.cpp" line="287"/>
         <source>Cannot find id for code: %1</source>
         <translation>Nelze najít ID pro kontrolu: %1</translation>
     </message>
@@ -1833,60 +1833,6 @@ Zvažte nastavení intervalu pro všechny kategorie.</translation>
         <location filename="plugins/Classes/src/classeswidget.cpp" line="795"/>
         <source>Class name &apos;%1&apos; seems to be combined, separate it to more classes?</source>
         <translation>Název kategorie &apos;%1&apos; je pravděpodobně složený. Mám jej rozdělit na více kategorií?</translation>
-    </message>
-</context>
-<context>
-    <name>Classic</name>
-    <message>
-        <source>E</source>
-        <translation type="vanished">E</translation>
-    </message>
-    <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Classic.qml" line="256"/>
-        <source>OK</source>
-        <translation>OK</translation>
-    </message>
-    <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Classic.qml" line="256"/>
-        <source>DISQ</source>
-        <translation>DISK</translation>
-    </message>
-    <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Classic.qml" line="270"/>
-        <location filename="plugins/Receipts/qml/reports/receipts/Classic.qml" line="282"/>
-        <source>-----</source>
-        <translation>-----</translation>
-    </message>
-    <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Classic.qml" line="338"/>
-        <source>!!! RENTED CARD !!!</source>
-        <oldsource>!!! CARD LENT !!!</oldsource>
-        <translation>!!! ZAPŮJČENÝ ČIP !!!</translation>
-    </message>
-    <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Classic.qml" line="353"/>
-        <source>extra: </source>
-        <translation>navíc: </translation>
-    </message>
-    <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Classic.qml" line="365"/>
-        <source>BAD CHECK !!!</source>
-        <translation>ŠPATNÝ ČAS KONTROLY NULOVÁNÍ ČIPU !!!</translation>
-    </message>
-    <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Classic.qml" line="385"/>
-        <source>current overall loss: +</source>
-        <translation>ztráta na nejlepší mezičasy: +</translation>
-    </message>
-    <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Classic.qml" line="400"/>
-        <source>standings: </source>
-        <translation>pořadí: </translation>
-    </message>
-    <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Classic.qml" line="426"/>
-        <source>Siac battery: </source>
-        <translation>Baterie Siac: </translation>
     </message>
 </context>
 <context>
@@ -2800,6 +2746,11 @@ Zvažte nastavení intervalu pro všechny kategorie.</translation>
         <source>Settings</source>
         <translation>Nastavení</translation>
     </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/settingsdialog.cpp" line="84"/>
+        <source>%1 - open an event to change these settings</source>
+        <translation>%1 - pro změnu tohoto nastavení otevři závod</translation>
+    </message>
 </context>
 <context>
     <name>CourseCodesTableModel</name>
@@ -2910,6 +2861,11 @@ Zvažte nastavení intervalu pro všechny kategorie.</translation>
         <translation>Trať %1 nelze smazat.</translation>
     </message>
     <message>
+        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="95"/>
+        <source>%1 copy</source>
+        <translation>%1 kopie</translation>
+    </message>
+    <message>
         <location filename="plugins/Classes/src/editcourseswidget.cpp" line="49"/>
         <source>Id</source>
         <translation>Id</translation>
@@ -2958,9 +2914,8 @@ Zvažte nastavení intervalu pro všechny kategorie.</translation>
 <context>
     <name>DbSchema</name>
     <message>
-        <location filename="plugins/Event/qml/DbSchema.qml" line="532"/>
         <source>Data version</source>
-        <translation>Verze dat</translation>
+        <translation type="vanished">Verze dat</translation>
     </message>
 </context>
 <context>
@@ -2970,85 +2925,95 @@ Zvažte nastavení intervalu pro všechny kategorie.</translation>
         <translation type="vanished">E</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="110"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="15"/>
         <source>NO_REG</source>
         <translation>Neregistrovaný</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="160"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="16"/>
         <source>Relay:</source>
         <translation>Štafeta:</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="175"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="17"/>
         <source>Leg:</source>
         <translation>Úsek:</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="191"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="18"/>
         <source>Check:</source>
         <translation>Check:</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="210"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="19"/>
         <source>SI:</source>
         <translation>SI:</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="225"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="20"/>
         <source>Start:</source>
         <translation>Start:</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="243"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="21"/>
         <source>Finish:</source>
         <translation>Cíl:</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="328"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="22"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="328"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="23"/>
         <source>DISQ</source>
         <translation>DISK</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="348"/>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="412"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="24"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="25"/>
         <source>-----</source>
         <translation>-----</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="499"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="26"/>
         <source>!!! RENTED CARD !!!</source>
         <translation>!!! ZAPŮJČENÝ ČIP !!!</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="515"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="27"/>
         <source>current placement = </source>
         <translation>aktuální umístění = </translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="523"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="28"/>
         <source>loss to leading runner = </source>
         <translation>ztráta na vedoucího závodníka = </translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="536"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="29"/>
         <source>loss to best splits =  </source>
         <translation>ztráta na nejlepší mezičasy =  </translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="544"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="30"/>
         <source>average pace = </source>
         <translation>průměrné tempo = </translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/receipts/Default.qml" line="560"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="31"/>
         <source>extra punches = </source>
         <translation>navíc oraženo = </translation>
+    </message>
+    <message>
+        <location filename="plugins/Receipts/reports/receipts/Default.qrep"/>
+        <source>BAD CHECK !!!</source>
+        <translation>ŠPATNÝ ČAS KONTROLY NULOVÁNÍ ČIPU !!!</translation>
+    </message>
+    <message>
+        <location filename="plugins/Receipts/reports/receipts/Default.qrep"/>
+        <source>SIAC battery: </source>
+        <translation>Baterie SIAC: </translation>
     </message>
 </context>
 <context>
@@ -3231,74 +3196,74 @@ Zvažte nastavení intervalu pro všechny kategorie.</translation>
 <context>
     <name>Event::EventPlugin</name>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="316"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="319"/>
         <source>&amp;Connect to database</source>
         <translation>&amp;Připojit k databázi</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="320"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="323"/>
         <source>&amp;Open event</source>
         <translation>&amp;Otevřít závod</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="325"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="328"/>
         <source>Create eve&amp;nt</source>
         <translation>&amp;Vytvořit závod</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="329"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="332"/>
         <source>E&amp;dit event</source>
         <translation>&amp;Upravit závod</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="336"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="339"/>
         <source>Set current &amp;stage</source>
         <translation>Nastavit aktuální &amp;etapu</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="341"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="345"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="344"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="348"/>
         <source>Event (*.qbe)</source>
         <translation>Závod (*.qbe)</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="364"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="367"/>
         <source>&amp;Event</source>
         <translation>&amp;Závod</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="383"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="386"/>
         <source>Event</source>
         <translation>Závod</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="390"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="478"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="393"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="481"/>
         <source>Set current stage</source>
         <translation>Nastavit aktuální etapu</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="395"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="398"/>
         <source>Current stage E%1</source>
         <translation>Aktuální etapa E%1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="421"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="424"/>
         <source>Services</source>
         <translation>Služby</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="438"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="441"/>
         <source>Registrations</source>
         <translation>Registrace</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="479"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="482"/>
         <source>Stage:</source>
         <translation>Etapa:</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="778"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="781"/>
         <source>You are not connected to database.
 Program features will be limited.
 
@@ -3311,12 +3276,12 @@ Připojení k databázi nebo vybrání pracovního adresáře, do kterého jsou 
  &quot;Soubor --&gt; Připojit k databázi&quot; </translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="822"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="825"/>
         <source>Connect Database Error: %1</source>
         <translation>Chyba při připojování k databázi: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="829"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="832"/>
         <source>Path to the working directory cannot be empty.
 
 Enter path to the working directory or connect to SQL server.</source>
@@ -3325,7 +3290,7 @@ Enter path to the working directory or connect to SQL server.</source>
 Zadejte cestu k pracovnímu adresáři nebo se připojte k SQL serveru.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="833"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="836"/>
         <source>Entered directory does not exist:
 %1
 
@@ -3336,57 +3301,57 @@ Enter a valid path to the working directory.</source>
 Zadejte platnou cestu k pracovnímu adresáři.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="891"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="894"/>
         <source>Create event</source>
         <translation>Vytvořit závod</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="901"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="904"/>
         <source>Event ID cannot be empty.</source>
         <translation>ID závodu nemůže být prázdné.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="905"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="908"/>
         <source>Event ID %1 exists already.</source>
         <translation>ID závodu %1 již existuje.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="928"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1104"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1290"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1379"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1390"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1420"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="931"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1107"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1293"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1418"/>
         <location filename="plugins/Event/src/eventplugin.cpp" line="1429"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1459"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1468"/>
         <source>Open Database Error: %1</source>
         <translation>Chyba při připojování databáze: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="951"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1307"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1463"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="954"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1310"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1502"/>
         <source>Create Database Error: %1</source>
         <translation>Chyba při vytváření databáze: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="955"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="958"/>
         <source>Cannot create event, database is not open: %1</source>
         <translation>Nelze vytvořit závod, databáze není připojena: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="977"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="980"/>
         <source>Edit event</source>
         <translation>Upravit závod</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1023"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1026"/>
         <source>Connected to an empty database.
 Start by creating or importing an event.</source>
         <translation>Připojeno k prázdné databázi.
 Začněte vytvořením nebo importováním nového závodu.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1027"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1030"/>
         <source>Working directory does not contain any event files.
 Start by creating or importing an event.</source>
         <translation>Pracovní adresář neobsahuje žádné závody.
@@ -3401,107 +3366,132 @@ Začněte vytvořením nebo importováním nového závodu.</translation>
         <translation type="vanished">Otevřít závod</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1109"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1112"/>
         <source>Database file %1 doesn&apos;t exist.</source>
         <translation>Databázový soubor %1 neexistuje.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1119"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1122"/>
         <source>Event data version (%1) is too low, minimal version is (%2).
 Use: File --&gt; Import --&gt; Event (*.qbe) to convert event to current version.</source>
         <translation>Závod využívá příliš starou verzi dat (%1), minimální verze je (%2).
 Použij: Soubor --&gt; Importovat --&gt; Závod (*.qbe) pro konverzi dat do aktuální verze.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1126"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1129"/>
         <source>Event was created in more recent QuickEvent version (%1) and the application might not work as expected. Download latest QuickEvent is strongly recommended.</source>
         <translation>Závod byl vytvořen v novější verzi QuickEventu (%1) a aplikace možná nebude pracovat tak, jak je očekáváno. Je doporučeno si stáhnout nejnovětší verzi QuickEventu.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1272"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1286"/>
+        <source>Cannot create temporary directory: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1351"/>
         <source>Export as Quick Event</source>
         <translation>Exportovat jako Quick Event</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1272"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1489"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1351"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1527"/>
         <source>Quick Event files *%1 (*%1)</source>
         <translation>Soubory Quick Eventu *%1 (*%1)</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/eventplugin.cpp" line="1282"/>
         <source>Cannot delete existing file %1</source>
-        <translation>Nelze smazat existující soubor %1</translation>
+        <translation type="vanished">Nelze smazat existující soubor %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1300"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1455"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1303"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1494"/>
         <source>Creating database</source>
         <translation>Vytvářím databázi</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1315"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1470"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1317"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1508"/>
         <source>Copying table %1</source>
         <translation>Kopíruji tabulku %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1345"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1334"/>
+        <source>Reading exported database</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1339"/>
+        <source>Cannot read exported database %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1365"/>
+        <source>Saving file %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1372"/>
+        <source>Cannot write file %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1384"/>
         <source>Cannot delete event file: %1</source>
         <translation>Nelze smazat soubor se závodem: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1351"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1390"/>
         <source>Cannot delete event schema &apos;%1&apos;: %2</source>
         <translation>Nelze smazat schema se závoden &apos;%1&apos;: %2</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1489"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1527"/>
         <source>Import as Quick Event</source>
         <translation>Importovat jako Quick Event</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1493"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1531"/>
         <source>Query</source>
         <translation>Dotaz</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1493"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1531"/>
         <source>Event will be imported as ID:</source>
         <translation>Závod bude importován s ID:</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1498"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1536"/>
         <source>PostgreSQL schema must start with small letter and it may contain small letters, digits and underscores only.</source>
         <translation>Název PostgreSQL schématu musí začínat malým písmenem a může obsahovat pouze malá písmena, číslovky a podtržítka.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1503"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1541"/>
         <source>Event ID &apos;%1&apos; exists already!</source>
         <translation>Závod s ID &apos;%1&apos; již existuje!</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1507"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1545"/>
         <source>Open imported event &apos;%1&apos;?</source>
         <translation>Otevřít importovaný závod &apos;%1&apos;?</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1558"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1596"/>
         <source>Name</source>
         <translation>Jméno</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1559"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1597"/>
         <source>Reg</source>
         <translation>Reg. č.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1560"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1598"/>
         <source>Lic</source>
         <translation>Lic</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1561"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1599"/>
         <source>SI</source>
         <translation>SI</translation>
     </message>
@@ -4427,12 +4417,12 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="412"/>
         <source>Export start list</source>
-        <translation>Nahrát startovku</translation>
+        <translation>Exportovat startovku</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="419"/>
         <source>Export results</source>
-        <translation>Nahrát výsledky</translation>
+        <translation>Exportovat výsledky</translation>
     </message>
     <message>
         <source>Processing Changes</source>
@@ -4475,7 +4465,7 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="181"/>
         <source>About</source>
-        <translation>Představení</translation>
+        <translation>O OFeedu</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="182"/>
@@ -4607,7 +4597,7 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedwelcomedialog.cpp" line="34"/>
         <source>About</source>
-        <translation>Představení</translation>
+        <translation>O OFeedu</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedwelcomedialog.cpp" line="35"/>
@@ -4954,7 +4944,7 @@ Slouží pro testování zpracování výsledků bez fyzických SI čipů.</tran
     <message>
         <location filename="plugins/Event/src/services/radiosender/radiosenderservicewidget.ui" line="165"/>
         <source>Test</source>
-        <translation>Test</translation>
+        <translation>Test ražení</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/radiosender/radiosenderservicewidget.ui" line="174"/>
@@ -5132,6 +5122,12 @@ Slouží pro testování zpracování výsledků bez fyzických SI čipů.</tran
         <source>Event ID is not loaded, service is not probably running.</source>
         <translation type="vanished">Event ID není načteno, služba pravděpodobně neběží.</translation>
     </message>
+    <message>
+        <source>Electronic late entries.
+https://qxqx.org</source>
+        <translation type="vanished">Elektronické dohlášky.
+https://qxqx.org</translation>
+    </message>
 </context>
 <context>
     <name>Event::services::qx::QxClientServiceWidget</name>
@@ -5278,81 +5274,201 @@ https://qxqx.org</translation>
         <translation>qxqx.org</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="67"/>
-        <source>Export database</source>
-        <translation>Exportovat databázi</translation>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="129"/>
+        <source>Set</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="83"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="163"/>
+        <source>Push DB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="170"/>
+        <source>Pull DB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="106"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="122"/>
         <source>Not loaded</source>
         <translation>Není načteno</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="93"/>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="128"/>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="138"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="67"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="77"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="87"/>
         <source>Fill this url into HTTP POST synchonization method in O-CheckList</source>
         <translation>Vypňte toto url do HTTP POST synchronizační metody v O-CheckList</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="96"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="80"/>
+        <source>DB mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="90"/>
         <source>Event ID</source>
         <translation>ID závodu</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="115"/>
-        <source>Not defined</source>
-        <translation>Není definováno</translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="131"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="70"/>
         <source>API token</source>
         <translation>API token</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="141"/>
         <source>Current stage</source>
-        <translation>Aktuální etapa</translation>
+        <translation type="obsolete">Aktuální etapa</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="165"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="156"/>
         <source>Test connection</source>
         <translation>Otestovat připojení</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="172"/>
-        <source>Archive event</source>
-        <translation>Archivovat závod</translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="181"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="179"/>
         <source>TextLabel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="138"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="155"/>
         <source>Broker connected OK</source>
         <translation>Připojení k brokeru bylo úspěšné</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="144"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="161"/>
         <source>Client info discovery error: %1</source>
         <translation>Chyba při zjišťování informací o klientovi: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="151"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="168"/>
         <source>Event mounted at: %1, event id: %2</source>
         <translation>Závod připojen v: %1, ID závodu: %2</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="158"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="176"/>
+        <source>Client DB mode discovery error: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="191"/>
         <source>Connection error: %1</source>
         <translation>Chyba připojení : %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="161"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="194"/>
         <source>Login error: %1</source>
         <translation>Chyba přihlášení: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="249"/>
+        <source>Not connected to broker, start the service first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="254"/>
+        <source>Event not opened on the server, start the service first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="280"/>
+        <source>Replace database of event %1 on the server with the local event data?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="285"/>
+        <source>Exporting event database</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="293"/>
+        <source>Event database export error: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="305"/>
+        <source>Event database push error, invalid max write size in stat result: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="321"/>
+        <source>Installing event database</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="324"/>
+        <source>Event database pushed OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="330"/>
+        <source>Uploading event database %1 / %2 kB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="349"/>
+        <source>Creating event database snapshot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="356"/>
+        <source>Event database pull error, invalid stat result: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="375"/>
+        <source>Downloading event database %1 / %2 kB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="382"/>
+        <source>Event database pull error, unexpected end of data at offset %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="396"/>
+        <source>Verifying event database</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="402"/>
+        <source>Event database pull error, downloaded data does not match the server SHA-1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="411"/>
+        <source>Event database pull error, cannot decompress downloaded data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="420"/>
+        <source>Event database pulled OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="422"/>
+        <source>Save event database as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="422"/>
+        <source>Quick Event files *%1 (*%1)</source>
+        <translation type="unfinished">Soubory Quick Eventu *%1 (*%1)</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="432"/>
+        <source>Event database saved to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="435"/>
+        <source>Cannot write file %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="451"/>
+        <source>Event database transfer error, method %1: %2</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5849,7 +5965,7 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
     <message>
         <location filename="plugins/Event/src/eventdialogwidget.cpp" line="196"/>
         <source>Knock-out sprint</source>
-        <translation>Vyřazovací sprint</translation>
+        <translation>Knock-out sprint</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/eventdialogwidget.cpp" line="197"/>
@@ -6369,6 +6485,239 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
     </message>
 </context>
 <context>
+    <name>OChecklistImportDialog</name>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="204"/>
+        <source>O Checklist changes</source>
+        <translation>Změny z O Checklistu</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="208"/>
+        <source>Event: %1</source>
+        <translation>Závod: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="209"/>
+        <source>Created: %1</source>
+        <translation>Vytvořeno: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="210"/>
+        <source>Creator: %1</source>
+        <translation>Aplikace: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="211"/>
+        <source>Version: %1</source>
+        <translation>Verze: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="212"/>
+        <source>Runners: %1</source>
+        <translation>Závodníků: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="217"/>
+        <source>Report version %1 is newer than supported version %2.</source>
+        <translation>Verze reportu %1 je novější než podporovaná verze %2.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="220"/>
+        <source>Report declares %1 runners, %2 found, the file may be incomplete.</source>
+        <translation>Report uvádí %1 závodníků, nalezeno %2, soubor může být neúplný.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="223"/>
+        <source>Report declares %1 lines, %2 found, the file may be incomplete.</source>
+        <translation>Report uvádí %1 řádků, nalezeno %2, soubor může být neúplný.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="235"/>
+        <source>Apply</source>
+        <translation>Provést</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="236"/>
+        <source>State</source>
+        <translation>Stav</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="237"/>
+        <source>Change</source>
+        <translation>Změna</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="238"/>
+        <source>Runner</source>
+        <translation>Závodník</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="239"/>
+        <source>Class</source>
+        <translation>Kategorie</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="240"/>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="729"/>
+        <source>Card</source>
+        <translation>Čip</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="241"/>
+        <source>Original value</source>
+        <translation>Původní hodnota</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="242"/>
+        <source>New value</source>
+        <translation>Nová hodnota</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="243"/>
+        <source>Changed</source>
+        <translation>Čas změny</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="244"/>
+        <source>Matched by</source>
+        <translation>Spárováno podle</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="261"/>
+        <source>Only new changes</source>
+        <translation>Jen nové změny</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="279"/>
+        <source>Check visible</source>
+        <translation>Zaškrtnout zobrazené</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="281"/>
+        <source>Uncheck visible</source>
+        <translation>Odškrtnout zobrazené</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="291"/>
+        <source>Apply checked changes</source>
+        <translation>Provést zaškrtnuté změny</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="300"/>
+        <source>Unchecked new changes are stored as rejected and they are not offered by the next import.</source>
+        <translation>Nezaškrtnuté nové změny se uloží jako zamítnuté a další import je už nenabídne.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="382"/>
+        <source>Id</source>
+        <translation>Id</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="387"/>
+        <source>IOF ID</source>
+        <translation>IOF ID</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="393"/>
+        <source>%1, name differs: %2</source>
+        <translation>%1, jméno nesouhlasí: %2</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="400"/>
+        <source>Registration</source>
+        <translation>Registrace</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="406"/>
+        <source>Card and name</source>
+        <translation>Čip a jméno</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="412"/>
+        <source>Name and class</source>
+        <translation>Jméno a kategorie</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="421"/>
+        <source>Not found</source>
+        <translation>Nenalezen</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="523"/>
+        <source>Class %1 not found</source>
+        <translation>Kategorie %1 nenalezena</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="527"/>
+        <source>Added in O Checklist</source>
+        <translation>Přidán v O Checklistu</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="613"/>
+        <source>Some changes failed, they are not stored and the next import offers them again.
+
+%1</source>
+        <translation>Některé změny selhaly, nebyly uloženy a další import je nabídne znovu.
+
+%1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="642"/>
+        <source>Record not found, the change is not applied.</source>
+        <translation>Záznam nenalezen, změna nebyla provedena.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="661"/>
+        <source>Run of the new runner not found, start data are not set.</source>
+        <translation>Běh nového závodníka nenalezen, startovní údaje nejsou nastaveny.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="704"/>
+        <source>New</source>
+        <translation>Nová</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="705"/>
+        <source>Applied already</source>
+        <translation>Již provedeno</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="706"/>
+        <source>Rejected already</source>
+        <translation>Již zamítnuto</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="707"/>
+        <source>No difference</source>
+        <translation>Beze změny</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="708"/>
+        <source>Runner not found</source>
+        <translation>Závodník nenalezen</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="728"/>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="730"/>
+        <source>Note</source>
+        <translation>Poznámka</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="731"/>
+        <source>Corridor time</source>
+        <translation>Vstup do koridoru</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="732"/>
+        <source>New runner</source>
+        <translation>Nový závodník</translation>
+    </message>
+</context>
+<context>
     <name>OpenEventDialog</name>
     <message>
         <source>Long</source>
@@ -6439,7 +6788,7 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
     <message>
         <location filename="plugins/Event/src/openeventdialog.ui" line="42"/>
         <source>Filter events…</source>
-        <translation>Filtrovat závody...</translation>
+        <translation>Filtrovat závody…</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/openeventdialog.cpp" line="94"/>
@@ -6638,6 +6987,23 @@ Importováno: %1 z %2 klubů.</translation>
     </message>
 </context>
 <context>
+    <name>PartWidget</name>
+    <message>
+        <location filename="src/partwidget.cpp" line="91"/>
+        <source>No event is open.
+Create a new event or open an existing one to continue.</source>
+        <translation>Není otevřen žádný závod.
+Pro pokračování vytvoř nový závod nebo otevři existující.</translation>
+    </message>
+    <message>
+        <location filename="src/partwidget.cpp" line="92"/>
+        <source>Data storage is not set.
+Connect to a database (working directory or SQL server) first, then create or open an event.</source>
+        <translation>Není nastaveno úložiště dat.
+Nejprve se připoj k databázi (pracovní adresář nebo SQL server), poté vytvoř nebo otevři závod.</translation>
+    </message>
+</context>
+<context>
     <name>PrintAwardsOptionsDialogWidget</name>
     <message>
         <location filename="plugins/Runs/src/printawardsoptionsdialogwidget.ui" line="14"/>
@@ -6778,17 +7144,17 @@ Importováno: %1 z %2 klubů.</translation>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="124"/>
         <source>Clipboard does not contain OFeed setup link.</source>
-        <translation>Ve schránce není odkaz pro nastavení OFeedu.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="150"/>
         <source>Unsupported auth type &apos;%1&apos; in setup link.</source>
-        <translation>Nepodporovaný typ ověření &apos;%1&apos; v odkazu pro nastavení.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="155"/>
         <source>Setup link must contain id and pwd (or password) query parameters.</source>
-        <translation>Odkaz pro nastavení musí obsahovat parametry id a pwd (nebo password).</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="33"/>
@@ -6834,31 +7200,31 @@ Importováno: %1 z %2 klubů.</translation>
 <context>
     <name>Receipts::ReceiptsPlugin</name>
     <message>
-        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="706"/>
+        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="717"/>
         <source>Card</source>
         <translation>Čip</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="754"/>
+        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="765"/>
         <source>Error</source>
         <translation>Chyba</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="788"/>
-        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="812"/>
+        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="799"/>
+        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="823"/>
         <source>Warning</source>
         <translation>Upozornění</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="788"/>
-        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="812"/>
+        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="799"/>
+        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="823"/>
         <source>Receipt report type is not defined.
 Please go to Settings-&gt;Receipts and set receipt type.</source>
         <translation>Typ mezičasů není definován.
 Přejděte do Nastavení -&gt; Mezičasy a nastavte typ mezičasů.</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="792"/>
+        <location filename="plugins/Receipts/src/receiptsplugin.cpp" line="803"/>
         <source>Receipt</source>
         <translation>Mezičas</translation>
     </message>
@@ -7200,12 +7566,12 @@ Nejprve si prosím vyberte šablonu lístečku.</translation>
 <context>
     <name>ReceiptsSettings</name>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettings.cpp" line="72"/>
+        <location filename="plugins/Receipts/src/receiptssettings.cpp" line="82"/>
         <source>Graphics</source>
         <translation>Graficky</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettings.cpp" line="75"/>
+        <location filename="plugins/Receipts/src/receiptssettings.cpp" line="85"/>
         <source>Character</source>
         <translation>Znakově</translation>
     </message>
@@ -7334,23 +7700,23 @@ Nejprve si prosím vyberte šablonu lístečku.</translation>
 <context>
     <name>Relays::RelaysPlugin</name>
     <message>
-        <location filename="plugins/Relays/src/relaysplugin.cpp" line="65"/>
+        <location filename="plugins/Relays/src/relaysplugin.cpp" line="64"/>
         <source>Edit Relay</source>
         <oldsource>Edit  Relay</oldsource>
         <translation>Upravit štafetu</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relaysplugin.cpp" line="95"/>
+        <location filename="plugins/Relays/src/relaysplugin.cpp" line="94"/>
         <source>&amp;Relays</source>
         <translation>&amp;Štafety</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relaysplugin.cpp" line="1001"/>
+        <location filename="plugins/Relays/src/relaysplugin.cpp" line="1000"/>
         <source>Relays IOF-XML 3.0 results</source>
         <translation>Výsledky štafet ve formátu IOF XML 3.0</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relaysplugin.cpp" line="1174"/>
+        <location filename="plugins/Relays/src/relaysplugin.cpp" line="1173"/>
         <source>Relays IOF-XML 3.0 startlist</source>
         <translation>Startovka štafet ve formátu IOF XML 3.0</translation>
     </message>
@@ -7819,24 +8185,24 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         <translation>E%1 IOF XML etapové výsledky</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2122"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2586"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2157"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2621"/>
         <source>Start list by classes</source>
         <translation>Startovní listina po kategoriích</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2155"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2685"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2190"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2720"/>
         <source>Start list by clubs</source>
         <translation>Startovní listina po klubech</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2185"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2220"/>
         <source>Start list for starters</source>
         <translation>Startovní listina pro startéry</translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2222"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2257"/>
         <source>Start list by classes for %n stage(s)</source>
         <translation>
             <numerusform>Startovní listina po kategoriích na %n etapu</numerusform>
@@ -7845,7 +8211,7 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2258"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2293"/>
         <source>Start list by clubs for %n stage(s)</source>
         <translation>
             <numerusform>Startovní listina po klubech na %n etapu</numerusform>
@@ -7854,8 +8220,8 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2286"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2316"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2321"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2351"/>
         <source>Results by classes</source>
         <translation>Výsledky po kategoriích</translation>
     </message>
@@ -7864,8 +8230,8 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         <translation type="vanished">Etapové diplomy</translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2371"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2397"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2406"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2432"/>
         <source>Results after %n stage(s)</source>
         <oldsource>Results after %1 stages</oldsource>
         <translation>
@@ -7879,7 +8245,7 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         <translation type="vanished">Diplomy po %1 etapách</translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2456"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2491"/>
         <source>Points after %n stage(s)</source>
         <translation>
             <numerusform>Body po %n etapě</numerusform>
@@ -7888,7 +8254,7 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2486"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2521"/>
         <source>Results by points after %n stage(s)</source>
         <translation>
             <numerusform>Výsledky podle bodů po %n etapě</numerusform>
@@ -7897,129 +8263,129 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2537"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2743"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2572"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2778"/>
         <source>length:</source>
         <translation>délka:</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2539"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2745"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2574"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2780"/>
         <source>climb:</source>
         <translation>převýšení:</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2542"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2640"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2749"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2873"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2577"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2675"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2784"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2908"/>
         <source>Top</source>
         <translation>Nahoru</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2555"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2653"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2590"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2688"/>
         <source>St. Num</source>
         <translation>St. čís.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2556"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2655"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2757"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2881"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2982"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2591"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2690"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2792"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2916"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3017"/>
         <source>Name</source>
         <translation>Jméno</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2557"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2656"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2758"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2882"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2996"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2592"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2691"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2793"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2917"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3031"/>
         <source>Registration</source>
         <translation>Registrace</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2558"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2657"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2593"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2692"/>
         <source>SI</source>
         <translation>SI</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2559"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2658"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2594"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2693"/>
         <source>Start</source>
         <translation>Start</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2654"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2689"/>
         <source>Class</source>
         <translation>Kategorie</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2700"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2735"/>
         <source>Preparing data</source>
         <translation>Připravuji data</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2729"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2859"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2764"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2894"/>
         <source>Procesing class %1</source>
         <translation>Zpracovávám kategorii %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2748"/>
-        <source>Laps</source>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2741"/>
+        <source>Splits</source>
         <translation>Mezičasy</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2756"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2880"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2981"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2791"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2915"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3016"/>
         <source>Place</source>
         <translation>Pořadí</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2759"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2883"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2794"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2918"/>
         <source>Club</source>
         <translation>Klub</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2760"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2891"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2983"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2795"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2926"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3018"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2761"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2892"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2984"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2796"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2927"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3019"/>
         <source>Loss</source>
         <translation>Ztráta</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2931"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2966"/>
         <source>NC</source>
         <comment>Not Competing</comment>
         <translation>MS</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2934"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2969"/>
         <source>DISQ</source>
         <translation>DISK</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3252"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3287"/>
         <source>E%1 IOF XML stage startlist</source>
         <translation>E%1 IOF XML startovka etapy</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2797"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2948"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3075"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2832"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2983"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3110"/>
         <source>Stage results</source>
         <translation>Výsledky etapy</translation>
     </message>
@@ -8029,39 +8395,44 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         <translation>Pozdní přihlášky</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2816"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2851"/>
         <source>Warning</source>
         <translation>Upozornění</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2816"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2851"/>
         <source>Export error</source>
         <translation>Chyba při exportu</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2818"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2853"/>
         <source>Information</source>
         <translation>Informace</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2818"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2853"/>
         <source>Results exported to %1</source>
         <translation>Výsledky exportovány do %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2838"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2873"/>
         <source>Overall results after stage %1</source>
         <translation>Celkové výsledky po %1. etapě</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2888"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2923"/>
         <source>Stage %1</source>
         <translation>Etapa %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2989"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3024"/>
         <source>FIN</source>
         <translation>CÍL</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="185"/>
+        <source>Start time of the run %1 is not valid, not set: %2</source>
+        <translation>Startovní čas běhu %1 není platný, nenastaven: %2</translation>
     </message>
 </context>
 <context>
@@ -8679,12 +9050,12 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         <translation>Metoda</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="399"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="400"/>
         <source>Previous class</source>
         <translation>Předchozí kategorie</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="405"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="406"/>
         <source>Next class</source>
         <translation>Další kategorie</translation>
     </message>
@@ -8765,9 +9136,9 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         <translation>E%1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="419"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1289"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1336"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="420"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1290"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1337"/>
         <source>--- all ---</source>
         <translation>-- všechny --</translation>
     </message>
@@ -8778,19 +9149,19 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
     </message>
     <message>
         <location filename="plugins/Runs/src/runswidget.cpp" line="157"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="283"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="284"/>
         <source>&amp;Start list</source>
         <translation>&amp;Startovní listina</translation>
     </message>
     <message>
         <location filename="plugins/Runs/src/runswidget.cpp" line="160"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="287"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="288"/>
         <source>&amp;Classes</source>
         <translation>&amp;Kategorie</translation>
     </message>
     <message>
         <location filename="plugins/Runs/src/runswidget.cpp" line="165"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="292"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="293"/>
         <source>C&amp;lubs</source>
         <translation>Klu&amp;by</translation>
     </message>
@@ -8856,7 +9227,7 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
     </message>
     <message>
         <location filename="plugins/Runs/src/runswidget.cpp" line="238"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1211"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1212"/>
         <source>Competitors statistics</source>
         <translation>Statistiky závodníků</translation>
     </message>
@@ -8866,112 +9237,112 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         <translation>&amp;Závodníci s půjčeným čipem</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="265"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="266"/>
         <source>Competitors with rented cards</source>
         <translation>Závodníci s půjčeným čipem</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="274"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="275"/>
         <source>&amp;Import</source>
         <translation>&amp;Importovat</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="276"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="277"/>
         <source>Start times</source>
         <translation>Startovní časy</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="277"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="278"/>
         <source>OB 2000</source>
         <translation>OB 2000</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="282"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="283"/>
         <source>E&amp;xport</source>
         <translation>E&amp;xportovat</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="284"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="338"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="357"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="285"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="339"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="358"/>
         <source>&amp;HTML</source>
         <translation>&amp;HTML</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="297"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="298"/>
         <source>&amp;XML</source>
         <translation>&amp;XML</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="300"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="301"/>
         <source>&amp;IOF-XML 3.0 only runners</source>
         <translation>&amp;IOF XML 3.0 pouze závodníci</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="305"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="306"/>
         <source>IOF-XML 3.0 with &amp;vacants with time</source>
         <translation>IOF XML 3.0 s &amp;vakanty s časem</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="310"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="311"/>
         <source>IOF-XML 3.0 with &amp;all vacants</source>
         <translation>IOF XML 3.0 se &amp;všemi vakanty</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="315"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="350"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="316"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="351"/>
         <source>&amp;CSV</source>
         <translation>&amp;CSV</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="318"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="319"/>
         <source>&amp;SIME startlist (Starter Clock)</source>
         <translation>&amp;SIME (startovní hodiny)</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="323"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="324"/>
         <source>&amp;Startlist for TV Graphics</source>
         <translation>&amp;Startovní listiny pro TV Grafiku</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="329"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="330"/>
         <source>Results</source>
         <translation>Výsledky</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="334"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="335"/>
         <source>IOF XML &amp;3.0</source>
         <translation>IOF XML &amp;3.0</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="342"/>
-        <source>HTML with &amp;laps</source>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="341"/>
+        <source>HTML with &amp;splits</source>
         <translation>HTML s &amp;mezičasy</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="346"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="361"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="347"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="362"/>
         <source>CSOS</source>
         <translation>ČSOS</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="436"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="437"/>
         <source>Show only runners who have started and are not finished yet. The list is not refreshed automatically, reload it to update.</source>
         <translation>Zobrazit pouze závodníky, kteří odstartovali a ještě nedokončili závod. Seznam se neaktualizuje automaticky; pro aktualizaci jej znovu načtěte.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1097"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1098"/>
         <source>Really delete all the selected competitors? This action cannot be reverted.</source>
         <translation>Opravdu odstranit všechny vybrané závodníky? Tato akce nemůže být vrácena.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1117"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1118"/>
         <source>Confirm deletion of %1 competitors.</source>
         <translation>Potvrďte odstranění %1 závodníků.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1225"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1276"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1226"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1277"/>
         <source>Edit Competitor</source>
         <translation>Upravit závodníka</translation>
     </message>
@@ -8980,42 +9351,42 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         <translation type="vanished">Uložit</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1229"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1230"/>
         <source>Ok and &amp;next</source>
         <translation>Ok a &amp;další</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="330"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="331"/>
         <source>Current stage</source>
         <translation>Aktuální etapa</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="354"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="355"/>
         <source>Overall</source>
         <translation>Celkové</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="369"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="370"/>
         <source>Stage </source>
         <translation>Etapa </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="379"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="380"/>
         <source> &amp;Class </source>
         <translation> &amp;Kategorie </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="413"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="414"/>
         <source>&amp;Leg </source>
         <translation>&amp;Úsek </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="428"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="429"/>
         <source>Show o&amp;ff-race</source>
         <translation>Zobrazit &amp;nestartující závodníky</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="435"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="436"/>
         <source>Show runners &amp;on track</source>
         <translation>Zobrazit závodníky na &amp;trati</translation>
     </message>
@@ -9024,46 +9395,71 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         <translation type="vanished">Zobrazí jen závodníky, kteří odstartovali a ještě nejsou v cíli</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="429"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="430"/>
         <source>Include competitors who are not running in this stage</source>
         <translation>Zobrazit závodníky, kteří nestartují v této etapě</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="441"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="442"/>
         <source>&amp;Draw options</source>
         <translation>&amp;Nastavení losování</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="558"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="559"/>
         <source>Import</source>
         <translation>Importovat</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="644"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="645"/>
         <source>Save as %1</source>
         <translation>Uložit jako %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="722"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="723"/>
         <source>Draw all classes without draw lock?</source>
         <oldsource>Draw all clases without draw lock?</oldsource>
         <translation>Losovat všechny kategorie, u kterých není losování uzamčeno?</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="738"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="739"/>
         <source>Class is locked for drawing.</source>
         <translation>Kategorie má uzamčené losování.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="924"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="925"/>
         <source>Start interval is zero, proceed anyway?</source>
         <translation>Startovní interval je nula. Chcete přesto pokračovat?</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1004"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1005"/>
         <source>Reset all start times and unlock drawing for this class?</source>
         <oldsource>Reset all start times and unlock for drawing for this class?</oldsource>
         <translation>Odstranit všechny startovní časy v této kategorii a odemknout losování?</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="283"/>
+        <source>O Checklist start report (YAML)</source>
+        <translation>Startovní report O Checklist (YAML)</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="680"/>
+        <source>Import O Checklist start report</source>
+        <translation>Import startovního reportu O Checklist</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="680"/>
+        <source>YAML files (*.yaml *.yml)</source>
+        <translation>Soubory YAML (*.yaml *.yml)</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="686"/>
+        <source>Cannot open file &apos;%1&apos; for reading.</source>
+        <translation>Soubor &apos;%1&apos; nelze otevřít pro čtení.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="691"/>
+        <source>No runners found in file &apos;%1&apos;.</source>
+        <translation>V souboru &apos;%1&apos; nebyli nalezeni žádní závodníci.</translation>
     </message>
 </context>
 <context>
@@ -9305,27 +9701,27 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
 <context>
     <name>competitorsStatistics</name>
     <message>
-        <location filename="plugins/Runs/qml/reports/competitorsStatistics.qml" line="10"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="43"/>
         <source>Competitors statistics</source>
         <translation>Statistiky závodníků</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/competitorsStatistics.qml" line="123"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="44"/>
         <source>Class name</source>
         <translation>Jméno kategorie</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/competitorsStatistics.qml" line="130"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="45"/>
         <source>maps</source>
         <translation>Map</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/competitorsStatistics.qml" line="132"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="46"/>
         <source>res</source>
         <translation>Rozdíl</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/competitorsStatistics.qml" line="168"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="47"/>
         <source>Sum</source>
         <translation>Součet</translation>
     </message>
@@ -9333,24 +9729,24 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
 <context>
     <name>competitorsWithCardRent</name>
     <message>
-        <location filename="plugins/Runs/qml/reports/competitorsWithCardRent.qml" line="12"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="48"/>
         <source>Competitors with rented cards in stage %1</source>
         <oldsource>Competitors with card lent in stage %1</oldsource>
         <translation>Závodníci s půjčeným čipem v etapě %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/competitorsWithCardRent.qml" line="79"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="49"/>
         <source>Off</source>
         <translation>Neběž</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/competitorsWithCardRent.qml" line="83"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="50"/>
         <source>Ret</source>
         <translation>Vráce</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/competitorsWithCardRent.qml" line="131"/>
-        <location filename="plugins/Runs/qml/reports/competitorsWithCardRent.qml" line="135"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="51"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="52"/>
         <source>Y</source>
         <translation>Ano</translation>
     </message>
@@ -9684,7 +10080,7 @@ editing is disabled.</oldsource>
 <context>
     <name>error</name>
     <message>
-        <location filename="plugins/Receipts/qml/reports/error.qml" line="48"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="3"/>
         <source>!!! Error !!!</source>
         <translation>!!! Chyba !!!</translation>
     </message>
@@ -9692,7 +10088,7 @@ editing is disabled.</oldsource>
 <context>
     <name>errorlong</name>
     <message>
-        <location filename="plugins/Receipts/qml/reports/errorlong.qml" line="48"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="4"/>
         <source>!!! Error !!!</source>
         <translation>!!! Chyba !!!</translation>
     </message>
@@ -9700,7 +10096,7 @@ editing is disabled.</oldsource>
 <context>
     <name>main</name>
     <message>
-        <location filename="src/main.cpp" line="134"/>
+        <location filename="src/main.cpp" line="133"/>
         <source>QuickEvent did not exit correctly last time.
 If you are going to report a problem, please attach the log.
 
@@ -9711,30 +10107,70 @@ Pokud budete hlásit problém, přiložte prosím log.
 Soubor s logem: %1</translation>
     </message>
     <message>
-        <location filename="src/main.cpp" line="137"/>
+        <location filename="src/main.cpp" line="136"/>
         <source>QuickEvent</source>
         <translation>QuickEvent</translation>
     </message>
     <message>
-        <location filename="src/main.cpp" line="139"/>
+        <location filename="src/main.cpp" line="138"/>
         <source>Copy log to clipboard</source>
         <translation>Kopírovat log do schránky</translation>
     </message>
     <message>
-        <location filename="src/main.cpp" line="140"/>
+        <location filename="src/main.cpp" line="139"/>
         <source>Open log folder</source>
         <translation>Otevřít složku s logy</translation>
     </message>
     <message>
-        <location filename="src/main.cpp" line="141"/>
+        <location filename="src/main.cpp" line="140"/>
         <source>Report issue on GitHub</source>
         <translation>Nahlásit problém na GitHubu</translation>
     </message>
 </context>
 <context>
+    <name>ogtime</name>
+    <message>
+        <location filename="src/reportfunctions.cpp" line="90"/>
+        <location filename="src/reportfunctions.cpp" line="110"/>
+        <location filename="src/reportfunctions.cpp" line="119"/>
+        <source>DISQ</source>
+        <translation type="unfinished">DISK</translation>
+    </message>
+    <message>
+        <location filename="src/reportfunctions.cpp" line="91"/>
+        <location filename="src/reportfunctions.cpp" line="112"/>
+        <source>MP</source>
+        <translation type="unfinished">MP</translation>
+    </message>
+    <message>
+        <location filename="src/reportfunctions.cpp" line="92"/>
+        <location filename="src/reportfunctions.cpp" line="107"/>
+        <source>NC</source>
+        <translation type="unfinished">MS</translation>
+    </message>
+    <message>
+        <location filename="src/reportfunctions.cpp" line="93"/>
+        <location filename="src/reportfunctions.cpp" line="116"/>
+        <source>DNF</source>
+        <translation type="unfinished">DNF</translation>
+    </message>
+    <message>
+        <location filename="src/reportfunctions.cpp" line="94"/>
+        <location filename="src/reportfunctions.cpp" line="114"/>
+        <source>DNS</source>
+        <translation type="unfinished">DNS</translation>
+    </message>
+    <message>
+        <location filename="src/reportfunctions.cpp" line="95"/>
+        <location filename="src/reportfunctions.cpp" line="118"/>
+        <source>OVRT</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>results</name>
     <message>
-        <location filename="plugins/Relays/qml/reports/results.qml" line="9"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="37"/>
         <source>Results</source>
         <translation>Výsledky</translation>
     </message>
@@ -9742,7 +10178,7 @@ Soubor s logem: %1</translation>
 <context>
     <name>results_condensed</name>
     <message>
-        <location filename="plugins/Relays/qml/reports/results_condensed.qml" line="9"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="38"/>
         <source>Results</source>
         <translation>Výsledky</translation>
     </message>
@@ -9750,7 +10186,7 @@ Soubor s logem: %1</translation>
 <context>
     <name>results_nstages</name>
     <message numerus="yes">
-        <location filename="plugins/Runs/qml/reports/results_nstages.qml" line="18"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="58"/>
         <source>Results after %n stage(s)</source>
         <oldsource>Results after %1 stages</oldsource>
         <translation>
@@ -9760,27 +10196,27 @@ Soubor s logem: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages.qml" line="142"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="53"/>
         <source>Reg</source>
         <translation>Reg. č.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages.qml" line="147"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="54"/>
         <source>Stage </source>
         <translation>Etapa </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages.qml" line="150"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="55"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages.qml" line="152"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="56"/>
         <source>Loss</source>
         <translation>Ztráta</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages.qml" line="190"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="57"/>
         <source>DISQ</source>
         <translation>DISK</translation>
     </message>
@@ -9788,7 +10224,7 @@ Soubor s logem: %1</translation>
 <context>
     <name>results_nstagesSpeaker</name>
     <message numerus="yes">
-        <location filename="plugins/Runs/qml/reports/results_nstagesSpeaker.qml" line="17"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="63"/>
         <source>Results after %n stage(s)</source>
         <oldsource>Results after %1 stages</oldsource>
         <translation>
@@ -9798,22 +10234,22 @@ Soubor s logem: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstagesSpeaker.qml" line="135"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="59"/>
         <source>Club</source>
         <translation>Klub</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstagesSpeaker.qml" line="138"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="60"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstagesSpeaker.qml" line="140"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="61"/>
         <source>Loss</source>
         <translation>Ztráta</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstagesSpeaker.qml" line="171"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="62"/>
         <source>DISQ</source>
         <translation>DISK</translation>
     </message>
@@ -9821,7 +10257,7 @@ Soubor s logem: %1</translation>
 <context>
     <name>results_nstages_points</name>
     <message numerus="yes">
-        <location filename="plugins/Runs/qml/reports/results_nstages_points.qml" line="19"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="68"/>
         <source>Points after %n stage(s)</source>
         <translation>
             <numerusform>Body po %n etapě</numerusform>
@@ -9830,22 +10266,22 @@ Soubor s logem: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages_points.qml" line="158"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="64"/>
         <source>Reg</source>
         <translation>Reg. č.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages_points.qml" line="162"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="65"/>
         <source>Stage </source>
         <translation>Etapa </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages_points.qml" line="165"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="66"/>
         <source>Points</source>
         <translation>Body</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages_points.qml" line="167"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="67"/>
         <source>Diff.</source>
         <translation>Rozdíl</translation>
     </message>
@@ -9853,7 +10289,7 @@ Soubor s logem: %1</translation>
 <context>
     <name>results_nstages_points_condensed</name>
     <message numerus="yes">
-        <location filename="plugins/Runs/qml/reports/results_nstages_points_condensed.qml" line="18"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="72"/>
         <source>Points after %n stage(s)</source>
         <translation>
             <numerusform>Body po %n etapě</numerusform>
@@ -9862,17 +10298,17 @@ Soubor s logem: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages_points_condensed.qml" line="92"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="69"/>
         <source>Reg</source>
         <translation>Reg. č.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages_points_condensed.qml" line="98"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="70"/>
         <source>Result</source>
         <translation>Výsledek</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_nstages_points_condensed.qml" line="104"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="71"/>
         <source>Diff.</source>
         <translation>Rozdíl</translation>
     </message>
@@ -9880,17 +10316,17 @@ Soubor s logem: %1</translation>
 <context>
     <name>results_stage</name>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_stage.qml" line="19"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="73"/>
         <source>Results by classes</source>
         <translation>Výsledky po kategoriích</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_stage.qml" line="96"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="74"/>
         <source>length: </source>
         <translation>délka: </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_stage.qml" line="99"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="75"/>
         <source>climb: </source>
         <translation>převýšení: </translation>
     </message>
@@ -9898,17 +10334,17 @@ Soubor s logem: %1</translation>
 <context>
     <name>results_stageSpeaker</name>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_stageSpeaker.qml" line="16"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="76"/>
         <source>Results by classes</source>
         <translation>Výsledky po kategoriích</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_stageSpeaker.qml" line="91"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="77"/>
         <source>length: </source>
         <translation>délka: </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/results_stageSpeaker.qml" line="94"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="78"/>
         <source>climb: </source>
         <translation>převýšení: </translation>
     </message>
@@ -9958,46 +10394,46 @@ Soubor s logem: %1</translation>
 <context>
     <name>sicard</name>
     <message>
-        <location filename="plugins/Receipts/qml/reports/sicard.qml" line="63"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="32"/>
         <source>E</source>
         <translation>E</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/sicard.qml" line="83"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="33"/>
         <source>Unassigned card !!!</source>
         <translation>Nepřiřazený čip!!!</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/sicard.qml" line="92"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="34"/>
         <source>It will not be included in the results.</source>
         <translation>Nebude zahrnuto ve výsledcích.</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/sicard.qml" line="185"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="35"/>
         <source>FI</source>
         <translation>Cíl</translation>
     </message>
     <message>
         <location filename="plugins/Receipts/qml/reports/sicard.qml" line="219"/>
-        <source>Siac battery: </source>
-        <translation>Baterie Siac: </translation>
+        <source>SIAC battery: </source>
+        <translation>Baterie SIAC: </translation>
     </message>
 </context>
 <context>
     <name>startList_classes</name>
     <message>
-        <location filename="plugins/Relays/qml/reports/startList_classes.qml" line="9"/>
-        <location filename="plugins/Runs/qml/reports/startList_classes.qml" line="8"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="39"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="79"/>
         <source>Start list by classes</source>
         <translation>Startovní listina po kategoriích</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_classes.qml" line="87"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="80"/>
         <source>length: </source>
         <translation>délka: </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_classes.qml" line="90"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="81"/>
         <source>climb: </source>
         <translation>převýšení: </translation>
     </message>
@@ -10005,7 +10441,7 @@ Soubor s logem: %1</translation>
 <context>
     <name>startList_classes_condensed</name>
     <message>
-        <location filename="plugins/Relays/qml/reports/startList_classes_condensed.qml" line="8"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="40"/>
         <source>Start list by classes</source>
         <translation>Startovní listina po kategoriích</translation>
     </message>
@@ -10013,7 +10449,7 @@ Soubor s logem: %1</translation>
 <context>
     <name>startList_classes_nstages</name>
     <message numerus="yes">
-        <location filename="plugins/Runs/qml/reports/startList_classes_nstages.qml" line="17"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="86"/>
         <source>Start list by classes for %n stage(s)</source>
         <oldsource>Start list by classes</oldsource>
         <translation>
@@ -10023,22 +10459,22 @@ Soubor s logem: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_classes_nstages.qml" line="116"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="82"/>
         <source>Bib</source>
         <translation>SČ</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_classes_nstages.qml" line="122"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="83"/>
         <source>Registration</source>
         <translation>Registrace</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_classes_nstages.qml" line="129"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="84"/>
         <source>SI</source>
         <translation>SI</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_classes_nstages.qml" line="135"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="85"/>
         <source>Stage</source>
         <translation>Etapa</translation>
     </message>
@@ -10046,13 +10482,13 @@ Soubor s logem: %1</translation>
 <context>
     <name>startList_clubs</name>
     <message>
-        <location filename="plugins/Relays/qml/reports/startList_clubs.qml" line="9"/>
-        <location filename="plugins/Runs/qml/reports/startList_clubs.qml" line="8"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="41"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="87"/>
         <source>Start list by clubs</source>
         <translation>Startovní listina po klubech</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_clubs.qml" line="141"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="88"/>
         <source>R </source>
         <translation>P </translation>
     </message>
@@ -10060,7 +10496,7 @@ Soubor s logem: %1</translation>
 <context>
     <name>startList_clubs_condensed</name>
     <message>
-        <location filename="plugins/Relays/qml/reports/startList_clubs_condensed.qml" line="8"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="42"/>
         <source>Start list by clubs</source>
         <translation>Startovní listina po klubech</translation>
     </message>
@@ -10068,7 +10504,7 @@ Soubor s logem: %1</translation>
 <context>
     <name>startList_clubs_nstages</name>
     <message numerus="yes">
-        <location filename="plugins/Runs/qml/reports/startList_clubs_nstages.qml" line="17"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="93"/>
         <source>Start list by clubs for %n stage(s)</source>
         <oldsource>Start list by clubs</oldsource>
         <translation>
@@ -10078,22 +10514,22 @@ Soubor s logem: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_clubs_nstages.qml" line="122"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="89"/>
         <source>Bib</source>
         <translation>SČ</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_clubs_nstages.qml" line="128"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="90"/>
         <source>Registration</source>
         <translation>Registrace</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_clubs_nstages.qml" line="135"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="91"/>
         <source>SI</source>
         <translation>SI</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_clubs_nstages.qml" line="142"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="92"/>
         <source>Stage</source>
         <translation>Etapa</translation>
     </message>
@@ -10101,7 +10537,7 @@ Soubor s logem: %1</translation>
 <context>
     <name>startList_starters</name>
     <message>
-        <location filename="plugins/Runs/qml/reports/startList_starters.qml" line="9"/>
+        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="94"/>
         <source>Start list for starters</source>
         <translation>Startovní listina pro startéry</translation>
     </message>
@@ -10109,19 +10545,16 @@ Soubor s logem: %1</translation>
 <context>
     <name>table</name>
     <message>
-        <location filename="plugins/Classes/qml/reports/table.qml" line="40"/>
         <source>id</source>
-        <translation>id</translation>
+        <translation type="vanished">id</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/qml/reports/table.qml" line="45"/>
         <source>name</source>
-        <translation>jméno</translation>
+        <translation type="vanished">jméno</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/qml/reports/table.qml" line="50"/>
         <source>Course ID</source>
-        <translation>Trať ID</translation>
+        <translation type="vanished">Trať ID</translation>
     </message>
 </context>
 </TS>

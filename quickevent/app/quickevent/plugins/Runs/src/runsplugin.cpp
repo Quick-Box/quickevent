@@ -23,6 +23,7 @@
 #include <quickevent/core/utils.h>
 #include <quickevent/core/si/punchrecord.h>
 #include <quickevent/core/runstatus.h>
+#include <quickevent/core/classdef.h>
 
 #include <qf/gui/framework/application.h>
 #include <qf/gui/framework/mainwindow.h>
@@ -73,6 +74,8 @@ QString datetime_to_string(const QDateTime &dt)
 }
 using quickevent::core::og::quantizeDatetimeMsec;
 using quickevent::core::og::quantizeTimeMsec;
+using quickevent::core::ClassDef;
+using quickevent::core::SharedPosition;
 const auto vacant_name_sentinel = QStringLiteral("---");
 }
 RunsPlugin::RunsPlugin(QObject *parent)
@@ -145,6 +148,51 @@ void RunsPlugin::setCompetitorRunsSiId(int competitor_id, int stage_id, int si_i
 			app->qxSql()->updateRecord("runs", q.value(0).toInt(), rec, source);
 		}
 	}
+}
+
+bool RunsPlugin::appendCompetitorNote(int competitor_id, const QString &note, QObject *source)
+{
+	auto *qxsql = qf::gui::framework::Application::instance()->qxSql();
+	auto rec = qxsql->readRecord("competitors", competitor_id, QStringList{"note"});
+	if (!rec.has_value()) {
+		qfWarning() << "Cannot append note, competitor not found, id:" << competitor_id;
+		return false;
+	}
+	// readRecord returns lower case field names
+	const QString old_note = rec->value("note").toString();
+	return qxsql->updateRecord("competitors", competitor_id, QVariantMap{{"note", old_note.isEmpty()? note: old_note + ", " + note}}, source);
+}
+
+bool RunsPlugin::setRunCorridorTimeIfEarlier(int run_id, const QDateTime &corridor_time, QObject *source)
+{
+	// conditional update in SQL, the stored corridorTime format differs between the DB drivers
+	qfs::Query q;
+	q.prepare("UPDATE runs SET corridorTime=:corridorTime WHERE id=:runId AND (corridorTime IS NULL OR corridorTime > :corridorTime2)", qf::core::Exception::Throw);
+	q.bindValue(":runId", run_id);
+	q.bindValue(":corridorTime", corridor_time);
+	q.bindValue(":corridorTime2", corridor_time);
+	q.exec(qf::core::Exception::Throw);
+	if (q.numRowsAffected() == 0) {
+		return false;
+	}
+	qf::gui::framework::Application::instance()->qxSql()->emitRecUpdated("runs", run_id, QVariantMap{{"corridorTime", corridor_time}}, source);
+	return true;
+}
+
+bool RunsPlugin::setRunStartTime(int run_id, const QString &start_time, QObject *source)
+{
+	QVariant start_time_ms; // NULL
+	if (!start_time.isEmpty()) {
+		const QDateTime dt = QDateTime::fromString(start_time, Qt::ISODate);
+		if (!dt.isValid()) {
+			qfWarning() << tr("Start time of the run %1 is not valid, not set: %2").arg(run_id).arg(start_time);
+			return false;
+		}
+		const int stage_id = getPlugin<EventPlugin>()->stageIdForRun(run_id);
+		start_time_ms = static_cast<int>(getPlugin<EventPlugin>()->stageStartDateTime(stage_id).msecsTo(dt));
+	}
+	qf::gui::framework::Application::instance()->qxSql()->updateRecord("runs", run_id, QVariantMap{{"startTimeMs", start_time_ms}}, source);
+	return true;
 }
 
 void RunsPlugin::onInstalled()
@@ -639,6 +687,7 @@ qf::core::utils::Table RunsPlugin::nstagesClassResultsTable(
 		competitor_id_to_row[mod.value(j, "competitors.id").toInt()] = j;
 	}
 	QMap<int, int> stage_to_best_time;
+	const auto time_precision = quickevent::core::og::TimeMs::defaultTimeMeasurementPrecision();
 	for (int stage_id = 1; stage_id <= stages_count; ++stage_id) {
 		qfs::QueryBuilder qb;
 		qb.select2("runs", "competitorId, timeMs, notCompeting, disqualified")
@@ -649,6 +698,7 @@ qf::core::utils::Table RunsPlugin::nstagesClassResultsTable(
 		qfs::Query q;
 		q.exec(qb.toString());
 		int pos = 0;
+		SharedPosition shared_pos;
 		int best_time = UNREAL_TIME_MSEC;
 		while (q.next()) {
 			++pos;
@@ -657,13 +707,13 @@ qf::core::utils::Table RunsPlugin::nstagesClassResultsTable(
 			QF_ASSERT(row_ix >= 0, "Bad row index!", continue);
 			auto not_competing = q.value("notCompeting").toBool();
 			auto disqualified = q.value("disqualified").toBool();
-			QString p = QString::number(pos);
+			int time_ms = quantizeTimeMsec(q.value("timeMs").toInt(), time_precision);
+			QString p = QString::number(shared_pos.next(pos, time_ms));
 			if(not_competing)
 				p = "N";
 			else if(disqualified)
 				p = "D";
-			int time_ms = q.value("timeMs").toInt();
-			if (!not_competing && !disqualified) {
+			if (!not_competing && !disqualified && time_ms > 0) {
 				best_time = std::min(best_time, time_ms);
 			}
 			mod.setValue(row_ix, QString("pos%1").arg(stage_id), p);
@@ -686,7 +736,7 @@ qf::core::utils::Table RunsPlugin::nstagesClassResultsTable(
 			}
 			if (max_points > 0) {
 				int stage_pts = 0;
-				if (pos > 0 && stage_time_ms < UNREAL_TIME_MSEC) {
+				if (pos > 0 && stage_time_ms > 0 && stage_time_ms < UNREAL_TIME_MSEC) {
 					auto stage_best_time = stage_to_best_time.value(stage_id, UNREAL_TIME_MSEC);
 					if (stage_best_time < UNREAL_TIME_MSEC) {
 						stage_pts = static_cast<int>(std::round(static_cast<double>(max_points) * stage_best_time / stage_time_ms));
@@ -729,14 +779,15 @@ qf::core::utils::Table RunsPlugin::nstagesClassResultsTable(
 		t.sort("timeMs");
 	}
 	int pos = 0;
+	SharedPosition shared_pos;
 	int time_ms1 = 0;
 	int first_place_points = 0;
 	int trim_at = -1;
 	for (int j = 0; j < t.rowCount(); ++j) {
 		++pos;
-		QString p = QString::number(pos) + '.';
 		int time_ms = t.row(j).value("timeMs").toInt();
 		int points = t.row(j).value("points").toInt();
+		QString p = QString::number(shared_pos.next(pos, (max_points > 0)? points: time_ms)) + '.';
 		int time_loss_ms = UNREAL_TIME_MSEC;
 		QVariant points_loss;
 		if(time_ms < UNREAL_TIME_MSEC) {
@@ -858,13 +909,14 @@ qf::core::utils::TreeTable RunsPlugin::currentStageResultsTable(const QString &c
 	return stageResultsTable(stage_id, class_filter, max_competitors_in_class, exclude_disq, false, max_points);
 }
 
-qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QString &class_filter, int max_competitors_in_class, bool exclude_disq, bool add_laps, int max_points)
+qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QString &class_filter, int max_competitors_in_class, bool exclude_disq, bool add_laps, int max_points, bool apply_result_list_mode)
 {
 	qfLogFuncFrame();
 	qf::gui::model::SqlTableModel model;
 	{
 		qf::core::sql::QueryBuilder qb;
 		qb.select2("classes", "id, name")
+			.select2("classdefs", "resultListMode")
 			.select2("courses", "id, length, climb")
 			.select("runnersFinished, runnersCount")
 			.from("classes")
@@ -913,11 +965,10 @@ qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QSt
 							, "JOIN")
 			.where("competitors.classId={{class_id}}")
 			.orderBy("runs.notCompeting, runs.disqualified, runs.timeMs");
-		if(max_competitors_in_class > 0)
-			qb.limit(max_competitors_in_class);
 		qfDebug() << qb.toString();
 		model.setQueryBuilder(qb, true);
 	}
+	const auto time_precision = quickevent::core::og::TimeMs::defaultTimeMeasurementPrecision();
 	for(int i=0; i<tt.rowCount(); i++) {
 		qf::core::utils::TreeTableRow tt_row = tt.row(i);
 		int class_id = tt_row.value("classes.id").toInt();
@@ -933,15 +984,14 @@ qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QSt
 		tt2.appendColumn("loss", QMetaType(QMetaType::Int));
 		tt2.appendColumn("points", QMetaType(QMetaType::Int));
 		int first_time_ms = 0;
-		int prev_time_ms = 0;
-		int prev_pos = 0;
+		SharedPosition shared_pos;
 		std::optional<int> best_time_ms;
 		for(int j=0; j<tt2.rowCount(); j++) {
 			qf::core::utils::TreeTableRow tt2_row = tt2.row(j);
 			auto disqualified = tt2_row.value(QStringLiteral("disqualified")).toBool();
 			auto not_competing = tt2_row.value(QStringLiteral("notCompeting")).toBool();
 			bool has_pos = !disqualified && !not_competing;
-			int time_ms = tt2_row.value(QStringLiteral("timeMs")).toInt();
+			int time_ms = quantizeTimeMsec(tt2_row.value(QStringLiteral("timeMs")).toInt(), time_precision);
 			if (time_ms > 0 && time_ms < UNREAL_TIME_MSEC) {
 				best_time_ms = std::min(time_ms, best_time_ms.value_or(UNREAL_TIME_MSEC));
 			}
@@ -949,12 +999,7 @@ qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QSt
 				first_time_ms = time_ms;
 			}
 			if(has_pos) {
-				int pos = j+1;
-				if(time_ms == prev_time_ms) {
-					pos = prev_pos;
-				} else {
-					prev_pos = pos;
-				}
+				int pos = shared_pos.next(j+1, time_ms);
 				tt2_row.setValue(QStringLiteral( "pos"), QString::number(pos) + '.');
 				tt2_row.setValue(QStringLiteral( "npos"), pos);
 				tt2_row.setValue(QStringLiteral( "loss"), time_ms - first_time_ms);
@@ -963,7 +1008,6 @@ qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QSt
 				tt2_row.setValue(QStringLiteral( "pos"), QString());
 				tt2_row.setValue(QStringLiteral( "npos"), 0);
 			}
-			prev_time_ms = time_ms;
 			tt2.setRow(j, tt2_row);
 		}
 		if (best_time_ms.has_value() && max_points > 0) {
@@ -972,10 +1016,56 @@ qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QSt
 				if (tt2_row.value(QStringLiteral("npos")).toInt() == 0) {
 					continue;
 				}
-				auto time_ms = tt2_row.value(QStringLiteral("timeMs")).toInt();
+				auto time_ms = quantizeTimeMsec(tt2_row.value(QStringLiteral("timeMs")).toInt(), time_precision);
+				if (time_ms <= 0) {
+					continue;
+				}
 				auto points = std::round(static_cast<double>(max_points) * best_time_ms.value() / time_ms);
 				tt2_row.setValue(QStringLiteral("points"), static_cast<int>(points));
 				tt2.setRow(i, tt2_row);
+			}
+		}
+		// IOF XML resultListMode: Unordered* modes sort by name and show no places, UnorderedNoTimes shows no times
+		const ClassDef::ResultListMode result_list_mode = apply_result_list_mode? ClassDef::resultListModeFromString(tt_row.value("classdefs.resultListMode").toString()): ClassDef::ResultListMode::Default;
+		const bool no_times = result_list_mode == ClassDef::ResultListMode::UnorderedNoTimes;
+		const bool unordered = no_times || result_list_mode == ClassDef::ResultListMode::Unordered;
+		// places limit makes sense for ordered results only
+		if(!unordered && max_competitors_in_class > 0) {
+			while(tt2.rowCount() > max_competitors_in_class) {
+				tt2.removeRow(tt2.rowCount() - 1);
+			}
+		}
+		tt2.appendColumn("resultListMode", QMetaType(QMetaType::QString));
+		for(int j=0; j<tt2.rowCount(); j++) {
+			auto tt2_row = tt2.row(j);
+			tt2_row.setValue(QStringLiteral("resultListMode"), ClassDef::resultListModeToString(result_list_mode));
+			if(unordered) {
+				// finished competitors get a check mark instead of the place
+				const bool is_ok = quickevent::core::RunStatus::fromTreeTableRow(tt2_row).isOk();
+				tt2_row.setValue(QStringLiteral("pos"), is_ok? QString(QChar(0x2713)): QString());
+				tt2_row.setValue(QStringLiteral("npos"), 0);
+				tt2_row.setValue(QStringLiteral("loss"), 0);
+				tt2_row.setValue(QStringLiteral("points"), 0);
+			}
+			tt2.setRow(j, tt2_row);
+		}
+		if(unordered) {
+			QList<qf::core::utils::TreeTableRow> rows;
+			for(int j=0; j<tt2.rowCount(); j++) {
+				rows << tt2.row(j);
+			}
+			// keep status groups of the ordered list, sort by name within the group
+			std::stable_sort(rows.begin(), rows.end(), [](const auto &a, const auto &b) {
+				const auto group = [](const qf::core::utils::TreeTableRow &row) {
+					return std::pair(row.value(QStringLiteral("notCompeting")).toBool(), row.value(QStringLiteral("disqualified")).toBool());
+				};
+				if(group(a) != group(b)) {
+					return group(a) < group(b);
+				}
+				return QString::localeAwareCompare(a.value(QStringLiteral("competitorName")).toString(), b.value(QStringLiteral("competitorName")).toString()) < 0;
+			});
+			for(int j=0; j<rows.count(); j++) {
+				tt2.setRow(j, rows[j]);
 			}
 		}
 		if(add_laps) {
@@ -1055,15 +1145,17 @@ qf::core::utils::TreeTable RunsPlugin::addLapsToStageResultsTable(int course_id,
 			lap_times[pos][run_id] = RunStp{.runId=run_id, .time=lap};
 		}
 	}
-	auto make_pos = [](QMap<int, RunStpMap> &times) {
+	const auto time_precision = quickevent::core::og::TimeMs::defaultTimeMeasurementPrecision();
+	auto make_pos = [time_precision](QMap<int, RunStpMap> &times) {
 		const auto control_positions = times.keys();
 		for(int pos : control_positions) {
 			RunStpMap &map = times[pos];
 			QList<RunStp> lst = map.values();
 			std::ranges::sort(lst, [](const RunStp &a, const RunStp &b) { return a.time < b.time; });
+			SharedPosition shared_pos;
 			for (int i = 0; i < lst.size(); ++i) {
 				const RunStp &rs = lst[i];
-				map[rs.runId].pos = i+1;
+				map[rs.runId].pos = shared_pos.next(i+1, quantizeTimeMsec(rs.time, time_precision));
 			}
 		}
 	};
@@ -1112,9 +1204,17 @@ QVariantMap RunsPlugin::editPrintAwardsOptionsInDialog(const QVariantMap &opts)
 	return ret;
 }
 
+QString RunsPlugin::iofResultListStatus(int stage_id)
+{
+	// same runs as Card reader statistics, not finished = "On track" + not started yet
+	qfs::Query q;
+	q.execThrow("SELECT COUNT(*)" + statisticsFromSql() + " WHERE " + statisticsRunsSqlCondition(stage_id) + " AND " + notFinishedSqlCondition());
+	return (q.next() && q.value(0).toInt() > 0)? QStringLiteral("Snapshot"): QStringLiteral("Complete");
+}
+
 QString RunsPlugin::resultsIofXml30Stage(int stage_id)
 {
-	qf::core::utils::TreeTable tt1 = stageResultsTable(stage_id, QString(), 0, false, true);
+	qf::core::utils::TreeTable tt1 = stageResultsTable(stage_id, QString(), 0, false, true, 0, /*apply_result_list_mode=*/false);
 	const auto &event_config = getPlugin<EventPlugin>()->eventConfig();
 	bool is_iof_race = event_config.iofRace;
 	int iof_xml_race_number = event_config.iofXmlRaceNumber;
@@ -1152,7 +1252,7 @@ QString RunsPlugin::resultsIofXml30Stage(int stage_id)
 		"ResultList",
 		QVariantMap{
 			{"xmlns", "http://www.orienteering.org/datastandard/3.0"},
-			{"status", "Complete"},
+			{"status", iofResultListStatus(stage_id)},
 			{"iofVersion", "3.0"},
 			{"creator", QStringLiteral("QuickEvent %1").arg(QCoreApplication::applicationVersion())},
 			{"createTime", datetime_to_string(QDateTime::currentDateTime())},
@@ -1204,8 +1304,10 @@ QString RunsPlugin::resultsIofXml30Stage(int stage_id)
 	for(int i=0; i<tt1.rowCount(); i++) {
 		QVariantList class_result{"ClassResult"};
 		const qf::core::utils::TreeTableRow tt1_row = tt1.row(i);
+		const ClassDef::ResultListMode result_list_mode = ClassDef::resultListModeFromString(tt1_row.value(QStringLiteral("classdefs.resultListMode")).toString());
 		class_result.insert(class_result.count(),
 			QVariantList{"Class",
+				QVariantMap{{"resultListMode", ClassDef::resultListModeToString(result_list_mode)}},
 				QVariantList{"Id", tt1_row.value(QStringLiteral("classes.id"))},
 				QVariantList{"Name", tt1_row.value(QStringLiteral("classes.name")) },
 			}
@@ -1667,6 +1769,41 @@ QVariantMap RunsPlugin::startListRecord(int run_id)
 	return {};
 }
 
+qf::core::utils::TreeTable RunsPlugin::competitorsWithCardRentTable(int stage_id)
+{
+	qfs::QueryBuilder qb;
+	qb.select2("classes", "id, name")
+		.from("classes")
+		.orderBy("classes.name");
+	qf::gui::model::SqlTableModel m;
+	m.setQueryBuilder(qb);
+	m.reload();
+	auto tt = m.toTreeTable();
+
+	qfs::QueryBuilder qb2;
+	qb2.select2("competitors", "registration")
+		.select2("runs", "siid, isRunning, cardLent, cardReturned")
+		.select("COALESCE(competitors.lastName, '') || ' ' || COALESCE(competitors.firstName, '') AS competitorName")
+		.select("lentcards.siid IS NOT NULL AS cardInLentTable")
+		.from("competitors")
+		.joinRestricted("competitors.id", "runs.competitorId", "runs.stageId={{stage_id}}")
+		.joinRestricted("runs.siid", "lentcards.siid", "NOT lentcards.ignored")
+		.where("competitors.classId={{class_id}}")
+		.where("runs.cardLent OR lentcards.siid IS NOT NULL")
+		.orderBy("runs.cardreturned, runs.siid");
+	for(int i=0; i<tt.rowCount(); i++) {
+		QVariantMap qpm;
+		qpm["stage_id"] = stage_id;
+		qpm["class_id"] = tt.row(i).value(QStringLiteral("classes.id"));
+		qf::gui::model::SqlTableModel m2;
+		m2.setQueryBuilder(qb2);
+		m2.setQueryParameters(qpm);
+		m2.reload();
+		tt.appendTable(i, m2.toTreeTable());
+	}
+	return tt;
+}
+
 qf::core::utils::TreeTable RunsPlugin::startListClassesTable(int stage_id, const QString &where_expr, const quickevent::gui::ReportOptionsDialog::VacantsOption vacants_option, const quickevent::gui::ReportOptionsDialog::StartTimeFormat start_time_format)
 {
 	auto start00_epoch_sec = getPlugin<EventPlugin>()->stageStartDateTime(stage_id).toSecsSinceEpoch();
@@ -1674,6 +1811,7 @@ qf::core::utils::TreeTable RunsPlugin::startListClassesTable(int stage_id, const
 	qfs::QueryBuilder qb;
 	qb.select2("classes", "id, name")
 		.select2("classdefs", "startTimeMin, lastStartTimeMin, startIntervalMin, vacantsBefore, vacantEvery, vacantsAfter, mapCount")
+		.select(getPlugin<EventPlugin>()->startModeSqlExpression() + " AS startMode")
 		.select2("courses", "length, climb, id")
 		.from("classes")
 		.joinRestricted("classes.id", "classdefs.classId", "classdefs.stageId={{stage_id}}")
@@ -1809,7 +1947,7 @@ qf::core::utils::TreeTable RunsPlugin::startListClassesTable(int stage_id, const
 }
 
 qf::core::utils::TreeTable RunsPlugin::startListClubsTable(int stage_id, const quickevent::gui::ReportOptionsDialog::StartTimeFormat start_time_format,
-														   const quickevent::gui::ReportOptionsDialog::StartlistOrderFirstBy order_first_by)
+														   const quickevent::gui::ReportOptionsDialog::StartlistOrderFirstBy order_first_by, const QString &where_expr)
 {
 	auto start00_epoch_sec = getPlugin<EventPlugin>()->stageStartDateTime(stage_id).toSecsSinceEpoch();
 
@@ -1862,6 +2000,10 @@ qf::core::utils::TreeTable RunsPlugin::startListClubsTable(int stage_id, const q
 		.join("competitors.classId", "classes.id")
 		.where("COALESCE(substr(competitors.registration, 1, 3), '')='{{club_abbr}}'")
 		.orderBy(order_sql_part);
+	if(!where_expr.isEmpty()) {
+		qb.joinRestricted("classes.id", "classdefs.classId", "classdefs.stageId={{stage_id}}")
+			.where(where_expr);
+	}
 	QVariantMap qpm;
 	qpm["stage_id"] = stage_id;
 	qf::gui::model::SqlTableModel m2;
@@ -1878,6 +2020,14 @@ qf::core::utils::TreeTable RunsPlugin::startListClubsTable(int stage_id, const q
 		auto tt2 = m2.toTreeTable();
 		addStartTimeTextToClass(tt2,start00_epoch_sec, start_time_format);
 		tt.appendTable(i, tt2);
+	}
+	if(!where_expr.isEmpty()) {
+		// filtered list, skip clubs without competitors
+		for(int i = tt.rowCount() - 1; i >= 0; i--) {
+			if(tt.row(i).table().rowCount() == 0) {
+				tt.removeRow(i);
+			}
+		}
 	}
 	return tt;
 }
@@ -2105,11 +2255,12 @@ void RunsPlugin::report_startListClasses()
 	dlg.loadPersistentSettings();
 	dlg.setCurrentStageId(getPlugin<EventPlugin>()->currentStageId());
 	dlg.setStartListOptionsVisible(true);
+	dlg.setStartModeVisible(true);
 	dlg.setPageLayoutVisible(true);
 	dlg.setStartTimeFormatVisible(true);
 	if(dlg.exec()) {
 		int stage_id = selectedStageId();
-		auto tt = startListClassesTable(stage_id, dlg.sqlWhereExpression(stage_id), dlg.startListPrintVacantsOption(), dlg.startTimeFormat());
+		auto tt = startListClassesTable(stage_id, addStartModeCondition(dlg.sqlWhereExpression(stage_id), dlg.options().startMode()), dlg.startListPrintVacantsOption(), dlg.startTimeFormat());
 		auto opts = dlg.optionsMap();
 		QVariantMap props;
 		props["options"] = opts;
@@ -2117,7 +2268,7 @@ void RunsPlugin::report_startListClasses()
 		props["stageId"] = stage_id;
 		props["stageConfig"] = getPlugin<EventPlugin>()->stageConfig(stage_id).toVariantMap();
 		qf::gui::reports::ReportViewWidget::showReport(fwk
-										, findReportFile("startList_classes.qml")
+										, findReportFile("startList_classes.qrep")
 									, tt.toVariant()
 									, tr("Start list by classes")
 									, "printStartList"
@@ -2137,12 +2288,13 @@ void RunsPlugin::report_startListClubs()
 	dlg.setClassFilterVisible(false);
 	dlg.setStartListOptionsVisible(true);
 	dlg.setStartListPrintVacantsVisible(true);
+	dlg.setStartModeVisible(true);
 	dlg.setPageLayoutVisible(true);
 	dlg.setStartTimeFormatVisible(true);
 	dlg.setStartlistOrderFirstByVisible(true);
 	if(dlg.exec()) {
 		int stage_id = selectedStageId();
-		auto tt = startListClubsTable(stage_id, dlg.startTimeFormat(), dlg.startlistOrderFirstBy());
+		auto tt = startListClubsTable(stage_id, dlg.startTimeFormat(), dlg.startlistOrderFirstBy(), addStartModeCondition(dlg.sqlWhereExpression(stage_id), dlg.options().startMode()));
 		auto opts = dlg.optionsMap();
 		QVariantMap props;
 		props["options"] = opts;
@@ -2150,7 +2302,7 @@ void RunsPlugin::report_startListClubs()
 		props["stageId"] = stage_id;
 		props["stageConfig"] = getPlugin<EventPlugin>()->stageConfig(stage_id).toVariantMap();
 		qf::gui::reports::ReportViewWidget::showReport(fwk
-										, findReportFile("startList_clubs.qml")
+										, findReportFile("startList_clubs.qrep")
 									, tt.toVariant()
 									, tr("Start list by clubs")
 									, "printStartList"
@@ -2170,9 +2322,10 @@ void RunsPlugin::report_startListStarters()
 	dlg.setStartListOptionsVisible(true);
 	dlg.setStartListPrintVacantsVisible(true);
 	dlg.setStartersOptionsVisible(true);
+	dlg.setStartModeVisible(true);
 	if(dlg.exec()) {
 		int stage_id = selectedStageId();
-		auto tt = startListStartersTable(stage_id, dlg.sqlWhereExpression(stage_id), dlg.startListPrintVacantsOption());
+		auto tt = startListStartersTable(stage_id, addStartModeCondition(dlg.sqlWhereExpression(stage_id), dlg.options().startMode()), dlg.startListPrintVacantsOption());
 		auto opts = dlg.optionsMap();
 		QVariantMap props;
 		props["options"] = opts;
@@ -2180,7 +2333,7 @@ void RunsPlugin::report_startListStarters()
 		props["stageId"] = stage_id;
 		props["stageConfig"] = getPlugin<EventPlugin>()->stageConfig(stage_id).toVariantMap();
 		qf::gui::reports::ReportViewWidget::showReport(fwk
-										, findReportFile("startList_starters.qml")
+										, findReportFile("startList_starters.qrep")
 									, tt.toVariant()
 									, tr("Start list for starters")
 									, "printStartList"
@@ -2217,7 +2370,7 @@ void RunsPlugin::report_startListClassesNStages()
 		//qfDebug() << props;
 		//qfDebug() << "dlg.stagesCount():" << dlg.stagesCount() << opts.stagesCount();
 		qf::gui::reports::ReportViewWidget::showReport(fwk
-									, findReportFile("startList_classes_nstages.qml")
+									, findReportFile("startList_classes_nstages.qrep")
 									, tt.toVariant()
 									, tr("Start list by classes for %n stage(s)", "", dlg.stagesCount())
 									, "printStartList"
@@ -2253,7 +2406,7 @@ void RunsPlugin::report_startListClubsNStages()
 		//props["reportTitle"] = "report_title";
 		//qfInfo() << props;
 		qf::gui::reports::ReportViewWidget::showReport(fwk
-									, findReportFile("startList_clubs_nstages.qml")
+									, findReportFile("startList_clubs_nstages.qrep")
 									, tt.toVariant()
 									, tr("Start list by clubs for %n stage(s)", "", dlg.stagesCount())
 									, "printStartList"
@@ -2281,7 +2434,7 @@ void RunsPlugin::report_resultsClasses()
 		props["stageId"] = stage_id;
 		props["stageConfig"] = getPlugin<EventPlugin>()->stageConfig(stage_id).toVariantMap();
 		qf::gui::reports::ReportViewWidget::showReport(fwk
-										, findReportFile("results_stage.qml")
+										, findReportFile("results_stage.qrep")
 									, tt.toVariant()
 									, tr("Results by classes")
 									, "printResults"
@@ -2311,7 +2464,7 @@ void RunsPlugin::report_resultsForSpeaker()
 		//props["stageCount"] = getPlugin<EventPlugin>()->eventConfig()->stageCount();
 		//props["stageNumber"] = selectedStageId();
 		qf::gui::reports::ReportViewWidget::showReport(fwk
-										, findReportFile("results_stageSpeaker.qml")
+										, findReportFile("results_stageSpeaker.qrep")
 									, tt.toVariant()
 									, tr("Results by classes")
 									, "printResultsSpeaker"
@@ -2330,7 +2483,12 @@ void RunsPlugin::report_resultsAwards()
 	if(rep_path.isEmpty())
 		return;
 
-	auto tt = stageResultsTable(opts.value("stageId").toInt(), opts.value("classFilter").toString(), opts.value("numPlaces").toInt(), /*exclude_disq=*/true);
+	// no awards for classes with unordered results
+	QString class_filter = QStringLiteral("classdefs.resultListMode='%1'").arg(ClassDef::resultListModeToString(ClassDef::ResultListMode::Default));
+	if(const QString opts_filter = opts.value("classFilter").toString(); !opts_filter.isEmpty()) {
+		class_filter = '(' + opts_filter + ") AND " + class_filter;
+	}
+	auto tt = stageResultsTable(opts.value("stageId").toInt(), class_filter, opts.value("numPlaces").toInt(), /*exclude_disq=*/true);
 	tt.setValue("event", getPlugin<EventPlugin>()->eventConfig().toVariantMap());
 	tt.setValue("stageStart", getPlugin<EventPlugin>()->stageStartDateTime(opts.value("stageId").toInt()));
 
@@ -2366,7 +2524,7 @@ void RunsPlugin::report_resultsNStages()
 	props["options"] = opts;
 	props["eventConfig"] = getPlugin<EventPlugin>()->eventConfig().toVariantMap();
 	qf::gui::reports::ReportViewWidget::showReport(fwk
-								, findReportFile("results_nstages.qml")
+								, findReportFile("results_nstages.qrep")
 								, tt.toVariant()
 								, tr("Results after %n stage(s)", "", dlg.stagesCount())
 								, "printResultsNStages"
@@ -2392,7 +2550,7 @@ void RunsPlugin::report_resultsNStagesSpeaker()
 	props["options"] = opts;
 	props["eventConfig"] = getPlugin<EventPlugin>()->eventConfig().toVariantMap();
 	qf::gui::reports::ReportViewWidget::showReport(fwk
-								, findReportFile("results_nstagesSpeaker.qml")
+								, findReportFile("results_nstagesSpeaker.qrep")
 								, tt.toVariant()
 								, tr("Results after %n stage(s)", "", dlg.stagesCount())
 								, "printResultsNStagesWide"
@@ -2451,7 +2609,7 @@ void RunsPlugin::report_resultsPointsNStagesCondensed()
 	props["options"] = opts;
 	props["eventConfig"] = ec.toVariantMap();
 	qf::gui::reports::ReportViewWidget::showReport(fwk
-												, findReportFile("results_nstages_points_condensed.qml")
+												, findReportFile("results_nstages_points_condensed.qrep")
 											, tt.toVariant()
 											, tr("Points after %n stage(s)", "", stages_count)
 											, "printResultsPointsCondensed"
@@ -2481,7 +2639,7 @@ void RunsPlugin::report_resultsPointsNStages()
 	props["options"] = opts;
 	props["eventConfig"] = getPlugin<EventPlugin>()->eventConfig().toVariantMap();
 	qf::gui::reports::ReportViewWidget::showReport(fwk
-										, findReportFile("results_nstages_points.qml")
+										, findReportFile("results_nstages_points.qrep")
 										, tt.toVariant()
 										, tr("Results by points after %n stage(s)", "", dlg.stagesCount())
 										, "printResultsPointsNStages"
@@ -2728,6 +2886,8 @@ QString RunsPlugin::export_resultsHtmlStage(bool with_laps)
 		QString class_name = tt1_row.value(QStringLiteral("classes.name")).toString();
 		fwk->showProgress(tr("Procesing class %1").arg(class_name), progress_ix++, progress_cnt);
 		QString laps_file_name = file_dir + "/results_" + class_name + ".html";
+		// no laps for class without times
+		const bool class_laps = with_laps && ClassDef::resultListModeFromString(tt1_row.value(QStringLiteral("classdefs.resultListMode")).toString()) != ClassDef::ResultListMode::UnorderedNoTimes;
 		div1 = QVariantList{
 				"h2",
 				QVariantList{ "a", QVariantMap{{"name", "class_" + class_name}},
@@ -2745,7 +2905,7 @@ QString RunsPlugin::export_resultsHtmlStage(bool with_laps)
 									 tr("climb:"), tt1_row.value("courses.climb")
 							},
 				QVariantList{"td", QVariantMap{{"colspan", "2"}, {"align", "right"}},
-							with_laps? QVariantList{"a",  QVariantMap{ {"href", "results_" + class_name + ".html"} }, tr("Laps") }: QVariantList{},
+							class_laps? QVariantList{"a",  QVariantMap{ {"href", "results_" + class_name + ".html"} }, tr("Splits") }: QVariantList{},
 							QVariantList{"a", QVariantMap{{"href", "#home"}}, tr("Top") },
 							},
 			};
@@ -2770,11 +2930,17 @@ QString RunsPlugin::export_resultsHtmlStage(bool with_laps)
 			append_list(trr, QVariantList{"td", tt2_row.value(QStringLiteral("competitorName"))});
 			append_list(trr, QVariantList{"td", tt2_row.value(QStringLiteral("registration"))});
 			append_list(trr, QVariantList{"td", tt2_row.value(QStringLiteral("clubs.name"))});
-			append_list(trr, QVariantList{"td", QVariantMap{{"align", "right"}}, quickevent::core::og::TimeMs::fromVariant(tt2_row.value("timeMs")).toString()});
+			const ClassDef::ResultListMode result_list_mode = ClassDef::resultListModeFromString(tt2_row.value(QStringLiteral("resultListMode")).toString());
+			const bool no_times = result_list_mode == ClassDef::ResultListMode::UnorderedNoTimes;
+			const bool unordered = no_times || result_list_mode == ClassDef::ResultListMode::Unordered;
+			append_list(trr, QVariantList{"td", QVariantMap{{"align", "right"}}, no_times? QString(): quickevent::core::og::TimeMs::fromVariant(tt2_row.value("timeMs")).toString()});
 
 			auto run_status = quickevent::core::RunStatus::fromTreeTableRow(tt2_row);
 			QString loss_str;
-			if (run_status.isOk()) {
+			if (unordered) {
+				loss_str = run_status.isOk()? QString(): run_status.toString();
+			}
+			else if (run_status.isOk()) {
 				loss_str = quickevent::core::og::TimeMs::fromVariant(tt2_row.value("loss")).toString();
 				if(!loss_str.isEmpty())
 					loss_str = "+" + loss_str;
@@ -2786,7 +2952,7 @@ QString RunsPlugin::export_resultsHtmlStage(bool with_laps)
 			append_list(table, trr);
 		}
 		append_list(body, table);
-		if(with_laps) {
+		if(class_laps) {
 			exportResultsHtmlStageWithLaps(laps_file_name, tt2, stage_id);
 		}
 	}
@@ -3096,7 +3262,7 @@ QString RunsPlugin::startListStageIofXml30(int stage_id, quickevent::gui::Report
 	QDateTime start00 = getPlugin<EventPlugin>()->stageStartDateTime(stage_id);
 	const auto &event_config = getPlugin<EventPlugin>()->eventConfig();
 	//console.debug("print_vacants", print_vacants);
-	auto tt1 = startListClassesTable(selectedStageId(), "", vacants_option, quickevent::gui::ReportOptionsDialog::StartTimeFormat::RelativeToClassStart);
+	auto tt1 = startListClassesTable(stage_id, "", vacants_option, quickevent::gui::ReportOptionsDialog::StartTimeFormat::RelativeToClassStart);
 	bool is_iof_race = event_config.iofRace;
 	int iof_xml_race_number = event_config.iofXmlRaceNumber;
 
@@ -3160,13 +3326,13 @@ QString RunsPlugin::startListStageIofXml30(int stage_id, quickevent::gui::Report
 		qf::core::utils::TreeTable tt2 = tt1_row.table();
 		if (tt2.rowCount() == 0 && is_iof_race)
 			continue; // not save empty class
-		bool is_free_start = tt1_row.value(QStringLiteral("startIntervalMin")).toInt() == 0;
+		const QString start_mode = tt1_row.value(QStringLiteral("startMode")).toString();
 		int max_competitors = tt1_row.value(QStringLiteral("mapCount")).toInt();
 		append_list(class_start, QVariantList{"Class",
 								(max_competitors > 0) ? QVariantMap{{"maxNumberOfCompetitors", max_competitors}} : QVariantMap{},
 								QVariantList{"Id", tt1_row.value(QStringLiteral("classes.id"))},
 								QVariantList{"Name", tt1_row.value(QStringLiteral("classes.name"))},
-								QVariantList{"Extensions", QVariantList{"qe:StartMode", is_free_start ? "FreeStart" : "StartList"}}});
+								QVariantList{"Extensions", QVariantList{"qe:StartMode", start_mode}}});
 		append_list(class_start, QVariantList{"Course", QVariantList{"Length", tt1_row.value(QStringLiteral("courses.length"))},
 								QVariantList{"Climb", tt1_row.value(QStringLiteral("courses.climb"))},
 								QVariantList{"NumberOfControls", tt1_row.value(QStringLiteral("courses.numberOfControls"))}});
@@ -3264,6 +3430,15 @@ bool RunsPlugin::exportStartListStageIofXml30(int stage_id, const QString &file_
 	f.write(str.toUtf8());
 	qfInfo() << "exported:" << file_name;
 	return true;
+}
+
+QString RunsPlugin::addStartModeCondition(const QString &where_expr, const QString &start_mode) const
+{
+	if(start_mode.isEmpty()) {
+		return where_expr;
+	}
+	const QString start_mode_cond = '(' + getPlugin<EventPlugin>()->startModeSqlExpression() + " = '" + start_mode + "')";
+	return where_expr.isEmpty()? start_mode_cond: where_expr + " AND " + start_mode_cond;
 }
 
 void RunsPlugin::addStartTimeTextToClass(qf::core::utils::TreeTable &tt2, const qint64 start00_epoch_sec, const quickevent::gui::ReportOptionsDialog::StartTimeFormat start_time_format)
@@ -3410,7 +3585,7 @@ constexpr auto COLUMN_ORDER_CONFIG_KEY = "runs.columnOrder";
 QStringList RunsPlugin::loadRunsTableHiddenColumns()
 {
 	qf::core::sql::Query q;
-	q.prepare(QStringLiteral("SELECT cvalue FROM config WHERE ckey=:key"), qf::core::Exception::Throw);
+	q.prepare(QStringLiteral("SELECT cvalue FROM config WHERE id=:key"), qf::core::Exception::Throw);
 	q.bindValue(QStringLiteral(":key"), QLatin1String(HIDDEN_COLUMNS_CONFIG_KEY));
 	q.exec(qf::core::Exception::Throw);
 	if(q.next()) {
@@ -3433,14 +3608,14 @@ void RunsPlugin::saveRunsTableHiddenColumns(const QStringList &hidden_columns)
 		return query.numRowsAffected();
 	};
 
-	if(exec_query("UPDATE config SET cvalue=:value, ctype='QString' WHERE ckey=:key", HIDDEN_COLUMNS_CONFIG_KEY, hidden_columns_value) < 1) {
-		exec_query("INSERT INTO config (ckey, cvalue, ctype) VALUES (:key, :value, 'QString')", HIDDEN_COLUMNS_CONFIG_KEY, hidden_columns_value);
+	if(exec_query("UPDATE config SET cvalue=:value, ctype='QString' WHERE id=:key", HIDDEN_COLUMNS_CONFIG_KEY, hidden_columns_value) < 1) {
+		exec_query("INSERT INTO config (id, cvalue, ctype) VALUES (:key, :value, 'QString')", HIDDEN_COLUMNS_CONFIG_KEY, hidden_columns_value);
 	}
 }
 QStringList RunsPlugin::loadRunsTableColumnOrder()
 {
 	qf::core::sql::Query q;
-	q.prepare(QStringLiteral("SELECT cvalue FROM config WHERE ckey=:key"), qf::core::Exception::Throw);
+	q.prepare(QStringLiteral("SELECT cvalue FROM config WHERE id=:key"), qf::core::Exception::Throw);
 	q.bindValue(QStringLiteral(":key"), QLatin1String(COLUMN_ORDER_CONFIG_KEY));
 	q.exec(qf::core::Exception::Throw);
 	if(q.next()) {
@@ -3460,8 +3635,8 @@ void RunsPlugin::saveRunsTableColumnOrder(const QStringList &ordered_columns)
 		query.exec(qf::core::Exception::Throw);
 		return query.numRowsAffected();
 	};
-	if(exec_query("UPDATE config SET cvalue=:value, ctype='QString' WHERE ckey=:key", COLUMN_ORDER_CONFIG_KEY, value) < 1) {
-		exec_query("INSERT INTO config (ckey, cvalue, ctype) VALUES (:key, :value, 'QString')", COLUMN_ORDER_CONFIG_KEY, value);
+	if(exec_query("UPDATE config SET cvalue=:value, ctype='QString' WHERE id=:key", COLUMN_ORDER_CONFIG_KEY, value) < 1) {
+		exec_query("INSERT INTO config (id, cvalue, ctype) VALUES (:key, :value, 'QString')", COLUMN_ORDER_CONFIG_KEY, value);
 	}
 }
 }

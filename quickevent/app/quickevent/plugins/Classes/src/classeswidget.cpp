@@ -12,10 +12,12 @@
 
 #include <quickevent/core/si/punchrecord.h>
 #include <quickevent/core/codedef.h>
+#include <quickevent/core/classdef.h>
 
 #include <qf/gui/action.h>
 #include <qf/gui/menubar.h>
 #include <qf/gui/toolbar.h>
+#include <qf/gui/style.h>
 #include <qf/gui/framework/mainwindow.h>
 #include <qf/gui/dialogs/dialog.h>
 #include <qf/gui/dialogs/filedialog.h>
@@ -100,6 +102,46 @@ public:
 		return Super::data(index, role);
 	}
 };
+
+// combo box editor for a column holding one of a fixed set of string values
+class EnumItemDelegate : public QStyledItemDelegate
+{
+public:
+	using Items = QList<QPair<QString, QString>>; // value, display text
+	EnumItemDelegate(const Items &items, QObject *parent) : QStyledItemDelegate(parent), m_items(items) {}
+
+	QWidget *createEditor(QWidget *parent, const QStyleOptionViewItem &, const QModelIndex &) const override
+	{
+		auto *cbx = new QComboBox(parent);
+		cbx->setAutoFillBackground(true);
+		for(const auto &[value, text] : m_items) {
+			cbx->addItem(text, value);
+		}
+		return cbx;
+	}
+	void setEditorData(QWidget *editor, const QModelIndex &index) const override
+	{
+		auto *cbx = qobject_cast<QComboBox *>(editor);
+		cbx->setCurrentIndex(qMax(0, cbx->findData(index.data(Qt::EditRole).toString())));
+	}
+	void setModelData(QWidget *editor, QAbstractItemModel *model, const QModelIndex &index) const override
+	{
+		// empty value is stored as NULL
+		const QString value = qobject_cast<QComboBox *>(editor)->currentData().toString();
+		model->setData(index, value.isEmpty()? QVariant(): QVariant(value), Qt::EditRole);
+	}
+	QString displayText(const QVariant &value, const QLocale &) const override
+	{
+		for(const auto &[v, text] : m_items) {
+			if(v == value.toString()) {
+				return text;
+			}
+		}
+		return m_items.value(0).second;
+	}
+private:
+	Items m_items;
+};
 }
 
 ClassesWidget::ClassesWidget(QWidget *parent) :
@@ -134,6 +176,9 @@ ClassesWidget::ClassesWidget(QWidget *parent) :
 		m->addColumn("courses.length", tr("Length"));
 		m->addColumn("courses.climb", tr("Climb"));
 
+		m->addColumn("classdefs.startMode", tr("Start mode"));
+		m->addColumn("classdefs.resultListMode", tr("Result list"));
+
 		m->addColumn("relaysCount", tr("Rel. count")).setToolTip(tr("Relays count"));
 		m->addColumn("classdefs.relayStartNumber", tr("Rel. num")).setToolTip(tr("Relay start number"));
 		m->addColumn("classdefs.relayLegCount", tr("Legs")).setToolTip(tr("Relay leg count"));
@@ -143,9 +188,35 @@ ClassesWidget::ClassesWidget(QWidget *parent) :
 		m_courseItemDelegate = new CourseItemDelegate(this);
 		ui->tblClasses->setItemDelegateForColumn(m->columnIndex("classdefs.courseId"), m_courseItemDelegate);
 
+		using quickevent::core::ClassDef;
+		ui->tblClasses->setItemDelegateForColumn(m->columnIndex("classdefs.startMode"), new EnumItemDelegate({
+			{ClassDef::startModeToString(ClassDef::StartMode::Auto), tr("Auto")},
+			{ClassDef::startModeToString(ClassDef::StartMode::StartList), tr("Start list")},
+			{ClassDef::startModeToString(ClassDef::StartMode::MassStart), tr("Mass start")},
+			{ClassDef::startModeToString(ClassDef::StartMode::PursuitStart), tr("Pursuit start")},
+			{ClassDef::startModeToString(ClassDef::StartMode::WaveStart), tr("Wave start")},
+			{ClassDef::startModeToString(ClassDef::StartMode::FreeStart), tr("Free start")},
+		}, this));
+		ui->tblClasses->setItemDelegateForColumn(m->columnIndex("classdefs.resultListMode"), new EnumItemDelegate({
+			{ClassDef::resultListModeToString(ClassDef::ResultListMode::Default), tr("Default")},
+			{ClassDef::resultListModeToString(ClassDef::ResultListMode::Unordered), tr("Unordered")},
+			{ClassDef::resultListModeToString(ClassDef::ResultListMode::UnorderedNoTimes), tr("Unordered, no times")},
+		}, this));
+
 		connect(m_courseItemDelegate, &CourseItemDelegate::courseIdChanged, ui->tblClasses, &qfw::TableView::reloadCurrentRow, Qt::QueuedConnection);
 
 		m_classesModel = m;
+
+		m_actDrawLockAll = new QAction(this);
+		ui->tblClassesTB->addAction(m_actDrawLockAll);
+		connect(m_actDrawLockAll, &QAction::triggered, this, [this]() {
+			setDrawLockForAllClasses(m_actDrawLockAll->data().toBool());
+		});
+		connect(m, &qfm::SqlTableModel::reloaded, this, &ClassesWidget::updateDrawLockAction);
+		connect(m, &qfm::SqlTableModel::dataChanged, this, &ClassesWidget::updateDrawLockAction);
+		connect(m, &qfm::SqlTableModel::rowsInserted, this, &ClassesWidget::updateDrawLockAction);
+		connect(m, &qfm::SqlTableModel::rowsRemoved, this, &ClassesWidget::updateDrawLockAction);
+		updateDrawLockAction();
 	}
 	{
 		ui->tblCourseCodes->setPersistentSettingsId("tblCourseCodes");
@@ -233,6 +304,33 @@ void ClassesWidget::settleDownInPartWidget(::PartWidget *part_widget)
 		main_tb->addWidget(m_cbxStage);
 	}
 
+}
+
+void ClassesWidget::setDrawLockForAllClasses(bool is_locked)
+{
+	const QString msg = is_locked? tr("Lock drawing for all classes in stage %1?"): tr("Unlock drawing for all classes in stage %1?");
+	if(qfd::MessageBox::askYesNo(this, msg.arg(m_cbxStage->currentText()), false)) {
+		qfs::Query q;
+		q.prepare("UPDATE classdefs SET drawLock=:drawLock WHERE stageId=:stageId", qf::core::Exception::Throw);
+		q.bindValue(":drawLock", is_locked);
+		q.bindValue(":stageId", selectedStageId());
+		q.exec(qf::core::Exception::Throw);
+		reload();
+	}
+}
+
+void ClassesWidget::updateDrawLockAction()
+{
+	const int row_count = m_classesModel->rowCount();
+	bool all_locked = row_count > 0;
+	for(int i = 0; i < row_count && all_locked; ++i) {
+		all_locked = m_classesModel->value(i, "classdefs.drawLock").toBool();
+	}
+	m_actDrawLockAll->setEnabled(row_count > 0);
+	// action shows what will happen on click: unlock when all are locked, lock otherwise
+	m_actDrawLockAll->setData(!all_locked);
+	m_actDrawLockAll->setIcon(qfw::Style::icon(all_locked? "lock-open": "lock"));
+	m_actDrawLockAll->setToolTip(all_locked? tr("Unlock drawing for all classes"): tr("Lock drawing for all classes"));
 }
 
 void ClassesWidget::edit_courses()

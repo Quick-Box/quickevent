@@ -79,10 +79,10 @@ void setRowValues(qf::core::utils::TreeTable &tt, int row_ix, const QVariantMap 
 void applyEventConfigValues(qf::core::utils::TreeTable &tt)
 {
 	qf::core::sql::Query q;
-	q.exec(QStringLiteral("SELECT ckey, cvalue, ctype FROM config WHERE ckey LIKE 'event.%'"));
+	q.exec(QStringLiteral("SELECT id, cvalue, ctype FROM config WHERE id LIKE 'event.%'"));
 	while(q.next()) {
 		QVariant v = qf::core::Utils::retypeStringValue(q.value(QStringLiteral("cvalue")).toString(), q.value(QStringLiteral("ctype")).toString());
-		tt.setValue(q.value(QStringLiteral("ckey")).toString(), v);
+		tt.setValue(q.value(QStringLiteral("id")).toString(), v);
 	}
 }
 
@@ -333,6 +333,7 @@ ReceiptsSettingsPage::ReceiptsSettingsPage(QWidget *parent)
 	ui = new Ui::ReceiptsSettingsPage;
 	ui->setupUi(this);
 	m_caption = tr("Receipts");
+	m_requiresOpenEvent = true;
 
 	ui->cbxWhenRunnerNotFound->addItem(tr("Error info"), "ErrorInfo");
 	ui->cbxWhenRunnerNotFound->addItem(tr("Error info with picture"), "ErrorInfoLong");
@@ -361,7 +362,7 @@ void ReceiptsSettingsPage::load()
 	ui->chkThisReaderOnly->setChecked(settings.isThisReaderOnly());
 	{
 		auto *cbx = ui->cbxReceipt;
-		QString path = settings.receiptPath();
+		QString path = settings.receiptReportPath();
 		qfInfo() << "current receipt path:" << path;
 		for (int i = 0; i < cbx->count(); ++i) {
 			if(cbx->itemData(i).toString() == path) {
