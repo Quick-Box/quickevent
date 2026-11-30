@@ -58,9 +58,14 @@ QxEventServiceWidget::QxEventServiceWidget(QWidget *parent)
 	ui->edServerUrl->setText(settings.shvBrokerUrl());
 	ui->edApiToken->setText(svc->apiToken());
 	ui->edEventId->setValue(svc->eventId());
-	ui->cbxEventDbMode->addItems(QxEventService::eventDbModes());
-	// activated is emitted on user interaction only, not when the mode is updated from the server
-	connect(ui->cbxEventDbMode, &QComboBox::activated, this, &QxEventServiceWidget::onEventDbModeActivated);
+	ui->cbxNewEventDbMode->addItems(QxEventService::eventDbModes());
+	setEventDbModeSelectorVisible(false);
+	// Set button opens the mode selector, the second click closes it without any change
+	connect(ui->btSetEventDbMode, &QAbstractButton::clicked, this, [this]() {
+		setEventDbModeSelectorVisible(!ui->cbxNewEventDbMode->isVisible());
+	});
+	// activated is emitted on user selection only
+	connect(ui->cbxNewEventDbMode, &QComboBox::activated, this, &QxEventServiceWidget::requestEventDbModeChange);
 	connect(ui->btStartStopService, &QAbstractButton::clicked, this, &QxEventServiceWidget::startStopService);
 	connect(svc, &Service::statusChanged, this, &QxEventServiceWidget::updateServiceStatus);
 	connect(svc, &Service::statusMessageChanged, this, &QxEventServiceWidget::updateServiceStatus);
@@ -168,9 +173,12 @@ void QxEventServiceWidget::updateServiceStatus()
 	ui->btStartStopService->setText(is_started? tr("Stop service"): tr("Start service"));
 	ui->btStartStopService->setDisabled(m_dbTransferRunning);
 	ui->edEventId->setValue(svc->eventId());
-	// -1 when the mode is not known yet
-	ui->cbxEventDbMode->setCurrentIndex(ui->cbxEventDbMode->findText(svc->eventDbMode()));
-	ui->cbxEventDbMode->setEnabled(svc->isRunning() && svc->eventId() > 0 && !m_dbTransferRunning && !m_dbModeChangeRunning);
+	ui->edEventDbMode->setText(svc->eventDbMode());
+	const bool can_change_db_mode = svc->isRunning() && svc->eventId() > 0 && !m_dbTransferRunning && !m_dbModeChangeRunning;
+	ui->btSetEventDbMode->setEnabled(can_change_db_mode);
+	if (!can_change_db_mode) {
+		setEventDbModeSelectorVisible(false);
+	}
 
 	QString status = svc->isRunning()? tr("running"): is_started? tr("connecting"): tr("stopped");
 	QString text = tr("Service %1").arg(status);
@@ -192,20 +200,34 @@ void QxEventServiceWidget::updateServiceStatus()
 	}
 }
 
-void QxEventServiceWidget::onEventDbModeActivated(int index)
+void QxEventServiceWidget::setEventDbModeSelectorVisible(bool is_visible)
+{
+	if (is_visible) {
+		// no preselection, so that even the first item can be activated
+		ui->cbxNewEventDbMode->setCurrentIndex(-1);
+	}
+	ui->cbxNewEventDbMode->setVisible(is_visible);
+	ui->edEventDbMode->setVisible(!is_visible);
+	ui->btSetEventDbMode->setText(is_visible? tr("Cancel"): tr("Set"));
+	if (is_visible) {
+		ui->cbxNewEventDbMode->showPopup();
+	}
+}
+
+void QxEventServiceWidget::requestEventDbModeChange(int index)
 {
 	auto *svc = service();
 	if (!svc) {
 		return;
 	}
-	const auto new_mode = ui->cbxEventDbMode->itemText(index);
+	const auto new_mode = ui->cbxNewEventDbMode->itemText(index);
 	const auto old_mode = svc->eventDbMode();
-	if (new_mode == old_mode) {
+	setEventDbModeSelectorVisible(false);
+	if (new_mode.isEmpty() || new_mode == old_mode) {
 		return;
 	}
 	if (!qf::gui::dialogs::MessageBox::askYesNo(this, tr("Change database mode of event %1 on the server from %2 to %3?")
 			.arg(svc->eventId()).arg(old_mode.isEmpty()? tr("unknown"): old_mode, new_mode), false)) {
-		updateServiceStatus();
 		return;
 	}
 	m_dbModeChangeRunning = true;
@@ -219,7 +241,6 @@ void QxEventServiceWidget::onEventDbModeActivated(int index)
 		else {
 			setMessage(tr("Event database mode change error: %1").arg(error), MessageType::Error);
 		}
-		// revert the combo box to the actual mode on error
 		updateServiceStatus();
 	});
 }
