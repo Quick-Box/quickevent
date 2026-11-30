@@ -22,18 +22,19 @@ void GanttRuler::paint(QPainter *painter, const QStyleOptionGraphicsItem *option
 	const int du = ganttScene()->displayUnit();
 	const int tick_h = du / 3;
 
-	// Count actual competitors (vacant positions are not runners) across all
+	// Count competitors (with vacants) across all
 	// categories currently displayed in the selected start.
 	QMap<int, int> competitorsPerMinute;
 	int max_count = 0;
 	for (int slot_ix = 0; slot_ix < ganttItem()->startSlotItemCount(); ++slot_ix) {
 		StartSlotItem *slot = ganttItem()->startSlotItemAt(slot_ix);
 		for (int class_ix = 0; class_ix < slot->classItemCount(); ++class_ix) {
-			const ClassData &data = slot->classItemAt(class_ix)->data();
-			const int runners = qMax(0, data.runsCount());
-			const int interval = data.startIntervalMin();
+			const auto &item = slot->classItemAt(class_ix);
+			const auto runners = item->runsAndVacantCount();
+			const auto interval = item->data().startIntervalMin();
+			const auto start_time = item->data().startTimeMin();
 			for (int runner_ix = 0; runner_ix < runners; ++runner_ix) {
-				const int minute = data.startTimeMin() + runner_ix * interval;
+				const auto minute = start_time + runner_ix * interval;
 				max_count = qMax(max_count, ++competitorsPerMinute[minute]);
 			}
 		}

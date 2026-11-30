@@ -87,8 +87,8 @@ public:
 	void dropEvent(QGraphicsSceneDragDropEvent *event) Q_DECL_OVERRIDE;
 
 	void contextMenuEvent(QGraphicsSceneContextMenuEvent *event) Q_DECL_OVERRIDE;
-protected:
 	int runsAndVacantCount() const;
+protected:
 	int markerWidth() const;
 	QColor color() const;
 	const StartSlotItem* startSlotItem() const;
