@@ -219,12 +219,14 @@ void GanttItem::updateGeometry()
 	r.setHeight(pos_y);
 	{
 		QRectF rr = r;
-		rr.setHeight(3 * ganttScene()->displayUnit());
+		rr.setHeight(8 * ganttScene()->displayUnit());
 		rr.moveTop(-rr.height());
 		m_ganttRuler->setRect(rr);
 		r |= rr;
 	}
 	setRect(r);
+	m_ganttRuler->update();
+	ganttScene()->update();
 }
 
 void GanttItem::checkClassClash()

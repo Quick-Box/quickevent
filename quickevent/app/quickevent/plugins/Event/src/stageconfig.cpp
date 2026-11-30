@@ -16,6 +16,7 @@ StartSlotConfig StartSlotConfig::fromVariantMap(const QVariantMap& map)
 	StartSlotConfig config;
 	config.startOffset = map.value("startOffset", 0).toInt();
 	config.ignoreClassClashCheck = map.value("ignoreClassClashCheck").toBool();
+	config.locked = map.value("locked").toBool();
 	return config;
 }
 
@@ -24,6 +25,7 @@ QVariantMap StartSlotConfig::toVariantMap() const
 	QVariantMap map;
 	map["startOffset"] = startOffset;
 	map["ignoreClassClashCheck"] = ignoreClassClashCheck;
+	map["locked"] = locked;
 	return map;
 }
 

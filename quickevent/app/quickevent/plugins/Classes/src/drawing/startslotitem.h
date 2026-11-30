@@ -40,8 +40,8 @@ public:
 	int startInterval() const; ///< interval of the slot's first class, -1 when the slot is empty
 	bool isStartIntervalUniform() const; ///< all classes in the slot share the same start interval
 
-	//void setLocked(bool b);
-	//bool isLocked() const;
+	void setLocked(bool locked);
+	bool isLocked() const;
 
 	bool isIgnoreClassClashCheck() const;
 	void setIgnoreClassClashCheck(bool b);

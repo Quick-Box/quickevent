@@ -14,6 +14,7 @@ struct StartSlotConfig
 
 	int startOffset = 0;
 	bool ignoreClassClashCheck = false;
+	bool locked = false;
 };
 
 struct DrawingConfig
