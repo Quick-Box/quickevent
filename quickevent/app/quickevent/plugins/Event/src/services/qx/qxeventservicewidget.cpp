@@ -58,6 +58,9 @@ QxEventServiceWidget::QxEventServiceWidget(QWidget *parent)
 	ui->edServerUrl->setText(settings.shvBrokerUrl());
 	ui->edApiToken->setText(svc->apiToken());
 	ui->edEventId->setValue(svc->eventId());
+	ui->cbxEventDbMode->addItems(QxEventService::eventDbModes());
+	// activated is emitted on user interaction only, not when the mode is updated from the server
+	connect(ui->cbxEventDbMode, &QComboBox::activated, this, &QxEventServiceWidget::onEventDbModeActivated);
 	connect(ui->btStartStopService, &QAbstractButton::clicked, this, &QxEventServiceWidget::startStopService);
 	connect(svc, &Service::statusChanged, this, &QxEventServiceWidget::updateServiceStatus);
 	connect(svc, &Service::statusMessageChanged, this, &QxEventServiceWidget::updateServiceStatus);
@@ -165,7 +168,9 @@ void QxEventServiceWidget::updateServiceStatus()
 	ui->btStartStopService->setText(is_started? tr("Stop service"): tr("Start service"));
 	ui->btStartStopService->setDisabled(m_dbTransferRunning);
 	ui->edEventId->setValue(svc->eventId());
-	ui->edEventDbMode->setText(svc->eventDbMode());
+	// -1 when the mode is not known yet
+	ui->cbxEventDbMode->setCurrentIndex(ui->cbxEventDbMode->findText(svc->eventDbMode()));
+	ui->cbxEventDbMode->setEnabled(svc->isRunning() && svc->eventId() > 0 && !m_dbTransferRunning && !m_dbModeChangeRunning);
 
 	QString status = svc->isRunning()? tr("running"): is_started? tr("connecting"): tr("stopped");
 	QString text = tr("Service %1").arg(status);
@@ -185,6 +190,38 @@ void QxEventServiceWidget::updateServiceStatus()
 		ui->lblServiceStatus->setStyleSheet(svc->isRunning()? "background: lightgreen": "");
 		break;
 	}
+}
+
+void QxEventServiceWidget::onEventDbModeActivated(int index)
+{
+	auto *svc = service();
+	if (!svc) {
+		return;
+	}
+	const auto new_mode = ui->cbxEventDbMode->itemText(index);
+	const auto old_mode = svc->eventDbMode();
+	if (new_mode == old_mode) {
+		return;
+	}
+	if (!qf::gui::dialogs::MessageBox::askYesNo(this, tr("Change database mode of event %1 on the server from %2 to %3?")
+			.arg(svc->eventId()).arg(old_mode.isEmpty()? tr("unknown"): old_mode, new_mode), false)) {
+		updateServiceStatus();
+		return;
+	}
+	m_dbModeChangeRunning = true;
+	updateServiceStatus();
+	setMessage(tr("Changing event database mode to %1").arg(new_mode), MessageType::Progress);
+	svc->requestEventDbModeChange(new_mode, this, [this, new_mode](const QString &error) {
+		m_dbModeChangeRunning = false;
+		if (error.isEmpty()) {
+			setMessage(tr("Event database mode changed to %1").arg(new_mode));
+		}
+		else {
+			setMessage(tr("Event database mode change error: %1").arg(error), MessageType::Error);
+		}
+		// revert the combo box to the actual mode on error
+		updateServiceStatus();
+	});
 }
 
 void QxEventServiceWidget::setConnectionType()
@@ -259,6 +296,7 @@ void QxEventServiceWidget::setDbTransferRunning(bool is_running, bool postpone_r
 	ui->btPullEventDb->setDisabled(is_running);
 	m_dbTransferRunning = is_running;
 	ui->btStartStopService->setDisabled(is_running);
+	updateServiceStatus();
 	// When transfer is finished, successfully or not, the server DB can accept recchng signals again
 	setRecChngSignalsPostponed(is_running && postpone_recchng_signals);
 }

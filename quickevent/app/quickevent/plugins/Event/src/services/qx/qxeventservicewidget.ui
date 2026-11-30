@@ -102,9 +102,9 @@
       </widget>
      </item>
      <item row="2" column="3">
-      <widget class="QLineEdit" name="edEventDbMode">
-       <property name="readOnly">
-        <bool>true</bool>
+      <widget class="QComboBox" name="cbxEventDbMode">
+       <property name="toolTip">
+        <string>Event database mode on the server, the change is applied immediately</string>
        </property>
       </widget>
      </item>
