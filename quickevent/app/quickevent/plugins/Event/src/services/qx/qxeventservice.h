@@ -5,12 +5,13 @@
 #include <functional>
 
 namespace shv::iotqt::node { class ShvRootNode; }
-namespace shv::iotqt::rpc { class DeviceConnection; }
+namespace shv::iotqt::rpc { class DeviceConnection; class RpcCall; }
 namespace shv::chainpack { class RpcMessage; class RpcError; class RpcValue; }
 
 namespace Event::services::qx {
 
 class SqlApiNode;
+class LateEntriesFeed;
 
 class QxEventServiceSettings : public ServiceSettings
 {
@@ -39,6 +40,8 @@ public:
 
 	void run() override;
 	void stop() override;
+	// status is Stopped while connecting to the broker and opening the event
+	bool isStarted() const override { return m_rpcConnection != nullptr; }
 	QxEventServiceSettings qxSettings() const {return QxEventServiceSettings(m_settings);}
 
 	QString apiToken() const { return qxSettings().apiToken(); }
@@ -59,6 +62,9 @@ public:
 	void requestEventDbModeChange(const QString &db_mode, QObject *context, const std::function<void (const QString &error)> &callback);
 
 	shv::iotqt::rpc::DeviceConnection* rpcConnection() const { return m_rpcConnection; }
+	// Call of an event API method that requires event owner rights, the API token is sent in the meta data.
+	// The connection must exist, call start() on the returned object.
+	shv::iotqt::rpc::RpcCall* createEventApiRpcCall(const QString &shv_path, const std::string &method, const shv::chainpack::RpcValue &params);
 
 	// Event DB push replaces the server DB with a snapshot, recchng signals sent to the server
 	// while the snapshot is being created and uploaded would be applied to the replaced DB and lost.
@@ -78,10 +84,12 @@ private: // shv
 	void onEventDbModeChanged(const shv::chainpack::RpcValue &params);
 	void setEventDbMode(const QString &db_mode);
 	void resetEventState();
+	void updateLateEntriesFeedActive();
 private: // shv
 	shv::iotqt::rpc::DeviceConnection *m_rpcConnection = nullptr;
 	shv::iotqt::node::ShvRootNode *m_rootNode;
 	SqlApiNode *m_sqlApiNode;
+	LateEntriesFeed *m_lateEntriesFeed;
 private:
 	int m_eventId = 0;
 	QString m_eventDbMode;

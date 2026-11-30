@@ -62,6 +62,8 @@ public:
 
 	virtual void setRunning(bool on);
 	bool isRunning() const { return status() == Status::Running; }
+	// running or starting, a service can be Stopped while it is starting (e.g. connecting to a server)
+	virtual bool isStarted() const { return isRunning(); }
 
 	QString statusMessage() const {return m_statusMessage;}
 	NecroLogLevel statusMessageLevel() const {return m_statusMessageLevel;}
@@ -76,6 +78,9 @@ protected:
 	virtual void loadSettings();
 	QString settingsGroup() const;
 	virtual void onEventOpen();
+	// Called synchronously when the event is closed, before another event is opened.
+	// The service is bound to the closed event (settings, credentials, event DB), it is stopped.
+	virtual void onEventClose();
 	void setStatus(Status st)
 	{
 		if(st == status())

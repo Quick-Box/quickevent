@@ -27,6 +27,12 @@ Service::Service(const QString &name, QObject *parent)
 	setObjectName(name);
 	setStatus(Status::Stopped);
 	connect(getPlugin<EventPlugin>(), &Event::EventPlugin::eventOpenChanged, this, &Service::onEventOpen, Qt::QueuedConnection);
+	// direct connection, the queued onEventOpen() would see the next event already opened
+	connect(getPlugin<EventPlugin>(), &Event::EventPlugin::eventOpenChanged, this, [this](bool is_open) {
+		if (!is_open) {
+			onEventClose();
+		}
+	});
 }
 
 Service::~Service()
@@ -55,6 +61,14 @@ void Service::onEventOpen()
 		if(ss.isAutoStart()) {
 			run();
 		}
+	}
+}
+
+void Service::onEventClose()
+{
+	if (isStarted()) {
+		qfInfo() << "Stopping service" << serviceId() << "on event close:" << m_eventName;
+		stop();
 	}
 }
 
