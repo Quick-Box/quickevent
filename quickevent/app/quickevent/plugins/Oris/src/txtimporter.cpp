@@ -4,6 +4,7 @@
 #include <qf/gui/dialogs/filedialog.h>
 #include <qf/gui/dialogs/messagebox.h>
 
+#include <plugins/Classes/src/classesplugin.h>
 #include <plugins/Competitors/src/competitordocument.h>
 #include <plugins/Event/src/eventplugin.h>
 #include <qf/core/assert.h>
@@ -93,7 +94,7 @@ void TxtImporter::importCompetitorsCSV()
 	qf::gui::framework::MainWindow *fwk = qf::gui::framework::MainWindow::frameWork();
 	qf::gui::dialogs::MessageBox mbx(fwk);
 	mbx.setIcon(QMessageBox::Information);
-	mbx.setText(tr("Import UTF8 text file with comma separated values with first row as header.<br/>Separator is comma(,)"));
+	mbx.setText(tr("Import UTF8 text file with comma separated values with <b>first row as header (it is not imported)</b>.<br/>Separator is comma(,)"));
 	mbx.setInformativeText(tr("Each row should have following columns: "
 							  "<ol>"
 							  "<li>Registration</li>"
@@ -223,7 +224,11 @@ void TxtImporter::importParsedCsv(const QList<QVariantList> &csv)
 		QString class_name = row.value(ColClassName).toString();
 		int class_id = classes_map.value(class_name);
 		if(class_id == 0) {
-			QF_EXCEPTION(tr("Undefined class name: '%1'").arg(class_name));
+			if(class_name.isEmpty()) {
+				QF_EXCEPTION(tr("Undefined class name: '%1'").arg(class_name));
+			}
+			class_id = getPlugin<Classes::ClassesPlugin>()->createClass(class_name);
+			classes_map[class_name] = class_id;
 		}
 		//fwk->showProgress("Importing: " + reg_no + ' ' + last_name + ' ' + first_name, items_processed, items_count);
 		//	qfWarning() << tr("%1 %2 %3 SI: %4 is duplicit!").arg(reg_no).arg(last_name).arg(first_name).arg(siid);

@@ -70,13 +70,14 @@ QObject *ClassesPlugin::createClassDocument(QObject *parent)
 	return ret;
 }
 
-void ClassesPlugin::createClass(const QString &class_name)
+int ClassesPlugin::createClass(const QString &class_name)
 {
 	ClassDocument doc;
 	doc.loadForInsert();
 	doc.setValue(QStringLiteral("classes.name"), class_name);
 	doc.save();
 	//transaction.commit();
+	return doc.dataId().toInt();
 }
 
 void ClassesPlugin::dropClass(int class_id)
