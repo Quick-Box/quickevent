@@ -97,12 +97,25 @@ bool migrate_31000(const Connection &conn)
 	return true;
 }
 
+bool migrate_31100(const Connection &conn)
+{
+	// rename column qxchanges.change_id to qxchanges.source_id
+	// add index on qxchanges (source, source_id)
+	return exec_sql(conn,
+			QStringList {
+			"ALTER TABLE qxchanges RENAME COLUMN change_id TO source_id",
+			"CREATE INDEX qxchanges_ix2 ON qxchanges (source, source_id)",
+			},
+			std::nullopt);
+}
+
 // oldest event data version the migrations below can start from
 constexpr int MIN_MIGRATABLE_VERSION = 30900;
 
 // migration stack, append new migrations to the end
 constexpr Migration MIGRATIONS[] = {
 	{.version=31000, .apply=migrate_31000},
+	{.version=31100, .apply=migrate_31100},
 };
 
 constexpr bool migrations_are_ascending()
