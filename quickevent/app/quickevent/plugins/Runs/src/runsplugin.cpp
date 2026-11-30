@@ -308,8 +308,12 @@ quickevent::core::CourseDef RunsPlugin::courseForCourseId(int course_id)
 				.where("courses.id=" QF_IARG(course_id));
 		qfs::Query q;
 		q.exec(qb.toString(), qf::core::Exception::Throw);
-		if(q.next())
-			ret = q.values();
+		if(!q.next()) {
+			// dangling runs.courseId must not produce a course without controls checked as OK
+			qfError() << "Course ID:" << course_id << "does not exist";
+			return ret;
+		}
+		ret = q.values();
 	}
 	quickevent::core::CodeDef start_code;
 	QVariantList codes;
