@@ -19,112 +19,111 @@
         <translation>Počet etap</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="247"/>
+        <location filename="src/reportoptionsdialog.ui" line="287"/>
         <source>Legs count</source>
         <translation>Počet úseků</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="253"/>
+        <location filename="src/reportoptionsdialog.ui" line="293"/>
         <source>Number of legs</source>
         <translation>Počet úseků</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="266"/>
+        <location filename="src/reportoptionsdialog.ui" line="306"/>
         <source>Class filter</source>
         <translation>Filtr kategorií</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="310"/>
+        <location filename="src/reportoptionsdialog.ui" line="350"/>
         <source>Posix regular expression</source>
         <translation>POSIX regulární výraz</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="313"/>
+        <location filename="src/reportoptionsdialog.ui" line="353"/>
         <source>RegExp</source>
         <translation>Regulární výraz</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="297"/>
+        <location filename="src/reportoptionsdialog.ui" line="337"/>
         <source>An question mark (?) in pattern stands for (matches) any single character; a asterisk (*) matches any sequence of zero or more characters.</source>
         <translation>Otazník (?) zastupuje jeden libovolný znak, hvězdička (*) zastupuje posloupnost 0–n libovolných znaků.</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="300"/>
+        <location filename="src/reportoptionsdialog.ui" line="340"/>
         <source>Wild card</source>
         <translation>Zástupné znaky</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="290"/>
+        <location filename="src/reportoptionsdialog.ui" line="330"/>
         <source>Doesn&apos;t match</source>
         <translation>Nevyhovuje filtru</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="320"/>
+        <location filename="src/reportoptionsdialog.ui" line="360"/>
         <source>Coma delimited list of class names</source>
         <translation>Seznam kategorií oddělených čárkou</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="323"/>
-        <location filename="src/reportoptionsdialog.ui" line="428"/>
+        <location filename="src/reportoptionsdialog.ui" line="363"/>
+        <location filename="src/reportoptionsdialog.ui" line="485"/>
         <source>Class names</source>
         <translation>Jmén kategorií</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="499"/>
+        <location filename="src/reportoptionsdialog.ui" line="515"/>
         <source>Result options</source>
         <translation>Možnosti pro výsledky</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="505"/>
+        <location filename="src/reportoptionsdialog.ui" line="521"/>
         <source>Number of places in each class</source>
         <translation>Maximální počet míst v každé kategorii</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="528"/>
+        <location filename="src/reportoptionsdialog.ui" line="544"/>
         <source>Exclude DISQ</source>
         <translation>Nezahrnovat DISK</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="458"/>
         <source>Starters options</source>
-        <translation>Možnosti pro startéry</translation>
+        <translation type="vanished">Možnosti pro startéry</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="476"/>
+        <location filename="src/reportoptionsdialog.ui" line="267"/>
         <source>Space after line</source>
         <translation>Mezera po řádku</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="486"/>
         <source>mm</source>
-        <translation>mm</translation>
+        <translation type="vanished">mm</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="336"/>
+        <location filename="src/reportoptionsdialog.ui" line="376"/>
         <source>Start options</source>
         <translation>Možnosti pro startovní listiny</translation>
     </message>
     <message>
+        <location filename="src/reportoptionsdialog.ui" line="414"/>
         <source>Print vacants</source>
         <translation>Tisknout vakanty</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="355"/>
+        <location filename="src/reportoptionsdialog.ui" line="422"/>
         <source>Only runners</source>
         <translation>Pouze závodníci</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="360"/>
+        <location filename="src/reportoptionsdialog.ui" line="427"/>
         <source>Include vacants with time</source>
         <translation>Včetně vakantů s časem</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="365"/>
+        <location filename="src/reportoptionsdialog.ui" line="432"/>
         <source>Include all vacants</source>
         <translation>Včetně všech vakantů</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="373"/>
+        <location filename="src/reportoptionsdialog.ui" line="440"/>
         <source>Print start numbers</source>
         <translation>Tisknout startovní čísla</translation>
     </message>
@@ -134,47 +133,47 @@
         <translation>Resetovat</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="419"/>
+        <location filename="src/reportoptionsdialog.ui" line="476"/>
         <source>Start list is sorted first by</source>
         <translation>Startovní listina je tříděna jako první dle</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="425"/>
+        <location filename="src/reportoptionsdialog.ui" line="482"/>
         <source>(class name, start time, runner name)</source>
         <translation>(jméno kategorie, startovní čas, jméno závodníka)</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="435"/>
+        <location filename="src/reportoptionsdialog.ui" line="492"/>
         <source>(start time, class name, runner name)</source>
         <translation>(startovní čas, jméno kategorie, jméno závodníka)</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="438"/>
+        <location filename="src/reportoptionsdialog.ui" line="495"/>
         <source>Start times</source>
         <translation>Startovních časů</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="445"/>
+        <location filename="src/reportoptionsdialog.ui" line="502"/>
         <source>(runner name, class name, start time)</source>
         <translation>(jméno závodníka, jméno kategorie, startovní čas)</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="448"/>
+        <location filename="src/reportoptionsdialog.ui" line="505"/>
         <source>Runner names</source>
         <translation>Jmen běžců</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="393"/>
+        <location filename="src/reportoptionsdialog.ui" line="450"/>
         <source>Start time format</source>
         <translation>Formát startovního času</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="399"/>
+        <location filename="src/reportoptionsdialog.ui" line="456"/>
         <source>start at 0 (mmm.ss)  </source>
         <translation>čas od 0 (mmm:ss)  </translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="409"/>
+        <location filename="src/reportoptionsdialog.ui" line="466"/>
         <source>daytime (hh:mm:ss)</source>
         <translation>denní čas (hh:mm:ss)</translation>
     </message>
@@ -184,7 +183,7 @@
         <translation>Rozvržení stránky</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="380"/>
+        <location filename="src/reportoptionsdialog.ui" line="394"/>
         <source>Use only class from selected start</source>
         <translation>Použít pouze kategorie z vybraného startu</translation>
     </message>
@@ -198,6 +197,7 @@
         <location filename="src/reportoptionsdialog.ui" line="150"/>
         <location filename="src/reportoptionsdialog.ui" line="173"/>
         <location filename="src/reportoptionsdialog.ui" line="199"/>
+        <location filename="src/reportoptionsdialog.ui" line="274"/>
         <source> mm</source>
         <translation> mm</translation>
     </message>
@@ -242,12 +242,22 @@
         <translation>Stránka</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="551"/>
+        <location filename="src/reportoptionsdialog.ui" line="244"/>
+        <source>Font size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.ui" line="251"/>
+        <source> pt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.ui" line="567"/>
         <source>Relay options</source>
         <translation>Možnosti pro štafety</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="557"/>
+        <location filename="src/reportoptionsdialog.ui" line="573"/>
         <source>Show legs details</source>
         <translation>Zobrazit detaily úseků (závodníky)</translation>
     </message>
@@ -257,42 +267,43 @@
         <translation>Uložit jako výchozí</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp" line="386"/>
+        <location filename="src/reportoptionsdialog.cpp" line="50"/>
+        <location filename="src/reportoptionsdialog.cpp" line="407"/>
         <source>All</source>
         <translation>Všechny</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp" line="401"/>
+        <location filename="src/reportoptionsdialog.cpp" line="422"/>
         <source>Start %1</source>
         <translation>Start %1</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui"/>
+        <location filename="src/reportoptionsdialog.ui" line="404"/>
         <source>Start mode</source>
         <translation>Režim startu</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp"/>
+        <location filename="src/reportoptionsdialog.cpp" line="51"/>
         <source>Start list</source>
         <translation>Startovní listina</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp"/>
+        <location filename="src/reportoptionsdialog.cpp" line="52"/>
         <source>Mass start</source>
         <translation>Hromadný start</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp"/>
+        <location filename="src/reportoptionsdialog.cpp" line="53"/>
         <source>Pursuit start</source>
         <translation>Stíhací start</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp"/>
+        <location filename="src/reportoptionsdialog.cpp" line="54"/>
         <source>Wave start</source>
         <translation>Vlnový start</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp"/>
+        <location filename="src/reportoptionsdialog.cpp" line="55"/>
         <source>Free start</source>
         <translation>Volný start</translation>
     </message>

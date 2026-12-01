@@ -19,97 +19,96 @@
         <translation>Кількість забігів</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="247"/>
+        <location filename="src/reportoptionsdialog.ui" line="287"/>
         <source>Legs count</source>
         <translation>Кількість етапів</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="253"/>
+        <location filename="src/reportoptionsdialog.ui" line="293"/>
         <source>Number of legs</source>
         <translation>Кількість етапів</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="266"/>
+        <location filename="src/reportoptionsdialog.ui" line="306"/>
         <source>Class filter</source>
         <translation>Фільтер груп</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="310"/>
+        <location filename="src/reportoptionsdialog.ui" line="350"/>
         <source>Posix regular expression</source>
         <translation>Регулярний вираз Posix</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="313"/>
+        <location filename="src/reportoptionsdialog.ui" line="353"/>
         <source>RegExp</source>
         <translation>RegExp</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="297"/>
+        <location filename="src/reportoptionsdialog.ui" line="337"/>
         <source>An question mark (?) in pattern stands for (matches) any single character; a asterisk (*) matches any sequence of zero or more characters.</source>
         <translation>Знак питання (?) У шаблоні означає (відповідає) будь-якому окремому символу; зірочка (*) відповідає будь-якій послідовності з нуля або більше символів.</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="300"/>
+        <location filename="src/reportoptionsdialog.ui" line="340"/>
         <source>Wild card</source>
         <translation>Будь-що</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="290"/>
+        <location filename="src/reportoptionsdialog.ui" line="330"/>
         <source>Doesn&apos;t match</source>
         <translation>Не співпадає</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="320"/>
+        <location filename="src/reportoptionsdialog.ui" line="360"/>
         <source>Coma delimited list of class names</source>
         <translation>Список назв груп, розділених комою</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="323"/>
-        <location filename="src/reportoptionsdialog.ui" line="428"/>
+        <location filename="src/reportoptionsdialog.ui" line="363"/>
+        <location filename="src/reportoptionsdialog.ui" line="485"/>
         <source>Class names</source>
         <translation>Назви груп</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="499"/>
+        <location filename="src/reportoptionsdialog.ui" line="515"/>
         <source>Result options</source>
         <translation>Опції результату</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="505"/>
+        <location filename="src/reportoptionsdialog.ui" line="521"/>
         <source>Number of places in each class</source>
         <translation>Кількість місць в кожній групі</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="528"/>
+        <location filename="src/reportoptionsdialog.ui" line="544"/>
         <source>Exclude DISQ</source>
         <translation>Відкинути DISQ</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="458"/>
         <source>Starters options</source>
-        <translation>Опції учасників</translation>
+        <translation type="vanished">Опції учасників</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="476"/>
+        <location filename="src/reportoptionsdialog.ui" line="267"/>
         <source>Space after line</source>
         <translation>Простір після лінії</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="486"/>
         <source>mm</source>
-        <translation>мм</translation>
+        <translation type="vanished">мм</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="336"/>
+        <location filename="src/reportoptionsdialog.ui" line="376"/>
         <source>Start options</source>
         <translation>Опції старту</translation>
     </message>
     <message>
+        <location filename="src/reportoptionsdialog.ui" line="414"/>
         <source>Print vacants</source>
-        <translation type="vanished">Друкувати незайняті</translation>
+        <translation>Друкувати незайняті</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="373"/>
+        <location filename="src/reportoptionsdialog.ui" line="440"/>
         <source>Print start numbers</source>
         <translation>Друкувати стартові номери</translation>
     </message>
@@ -119,50 +118,50 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="419"/>
+        <location filename="src/reportoptionsdialog.ui" line="476"/>
         <source>Start list is sorted first by</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="425"/>
+        <location filename="src/reportoptionsdialog.ui" line="482"/>
         <source>(class name, start time, runner name)</source>
         <oldsource>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;(class name, start time,  runner name)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="435"/>
+        <location filename="src/reportoptionsdialog.ui" line="492"/>
         <source>(start time, class name, runner name)</source>
         <oldsource>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;(start time, class name, runner name)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="438"/>
+        <location filename="src/reportoptionsdialog.ui" line="495"/>
         <source>Start times</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="445"/>
+        <location filename="src/reportoptionsdialog.ui" line="502"/>
         <source>(runner name, class name, start time)</source>
         <oldsource>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;(runner name, class name, start time)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="448"/>
+        <location filename="src/reportoptionsdialog.ui" line="505"/>
         <source>Runner names</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="393"/>
+        <location filename="src/reportoptionsdialog.ui" line="450"/>
         <source>Start time format</source>
         <translation>Формат часу початку</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="399"/>
+        <location filename="src/reportoptionsdialog.ui" line="456"/>
         <source>start at 0 (mmm.ss)  </source>
         <translation>починати з 0 (хвл.ск)  </translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="409"/>
+        <location filename="src/reportoptionsdialog.ui" line="466"/>
         <source>daytime (hh:mm:ss)</source>
         <translation>час дня (гг:хв:ск)</translation>
     </message>
@@ -172,7 +171,7 @@
         <translation>Орієнтація сторінки</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="380"/>
+        <location filename="src/reportoptionsdialog.ui" line="394"/>
         <source>Use only class from selected start</source>
         <translation type="unfinished"></translation>
     </message>
@@ -186,6 +185,7 @@
         <location filename="src/reportoptionsdialog.ui" line="150"/>
         <location filename="src/reportoptionsdialog.ui" line="173"/>
         <location filename="src/reportoptionsdialog.ui" line="199"/>
+        <location filename="src/reportoptionsdialog.ui" line="274"/>
         <source> mm</source>
         <translation> мм</translation>
     </message>
@@ -230,27 +230,42 @@
         <translation>Сторінка</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="355"/>
+        <location filename="src/reportoptionsdialog.ui" line="244"/>
+        <source>Font size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.ui" line="251"/>
+        <source> pt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.ui" line="404"/>
+        <source>Start mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.ui" line="422"/>
         <source>Only runners</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="360"/>
+        <location filename="src/reportoptionsdialog.ui" line="427"/>
         <source>Include vacants with time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="365"/>
+        <location filename="src/reportoptionsdialog.ui" line="432"/>
         <source>Include all vacants</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="551"/>
+        <location filename="src/reportoptionsdialog.ui" line="567"/>
         <source>Relay options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="557"/>
+        <location filename="src/reportoptionsdialog.ui" line="573"/>
         <source>Show legs details</source>
         <translation type="unfinished"></translation>
     </message>
@@ -260,12 +275,38 @@
         <translation>Зберегти як початкові</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp" line="386"/>
+        <location filename="src/reportoptionsdialog.cpp" line="50"/>
+        <location filename="src/reportoptionsdialog.cpp" line="407"/>
         <source>All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp" line="401"/>
+        <location filename="src/reportoptionsdialog.cpp" line="51"/>
+        <source>Start list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="52"/>
+        <source>Mass start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="53"/>
+        <source>Pursuit start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="54"/>
+        <source>Wave start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="55"/>
+        <source>Free start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="422"/>
         <source>Start %1</source>
         <translation type="unfinished"></translation>
     </message>
