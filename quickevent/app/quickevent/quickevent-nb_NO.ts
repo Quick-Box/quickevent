@@ -1062,7 +1062,7 @@ https://github.com/sakhnik/qr-o-punch</source>
         <translation>Skriv ut kartdata</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1027"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1022"/>
         <source>Assign card to runner</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1127,183 +1127,183 @@ https://github.com/sakhnik/qr-o-punch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="706"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="701"/>
         <source>Assign card to runner	Ctrl + Enter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="251"/>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="779"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="774"/>
         <source>Not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="673"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="668"/>
         <source>... and %1 more</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="677"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="672"/>
         <source>At start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="678"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="673"/>
         <source>Started</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="679"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="674"/>
         <source>On track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="680"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="675"/>
         <source>Finished</source>
         <translation type="unfinished">Fullført</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="773"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="768"/>
         <source>USB: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="777"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="772"/>
         <source>BT: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="822"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="817"/>
         <source>Error open device %1 - %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="841"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="836"/>
         <source>Connecting to BT SI Reader %1 …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="845"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="840"/>
         <source>BT SI Reader: no device address configured.
 Please set it in Settings Card reader.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="892"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="887"/>
         <source>DriverInfo: &lt;%1&gt; %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="900"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="895"/>
         <source>DriverRawData: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="911"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="906"/>
         <source>card: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="979"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="974"/>
         <source>Cannot find run for punch record SI: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="986"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="981"/>
         <source>Saved punch: %1 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1054"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1049"/>
         <source>Competitor off-race</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1055"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1050"/>
         <source>Runner to which you are assinging SI card
 is currently flagged &quot;not running&quot; for this stage (race).
 If you continue, this flag will be removed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1175"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1170"/>
         <source>&lt;p&gt;CSV record must have format:&lt;/p&gt;&lt;p&gt;7203463,&quot;2,28&quot;,&quot;3,34&quot;,&quot;2,42&quot;,&quot;3,29&quot;,&quot;3,12&quot;,&quot;1,38&quot;,&quot;1,13&quot;,&quot;3,18&quot;,&quot;1,17&quot;,&quot;0,15&quot;&lt;/p&gt;&lt;p&gt;Any row can be commented by leading #&lt;/p&gt;&lt;p&gt;Decimal point is also supported, the quotes can be omited than.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1179"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1174"/>
         <source>Import CSV</source>
         <translation>Importer CSV</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1184"/>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1370"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1179"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1365"/>
         <source>Cannot open file &apos;%1&apos; for reading.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1203"/>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1374"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1198"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1369"/>
         <source>Bad stage!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1225"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1220"/>
         <source>Cannot find runs record for SI %1!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1226"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1221"/>
         <source>Cannot find class for SI %1!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1239"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1234"/>
         <source>SI: %1 class %2 - Number of punches (%3) and number of codes including finish (%4) should be the same! Remove or comment invalid line by #.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1365"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1360"/>
         <source>Import TXT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1454"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1449"/>
         <source>Downloading station backup ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1456"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1451"/>
         <source>Cancelled by user</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1486"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1481"/>
         <source>No.</source>
         <translation>Nei.</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1486"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1481"/>
         <source>SI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1486"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1481"/>
         <source>DateTime</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1486"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1481"/>
         <source>Card error</source>
         <translation>Kortfeil</translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1489"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1484"/>
         <source>Station %1 backup memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1491"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="1486"/>
         <source>Station backup memory</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1314,7 +1314,7 @@ If you continue, this flag will be removed</source>
     </message>
     <message>
         <location filename="plugins/CardReader/src/cardreaderwidget.ui" line="22"/>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="681"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="676"/>
         <source>Runners on the start list who have not started yet</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1325,7 +1325,7 @@ If you continue, this flag will be removed</source>
     </message>
     <message>
         <location filename="plugins/CardReader/src/cardreaderwidget.ui" line="36"/>
-        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="682"/>
+        <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="677"/>
         <source>Started runners who have not finished yet</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1566,247 +1566,322 @@ If you continue, this flag will be removed</source>
         <translation type="unfinished">…</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="121"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="163"/>
         <source>Id</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="122"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="164"/>
         <source>Class</source>
         <translation>Klasse</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="123"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="165"/>
         <source>DL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="123"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="165"/>
         <source>Locked for drawing</source>
         <translation>Låst for tegning</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="124"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="166"/>
         <source>Start</source>
         <translation>Start</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="125"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="167"/>
         <source>Interval</source>
         <translation>Intervall</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="126"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="168"/>
         <source>VB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="126"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="168"/>
         <source>Vacants before</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="127"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="169"/>
         <source>VE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="127"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="169"/>
         <source>Vacant every</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="128"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="170"/>
         <source>VA</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="128"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="170"/>
         <source>Vacants after</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="129"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="171"/>
         <source>Last</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="129"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="171"/>
         <source>Start time of last competitor in class.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="130"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="172"/>
         <source>Count</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="130"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="172"/>
         <source>Runners count</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="131"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="173"/>
         <source>Maps</source>
         <translation>Kart</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="132"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="174"/>
         <source>Course</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="134"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="176"/>
         <source>Length</source>
         <translation>Lengde</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="135"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="177"/>
         <source>Climb</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="137"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="179"/>
+        <source>Start mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="180"/>
+        <source>Result list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="182"/>
         <source>Rel. count</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="137"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="182"/>
         <source>Relays count</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="138"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="183"/>
         <source>Relay start number</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="138"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="183"/>
         <source>Rel. num</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="139"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="184"/>
         <source>Legs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="139"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="184"/>
         <source>Relay leg count</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="184"/>
-        <source>&amp;Edit</source>
-        <translation>&amp;Rediger</translation>
-    </message>
-    <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="186"/>
-        <source>Cou&amp;rses</source>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="193"/>
+        <source>Auto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="191"/>
-        <source>Co&amp;des</source>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="194"/>
+        <source>Start list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="195"/>
+        <source>Mass start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Classes/src/classeswidget.cpp" line="196"/>
-        <source>Classes &amp;layout</source>
+        <source>Pursuit start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Classes/src/classeswidget.cpp" line="197"/>
+        <source>Wave start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="198"/>
+        <source>Free start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="201"/>
+        <source>Default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="202"/>
+        <source>Unordered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="203"/>
+        <source>Unordered, no times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="255"/>
+        <source>&amp;Edit</source>
+        <translation>&amp;Rediger</translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="257"/>
+        <source>Cou&amp;rses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="262"/>
+        <source>Co&amp;des</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="267"/>
+        <source>Classes &amp;layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="268"/>
         <source>Ctrl+L</source>
         <translation>Ctrl+L</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="203"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="274"/>
         <source>&amp;Import</source>
         <translation>&amp;Importer</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="205"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="276"/>
         <source>OCAD TXT</source>
         <oldsource>OCad TXT</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="210"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="281"/>
         <source>OCAD v8</source>
         <oldsource>OCad v8</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="215"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="286"/>
         <source>OCAD IOF XML 2.0</source>
         <oldsource>OCad IOF-XML 2.0</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="220"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="291"/>
         <source>OCAD IOF XML 3.0</source>
         <oldsource>OCad IOF-XML 3.0</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="228"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="299"/>
         <source>Stage </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="243"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="311"/>
+        <source>Lock drawing for all classes in stage %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="311"/>
+        <source>Unlock drawing for all classes in stage %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="333"/>
+        <source>Unlock drawing for all classes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="333"/>
+        <source>Lock drawing for all classes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="341"/>
         <source>Edit Courses</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="253"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="351"/>
         <source>Edit Codes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="268"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="366"/>
         <source>Classes without start interval won&apos;t be displayed.
 Consider setting &quot;Interval&quot; column for all classes before continuing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="286"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="385"/>
         <source>E%1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="392"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="491"/>
         <source>Delete all courses definitions for stage %1?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="414"/>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="597"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="513"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="696"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="414"/>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="597"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="513"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="696"/>
         <source>Import does not yet support relays.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="418"/>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="488"/>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="602"/>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="673"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="517"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="587"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="701"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="772"/>
         <source>Open file</source>
         <translation>Åpne fil</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="602"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="701"/>
         <source>XML files (*.xml);; All files (*)</source>
         <translation>XML-filer (*.xml);; Alle filer (*)</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="795"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="894"/>
         <source>Class name &apos;%1&apos; seems to be combined, separate it to more classes?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2307,148 +2382,148 @@ Consider setting &quot;Interval&quot; column for all classes before continuing.<
 <context>
     <name>Core::CorePlugin</name>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="73"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="75"/>
         <source>&amp;File</source>
         <translation type="unfinished">&amp;Fil</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="75"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="77"/>
         <source>&amp;Import</source>
         <translation type="unfinished">&amp;Importer</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="78"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="80"/>
         <source>&amp;Export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="83"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="85"/>
         <source>&amp;Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="91"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="130"/>
         <source>&amp;Quit</source>
         <translation type="unfinished">&amp;Avslutt</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="98"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="137"/>
         <source>&amp;Tools</source>
         <translation type="unfinished">&amp;Verktøy</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="100"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="139"/>
         <source>&amp;SQL tool</source>
         <translation type="unfinished">&amp;SQL-verktøy</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="106"/>
-        <source>&amp;Locale</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="108"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="92"/>
         <source>&amp;Language</source>
         <translation type="unfinished">&amp;Språk</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="110"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="94"/>
         <source>System</source>
         <translation type="unfinished">System</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="111"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="95"/>
         <source>Czech</source>
         <translation type="unfinished">Tsjekkisk</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="112"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="96"/>
         <source>English</source>
         <translation type="unfinished">Engelsk</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="113"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="97"/>
         <source>Flemish</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="114"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="98"/>
         <source>French</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="115"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="99"/>
         <source>Norwegian</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="116"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="100"/>
         <source>Polish</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="117"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="101"/>
         <source>Russian</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="118"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="102"/>
         <source>Spanish</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="119"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="103"/>
         <source>Ukrainian</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="138"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="122"/>
         <source>Information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="139"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="123"/>
         <source>Language change to &apos;%1&apos; will be applied after application restart.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="147"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="146"/>
         <source>&amp;View</source>
         <translation type="unfinished">&amp;Vis</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="151"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="150"/>
         <source>&amp;Toolbar</source>
         <translation type="unfinished">&amp;Verktøyslinje</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="155"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="154"/>
         <source>&amp;Help</source>
         <translation type="unfinished">&amp;Hjelp</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="157"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="156"/>
+        <source>&amp;Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="165"/>
         <source>&amp;About Quick Event</source>
         <oldsource>&amp;About Quick event</oldsource>
         <translation type="unfinished">&amp; Om Quick Event</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="162"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="170"/>
         <source>About &amp;Qt</source>
         <translation type="unfinished">Om &amp;Qt</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="206"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="214"/>
         <source>About Quick Event</source>
         <translation type="unfinished">Om Quick Event</translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="207"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="215"/>
         <source>The &lt;b&gt;Quick Event&lt;/b&gt; is an application which helps you to organize the orienteering events.&lt;br/&gt;&lt;br/&gt;version: %1&lt;br/&gt;commit: %7&lt;br/&gt;min. db version: %2&lt;br/&gt;build: %3 %4&lt;br/&gt;SSL build: %5&lt;br/&gt;SSL run: %6</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/coreplugin.cpp" line="228"/>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="236"/>
         <source>About Qt</source>
         <translation type="unfinished">Om Qt</translation>
     </message>
@@ -2491,63 +2566,63 @@ Consider setting &quot;Interval&quot; column for all classes before continuing.<
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="71"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="72"/>
         <source>Save to DB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="73"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="74"/>
         <source>Clear DB entry</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="75"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="76"/>
         <source>Restore from DB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="77"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="78"/>
         <source>Restore from resources</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="83"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="84"/>
         <source>Save report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="83"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="84"/>
         <source>Failed to save report &apos;%1&apos; to the database:\n%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="90"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="91"/>
         <source>Clear report database entry</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="90"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="91"/>
         <source>Failed to clear database entry for report &apos;%1&apos;:\n%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="97"/>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="104"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="98"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="105"/>
         <source>Restore report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="97"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="98"/>
         <source>Failed to restore report &apos;%1&apos; from the database:\n%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="104"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="105"/>
         <source>Failed to restore report &apos;%1&apos; from resources:\n%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="121"/>
+        <location filename="plugins/Core/src/widgets/reportssettingspage.cpp" line="122"/>
         <source>No event open</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2593,77 +2668,82 @@ Consider setting &quot;Interval&quot; column for all classes before continuing.<
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/settingsdialog.cpp" line="84"/>
+        <source>%1 - open an event to change these settings</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>CourseCodesTableModel</name>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="76"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="78"/>
         <source>Pos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="77"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="79"/>
         <source>Type</source>
         <comment>control type</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="77"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="79"/>
         <source>Control type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="78"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="80"/>
         <source>Code</source>
         <translation type="unfinished">Kode</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="79"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="81"/>
         <source>Alt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="79"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="81"/>
         <source>Code alternative</source>
         <translation type="unfinished">Kodealternativ</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="80"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="82"/>
         <source>O</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="80"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="82"/>
         <source>Out of order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="81"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="83"/>
         <source>R</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="81"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="83"/>
         <source>Radio</source>
         <translation type="unfinished">Radio</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="82"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="84"/>
         <source>Long</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="82"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="84"/>
         <source>Longitude</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="83"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="85"/>
         <source>Lat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="83"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="85"/>
         <source>Latitude</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2724,17 +2804,22 @@ Consider setting &quot;Interval&quot; column for all classes before continuing.<
         <translation type="unfinished">Koder</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="117"/>
+        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="95"/>
+        <source>%1 copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="139"/>
         <source>%1 (stage %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="119"/>
+        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="141"/>
         <source>Course is assigned to class: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="124"/>
+        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="146"/>
         <source>Course is assigned to %n run(s).</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -2742,7 +2827,7 @@ Consider setting &quot;Interval&quot; column for all classes before continuing.<
         </translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="128"/>
+        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="150"/>
         <source>Cannot delete course %1.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2750,93 +2835,93 @@ Consider setting &quot;Interval&quot; column for all classes before continuing.<
 <context>
     <name>Default</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="15"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="5"/>
         <source>NO_REG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="16"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="6"/>
         <source>Relay:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="17"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="7"/>
         <source>Leg:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="18"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="8"/>
         <source>Check:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="19"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="9"/>
         <source>SI:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="20"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="10"/>
         <source>Start:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="21"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="11"/>
         <source>Finish:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="22"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="12"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="23"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="13"/>
         <source>DISQ</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="24"/>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="25"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="14"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="15"/>
         <source>-----</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="26"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="16"/>
         <source>!!! RENTED CARD !!!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="27"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="18"/>
         <source>current placement = </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="28"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="19"/>
         <source>loss to leading runner = </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="29"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="20"/>
         <source>loss to best splits =  </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="30"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="21"/>
         <source>average pace = </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="31"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="22"/>
         <source>extra punches = </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/reports/receipts/Default.qrep"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="17"/>
         <source>BAD CHECK !!!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/reports/receipts/Default.qrep"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="23"/>
         <source>SIAC battery: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -2996,7 +3081,7 @@ Consider setting &quot;Interval&quot; column for all classes before continuing.<
         <translation type="vanished">Koder</translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="146"/>
+        <location filename="plugins/Classes/src/editcourseswidget.cpp" line="168"/>
         <source>Do you really want to delete %n course(s) including their codes? This cannot be undone.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -3007,74 +3092,74 @@ Consider setting &quot;Interval&quot; column for all classes before continuing.<
 <context>
     <name>Event::EventPlugin</name>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="319"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="333"/>
         <source>&amp;Connect to database</source>
         <translation>&amp;Koble til database</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="323"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="337"/>
         <source>&amp;Open event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="328"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="342"/>
         <source>Create eve&amp;nt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="332"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="346"/>
         <source>E&amp;dit event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="339"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="353"/>
         <source>Set current &amp;stage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="344"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="348"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="358"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="362"/>
         <source>Event (*.qbe)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="367"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="381"/>
         <source>&amp;Event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="386"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="400"/>
         <source>Event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="393"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="481"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="407"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="495"/>
         <source>Set current stage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="398"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="412"/>
         <source>Current stage E%1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="424"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="438"/>
         <source>Services</source>
         <translation>Tjenester</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="441"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="455"/>
         <source>Registrations</source>
         <translation type="unfinished">Registreringer</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="482"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="496"/>
         <source>Stage:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="781"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="811"/>
         <source>You are not connected to database.
 Program features will be limited.
 
@@ -3083,19 +3168,19 @@ To connect to a database or to choose a working directory where event files can 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="825"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="855"/>
         <source>Connect Database Error: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="832"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="862"/>
         <source>Path to the working directory cannot be empty.
 
 Enter path to the working directory or connect to SQL server.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="836"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="866"/>
         <source>Entered directory does not exist:
 %1
 
@@ -3103,181 +3188,210 @@ Enter a valid path to the working directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="894"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="924"/>
         <source>Create event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="904"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="934"/>
         <source>Event ID cannot be empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="908"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="938"/>
         <source>Event ID %1 exists already.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="931"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1107"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1293"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1418"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1429"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1459"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1468"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="961"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1144"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1415"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1437"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1566"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1577"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1614"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1623"/>
         <source>Open Database Error: %1</source>
         <translation type="unfinished">Databaseåpningsfeil: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="954"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1310"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1502"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="980"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1453"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1669"/>
         <source>Create Database Error: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="958"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="988"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1170"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1460"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1678"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1696"/>
+        <source>Event data upgrade failed, see application log for details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="996"/>
         <source>Cannot create event, database is not open: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="980"/>
-        <source>Edit event</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1026"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1063"/>
         <source>Connected to an empty database.
 Start by creating or importing an event.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1030"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1067"/>
         <source>Working directory does not contain any event files.
 Start by creating or importing an event.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1112"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1149"/>
         <source>Database file %1 doesn&apos;t exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1122"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1179"/>
         <source>Event data version (%1) is too low, minimal version is (%2).
 Use: File --&gt; Import --&gt; Event (*.qbe) to convert event to current version.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1129"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1186"/>
         <source>Event was created in more recent QuickEvent version (%1) and the application might not work as expected. Download latest QuickEvent is strongly recommended.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1286"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1404"/>
         <source>Cannot create temporary directory: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1334"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1490"/>
         <source>Reading exported database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1339"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1495"/>
         <source>Cannot read exported database %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1351"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1507"/>
         <source>Export as Quick Event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1351"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1527"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1507"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1722"/>
         <source>Quick Event files *%1 (*%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1303"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1494"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1445"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1648"/>
         <source>Creating database</source>
         <translation>Oppretter database</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1317"/>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1508"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1159"/>
+        <source>Event data version (%1) is older than current version (%2).
+Event data has to be upgraded to be opened. Older QuickEvent versions will not be able to open the event after the upgrade.
+
+Do you want to upgrade event data now?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1419"/>
+        <source>Cannot set event schema &apos;%1&apos;: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1424"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1429"/>
+        <source>Cannot start export transaction: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1466"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1685"/>
         <source>Copying table %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1365"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1521"/>
         <source>Saving file %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1372"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1528"/>
         <source>Cannot write file %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1384"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1540"/>
         <source>Cannot delete event file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1390"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1546"/>
         <source>Cannot delete event schema &apos;%1&apos;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1527"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1656"/>
+        <source>Imported event data version (%1) is newer than current version (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1722"/>
         <source>Import as Quick Event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1531"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1726"/>
         <source>Query</source>
         <translation>Spørring</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1531"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1726"/>
         <source>Event will be imported as ID:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1536"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1731"/>
         <source>PostgreSQL schema must start with small letter and it may contain small letters, digits and underscores only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1541"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1736"/>
         <source>Event ID &apos;%1&apos; exists already!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1545"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1740"/>
         <source>Open imported event &apos;%1&apos;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1596"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1791"/>
         <source>Name</source>
         <translation type="unfinished">Navn</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1597"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1792"/>
         <source>Reg</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1598"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1793"/>
         <source>Lic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventplugin.cpp" line="1599"/>
+        <location filename="plugins/Event/src/eventplugin.cpp" line="1794"/>
         <source>SI</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3320,52 +3434,52 @@ Use: File --&gt; Import --&gt; Event (*.qbe) to convert event to current version
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="245"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="246"/>
         <source>Resize section to contents</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="249"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="250"/>
         <source>Resize all sections to contents</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="186"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="187"/>
         <source>?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="264"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="265"/>
         <source>Compatible</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="265"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="266"/>
         <source>Older version (convert required)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="289"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="290"/>
         <source>Convert event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="294"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="295"/>
         <source>Convert event &lt;b&gt;%1&lt;/b&gt; to the current version.&lt;br&gt;A new event will be created with the ID below.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="299"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="300"/>
         <source>New event ID:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="329"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="330"/>
         <source>Delete event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="330"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="331"/>
         <source>Permanently delete event &lt;b&gt;%1&lt;/b&gt;?&lt;br&gt;This action cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3583,173 +3697,160 @@ Please open OFeed service settings and update your credentials.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="860"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="859"/>
         <source>Missing OFeed event credentials.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="867"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1089"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="866"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1085"/>
         <source>Invalid OFeed URL.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="890"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="889"/>
         <source>No event image is available in OFeed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="892"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="891"/>
         <source>Event image download failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="897"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="896"/>
         <source>No event image payload received from OFeed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="907"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="906"/>
         <source>Event image cached as SVG.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="926"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="925"/>
         <source>Unsupported image format received from OFeed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="938"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="937"/>
         <source>Cannot encode cached event image.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="944"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="943"/>
         <source>Cached image encoding produced empty payload.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="949"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="948"/>
         <source>Event image cached (%1x%2).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1083"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1079"/>
         <source>Please fill URL, event id, and password.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1123"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1119"/>
         <source>Unexpected HTTP response</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1131"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1127"/>
         <source>Invalid JSON response.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1143"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1139"/>
         <source>Password has expired.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1145"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1141"/>
         <source>Event ID mismatch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1147"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1143"/>
         <source>Authentication required.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1149"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1145"/>
         <source>Invalid credentials.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1157"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1153"/>
         <source>Event not found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1241"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1237"/>
         <source>OFeed — Invalid Credentials</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1242"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1238"/>
         <source>OFeed password is invalid or has expired.
 
 Please open OFeed service settings and update your credentials.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1634"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1630"/>
         <source>Exception occurred while getting changes by origin: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1794"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1820"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1845"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1871"/>
-        <source>Database query failed: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1891"/>
-        <source>Start time of the run %1 is not valid, not set: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1909"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1849"/>
         <source>Change %1 skipped, run %2 is not in the current stage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1917"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1858"/>
         <source>Change %1 skipped, competitor of the run %2 not found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1934"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1875"/>
         <source>Class change skipped, class %1 does not exist in QE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1954"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1895"/>
         <source>Changelog entry %1 failed %2 times, giving up, it stays unprocessed in OFeed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1986"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1927"/>
         <source>Lookup of the existing runner failed: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1992"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1933"/>
         <source>Runner (OFeed id) %1 exists in QE already (run id %2), only the externalId is sent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2011"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1952"/>
         <source>Failed to store new runner (OFeed id): </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2036"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1977"/>
         <source>Failed to set externalId at OFeed, changelog entry %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1781"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1799"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1825"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1850"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1875"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1939"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1777"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1789"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1809"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1826"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1838"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1880"/>
         <source>Exception occurred while executing query: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -3761,10 +3862,8 @@ Docs: https://docs.orienteerfeed.com</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1803"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1829"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1854"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1879"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1793"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1813"/>
         <source>Unknown exception occurred while executing query.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4338,58 +4437,68 @@ In case of unexpected errors, contact support@oresults.eu</source>
 <context>
     <name>Event::services::PunchingTestService</name>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="37"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="38"/>
         <source>For learning the program and testing. Generates random punch data simulating situations that can occur during a real race. Generated data has TEST written in the last column.
 Do not run it in a live race!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="47"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="48"/>
         <source>Punching Test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="56"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="57"/>
         <source>Do you really want to start the %1 service?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="59"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="60"/>
         <source>The service generates test readout data into the currently open event. It is dedicated for testing and development purposes only and must not be started for a real event.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="78"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="79"/>
         <source>Running, interval: %1 s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="137"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="154"/>
         <source>No event open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="208"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="241"/>
         <source>Waiting for handover, %1 legs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="209"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="246"/>
         <source>No eligible runners left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="253"/>
-        <source>TEST</source>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="251"/>
+        <source>Punches have been generated for all runners, the service was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="255"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="252"/>
+        <source>Punches have been generated for all runners in classes %1, the service was stopped.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="298"/>
         <source>TEST, data for: %1, SI %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="370"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="299"/>
+        <source>TEST, data for: %1, no SI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="416"/>
         <source>Card SI %1, %2 controls</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4417,72 +4526,87 @@ Do not run it in a live race!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="70"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="68"/>
+        <source>Classes</source>
+        <translation type="unfinished">Klasser</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="75"/>
+        <source>Class name, &apos;*&apos; matches anything, e.g. H21* for all classes starting with H21</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="78"/>
+        <source>e.g. H21*, empty = all classes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="87"/>
         <source>Per-card imperfections (1 in N probability)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="76"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="93"/>
         <source>Unknown card number (1 in)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="99"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="116"/>
         <source>Missing start punch (1 in)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="122"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="139"/>
         <source>Missing finish punch (1 in)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="145"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="162"/>
         <source>Extra wrong control (1 in)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="168"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="185"/>
         <source>Bad check time (1 in)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="194"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="211"/>
         <source>Per-control imperfections (1 in N probability)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="200"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="217"/>
         <source>Mispunch / missed control (1 in)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="226"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="243"/>
         <source>Relays</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="232"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="249"/>
         <source>Shame start of the legs waiting for a handover</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="235"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="252"/>
         <source>Announced for the whole event once the top 3 positions are decided in every class</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="242"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="259"/>
         <source>Shame start offset against the decided top 3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="252"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="269"/>
         <source>Shifts the shame start against the moment the top 3 positions are decided: 0 announces it right at that moment, a positive value later, a negative value earlier.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="255"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="272"/>
         <source> min</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4705,49 +4829,79 @@ Do not run it in a live race!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="385"/>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="119"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="124"/>
         <source>Not Paid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="397"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="385"/>
         <source>Force</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="417"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="405"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="424"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="412"/>
         <source>Reject</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="431"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="419"/>
         <source>Accept</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="438"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="426"/>
         <source>Accept and Edit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="116"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.ui" line="376"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="121"/>
         <source>Paid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="225"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="130"/>
+        <source>Payment status is saved immediately, independently of Accept, Reject or Cancel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="139"/>
+        <source>Change %1 not found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="147"/>
+        <source>Cannot save payment status: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="240"/>
+        <source>Run %1 does not exist.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="247"/>
+        <source>Competitor has finished already, the entry cannot be deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="251"/>
+        <source>Competitor will be removed from stage %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="284"/>
         <source>Change is already locked by other user.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="323"/>
-        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="348"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="390"/>
+        <location filename="plugins/Event/src/services/qx/lateentrydialog.cpp" line="415"/>
         <source>Competitor %1 %2 %3 is registered in this class already, run will be updated.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4755,38 +4909,58 @@ Do not run it in a live race!</source>
 <context>
     <name>Event::services::qx::QxEventService</name>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="62"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="53"/>
         <source>Electronic late entries.
 https://qxqx.org</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="67"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="58"/>
         <source>QX Event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="86"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="78"/>
         <source>API token is not set.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="500"/>
-        <source>Client info discovery error: %1</source>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="81"/>
+        <source>Connecting to broker</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="507"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="179"/>
+        <source>Open event error: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="264"/>
+        <source>Event ID: %1, subscribe %2 error: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="299"/>
+        <source>Event ID: %1 %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="185"/>
         <source>Event ID: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="521"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="192"/>
+        <source>Event ID: %1, event DB mode error: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="212"/>
         <source>Broker socket error: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="527"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservice.cpp" line="218"/>
         <source>Broker login error: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4819,195 +4993,184 @@ https://qxqx.org</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="129"/>
-        <source>Set</source>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="67"/>
+        <source>Event DB mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="163"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="134"/>
+        <source>Apply connection settings and start the service, or stop the running service</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="137"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="165"/>
+        <source>Start service</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="144"/>
         <source>Push DB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="170"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="151"/>
         <source>Pull DB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="106"/>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="122"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="83"/>
         <source>Not loaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="67"/>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="77"/>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="87"/>
-        <source>Fill this url into HTTP POST synchonization method in O-CheckList</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="80"/>
-        <source>DB mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="90"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="100"/>
         <source>Event ID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="70"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="93"/>
         <source>API token</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="156"/>
-        <source>Test connection</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="179"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="160"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.ui" line="173"/>
         <source>TextLabel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="155"/>
-        <source>Broker connected OK</source>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="165"/>
+        <source>Stop service</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="161"/>
-        <source>Client info discovery error: %1</source>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="170"/>
+        <source>running</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="168"/>
-        <source>Event mounted at: %1, event id: %2</source>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="170"/>
+        <source>connecting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="176"/>
-        <source>Client DB mode discovery error: %1</source>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="170"/>
+        <source>stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="191"/>
-        <source>Connection error: %1</source>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="171"/>
+        <source>Service %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="194"/>
-        <source>Login error: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="249"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="240"/>
         <source>Not connected to broker, start the service first</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="254"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="245"/>
         <source>Event not opened on the server, start the service first</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="280"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="281"/>
         <source>Replace database of event %1 on the server with the local event data?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="285"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="290"/>
         <source>Exporting event database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="293"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="302"/>
         <source>Event database export error: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="305"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="314"/>
         <source>Event database push error, invalid max write size in stat result: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="321"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="330"/>
         <source>Installing event database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="324"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="333"/>
         <source>Event database pushed OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="330"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="339"/>
         <source>Uploading event database %1 / %2 kB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="349"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="358"/>
         <source>Creating event database snapshot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="356"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="365"/>
         <source>Event database pull error, invalid stat result: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="375"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="384"/>
         <source>Downloading event database %1 / %2 kB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="382"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="391"/>
         <source>Event database pull error, unexpected end of data at offset %1 of %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="396"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="405"/>
         <source>Verifying event database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="402"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="411"/>
         <source>Event database pull error, downloaded data does not match the server SHA-1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="411"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="420"/>
         <source>Event database pull error, cannot decompress downloaded data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="420"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="429"/>
         <source>Event database pulled OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="422"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="431"/>
         <source>Save event database as</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="422"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="431"/>
         <source>Quick Event files *%1 (*%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="432"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="441"/>
         <source>Event database saved to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="435"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="444"/>
         <source>Cannot write file %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="451"/>
+        <location filename="plugins/Event/src/services/qx/qxeventservicewidget.cpp" line="460"/>
         <source>Event database transfer error, method %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5050,13 +5213,13 @@ https://qxqx.org</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxlateentrieswidget.cpp" line="275"/>
-        <location filename="plugins/Event/src/services/qx/qxlateentrieswidget.cpp" line="294"/>
+        <location filename="plugins/Event/src/services/qx/qxlateentrieswidget.cpp" line="279"/>
+        <location filename="plugins/Event/src/services/qx/qxlateentrieswidget.cpp" line="298"/>
         <source>Edit competitor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/qx/qxlateentrieswidget.cpp" line="294"/>
+        <location filename="plugins/Event/src/services/qx/qxlateentrieswidget.cpp" line="298"/>
         <source>No competitor found for this run.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5289,22 +5452,22 @@ https://qxqx.org</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="187"/>
+        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="189"/>
         <source>Long distance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="188"/>
+        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="190"/>
         <source>Middle distance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="190"/>
+        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="192"/>
         <source>Sprint</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="189"/>
+        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="191"/>
         <source>Ultralong distance</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5368,7 +5531,7 @@ https://qxqx.org</source>
         <translation>&amp;Tid</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="192"/>
+        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="194"/>
         <source>Teams</source>
         <translation>Lag</translation>
     </message>
@@ -5388,47 +5551,52 @@ https://qxqx.org</source>
         <translation>Avskrudd</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="191"/>
-        <source>Relays</source>
+        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="18"/>
+        <source>Edit event</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Event/src/eventdialogwidget.cpp" line="193"/>
-        <source>Free order</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="194"/>
-        <source>Night</source>
+        <source>Relays</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Event/src/eventdialogwidget.cpp" line="195"/>
-        <source>Sprint relays</source>
+        <source>Free order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Event/src/eventdialogwidget.cpp" line="196"/>
-        <source>Knock-out sprint</source>
+        <source>Night</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Event/src/eventdialogwidget.cpp" line="197"/>
-        <source>TempO</source>
+        <source>Sprint relays</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Event/src/eventdialogwidget.cpp" line="198"/>
-        <source>Multi stages</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="200"/>
-        <source>Indoor</source>
+        <source>Knock-out sprint</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Event/src/eventdialogwidget.cpp" line="199"/>
+        <source>TempO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="200"/>
+        <source>Multi stages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="202"/>
+        <source>Indoor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/eventdialogwidget.cpp" line="201"/>
         <source>Mass start</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5693,17 +5861,17 @@ https://qxqx.org</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/lentcardssettingspage.cpp" line="19"/>
+        <location filename="plugins/Event/src/lentcardssettingspage.cpp" line="20"/>
         <source>SI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/lentcardssettingspage.cpp" line="20"/>
+        <location filename="plugins/Event/src/lentcardssettingspage.cpp" line="21"/>
         <source>Ignored</source>
         <translation type="unfinished">Ignorert</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/lentcardssettingspage.cpp" line="21"/>
+        <location filename="plugins/Event/src/lentcardssettingspage.cpp" line="22"/>
         <source>Note</source>
         <translation type="unfinished">Merknad</translation>
     </message>
@@ -5910,6 +6078,237 @@ https://qxqx.org</source>
     </message>
 </context>
 <context>
+    <name>OChecklistImportDialog</name>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="204"/>
+        <source>O Checklist changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="208"/>
+        <source>Event: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="209"/>
+        <source>Created: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="210"/>
+        <source>Creator: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="211"/>
+        <source>Version: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="212"/>
+        <source>Runners: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="217"/>
+        <source>Report version %1 is newer than supported version %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="220"/>
+        <source>Report declares %1 runners, %2 found, the file may be incomplete.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="223"/>
+        <source>Report declares %1 lines, %2 found, the file may be incomplete.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="235"/>
+        <source>Apply</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="236"/>
+        <source>State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="237"/>
+        <source>Change</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="238"/>
+        <source>Runner</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="239"/>
+        <source>Class</source>
+        <translation type="unfinished">Klasse</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="240"/>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="729"/>
+        <source>Card</source>
+        <translation type="unfinished">Kort</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="241"/>
+        <source>Original value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="242"/>
+        <source>New value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="243"/>
+        <source>Changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="244"/>
+        <source>Matched by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="261"/>
+        <source>Only new changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="279"/>
+        <source>Check visible</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="281"/>
+        <source>Uncheck visible</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="291"/>
+        <source>Apply checked changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="300"/>
+        <source>Unchecked new changes are stored as rejected and they are not offered by the next import.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="382"/>
+        <source>Id</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="387"/>
+        <source>IOF ID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="393"/>
+        <source>%1, name differs: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="400"/>
+        <source>Registration</source>
+        <translation type="unfinished">Registrering</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="406"/>
+        <source>Card and name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="412"/>
+        <source>Name and class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="421"/>
+        <source>Not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="523"/>
+        <source>Class %1 not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="527"/>
+        <source>Added in O Checklist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="613"/>
+        <source>Some changes failed, they are not stored and the next import offers them again.
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="642"/>
+        <source>Record not found, the change is not applied.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="661"/>
+        <source>Run of the new runner not found, start data are not set.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="704"/>
+        <source>New</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="705"/>
+        <source>Applied already</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="706"/>
+        <source>Rejected already</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="707"/>
+        <source>No difference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="708"/>
+        <source>Runner not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="728"/>
+        <source>Status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="730"/>
+        <source>Note</source>
+        <translation type="unfinished">Merknad</translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="731"/>
+        <source>Corridor time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/ochecklistimportdialog.cpp" line="732"/>
+        <source>New runner</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>OpenEventDialog</name>
     <message>
         <source>Teams</source>
@@ -5931,12 +6330,12 @@ https://qxqx.org</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="94"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="92"/>
         <source>Convert</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/openeventdialog.cpp" line="95"/>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="93"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6121,6 +6520,21 @@ https://qxqx.org</source>
         <source>Import of one-time clubs finished.
 
 Imported: %1 of %2 clubs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PartWidget</name>
+    <message>
+        <location filename="src/partwidget.cpp" line="103"/>
+        <source>No event is open.
+Create a new event or open an existing one to continue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/partwidget.cpp" line="104"/>
+        <source>Data storage is not set.
+Connect to a database (working directory or SQL server) first, then create or open an event.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6473,7 +6887,7 @@ Please go to Settings-&gt;Receipts and set receipt type.</source>
     </message>
     <message>
         <location filename="plugins/Receipts/src/receiptssettingspage.ui" line="220"/>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="453"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="454"/>
         <source>Test print</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6492,50 +6906,50 @@ Please go to Settings-&gt;Receipts and set receipt type.</source>
         <translation type="unfinished">Kvitteringer</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="337"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="338"/>
         <source>Error info</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="338"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="339"/>
         <source>Error info with picture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="339"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="340"/>
         <source>Receipt without name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="409"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="410"/>
         <source>Image payload is stored in the event configuration.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="655"/>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="659"/>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="677"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="656"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="660"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="678"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="655"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="656"/>
         <source>Receipt report type is not defined.
 Please choose a receipt template first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="659"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="660"/>
         <source>Test print failed. Check the printer setup.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="667"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="668"/>
         <source>Select receipt image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="669"/>
+        <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="670"/>
         <source>Images (*.png *.jpg *.jpeg *.bmp *.gif *.webp *.svg);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6679,12 +7093,12 @@ Please choose a receipt template first.</source>
 <context>
     <name>ReceiptsSettings</name>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettings.cpp" line="82"/>
+        <location filename="plugins/Receipts/src/receiptssettings.cpp" line="86"/>
         <source>Graphics</source>
         <translation type="unfinished">Grafikk</translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/src/receiptssettings.cpp" line="85"/>
+        <location filename="plugins/Receipts/src/receiptssettings.cpp" line="89"/>
         <source>Character</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6809,22 +7223,22 @@ Please choose a receipt template first.</source>
 <context>
     <name>Relays::RelaysPlugin</name>
     <message>
-        <location filename="plugins/Relays/src/relaysplugin.cpp" line="64"/>
+        <location filename="plugins/Relays/src/relaysplugin.cpp" line="66"/>
         <source>Edit Relay</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relaysplugin.cpp" line="94"/>
+        <location filename="plugins/Relays/src/relaysplugin.cpp" line="96"/>
         <source>&amp;Relays</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relaysplugin.cpp" line="1000"/>
+        <location filename="plugins/Relays/src/relaysplugin.cpp" line="999"/>
         <source>Relays IOF-XML 3.0 results</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relaysplugin.cpp" line="1173"/>
+        <location filename="plugins/Relays/src/relaysplugin.cpp" line="1183"/>
         <source>Relays IOF-XML 3.0 startlist</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7236,39 +7650,39 @@ Press refresh button to show imported data.</source>
 <context>
     <name>Runs::RunsPlugin</name>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="154"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="202"/>
         <source>&amp;Runs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="171"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="219"/>
         <source>Event statistics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="1347"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="1449"/>
         <source>E%1 IOF XML stage results</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2157"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2621"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2273"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2744"/>
         <source>Start list by classes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2190"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2720"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2307"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2843"/>
         <source>Start list by clubs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2220"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2338"/>
         <source>Start list for starters</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2257"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2375"/>
         <source>Start list by classes for %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7276,7 +7690,7 @@ Press refresh button to show imported data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2293"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2411"/>
         <source>Start list by clubs for %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7284,14 +7698,14 @@ Press refresh button to show imported data.</source>
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2321"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2351"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2439"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2469"/>
         <source>Results by classes</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2406"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2432"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2529"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2555"/>
         <source>Results after %n stage(s)</source>
         <oldsource>Results after %1 stages</oldsource>
         <translation type="unfinished">
@@ -7300,7 +7714,7 @@ Press refresh button to show imported data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2491"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2614"/>
         <source>Points after %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7308,7 +7722,7 @@ Press refresh button to show imported data.</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2521"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2644"/>
         <source>Results by points after %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -7316,169 +7730,174 @@ Press refresh button to show imported data.</source>
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2572"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2778"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2695"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2903"/>
         <source>length:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2574"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2780"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2697"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2905"/>
         <source>climb:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2577"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2675"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2784"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2908"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2700"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2798"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2909"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3039"/>
         <source>Top</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2590"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2688"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2713"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2811"/>
         <source>St. Num</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2591"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2690"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2792"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2916"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3017"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2714"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2813"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2917"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3047"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3148"/>
         <source>Name</source>
         <translation type="unfinished">Navn</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2592"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2691"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2793"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2917"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3031"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2715"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2814"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2918"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3048"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3162"/>
         <source>Registration</source>
         <translation type="unfinished">Registrering</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2593"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2692"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2716"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2815"/>
         <source>SI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2594"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2693"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2717"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2816"/>
         <source>Start</source>
         <translation type="unfinished">Start</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2689"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2812"/>
         <source>Class</source>
         <translation type="unfinished">Klasse</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2735"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2858"/>
         <source>Preparing data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2764"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2894"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2887"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3025"/>
         <source>Procesing class %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2741"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2908"/>
         <source>Splits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2791"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2915"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3016"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2916"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3046"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3147"/>
         <source>Place</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2794"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2918"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2919"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3049"/>
         <source>Club</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2795"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2926"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3018"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2920"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3057"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3149"/>
         <source>Time</source>
         <translation type="unfinished">Tid</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2796"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2927"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3019"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2921"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3058"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3150"/>
         <source>Loss</source>
         <translation type="unfinished">Tap</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2966"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3097"/>
         <source>NC</source>
         <comment>Not Competing</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2969"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3100"/>
         <source>DISQ</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3287"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3418"/>
         <source>E%1 IOF XML stage startlist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2832"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2983"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3110"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2963"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3114"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3241"/>
         <source>Stage results</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="189"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="188"/>
+        <source>Start time of the run %1 is not valid, not set: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="237"/>
         <source>Late entries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2851"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2982"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2851"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2982"/>
         <source>Export error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2853"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2984"/>
         <source>Information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2853"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2984"/>
         <source>Results exported to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2873"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3004"/>
         <source>Overall results after stage %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2923"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3054"/>
         <source>Stage %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3024"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3155"/>
         <source>FIN</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7486,7 +7905,7 @@ Press refresh button to show imported data.</source>
 <context>
     <name>Runs::RunsSettingsPage</name>
     <message>
-        <location filename="plugins/Runs/src/runssettingspage.cpp" line="35"/>
+        <location filename="plugins/Runs/src/runssettingspage.cpp" line="33"/>
         <source>Runs</source>
         <translation type="unfinished">Kjøringer</translation>
     </message>
@@ -8020,298 +8439,323 @@ Press refresh button to show imported data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="80"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="81"/>
         <source>Relays first leg</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="83"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="84"/>
         <source>Randomized equidistant clubs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="84"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="85"/>
         <source>Random number</source>
         <translation>Tilfeldig nummer</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="85"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="86"/>
         <source>Equidistant clubs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="86"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="87"/>
         <source>Stage 1 reverse order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="87"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="88"/>
         <source>Handicap</source>
         <translation>Handikap</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="88"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="89"/>
         <source>Keep runners order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="89"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="90"/>
         <source>Grouped: C, B+A (PSOB DH12-14)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="90"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="91"/>
         <source>Grouped: C, B, A+E+R (PSOB DH16-20)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="91"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="92"/>
         <source>Grouped by ranking (PSOB DH21L)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="117"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="118"/>
         <source>E%1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="420"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1290"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1337"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="425"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1377"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1424"/>
         <source>--- all ---</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="155"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="156"/>
         <source>&amp;Print</source>
         <translation type="unfinished">&amp;Skriv ut</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="157"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="284"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="158"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="289"/>
         <source>&amp;Start list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="160"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="288"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="161"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="293"/>
         <source>&amp;Classes</source>
         <translation type="unfinished">&amp;Klasser</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="165"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="293"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="166"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="298"/>
         <source>C&amp;lubs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="170"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="171"/>
         <source>&amp;Starters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="176"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="177"/>
         <source>Classes n stages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="181"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="182"/>
         <source>Clubs n stages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="188"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="189"/>
         <source>&amp;Results</source>
         <translation type="unfinished">&amp;Resultater</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="191"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="192"/>
         <source>&amp;Current stage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="197"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="198"/>
         <source>Current stage for speaker</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="203"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="204"/>
         <source>Current stage awards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="209"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="210"/>
         <source>&amp;After n stages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="214"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="215"/>
         <source>&amp;After n stages for speaker</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="219"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="220"/>
         <source>N stages awards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="225"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="226"/>
         <source>Points after n stages condensed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="230"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="231"/>
         <source>Points after n stages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="238"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1212"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="239"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1293"/>
         <source>Competitors statistics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="244"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="245"/>
         <source>&amp;Competitors with rented cards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="266"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="267"/>
         <source>Competitors with rented cards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="275"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="276"/>
         <source>&amp;Import</source>
         <translation>&amp;Importer</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="277"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="278"/>
         <source>Start times</source>
         <translation>Starttider</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="278"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="279"/>
         <source>OB 2000</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Runs/src/runswidget.cpp" line="283"/>
+        <source>O Checklist start report (YAML)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="288"/>
         <source>E&amp;xport</source>
         <translation>E&amp;ksporter</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="285"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="339"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="358"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="290"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="344"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="363"/>
         <source>&amp;HTML</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="298"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="303"/>
         <source>&amp;XML</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="316"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="351"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="321"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="356"/>
         <source>&amp;CSV</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="319"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="324"/>
         <source>&amp;SIME startlist (Starter Clock)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="324"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="329"/>
         <source>&amp;Startlist for TV Graphics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="330"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="335"/>
         <source>Results</source>
         <translation>Resultater</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="335"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="340"/>
         <source>IOF XML &amp;3.0</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="341"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="348"/>
         <source>HTML with &amp;splits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="347"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="362"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="352"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="367"/>
         <source>CSOS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="436"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="441"/>
         <source>Show runners &amp;on track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="437"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="442"/>
         <source>Show only runners who have started and are not finished yet. The list is not refreshed automatically, reload it to update.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1098"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="680"/>
+        <source>Import O Checklist start report</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="680"/>
+        <source>YAML files (*.yaml *.yml)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="686"/>
+        <source>Cannot open file &apos;%1&apos; for reading.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="691"/>
+        <source>No runners found in file &apos;%1&apos;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1176"/>
         <source>Really delete all the selected competitors? This action cannot be reverted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1118"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1196"/>
         <source>Confirm deletion of %1 competitors.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1226"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1277"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1310"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1364"/>
         <source>Edit Competitor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1230"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1314"/>
         <source>Ok and &amp;next</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="331"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="336"/>
         <source>Current stage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="301"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="306"/>
         <source>&amp;IOF-XML 3.0 only runners</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="306"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="311"/>
         <source>IOF-XML 3.0 with &amp;vacants with time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="311"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="316"/>
         <source>IOF-XML 3.0 with &amp;all vacants</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="355"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="360"/>
         <source>Overall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="370"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="375"/>
         <source>Stage </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="380"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="385"/>
         <source> &amp;Class </source>
         <translation type="unfinished"></translation>
     </message>
@@ -8321,48 +8765,48 @@ Press refresh button to show imported data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="429"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="434"/>
         <source>Show o&amp;ff-race</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="430"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="435"/>
         <source>Include competitors who are not running in this stage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="442"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="447"/>
         <source>&amp;Draw options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="559"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="706"/>
         <source>Import</source>
         <translation>Importer</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="645"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="792"/>
         <source>Save as %1</source>
         <translation>Lagre som %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="723"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="870"/>
         <source>Draw all classes without draw lock?</source>
         <oldsource>Draw all clases without draw lock?</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="739"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="886"/>
         <source>Class is locked for drawing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="925"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1003"/>
         <source>Start interval is zero, proceed anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1005"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1083"/>
         <source>Reset all start times and unlock drawing for this class?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8383,37 +8827,37 @@ Press refresh button to show imported data.</source>
         <translation>Skjema</translation>
     </message>
     <message>
-        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="64"/>
+        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="65"/>
         <source>Code</source>
         <translation>Kode</translation>
     </message>
     <message>
-        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="65"/>
+        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="66"/>
         <source>SI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="66"/>
+        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="67"/>
         <source>Punch time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="67"/>
+        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="68"/>
         <source>Runner time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="68"/>
+        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="69"/>
         <source>Class</source>
         <translation>Klasse</translation>
     </message>
     <message>
-        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="69"/>
+        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="70"/>
         <source>Registration</source>
         <translation>Registrering</translation>
     </message>
     <message>
-        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="70"/>
+        <location filename="plugins/Speaker/src/speakerwidget.cpp" line="71"/>
         <source>Competitor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8582,27 +9026,27 @@ Press refresh button to show imported data.</source>
 <context>
     <name>competitorsStatistics</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="43"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="35"/>
         <source>Competitors statistics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="44"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="36"/>
         <source>Class name</source>
         <translation>Klassenavn</translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="45"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="37"/>
         <source>maps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="46"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="38"/>
         <source>res</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="47"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="39"/>
         <source>Sum</source>
         <translation type="unfinished">Sum</translation>
     </message>
@@ -8610,23 +9054,23 @@ Press refresh button to show imported data.</source>
 <context>
     <name>competitorsWithCardRent</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="48"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="40"/>
         <source>Competitors with rented cards in stage %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="49"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="41"/>
         <source>Off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="50"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="42"/>
         <source>Ret</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="51"/>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="52"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="43"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="44"/>
         <source>Y</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8671,32 +9115,37 @@ Press refresh button to show imported data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="485"/>
         <location filename="plugins/Classes/src/drawing/classitem.cpp" line="490"/>
         <source>Edit class</source>
         <translation>Rediger klasse</translation>
     </message>
 </context>
 <context>
-    <name>drawing::ClassdefsLockItem</name>
+    <name>drawing::ClassdefsClashCheckItem</name>
     <message>
         <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="70"/>
-        <source>Clash check is OFF for this slot.
-Click to check start time clashes of this slot&apos;s classes again.</source>
+        <source>Collision checking is disabled for this slot.
+Click to enable collision checking.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="72"/>
-        <source>Clash check is ON for this slot.
-Click to exclude this slot&apos;s classes from start time clash checks.</source>
+        <source>Collision checking is enabled for this slot.
+Click to disable collision checking.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>drawing::DrawingGanttWidget</name>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.ui" line="14"/>
         <source>Form</source>
-        <translation>Skjema</translation>
+        <translation type="vanished">Skjema</translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.ui" line="14"/>
+        <source>Classes layout editor</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Classes/src/drawing/drawingganttwidget.ui" line="47"/>
@@ -8709,7 +9158,7 @@ Click to exclude this slot&apos;s classes from start time clash checks.</source>
         <translation>&amp;Finn</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="25"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="33"/>
         <source>Draw tool</source>
         <translation>Tegningsverktøy</translation>
     </message>
@@ -8718,179 +9167,239 @@ Click to exclude this slot&apos;s classes from start time clash checks.</source>
         <translation type="vanished">&amp;Tegn</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="35"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="43"/>
         <source>Write start times and start slots of all classes back to the Classes table
 according to the current layout.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="36"/>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="64"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="44"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="74"/>
         <source>Find class by name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="47"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="55"/>
         <source>Click a conflict to highlight it in the layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="63"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="70"/>
+        <source>Find</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="73"/>
         <source>Class</source>
         <translation type="unfinished">Klasse</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="69"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="79"/>
+        <source>Show classes for</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="81"/>
+        <source>Select the start number for class draw preparation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="85"/>
+        <source>Lock intervals</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="86"/>
+        <source>Prevent changing start intervals with the mouse wheel or interval arrows.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="91"/>
         <source>Runners clash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="70"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="92"/>
         <source>Highlight classes overlapping in time which share the first control
 and whose start intervals would let two runners punch it at the same moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="71"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="93"/>
         <source>Courses clash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="72"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="94"/>
         <source>Highlight classes overlapping in time which run on the same course.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="110"/>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="213"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="117"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="267"/>
         <source>Show all conflicts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="112"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="119"/>
         <source>Show the list of start time conflicts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="128"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="132"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="183"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="129"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="133"/>
         <source>The start times layout has unsaved changes.
 Do you want to save them before closing?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="143"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="148"/>
         <source>E%1 Draw tool</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="149"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="163"/>
+        <source>Start %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="167"/>
+        <source>Start</source>
+        <translation type="unfinished">Start</translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="184"/>
+        <source>The current start layout has unsaved changes. Save them before switching starts?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="203"/>
         <source>Save classes start times</source>
         <oldsource>Save class start times</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="150"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="204"/>
         <source>All the user edited classes start times and start intervals will be overridden.
 Do you want to save your changes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="190"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="244"/>
         <source>%1 × %2 — same course %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="192"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="246"/>
         <source>%1 × %2 — first control %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="196"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="250"/>
         <source>No conflicts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="213"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="267"/>
         <source>Show all conflicts (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>drawing::SlotLockItem</name>
+    <message>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="162"/>
+        <source>This slot is locked. Its first start time and interval cannot be changed.
+Click to unlock the slot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="163"/>
+        <source>Lock this slot&apos;s first start time and interval.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>drawing::StartSlotHeader</name>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="344"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="426"/>
         <source>Start time of the first class in this slot [min].
 Use mouse wheel to change it, or right-click the slot header for more options.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="345"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="427"/>
         <source>Move the slot start 1 minute earlier</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="346"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="428"/>
         <source>Move the slot start 1 minute later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="352"/>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="397"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="434"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="487"/>
         <source>Start interval of classes in this slot [min].
 Use mouse wheel to change it, the value is set to all classes in the slot.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="353"/>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="398"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="435"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="488"/>
         <source>Decrease the start interval by 1 minute</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="354"/>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="399"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="436"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="489"/>
         <source>Increase the start interval by 1 minute</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="357"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="439"/>
         <source>Start slot: drag the header to reorder slots,
 right-click for more options.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="409"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="499"/>
         <source>Classes in this slot have different start intervals (%1),
 editing is disabled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="440"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="530"/>
         <source>Append start slot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="441"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="531"/>
         <source>Set slot start offset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="445"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="533"/>
+        <source>Lock slot (first start and interval)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="536"/>
         <source>Ignore class clash check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="465"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="556"/>
         <source>InputDialog</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="465"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="556"/>
         <source>Start slot offset [min]:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8898,7 +9407,7 @@ editing is disabled.</source>
 <context>
     <name>error</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="3"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="3"/>
         <source>!!! Error !!!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8906,7 +9415,7 @@ editing is disabled.</source>
 <context>
     <name>errorlong</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="4"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="4"/>
         <source>!!! Error !!!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8985,7 +9494,7 @@ Log file: %1</source>
 <context>
     <name>results</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="37"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="29"/>
         <source>Results</source>
         <translation>Resultater</translation>
     </message>
@@ -8993,7 +9502,7 @@ Log file: %1</source>
 <context>
     <name>results_condensed</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="38"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="30"/>
         <source>Results</source>
         <translation type="unfinished">Resultater</translation>
     </message>
@@ -9001,7 +9510,7 @@ Log file: %1</source>
 <context>
     <name>results_nstages</name>
     <message numerus="yes">
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="58"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="50"/>
         <source>Results after %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9009,27 +9518,27 @@ Log file: %1</source>
         </translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="53"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="45"/>
         <source>Reg</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="54"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="46"/>
         <source>Stage </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="55"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="47"/>
         <source>Time</source>
         <translation>Tid</translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="56"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="48"/>
         <source>Loss</source>
         <translation>Tap</translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="57"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="49"/>
         <source>DISQ</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9037,7 +9546,7 @@ Log file: %1</source>
 <context>
     <name>results_nstagesSpeaker</name>
     <message numerus="yes">
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="63"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="55"/>
         <source>Results after %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9045,22 +9554,22 @@ Log file: %1</source>
         </translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="59"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="51"/>
         <source>Club</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="60"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="52"/>
         <source>Time</source>
         <translation type="unfinished">Tid</translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="61"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="53"/>
         <source>Loss</source>
         <translation type="unfinished">Tap</translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="62"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="54"/>
         <source>DISQ</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9068,7 +9577,7 @@ Log file: %1</source>
 <context>
     <name>results_nstages_points</name>
     <message numerus="yes">
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="68"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="60"/>
         <source>Points after %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9076,22 +9585,22 @@ Log file: %1</source>
         </translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="64"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="56"/>
         <source>Reg</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="65"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="57"/>
         <source>Stage </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="66"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="58"/>
         <source>Points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="67"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="59"/>
         <source>Diff.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9099,7 +9608,7 @@ Log file: %1</source>
 <context>
     <name>results_nstages_points_condensed</name>
     <message numerus="yes">
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="72"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="64"/>
         <source>Points after %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9107,17 +9616,17 @@ Log file: %1</source>
         </translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="69"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="61"/>
         <source>Reg</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="70"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="62"/>
         <source>Result</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="71"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="63"/>
         <source>Diff.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9125,17 +9634,17 @@ Log file: %1</source>
 <context>
     <name>results_stage</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="73"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="65"/>
         <source>Results by classes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="74"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="66"/>
         <source>length: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="75"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="67"/>
         <source>climb: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -9143,17 +9652,17 @@ Log file: %1</source>
 <context>
     <name>results_stageSpeaker</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="76"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="68"/>
         <source>Results by classes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="77"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="69"/>
         <source>length: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="78"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="70"/>
         <source>climb: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -9161,27 +9670,27 @@ Log file: %1</source>
 <context>
     <name>sicard</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="32"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="24"/>
         <source>E</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="33"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="25"/>
         <source>Unassigned card !!!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="34"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="26"/>
         <source>It will not be included in the results.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="35"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="27"/>
         <source>FI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Receipts/qml/reports/sicard.qml" line="219"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="28"/>
         <source>SIAC battery: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -9189,18 +9698,18 @@ Log file: %1</source>
 <context>
     <name>startList_classes</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="39"/>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="79"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="31"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="71"/>
         <source>Start list by classes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="80"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="72"/>
         <source>length: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="81"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="73"/>
         <source>climb: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -9208,7 +9717,7 @@ Log file: %1</source>
 <context>
     <name>startList_classes_condensed</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="40"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="32"/>
         <source>Start list by classes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9216,7 +9725,7 @@ Log file: %1</source>
 <context>
     <name>startList_classes_nstages</name>
     <message numerus="yes">
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="86"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="78"/>
         <source>Start list by classes for %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9224,22 +9733,22 @@ Log file: %1</source>
         </translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="82"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="74"/>
         <source>Bib</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="83"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="75"/>
         <source>Registration</source>
         <translation type="unfinished">Registrering</translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="84"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="76"/>
         <source>SI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="85"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="77"/>
         <source>Stage</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9247,13 +9756,13 @@ Log file: %1</source>
 <context>
     <name>startList_clubs</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="41"/>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="87"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="33"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="79"/>
         <source>Start list by clubs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="88"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="80"/>
         <source>R </source>
         <translation type="unfinished"></translation>
     </message>
@@ -9261,7 +9770,7 @@ Log file: %1</source>
 <context>
     <name>startList_clubs_condensed</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="42"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="34"/>
         <source>Start list by clubs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9269,7 +9778,7 @@ Log file: %1</source>
 <context>
     <name>startList_clubs_nstages</name>
     <message numerus="yes">
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="93"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="85"/>
         <source>Start list by clubs for %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -9277,22 +9786,22 @@ Log file: %1</source>
         </translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="89"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="81"/>
         <source>Bib</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="90"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="82"/>
         <source>Registration</source>
         <translation type="unfinished">Registrering</translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="91"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="83"/>
         <source>SI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="92"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="84"/>
         <source>Stage</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9300,7 +9809,7 @@ Log file: %1</source>
 <context>
     <name>startList_starters</name>
     <message>
-        <location filename="../../../build/Desktop_Qt_6_12_0_Debug/quickevent/app/quickevent/report_translations.cpp" line="94"/>
+        <location filename="quickevent/app/quickevent/report_translations.cpp" line="86"/>
         <source>Start list for starters</source>
         <translation type="unfinished"></translation>
     </message>

@@ -63,11 +63,13 @@ void StartSlotItem::setStartOffset(int start_offset)
 {
 	start_offset = std::max(start_offset, 0);
 	auto dt = config();
+	if(dt.locked)
+		return;
 	if(dt.startOffset != start_offset) {
 		dt.startOffset = start_offset;
 		setConfig(dt);
 		ganttScene()->setDirty(true);
-		updateGeometry();
+		ganttItem()->updateGeometry();
 		ganttItem()->checkClassClash();
 	}
 }
@@ -80,7 +82,7 @@ int StartSlotItem::startOffset() const
 
 void StartSlotItem::setStartInterval(int interval_min)
 {
-	if(m_classItems.isEmpty())
+	if(m_classItems.isEmpty() || isLocked())
 		return;
 	interval_min = std::max(interval_min, 1);
 	if(startInterval() == interval_min)
@@ -127,21 +129,21 @@ void StartSlotItem::setIgnoreClassClashCheck(bool b)
 	updateGeometry();
 	ganttItem()->checkClassClash();
 }
-/*
-void StartSlotItem::setLocked(bool b)
+void StartSlotItem::setLocked(bool locked)
 {
-	auto dt = data();
-	dt.setLocked(b);
-	setData(dt);
+	auto dt = config();
+	if(dt.locked == locked)
+		return;
+	dt.locked = locked;
+	setConfig(dt);
+	ganttScene()->setDirty(true);
 	updateGeometry();
-	ganttItem()->checkClassClash();
 }
 
 bool StartSlotItem::isLocked() const
 {
-	return data().isLocked();
+	return config().locked;
 }
-*/
 void StartSlotItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget)
 {
 	if(m_dragIn) {
@@ -181,11 +183,6 @@ void StartSlotItem::updateGeometry()
 	for (int i = 0; i < classItemCount(); ++i) {
 		ClassItem *it = classItemAt(i);
 		qfDebug() << i << it;
-		/*
-		if(isLocked()) {
-			pos_x = minToPx(it->data().startTimeMin());
-		}
-		*/
 		it->setPos(pos_x, 0);
 		it->updateGeometry();
 		//it->setZValue(it->isLocked()? 1: 0);
