@@ -8,6 +8,8 @@
 #include "partwidget.h"
 #include "relaystableitemdelegate.h"
 
+#include <classnavigationbuttons.h>
+
 #include <awarddesigner/awarddesign.h>
 #include <awarddesigner/awardtypstrenderer.h>
 #include <awarddesigner/awardreportviewwidget.h>
@@ -146,6 +148,7 @@ void RelaysWidget::settleDownInPartWidget(::PartWidget *part_widget)
 		main_tb->addWidget(m_cbxClasses);
 		lbl->setBuddy(m_cbxClasses);
 	}
+	m_classNavigationButtons = new ClassNavigationButtons(m_cbxClasses, main_tb);
 	/*
 	main_tb->addSeparator();
 	{
@@ -833,4 +836,5 @@ void RelaysWidget::updateClassComboBox()
 	m_cbxClasses->insertItem(0, tr("--- all ---"), 0);
 	m_cbxClasses->setCurrentIndex(0);
 	m_cbxClasses->blockSignals(false);
+	m_classNavigationButtons->updateButtons();
 }

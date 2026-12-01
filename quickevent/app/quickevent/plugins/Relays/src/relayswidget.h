@@ -8,6 +8,7 @@
 
 class QCheckBox;
 class RelaysTableItemDelegate;
+class ClassNavigationButtons;
 
 namespace Ui {
 class RelaysWidget;
@@ -59,6 +60,7 @@ private:
 	Ui::RelaysWidget *ui;
 	qf::gui::model::SqlTableModel *m_tblModel;
 	qf::gui::ForeignKeyComboBox *m_cbxClasses = nullptr;
+	ClassNavigationButtons *m_classNavigationButtons = nullptr;
 	RelaysTableItemDelegate *m_relaysTableItemDelegate = nullptr;
 
 	void save_xml_file(const std::function<QString()> &generate_xml, QString fn);

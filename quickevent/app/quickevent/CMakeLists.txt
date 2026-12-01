@@ -213,6 +213,7 @@ add_executable(quickevent
 	src/awarddesigner/awardreportviewwidget.cpp
 
 	src/appclioptions.cpp
+	src/classnavigationbuttons.cpp
 	src/application.cpp
 	src/reportfunctions.cpp
 	src/loggerwidget.cpp

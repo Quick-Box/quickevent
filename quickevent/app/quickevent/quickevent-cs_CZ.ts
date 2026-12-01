@@ -1526,6 +1526,19 @@ Pokud budete pokračovat, toto označení bude odebráno</translation>
     </message>
 </context>
 <context>
+    <name>ClassNavigationButtons</name>
+    <message>
+        <location filename="src/classnavigationbuttons.cpp" line="13"/>
+        <source>Previous class</source>
+        <translation>Předchozí kategorie</translation>
+    </message>
+    <message>
+        <location filename="src/classnavigationbuttons.cpp" line="19"/>
+        <source>Next class</source>
+        <translation>Další kategorie</translation>
+    </message>
+</context>
+<context>
     <name>Classes::ClassesPlugin</name>
     <message>
         <location filename="plugins/Classes/src/classesplugin.cpp" line="64"/>
@@ -9260,16 +9273,6 @@ Stskněte tlačítko pro obnovení pro zobrazení importovaných dat.</translati
         <location filename="plugins/Runs/src/runswidget.ui" line="65"/>
         <source>Method</source>
         <translation>Metoda</translation>
-    </message>
-    <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="405"/>
-        <source>Previous class</source>
-        <translation>Předchozí kategorie</translation>
-    </message>
-    <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="411"/>
-        <source>Next class</source>
-        <translation>Další kategorie</translation>
     </message>
     <message>
         <location filename="plugins/Runs/src/runswidget.ui" line="101"/>
