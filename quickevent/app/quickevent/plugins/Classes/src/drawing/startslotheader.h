@@ -36,7 +36,8 @@ protected:
 	void dropEvent(QGraphicsSceneDragDropEvent *event) Q_DECL_OVERRIDE;
 private:
 	QGraphicsTextItem *m_textSlotNo;
-	QGraphicsRectItem *m_lockItem;
+	QGraphicsRectItem *m_clashCheckItem;
+	QGraphicsRectItem *m_slotLockItem;
 	QGraphicsRectItem *m_startSpinner = nullptr;
 	QGraphicsRectItem *m_intervalSpinner = nullptr;
 	bool m_dragIn = false;

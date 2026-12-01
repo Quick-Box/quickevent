@@ -19,93 +19,83 @@
         <translation>Número d&apos;etapes</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="247"/>
+        <location filename="src/reportoptionsdialog.ui" line="287"/>
         <source>Legs count</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="253"/>
+        <location filename="src/reportoptionsdialog.ui" line="293"/>
         <source>Number of legs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="266"/>
+        <location filename="src/reportoptionsdialog.ui" line="306"/>
         <source>Class filter</source>
         <translation>Filtre de categories</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="310"/>
+        <location filename="src/reportoptionsdialog.ui" line="350"/>
         <source>Posix regular expression</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="313"/>
+        <location filename="src/reportoptionsdialog.ui" line="353"/>
         <source>RegExp</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="297"/>
+        <location filename="src/reportoptionsdialog.ui" line="337"/>
         <source>An question mark (?) in pattern stands for (matches) any single character; a asterisk (*) matches any sequence of zero or more characters.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="300"/>
+        <location filename="src/reportoptionsdialog.ui" line="340"/>
         <source>Wild card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="290"/>
+        <location filename="src/reportoptionsdialog.ui" line="330"/>
         <source>Doesn&apos;t match</source>
         <translation>No hi ha coincidències</translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="320"/>
+        <location filename="src/reportoptionsdialog.ui" line="360"/>
         <source>Coma delimited list of class names</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="323"/>
-        <location filename="src/reportoptionsdialog.ui" line="428"/>
+        <location filename="src/reportoptionsdialog.ui" line="363"/>
+        <location filename="src/reportoptionsdialog.ui" line="485"/>
         <source>Class names</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="499"/>
+        <location filename="src/reportoptionsdialog.ui" line="515"/>
         <source>Result options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="505"/>
+        <location filename="src/reportoptionsdialog.ui" line="521"/>
         <source>Number of places in each class</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="528"/>
+        <location filename="src/reportoptionsdialog.ui" line="544"/>
         <source>Exclude DISQ</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="458"/>
-        <source>Starters options</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/reportoptionsdialog.ui" line="476"/>
+        <location filename="src/reportoptionsdialog.ui" line="267"/>
         <source>Space after line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="486"/>
-        <source>mm</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="src/reportoptionsdialog.ui" line="336"/>
+        <location filename="src/reportoptionsdialog.ui" line="376"/>
         <source>Start options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="373"/>
+        <location filename="src/reportoptionsdialog.ui" line="440"/>
         <source>Print start numbers</source>
         <translation type="unfinished"></translation>
     </message>
@@ -115,47 +105,47 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="419"/>
+        <location filename="src/reportoptionsdialog.ui" line="476"/>
         <source>Start list is sorted first by</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="425"/>
+        <location filename="src/reportoptionsdialog.ui" line="482"/>
         <source>(class name, start time, runner name)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="435"/>
+        <location filename="src/reportoptionsdialog.ui" line="492"/>
         <source>(start time, class name, runner name)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="438"/>
+        <location filename="src/reportoptionsdialog.ui" line="495"/>
         <source>Start times</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="445"/>
+        <location filename="src/reportoptionsdialog.ui" line="502"/>
         <source>(runner name, class name, start time)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="448"/>
+        <location filename="src/reportoptionsdialog.ui" line="505"/>
         <source>Runner names</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="393"/>
+        <location filename="src/reportoptionsdialog.ui" line="450"/>
         <source>Start time format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="399"/>
+        <location filename="src/reportoptionsdialog.ui" line="456"/>
         <source>start at 0 (mmm.ss)  </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="409"/>
+        <location filename="src/reportoptionsdialog.ui" line="466"/>
         <source>daytime (hh:mm:ss)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -165,7 +155,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="380"/>
+        <location filename="src/reportoptionsdialog.ui" line="394"/>
         <source>Use only class from selected start</source>
         <translation type="unfinished"></translation>
     </message>
@@ -179,6 +169,7 @@
         <location filename="src/reportoptionsdialog.ui" line="150"/>
         <location filename="src/reportoptionsdialog.ui" line="173"/>
         <location filename="src/reportoptionsdialog.ui" line="199"/>
+        <location filename="src/reportoptionsdialog.ui" line="274"/>
         <source> mm</source>
         <translation type="unfinished"></translation>
     </message>
@@ -223,27 +214,47 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="355"/>
+        <location filename="src/reportoptionsdialog.ui" line="244"/>
+        <source>Font size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.ui" line="251"/>
+        <source> pt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.ui" line="404"/>
+        <source>Start mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.ui" line="414"/>
+        <source>Print vacants</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.ui" line="422"/>
         <source>Only runners</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="360"/>
+        <location filename="src/reportoptionsdialog.ui" line="427"/>
         <source>Include vacants with time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="365"/>
+        <location filename="src/reportoptionsdialog.ui" line="432"/>
         <source>Include all vacants</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="551"/>
+        <location filename="src/reportoptionsdialog.ui" line="567"/>
         <source>Relay options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.ui" line="557"/>
+        <location filename="src/reportoptionsdialog.ui" line="573"/>
         <source>Show legs details</source>
         <translation type="unfinished"></translation>
     </message>
@@ -253,12 +264,38 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp" line="386"/>
+        <location filename="src/reportoptionsdialog.cpp" line="50"/>
+        <location filename="src/reportoptionsdialog.cpp" line="407"/>
         <source>All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="src/reportoptionsdialog.cpp" line="401"/>
+        <location filename="src/reportoptionsdialog.cpp" line="51"/>
+        <source>Start list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="52"/>
+        <source>Mass start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="53"/>
+        <source>Pursuit start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="54"/>
+        <source>Wave start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="55"/>
+        <source>Free start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="422"/>
         <source>Start %1</source>
         <translation type="unfinished"></translation>
     </message>

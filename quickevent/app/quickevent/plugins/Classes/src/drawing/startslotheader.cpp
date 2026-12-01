@@ -51,11 +51,11 @@ void paintItemRecursively(QGraphicsItem *it, QPainter *painter, QStyleOptionGrap
 	painter->restore();
 }
 
-class LockItem : public QGraphicsRectItem
+class ClashCheckItem : public QGraphicsRectItem
 {
-	Q_DECLARE_TR_FUNCTIONS(drawing::ClassdefsLockItem)
+	Q_DECLARE_TR_FUNCTIONS(drawing::ClassdefsClashCheckItem)
 public:
-	LockItem(StartSlotHeader *parent = nullptr) : QGraphicsRectItem(parent), m_startSlotItem(parent->startSlotItem())
+	ClashCheckItem(StartSlotHeader *parent = nullptr) : QGraphicsRectItem(parent), m_startSlotItem(parent->startSlotItem())
 	{
 		int du_px = m_startSlotItem->ganttScene()->displayUnit();
 		setRect(0, 0, 3 * du_px, 2 * du_px);
@@ -67,11 +67,11 @@ public:
 	void updateToolTip()
 	{
 		if(m_startSlotItem->isIgnoreClassClashCheck())
-			setToolTip(tr("Clash check is OFF for this slot.\nClick to check start time clashes of this slot's classes again."));
+			setToolTip(tr("Collision checking is disabled for this slot.\nClick to enable collision checking."));
 		else
-			setToolTip(tr("Clash check is ON for this slot.\nClick to exclude this slot's classes from start time clash checks."));
+			setToolTip(tr("Collision checking is enabled for this slot.\nClick to disable collision checking."));
 	}
-
+protected:
 	void mousePressEvent(QGraphicsSceneMouseEvent *event) Q_DECL_OVERRIDE
 	{
 		if(event->button() == Qt::LeftButton) {
@@ -95,12 +95,87 @@ public:
 		m_hover = false;
 		update();
 	}
-
-	void paint(QPainter *painter, const QStyleOptionGraphicsItem * option, QWidget *widget = nullptr) Q_DECL_OVERRIDE
+public:
+	void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget = nullptr) Q_DECL_OVERRIDE
 	{
 		Q_UNUSED(option)
 		Q_UNUSED(widget)
-		//QGraphicsRectItem::paint(painter, option, widget);
+		const QRectF r = rect();
+		if(m_hover)
+			painter->fillRect(r, hoverColor());
+		// Symmetric collision/impact symbol, based on the Paukerts design from #572.
+		QPainterPath path;
+		const QPointF c = r.center();
+		const double sx = r.width() / 120.0;
+		const double sy = r.height() / 120.0;
+		auto poly = [&](std::initializer_list<QPointF> pts) {
+			QPolygonF p;
+			for (const auto &pt : pts)
+				p << QPointF(c.x() + pt.x() * sx, c.y() + pt.y() * sy);
+			path.addPolygon(p);
+		};
+		poly({{-7,-7},{-48,-24},{-48,24},{-7,7}});
+		poly({{7,-7},{48,-24},{48,24},{7,7}});
+		poly({{-2,-12},{-3,-50},{3,-50},{2,-12}});
+		poly({{-2,12},{-3,50},{3,50},{2,12}});
+		poly({{-12,-2},{-34,-42},{-30,-45},{-8,-5}});
+		poly({{12,-2},{34,-42},{30,-45},{8,-5}});
+		poly({{-12,2},{-34,42},{-30,45},{-8,5}});
+		poly({{12,2},{34,42},{30,45},{8,5}});
+		painter->save();
+		painter->setRenderHint(QPainter::Antialiasing);
+		painter->setPen(Qt::NoPen);
+		if(m_startSlotItem->isIgnoreClassClashCheck()) {
+			painter->setBrush(Qt::darkGray);
+			painter->drawPath(path);
+			QPen pen(QColor(200, 35, 35), qMax(2.0, r.height() * 0.09), Qt::SolidLine, Qt::RoundCap);
+			painter->setPen(pen);
+			painter->drawLine(r.topLeft() + QPointF(r.width()*0.25, r.height()*0.25), r.bottomRight() - QPointF(r.width()*0.25, r.height()*0.25));
+			painter->drawLine(r.topRight() + QPointF(-r.width()*0.25, r.height()*0.25), r.bottomLeft() + QPointF(r.width()*0.25, -r.height()*0.25));
+		}
+		else {
+			painter->setBrush(Qt::black);
+			painter->drawPath(path);
+		}
+		painter->restore();
+	}
+
+private:
+	StartSlotItem *m_startSlotItem;
+	bool m_hover = false;
+};
+
+
+class SlotLockItem : public QGraphicsRectItem
+{
+	Q_DECLARE_TR_FUNCTIONS(drawing::SlotLockItem)
+public:
+	SlotLockItem(StartSlotHeader *parent = nullptr) : QGraphicsRectItem(parent), m_startSlotItem(parent->startSlotItem())
+	{
+		setAcceptHoverEvents(true);
+		setCursor(Qt::PointingHandCursor);
+		updateToolTip();
+	}
+	void updateToolTip()
+	{
+		setToolTip(m_startSlotItem->isLocked()
+				? tr("This slot is locked. Its first start time and interval cannot be changed.\nClick to unlock the slot.")
+				: tr("Lock this slot's first start time and interval."));
+	}
+protected:
+	void mousePressEvent(QGraphicsSceneMouseEvent *event) Q_DECL_OVERRIDE
+	{
+		if(event->button() == Qt::LeftButton) {
+			m_startSlotItem->setLocked(!m_startSlotItem->isLocked());
+			updateToolTip();
+			parentItem()->update();
+			event->accept();
+		}
+	}
+public:
+	void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget = nullptr) Q_DECL_OVERRIDE
+	{
+		Q_UNUSED(option) Q_UNUSED(widget)
 		QRectF r = rect();
 		if(m_hover)
 			painter->fillRect(r, hoverColor());
@@ -108,12 +183,12 @@ public:
 		double w = qMin(r.width(), r.height() * 3 / 2) * 3 / 4;
 		double h = 2 * w / 3;
 		painter->save();
+		painter->setRenderHint(QPainter::Antialiasing);
 		painter->translate(r.center().x() - w / 2, r.center().y() - h / 2);
 		QRectF r1(0, 0, w / 3, h / 2);
 		QRectF r2(0, 0, w * 2 / 3, h / 2);
 		QColor c;
-		bool is_ignore_class_check = m_startSlotItem->isIgnoreClassClashCheck();
-		if(is_ignore_class_check) {
+		if(m_startSlotItem->isLocked()) {
 			r1.moveLeft(w / 3);
 			r2.moveLeft(w / 6);
 			c = Qt::blue;
@@ -140,6 +215,11 @@ public:
 		painter->fillRect(r2, c);
 		painter->restore();
 	}
+
+protected:
+	void hoverEnterEvent(QGraphicsSceneHoverEvent *event) Q_DECL_OVERRIDE { Q_UNUSED(event) m_hover = true; update(); }
+	void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) Q_DECL_OVERRIDE { Q_UNUSED(event) m_hover = false; update(); }
+
 private:
 	StartSlotItem *m_startSlotItem;
 	bool m_hover = false;
@@ -179,6 +259,7 @@ public:
 		painter->restore();
 	}
 
+protected:
 	void hoverEnterEvent(QGraphicsSceneHoverEvent *event) Q_DECL_OVERRIDE
 	{
 		Q_UNUSED(event)
@@ -240,7 +321,7 @@ public:
 			painter->setPen(Qt::gray);
 		painter->drawText(rect(), Qt::AlignCenter, m_text);
 	}
-
+protected:
 	void hoverEnterEvent(QGraphicsSceneHoverEvent *event) Q_DECL_OVERRIDE
 	{
 		Q_UNUSED(event)
@@ -335,7 +416,8 @@ StartSlotHeader::StartSlotHeader(StartSlotItem *parent)
 	// column 1: slot number above the clash check lock
 	m_textSlotNo = new QGraphicsTextItem(this);
 	m_textSlotNo->setDefaultTextColor(Qt::gray);
-	m_lockItem = new LockItem(this);
+	m_clashCheckItem = new ClashCheckItem(this);
+	m_slotLockItem = new SlotLockItem(this);
 	// column 2: start time spinner above the start interval spinner
 	auto *start_spinner = new SpinnerItem([slot_it](int steps) {
 		slot_it->setStartOffset(slot_it->startOffset() + steps);
@@ -364,7 +446,7 @@ int StartSlotHeader::minHeight()
 	return ganttScene()->rowHeight();
 }
 
-static constexpr int LABEL_WIDTH_DU = 10;
+static constexpr int LABEL_WIDTH_DU = 13;
 
 void StartSlotHeader::updateGeometry()
 {
@@ -376,20 +458,28 @@ void StartSlotHeader::updateGeometry()
 	setRect(r);
 	setPos(-label_width, 0);
 
+	// modified original desing, which was ...
 	// 2 columns x 2 rows grid filling the whole header height,
 	// column 1 cells are squares, spinner cells are 1/2 + 1 + 1/2 square
+	// extended with clash check item
 	double row_h = r.height() / 2;
 	double col1_w = row_h;
+	double offset_x = du_px * 3; // rect was extend from 10 to 13
 	m_textSlotNo->setPlainText(QString::number(slot_it->slotNumber()));
 	QRectF no_br = m_textSlotNo->boundingRect();
-	m_textSlotNo->setPos((col1_w - no_br.width()) / 2, (row_h - no_br.height()) / 2);
-	m_lockItem->setRect(0, 0, col1_w, row_h);
-	m_lockItem->setPos(0, row_h);
+	m_textSlotNo->setPos(offset_x + (col1_w - no_br.width()) / 2, (row_h - no_br.height()) / 2);
+	m_clashCheckItem->setRect(0, 0, col1_w, row_h);
+	m_clashCheckItem->setPos(0, row_h);
+	m_slotLockItem->setRect(0, 0, col1_w, row_h);
+	m_slotLockItem->setPos(offset_x, row_h);
+	static_cast<ClashCheckItem*>(m_clashCheckItem)->updateToolTip();
+	static_cast<SlotLockItem*>(m_slotLockItem)->updateToolTip();
 	auto *start_spinner = static_cast<SpinnerItem*>(m_startSpinner);
-	start_spinner->setGeometry(QRectF(col1_w, 0, 2 * row_h, row_h));
+	start_spinner->setGeometry(QRectF(offset_x + col1_w, 0, 2 * row_h, row_h));
 	start_spinner->setValue(QString::number(slot_it->config().startOffset));
+	start_spinner->setSpinnerEnabled(!slot_it->isLocked());
 	auto *interval_spinner = static_cast<SpinnerItem*>(m_intervalSpinner);
-	interval_spinner->setGeometry(QRectF(col1_w, row_h, 2 * row_h, row_h));
+	interval_spinner->setGeometry(QRectF(offset_x + col1_w, row_h, 2 * row_h, row_h));
 	if(slot_it->isStartIntervalUniform()) {
 		int interval = slot_it->startInterval();
 		interval_spinner->setValue(interval < 0? QString(): QString::number(interval));
@@ -397,7 +487,7 @@ void StartSlotHeader::updateGeometry()
 					tr("Start interval of classes in this slot [min].\nUse mouse wheel to change it, the value is set to all classes in the slot."),
 					tr("Decrease the start interval by 1 minute"),
 					tr("Increase the start interval by 1 minute"));
-		interval_spinner->setSpinnerEnabled(true);
+		interval_spinner->setSpinnerEnabled(!ganttScene()->areIntervalsLocked() && !slot_it->isLocked());
 	}
 	else {
 		interval_spinner->setValue(QStringLiteral("≠")); // not-equal sign
@@ -439,9 +529,10 @@ void StartSlotHeader::contextMenuEvent(QGraphicsSceneContextMenuEvent *event)
 	QMenu menu;
 	QAction *a_append_start_slot = menu.addAction(tr("Append start slot"));
 	QAction *a_set_start = menu.addAction(tr("Set slot start offset"));
-	//QAction *a_locked = menu.addAction(tr("Locked"));
-	//a_locked->setChecked(dt.isLocked());
-	//a_locked->setCheckable(true);
+	a_set_start->setEnabled(!startSlotItem()->isLocked());
+	QAction *a_locked = menu.addAction(tr("Lock slot (first start and interval)"));
+	a_locked->setCheckable(true);
+	a_locked->setChecked(startSlotItem()->isLocked());
 	QAction *a_clash = menu.addAction(tr("Ignore class clash check"));
 	a_clash->setCheckable(true);
 	a_clash->setChecked(dt.ignoreClassClashCheck);
@@ -469,13 +560,14 @@ void StartSlotHeader::contextMenuEvent(QGraphicsSceneContextMenuEvent *event)
 	}
 	else if(a == a_clash) {
 		startSlotItem()->setIgnoreClassClashCheck(a_clash->isChecked());
-		static_cast<LockItem*>(m_lockItem)->updateToolTip();
+		static_cast<ClashCheckItem*>(m_clashCheckItem)->updateToolTip();
 		update();
 	}
-	//else if(a == a_locked) {
-	//	startSlotItem()->setLocked(!startSlotItem()->isLocked());
-	//	update();
-	//}
+	else if(a == a_locked) {
+		startSlotItem()->setLocked(a_locked->isChecked());
+		static_cast<SlotLockItem*>(m_slotLockItem)->updateToolTip();
+		update();
+	}
 }
 
 StartSlotItem *StartSlotHeader::startSlotItem()
