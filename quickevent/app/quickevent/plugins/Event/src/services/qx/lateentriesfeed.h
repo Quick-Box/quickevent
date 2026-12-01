@@ -36,7 +36,9 @@ struct LateEntryUpdate
 
 // In Replica event DB mode the master event DB is here in QuickEvent, the server cannot write late entries into it.
 // The server queues them in the event's late entries feed instead, a record log available on the
-// eventctl/<id>/lateEntries node (lastId, read, trim methods, lastIdChng signal).
+// eventctl/<id>/lateEntries node (lastId, count, read, trim methods, lastIdChng signal).
+// Record IDs are increasing and never reused, records are read by IDs above the last seen one
+// and trimmed up to the last applied one.
 //
 // The feed is read while the event is in Replica mode, every update is checked and applied to the qxchanges table
 // as the server would do it in Master mode. Applied records are trimmed from the feed.
@@ -70,7 +72,7 @@ private:
 	};
 	void loadEventRoles();
 	void readRecords();
-	void trimRecords(qint64 offset);
+	void trimRecords(qint64 up_to_id);
 	void finishSync(const QString &error = {});
 
 	// returns error message if the update was not applied
@@ -83,7 +85,7 @@ private:
 	// session counter to ignore results of calls issued before deactivation
 	int m_session = 0;
 	// ID of the last applied feed record, records up to it are applied, but they need not to be trimmed yet
-	qint64 m_offset = 0;
+	qint64 m_lastAppliedId = 0;
 	EventRoles m_eventRoles;
 };
 

@@ -96,7 +96,7 @@ void LateEntriesFeed::setActive(bool is_active)
 	m_isSyncRunning = false;
 	m_isSyncPending = false;
 	// applied records are skipped when they are read again, see the class doc
-	m_offset = 0;
+	m_lastAppliedId = 0;
 	qfInfo() << "Late entries feed" << (is_active? "activated": "deactivated");
 	if (is_active) {
 		sync();
@@ -146,7 +146,7 @@ void LateEntriesFeed::loadEventRoles()
 void LateEntriesFeed::readRecords()
 {
 	auto *rpc_call = m_service->createEventApiRpcCall(shvPath(m_service->eventId()), METH_READ,
-			RpcValue::List{m_offset, READ_COUNT});
+			RpcValue::List{m_lastAppliedId, READ_COUNT}); // [ids_above, count]
 	connect(rpc_call, &shv::iotqt::rpc::RpcCall::maybeResult, this, [this, session = m_session](const RpcValue &result, const RpcError &error) {
 		if (session != m_session) {
 			return;
@@ -163,8 +163,8 @@ void LateEntriesFeed::readRecords()
 		const auto &updates = result.asList();
 		for (const auto &update : updates) {
 			auto id = update.asMap().value("id").toInt64();
-			if (id <= m_offset) {
-				qfWarning() << "Late entries feed record ID:" << id << "is not above offset:" << m_offset << ", skipping it";
+			if (id <= m_lastAppliedId) {
+				qfWarning() << "Late entries feed record ID:" << id << "is not above last applied ID:" << m_lastAppliedId << ", skipping it";
 				continue;
 			}
 			QString err;
@@ -178,13 +178,13 @@ void LateEntriesFeed::readRecords()
 				// a refused update cannot be applied later either, it is trimmed as well
 				qfWarning() << "Late entries feed record ID:" << id << "refused:" << err << "record:" << update.toCpon();
 			}
-			m_offset = id;
+			m_lastAppliedId = id;
 		}
 		if (updates.empty()) {
 			finishSync();
 			return;
 		}
-		trimRecords(m_offset);
+		trimRecords(m_lastAppliedId);
 		if (updates.size() >= READ_COUNT) {
 			readRecords();
 		}
@@ -195,16 +195,16 @@ void LateEntriesFeed::readRecords()
 	rpc_call->start();
 }
 
-void LateEntriesFeed::trimRecords(qint64 offset)
+void LateEntriesFeed::trimRecords(qint64 up_to_id)
 {
-	auto *rpc_call = m_service->createEventApiRpcCall(shvPath(m_service->eventId()), METH_TRIM, RpcValue(offset));
-	connect(rpc_call, &shv::iotqt::rpc::RpcCall::maybeResult, this, [offset](const RpcValue &result, const RpcError &error) {
+	auto *rpc_call = m_service->createEventApiRpcCall(shvPath(m_service->eventId()), METH_TRIM, RpcValue(up_to_id));
+	connect(rpc_call, &shv::iotqt::rpc::RpcCall::maybeResult, this, [up_to_id](const RpcValue &result, const RpcError &error) {
 		if (error.isValid()) {
 			// records are trimmed next time, applied ones are skipped
-			qfWarning() << "Trim late entries feed to offset:" << offset << "error:" << error.toString();
+			qfWarning() << "Trim late entries feed up to ID:" << up_to_id << "error:" << error.toString();
 			return;
 		}
-		qfInfo() << "Late entries feed trimmed to offset:" << offset << "removed records:" << result.toInt64();
+		qfInfo() << "Late entries feed trimmed up to ID:" << up_to_id << "removed records:" << result.toInt64();
 	});
 	rpc_call->start();
 }
