@@ -94,6 +94,9 @@ public:
 	QByteArray eventQbeData(QString *error = nullptr, const ProgressCallback &progress = {}, bool consistent_snapshot = false);
 	void exportEvent_qbe();
 	void importEvent_qbe();
+	/// Replaces data of the currently open event with event data from SQLite file \a src_file and reopens the event.
+	/// Data is imported to a temporary event first, the open event is kept if the import fails.
+	bool replaceOpenEventData(const QString &src_file);
 
 	void emitReloadDataRequest() { emit reloadDataRequest(); }
 	Q_SIGNAL void reloadDataRequest();

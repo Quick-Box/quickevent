@@ -2012,7 +2012,7 @@ void OFeedClient::storeChange(const QJsonObject &change)
 		{"source", "OFeed"},
 		{"user_id", competitor_id},
 		{"stage_id", current_stage},
-		{"change_id", change_id},
+		{"source_id", change_id},
 		{"created", created},
 		{"status", "Accepted"},
 		{"status_message", firstname + " " + lastname + ": " + previous_value + " -> " + new_value},

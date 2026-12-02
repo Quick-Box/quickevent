@@ -2,6 +2,7 @@
 #include "qxeventservicewidget.h"
 #include "nodes.h"
 #include "sqlapinode.h"
+#include "lateentriesfeed.h"
 
 #include "../../eventplugin.h"
 
@@ -44,6 +45,7 @@ QxEventService::QxEventService(QObject *parent)
 {
 	new DotAppNode(m_rootNode);
 	m_sqlApiNode = new SqlApiNode(m_rootNode);
+	m_lateEntriesFeed = new LateEntriesFeed(this);
 
 	connect(m_rootNode, &shv::iotqt::node::ShvNode::sendRpcMessage, this, &QxEventService::sendRpcMessage);
 }
@@ -144,23 +146,20 @@ int QxEventService::currentConnectionId()
 	return qf::core::sql::Connection::forName().connectionId();
 }
 
-QString QxEventService::eventctlShvPath(bool is_local_connection)
+QString QxEventService::eventctlShvPath()
 {
 	QString ret = "qx/qxeventd/eventctl";
-	if (is_local_connection) {
-		ret = "test/" + ret;
-	}
 	return ret;
 }
 
-QString QxEventService::eventApiShvPath(bool is_local_connection, int event_id)
+QString QxEventService::eventApiShvPath(int event_id)
 {
-	return QxEventService::eventctlShvPath(is_local_connection) + "/" + QString::number(event_id);
+	return QxEventService::eventctlShvPath() + "/" + QString::number(event_id);
 }
 
 QString QxEventService::eventApiShvPath() const
 {
-	return QxEventService::eventApiShvPath(qxSettings().isLocalBroker(), m_eventId);
+	return QxEventService::eventApiShvPath(m_eventId);
 }
 
 void QxEventService::onBrokerConnectedChanged(bool is_connected)
@@ -169,7 +168,7 @@ void QxEventService::onBrokerConnectedChanged(bool is_connected)
 		auto ss = qxSettings();
 		auto api_token = ss.apiToken().toStdString();
 		auto *rpc_call = shv::iotqt::rpc::RpcCall::create(m_rpcConnection)
-				->setShvPath(eventctlShvPath(ss.isLocalBroker()))
+				->setShvPath(eventctlShvPath())
 				->setMethod("openEventApiKey")
 				->setParams(RpcValue::Map { {"api_token", RpcValue(api_token)} });
 		connect(rpc_call, &shv::iotqt::rpc::RpcCall::maybeResult, this, [this](const ::shv::chainpack::RpcValue &result, const shv::chainpack::RpcError &error) {
@@ -237,9 +236,16 @@ void QxEventService::onRpcMessageReceived(const shv::chainpack::RpcMessage &msg)
 	else if(msg.isSignal()) {
 		RpcSignal nt(msg);
 		qfMessage() << "RPC signal received:" << nt.toPrettyString();
+		if (m_eventId == 0) {
+			return;
+		}
 		if (nt.signal() == SIG_EVENT_DB_MODE_CHANGED
 				&& nt.shvPath().asString() == eventApiShvPath().toStdString()) {
 			onEventDbModeChanged(nt.params());
+		}
+		else if (nt.signal() == LateEntriesFeed::SIG_LAST_ID_CHNG
+				&& nt.shvPath().asString() == LateEntriesFeed::shvPath(m_eventId).toStdString()) {
+			m_lateEntriesFeed->sync();
 		}
 	}
 }
@@ -254,20 +260,34 @@ void QxEventService::sendRpcMessage(const shv::chainpack::RpcMessage &rpc_msg)
 void QxEventService::subscribeChanges()
 {
 	Q_ASSERT(m_rpcConnection);
-	auto shv_path = eventApiShvPath();
-	QString signal_name = SIG_EVENT_DB_MODE_CHANGED;
-	auto *rpc_call = RpcCall::createSubscriptionRequestV3(m_rpcConnection, shv_path, signal_name, {});
-	connect(rpc_call, &RpcCall::maybeResult, this, [this, shv_path, signal_name](const ::shv::chainpack::RpcValue &result, const shv::chainpack::RpcError &error) {
-		Q_UNUSED(result)
-		if(error.isValid()) {
-			qfWarning() << "Signal:" << signal_name << "on SHV path:" << shv_path << "subscribe error:" << error.toString();
-			setStatusMessage(tr("Event ID: %1, subscribe %2 error: %3").arg(m_eventId).arg(signal_name, QString::fromStdString(error.message())), NecroLogLevel::Warning);
-		}
-		else {
-			qfMessage() << "Signal:" << signal_name << "on SHV path:" << shv_path << "subscribed successfully";
-		}
-	});
-	rpc_call->start();
+	auto subscribe = [this](const QString &shv_path, const QString &signal_name) {
+		auto *rpc_call = RpcCall::createSubscriptionRequestV3(m_rpcConnection, shv_path, signal_name, {});
+		connect(rpc_call, &RpcCall::maybeResult, this, [this, shv_path, signal_name](const ::shv::chainpack::RpcValue &result, const shv::chainpack::RpcError &error) {
+			Q_UNUSED(result)
+			if(error.isValid()) {
+				qfWarning() << "Signal:" << signal_name << "on SHV path:" << shv_path << "subscribe error:" << error.toString();
+				setStatusMessage(tr("Event ID: %1, subscribe %2 error: %3").arg(m_eventId).arg(signal_name, QString::fromStdString(error.message())), NecroLogLevel::Warning);
+			}
+			else {
+				qfMessage() << "Signal:" << signal_name << "on SHV path:" << shv_path << "subscribed successfully";
+			}
+		});
+		rpc_call->start();
+	};
+	subscribe(eventApiShvPath(), SIG_EVENT_DB_MODE_CHANGED);
+	subscribe(LateEntriesFeed::shvPath(m_eventId), LateEntriesFeed::SIG_LAST_ID_CHNG);
+}
+
+shv::iotqt::rpc::RpcCall *QxEventService::createEventApiRpcCall(const QString &shv_path, const std::string &method, const shv::chainpack::RpcValue &params)
+{
+	Q_ASSERT(m_rpcConnection);
+	return shv::iotqt::rpc::RpcCall::create(m_rpcConnection)
+			->setShvPath(shv_path)
+			->setMethod(method)
+			->setParams(params)
+			// methods are flagged UserIDRequired, the broker fills the ID in
+			->setUserId(std::string{})
+			->setExtraMetaData(RpcValue::Map{{"qx_api_token", apiToken().toStdString()}});
 }
 
 void QxEventService::onEventDbModeChanged(const shv::chainpack::RpcValue &params)
@@ -286,6 +306,34 @@ void QxEventService::onEventDbModeChanged(const shv::chainpack::RpcValue &params
 	setEventDbMode(db_mode);
 }
 
+QStringList QxEventService::eventDbModes()
+{
+	// must match qxeventd EventDbMode
+	return {QStringLiteral("Archived"), QStringLiteral("ReadOnly"), QStringLiteral("Master"), QStringLiteral("Replica")};
+}
+
+void QxEventService::requestEventDbModeChange(const QString &db_mode, QObject *context, const std::function<void (const QString &)> &callback)
+{
+	if (!m_rpcConnection || !m_rpcConnection->isBrokerConnected() || m_eventId == 0) {
+		callback(tr("Event not opened on the server, start the service first"));
+		return;
+	}
+	auto *rpc_call = createEventApiRpcCall(eventApiShvPath(), "setEventDbMode", RpcValue(db_mode.toStdString()));
+	connect(rpc_call, &shv::iotqt::rpc::RpcCall::maybeResult, context, [this, event_id = m_eventId, db_mode, callback](const ::shv::chainpack::RpcValue &result, const shv::chainpack::RpcError &error) {
+		Q_UNUSED(result)
+		if (error.isValid()) {
+			callback(QString::fromStdString(error.message()));
+			return;
+		}
+		// eventDbModeChng signal will come as well, but do not rely on it
+		if (event_id == m_eventId) {
+			setEventDbMode(db_mode);
+		}
+		callback({});
+	});
+	rpc_call->start();
+}
+
 void QxEventService::setEventDbMode(const QString &db_mode)
 {
 	if (m_eventDbMode != db_mode) {
@@ -299,12 +347,19 @@ void QxEventService::setEventDbMode(const QString &db_mode)
 			setStatusMessage(tr("Event ID: %1 %2").arg(m_eventId).arg(m_eventDbMode).trimmed());
 		}
 	}
+	updateLateEntriesFeedActive();
 }
 
 void QxEventService::resetEventState()
 {
 	m_eventId = 0;
 	setEventDbMode({});
+}
+
+void QxEventService::updateLateEntriesFeedActive()
+{
+	// the server queues late entries in the feed only in Replica mode, otherwise it writes them to its event DB
+	m_lateEntriesFeed->setActive(m_rpcConnection && m_rpcConnection->isBrokerConnected() && m_eventId > 0 && isEventDbModeReplica());
 }
 
 } // namespace Event::services::qx

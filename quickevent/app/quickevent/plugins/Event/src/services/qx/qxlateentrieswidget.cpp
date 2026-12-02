@@ -61,6 +61,8 @@ constexpr auto COL_STATUS_MESSAGE = "status_message";
 constexpr auto COL_USER_ID = "user_id";
 constexpr auto COL_CREATED = "created";
 constexpr auto COL_LOCK_NUMBER = "lock_number";
+constexpr auto COL_SOURCE = "source";
+constexpr auto COL_SOURCE_id = "source_id";
 
 class LateEntriesModel : public qfm::SqlTableModel
 {
