@@ -335,7 +335,7 @@ void EventPlugin::onInstalled()
 	connect(m_actConnectDb, &QAction::triggered, this, &EventPlugin::connectToSqlServer);
 
 	m_actOpenEvent = new qfw::Action(tr("&Open event"));
-	//m_actOpenEvent->setShortcut("Ctrl+O");
+	m_actOpenEvent->setShortcut(QKeySequence::Open);
 	m_actOpenEvent->setEnabled(false);
 	connect(m_actOpenEvent, &QAction::triggered, this, [this]() { openEvent(); });
 
