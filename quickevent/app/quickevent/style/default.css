@@ -1,47 +1,9 @@
-QMenu,QMenuBar {
-       background-color: #525252;
-       color: white;
-       border: 1px solid gray;
-}
-
-QMenu::item, QMenuBar::item {
-       background-color: transparent;
-}
-
-/* explicit padding makes Qt size menu items from CSS, otherwise shortcut text overlaps in Windows11 style */
-QMenu::item {
-	padding: 4px 24px 4px 12px;
-}
-
-QMenu::item:disabled, QMenuBar::item:disabled {
-       color: gray;
-}
-
-QMenu::item:selected, QMenuBar::item:selected {
-       color: black;
-       background: #FDE364;
-}
-
-QMenu::item:pressed, QMenuBar::item:pressed {
-       background: darkgray;
-}
-
-qf--gui--framework--PartSwitch {
-       background: #525252;
-}
-
 QToolButton.PartSwitchToolButton {
-       background-color: #525252;
-       color: white;
-       padding: 2px;
-       border: none;
+	padding: 2px;
+	border: none;
 }
 QToolButton.PartSwitchToolButton:hover {
-       color: black;
-       background-color: #d5d5d5;
-}
-QToolButton.PartSwitchToolButton:checked {
-       color: black;
+	background-color: #d5d5d5;
 }
 
 QDockWidget::title {
