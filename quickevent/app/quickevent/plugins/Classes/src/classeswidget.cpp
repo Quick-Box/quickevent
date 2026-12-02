@@ -228,12 +228,6 @@ ClassesWidget::ClassesWidget(QWidget *parent) :
 		m_courseCodesModel = m;
 	}
 	connect(ui->tblClasses, &qf::gui::TableView::currentRowChanged, this, &ClassesWidget::reloadCourseCodes);
-	connect(ui->chkUseAllMaps, &QCheckBox::toggled, this, [this](bool checked) {
-		auto evplugin = getPlugin<EventPlugin>();
-		auto stage_config = evplugin->stageConfig(selectedStageId());
-		stage_config.useAllMaps = checked;
-		evplugin->appDbConfig().setStageConfig(selectedStageId(), stage_config);
-	});
 }
 
 ClassesWidget::~ClassesWidget()
@@ -454,7 +448,6 @@ void ClassesWidget::reload()
 		}
 		m_courseItemDelegate->setCourses(courses);
 	}
-	ui->chkUseAllMaps->setChecked(getPlugin<EventPlugin>()->stageConfig(stage_id).useAllMaps);
 	reloadCourseCodes();
 }
 
