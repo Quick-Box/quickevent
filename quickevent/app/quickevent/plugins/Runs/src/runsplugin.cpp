@@ -243,7 +243,7 @@ void RunsPlugin::onInstalled()
 		connect(dw, &qff::DockWidget::visibilityChanged, ew, &Event::services::qx::QxLateEntriesWidget::onVisibleChanged);
 
 		auto *a = dw->toggleViewAction();
-		a->setShortcut(QKeySequence("ctrl+shift+E"));
+		a->setShortcut(QKeySequence("ctrl+shift+D"));
 		fwk->menuBar()->actionForPath("view")->addActionInto(a);
 
 		m_qxLateRegistrationsDockWidget = dw;
