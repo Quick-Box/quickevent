@@ -47,6 +47,7 @@ QToolButton.PartSwitchToolButton:checked {
 QDockWidget::title {
        background: #FDE364;
        color: black;
+	padding: 3px 5px;
 }
 
 qf--gui--dialogs--internal--CaptionFrame {

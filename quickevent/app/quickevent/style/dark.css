@@ -24,6 +24,10 @@ QMenu::item:pressed, QMenuBar::item:pressed {
 	background: darkgray;
 }
 
+QDockWidget::title {
+	padding: 3px 5px;
+}
+
 qf--gui--framework--PartSwitch {
 	background: #525252;
 }
