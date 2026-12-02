@@ -443,7 +443,7 @@ void EventPlugin::onInstalled()
 
 		auto *a = m_servicesDockWidget->toggleViewAction();
 		//a->setCheckable(true);
-		//a->setShortcut(QKeySequence("ctrl+shift+R"));
+		a->setShortcut(QKeySequence("ctrl+shift+S"));
 		fwk->menuBar()->actionForPath("view")->addActionInto(a);
 	}
 	{
