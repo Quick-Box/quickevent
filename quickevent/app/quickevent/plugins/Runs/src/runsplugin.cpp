@@ -199,7 +199,7 @@ void RunsPlugin::onInstalled()
 {
 	qfLogFuncFrame();
 	qff::MainWindow *fwk = qff::MainWindow::frameWork();
-	auto [part_widget, runs_widget] = qff::initPluginWidget<RunsWidget, PartWidget>(tr("&Runs"), featureId());
+	auto [part_widget, runs_widget] = qff::initPluginWidget<RunsWidget, PartWidget>(tr("&Runs"), featureId(), Qt::Key_F3);
 	m_partWidget = part_widget;
 	m_runsWidget = runs_widget;
 	getPlugin<Core::CorePlugin>()->settingsDialog()->addPage(new RunsSettingsPage());

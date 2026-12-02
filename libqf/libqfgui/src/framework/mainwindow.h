@@ -120,10 +120,11 @@ static T* getPlugin()
 }
 
 template<typename Widget, typename PartWidget>
-static std::pair<PartWidget*, Widget*> initPluginWidget(QString title, QString featureId)
+static std::pair<PartWidget*, Widget*> initPluginWidget(QString title, QString featureId, const QKeySequence &shortcut = {})
 {
 	auto* widget = new Widget();
 	auto *part_widget = new PartWidget(title, featureId);
+	part_widget->setShortcut(shortcut);
 	qf::gui::framework::MainWindow::frameWork()->addPartWidget(part_widget);
 	part_widget->addWidget(widget);
 	widget->settleDownInPartWidget(part_widget);

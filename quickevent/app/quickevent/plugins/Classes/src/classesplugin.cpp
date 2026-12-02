@@ -61,7 +61,7 @@ ClassesPlugin::ClassesPlugin(QObject *parent)
 
 void ClassesPlugin::onInstalled()
 {
-	qff::initPluginWidget<ClassesWidget, PartWidget>(tr("Classes"), featureId());
+	qff::initPluginWidget<ClassesWidget, PartWidget>(tr("Classes"), featureId(), Qt::Key_F2);
 }
 
 QObject *ClassesPlugin::createClassDocument(QObject *parent)

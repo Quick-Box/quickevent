@@ -93,7 +93,7 @@ void RelaysPlugin::assignFirstLegStartTime(int relay_id)
 
 void RelaysPlugin::onInstalled()
 {
-	auto [part_widget, relays_widget] = qff::initPluginWidget<RelaysWidget, PartWidget>(tr("&Relays"), featureId());
+	auto [part_widget, relays_widget] = qff::initPluginWidget<RelaysWidget, PartWidget>(tr("&Relays"), featureId(), Qt::Key_F6);
 	m_partWidget = part_widget;
 	Q_UNUSED(relays_widget)
 

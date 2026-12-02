@@ -46,6 +46,10 @@ void PartSwitch::addPartWidget(PartWidget *widget)
 		setCurrentPartIndex(ix);
 	});
 	bt->setText(widget->title());
+	if(!widget->shortcut().isEmpty()) {
+		bt->setShortcut(widget->shortcut());
+		bt->setToolTip(QString(widget->title()).remove('&') + " (" + widget->shortcut().toString(QKeySequence::NativeText) + ")");
+	}
 	bt->setPartIndex(buttonCount());
 	addWidget(bt);
 	{
