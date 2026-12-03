@@ -3,13 +3,17 @@
 #include "ganttitem.h"
 #include "startslotitem.h"
 
+#include <qf/gui/style.h>
+
 #include <QPainter>
+#include <QPalette>
 
 using namespace drawing;
 
 GanttRuler::GanttRuler(QGraphicsItem *parent)
 	: Super(parent), IGanttItem(this)
 {
+	setPen(QApplication::palette().color(QPalette::Text));
 
 }
 
@@ -41,7 +45,7 @@ void GanttRuler::paint(QPainter *painter, const QStyleOptionGraphicsItem *option
 	}
 
 	// Upper band: the original minute ruler
-	QPen p;
+	QPen p(QApplication::palette().color(QPalette::Text));
 	painter->setPen(p);
 	for (int i = 0; i <= duration; ++i) {
 		QPoint p1(i * min_tick_px, -4.80 * du);
@@ -65,8 +69,8 @@ void GanttRuler::paint(QPainter *painter, const QStyleOptionGraphicsItem *option
 	const QRectF frame(0, -4.70 * du, rect().width(), 4.70 * du);
 	painter->drawRect(frame);
 
-	const QColor even_color(64, 64, 160);
-	const QColor odd_color(64, 160, 64);
+	const QColor even_color = qf::gui::isDarkTheme() ? QColor(105, 105, 220) : QColor(64, 64, 160);
+	const QColor odd_color = qf::gui::isDarkTheme() ? QColor(105, 220, 105) : QColor(64, 160, 64);
 	const qreal label_top = frame.top() + 0.08 * du;
 	const qreal label_height = 2 * du;
 	const qreal chart_top = label_top + label_height + 0.10 * du;
@@ -85,7 +89,7 @@ void GanttRuler::paint(QPainter *painter, const QStyleOptionGraphicsItem *option
 		const QString label = QString::number(count);
 		QRectF label_rect(0, 0, qMax<qreal>(min_tick_px, fm.horizontalAdvance(label) + 2), label_height);
 		label_rect.moveCenter(QPointF(x, label_top + label_height / 2.0));
-		painter->setPen(Qt::black);
+		painter->setPen(QApplication::palette().color(QPalette::Text));
 		painter->drawText(label_rect, Qt::AlignCenter, label);
 
 		if (count > 0 && max_count > 0) {

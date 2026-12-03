@@ -23,6 +23,7 @@ using namespace drawing;
 GanttItem::GanttItem(QGraphicsItem *parent)
 	: Super(parent), IGanttItem(this)
 {
+	setPen(QApplication::palette().color(QPalette::Text));
 	m_ganttRuler = new GanttRuler(this);
 }
 

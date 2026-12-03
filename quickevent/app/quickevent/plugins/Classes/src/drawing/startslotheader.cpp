@@ -4,6 +4,7 @@
 #include "ganttitem.h"
 
 #include <qf/core/assert.h>
+#include <qf/gui/style.h>
 
 #include <QGraphicsSceneMouseEvent>
 #include <QGraphicsSceneWheelEvent>
@@ -126,7 +127,7 @@ public:
 		painter->setRenderHint(QPainter::Antialiasing);
 		painter->setPen(Qt::NoPen);
 		if(m_startSlotItem->isIgnoreClassClashCheck()) {
-			painter->setBrush(Qt::darkGray);
+			painter->setBrush(qf::gui::isDarkTheme() ? Qt::lightGray : Qt::darkGray);
 			painter->drawPath(path);
 			QPen pen(QColor(200, 35, 35), qMax(2.0, r.height() * 0.09), Qt::SolidLine, Qt::RoundCap);
 			painter->setPen(pen);
@@ -134,7 +135,7 @@ public:
 			painter->drawLine(r.topRight() + QPointF(-r.width()*0.25, r.height()*0.25), r.bottomLeft() + QPointF(r.width()*0.25, -r.height()*0.25));
 		}
 		else {
-			painter->setBrush(Qt::black);
+			painter->setBrush(QApplication::palette().color(QPalette::Text));
 			painter->drawPath(path);
 		}
 		painter->restore();
@@ -191,11 +192,11 @@ public:
 		if(m_startSlotItem->isLocked()) {
 			r1.moveLeft(w / 3);
 			r2.moveLeft(w / 6);
-			c = Qt::blue;
+			c = qf::gui::isDarkTheme() ? Qt::cyan : Qt::blue;
 		}
 		else {
 			r1.moveLeft(w / 2);
-			c = Qt::darkGreen;
+			c = qf::gui::isDarkTheme() ? Qt::green : Qt::darkGreen;
 		}
 		r1.moveTop(h / 8);
 		r2.moveTop(h / 2);
@@ -254,7 +255,7 @@ public:
 		painter->save();
 		painter->setRenderHint(QPainter::Antialiasing);
 		painter->setPen(Qt::NoPen);
-		painter->setBrush(QColor(isEnabled()? Qt::darkGray: Qt::lightGray));
+		painter->setBrush(QApplication::palette().color(isEnabled()? QPalette::Active: QPalette::Disabled, QPalette::Text));
 		painter->drawPolygon(arrow);
 		painter->restore();
 	}
@@ -318,7 +319,7 @@ public:
 		if(m_hover)
 			painter->fillRect(rect(), hoverColor());
 		if(!isEnabled())
-			painter->setPen(Qt::gray);
+			painter->setPen(QApplication::palette().color(QPalette::Disabled, QPalette::Text));
 		painter->drawText(rect(), Qt::AlignCenter, m_text);
 	}
 protected:
@@ -412,10 +413,11 @@ private:
 StartSlotHeader::StartSlotHeader(StartSlotItem *parent)
 	: Super(parent), IGanttItem(this)
 {
+	setPen(QApplication::palette().color(QPalette::Text));
 	auto *slot_it = startSlotItem();
 	// column 1: slot number above the clash check lock
 	m_textSlotNo = new QGraphicsTextItem(this);
-	m_textSlotNo->setDefaultTextColor(Qt::gray);
+	m_textSlotNo->setDefaultTextColor(QApplication::palette().color(QPalette::PlaceholderText));
 	m_clashCheckItem = new ClashCheckItem(this);
 	m_slotLockItem = new SlotLockItem(this);
 	// column 2: start time spinner above the start interval spinner
@@ -507,7 +509,7 @@ void StartSlotHeader::paint(QPainter *painter, const QStyleOptionGraphicsItem *o
 {
 	const auto &dt = startSlotItem()->config();
 	if(dt.ignoreClassClashCheck) {
-		QColor c("khaki");
+		QColor c = qf::gui::isDarkTheme() ? QColor(210, 180, 60) : QColor("khaki");
 		c.setAlpha(128);
 		QRectF r = rect();
 		r.setLeft(0);
@@ -602,7 +604,7 @@ void StartSlotHeader::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
 		mime->setText(mime_text);
 
 		QPixmap pixmap(rect().size().toSize());
-		pixmap.fill(Qt::white);
+		pixmap.fill(QApplication::palette().color(QPalette::Base));
 
 		QPainter painter(&pixmap);
 		//painter.translate(15, 15);
