@@ -20,7 +20,6 @@ struct OFeedConfig
 	bool runOfficeChangesProcessing = false;
 	bool uploadStartList = true;
 	bool uploadResults = true;
-	bool uploadResultsDelta = false;
 	// Non-stage-specific field, stored as ofeed.introTourShowed
 	bool introTourShowed = false;
 };

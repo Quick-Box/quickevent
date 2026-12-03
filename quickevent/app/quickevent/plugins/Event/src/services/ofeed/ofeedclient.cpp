@@ -269,15 +269,7 @@ void OFeedClient::exportResultsIofXml3(bool full_list)
 		return;
 	}
 
-	quickevent::core::exporters::IofResultsDelta *delta = nullptr;
-	if (uploadResultsDelta()) {
-		if (full_list) {
-			m_resultsDelta.reset();
-		}
-		delta = &m_resultsDelta;
-	}
-	else {
-		// do not keep stale state, if delta upload is switched on later
+	if (full_list) {
 		m_resultsDelta.reset();
 	}
 
@@ -285,16 +277,15 @@ void OFeedClient::exportResultsIofXml3(bool full_list)
 	bool is_relays = getPlugin<EventPlugin>()->eventConfig().isRelays();
 
 	QString str = is_relays
-					  ? getPlugin<RelaysPlugin>()->resultsIofXml30(delta)
-					  : getPlugin<RunsPlugin>()->resultsIofXml30Stage(current_stage, delta);
+					  ? getPlugin<RelaysPlugin>()->resultsIofXml30(&m_resultsDelta)
+					  : getPlugin<RunsPlugin>()->resultsIofXml30Stage(current_stage, &m_resultsDelta);
 	if (str.isEmpty()) {
 		qfDebug() << serviceName() << "no results changes, skipping upload";
 		return;
 	}
 	m_resultsExportInProgress = true;
 
-	auto on_success = delta ? std::function<void()>([this]() { m_resultsDelta.commit(); }) : std::function<void()>();
-	sendFile(tr("results upload"), "/rest/v1/upload/iof", str, on_success, [this]() {
+	sendFile(tr("results upload"), "/rest/v1/upload/iof", str, [this]() { m_resultsDelta.commit(); }, [this]() {
 		m_resultsExportInProgress = false;
 	});
 }
@@ -1065,22 +1056,6 @@ void OFeedClient::setUploadResults(bool on)
 	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
 	auto cfg = config.ofeedConfig(current_stage);
 	cfg.uploadResults = on;
-	config.setOfeedConfig(current_stage, cfg);
-}
-
-bool OFeedClient::uploadResultsDelta()
-{
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.ofeedConfig(current_stage).uploadResultsDelta;
-}
-
-void OFeedClient::setUploadResultsDelta(bool on)
-{
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.uploadResultsDelta = on;
 	config.setOfeedConfig(current_stage, cfg);
 }
 

@@ -54,7 +54,7 @@ public:
 	static QString serviceName();
 	QString serviceDescription() const override;
 
-	/// @param full_list exports complete results even if only changes are uploaded otherwise
+	/// uploads results changed since the last successful upload, @param full_list uploads complete results
 	void exportResultsIofXml3(bool full_list = false);
 	void exportStartListIofXml3(std::function<void()> on_success = nullptr);
 	void processChanges(std::function<void()> on_done = nullptr);
@@ -79,8 +79,6 @@ public:
 	void setUploadStartList(bool on);
 	bool uploadResults();
 	void setUploadResults(bool on);
-	bool uploadResultsDelta();
-	void setUploadResultsDelta(bool on);
 	bool printEventImageOnReceipt() const;
 	void setPrintEventImageOnReceipt(bool on);
 	bool printEventQrCodeOnReceipt() const;
