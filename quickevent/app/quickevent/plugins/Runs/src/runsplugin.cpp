@@ -948,6 +948,7 @@ qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QSt
 	//console.info("currentStageTable query:", reportModel.effectiveQuery());
 	model.reload();
 	qf::core::utils::TreeTable tt = model.toTreeTable();
+	tt.setValue("event", getPlugin<EventPlugin>()->eventConfig().toVariantMap());
 
 	{
 		qf::core::sql::QueryBuilder qb;
