@@ -98,6 +98,12 @@ RunsWidget::RunsWidget(QWidget *parent) :
 	connect(ui->wRunsTableWidget->tableView(), &qfw::TableView::editSelectedRowsInExternalEditor, this, &RunsWidget::editCompetitors, Qt::QueuedConnection);
 	connect(ui->btDraw, &QAbstractButton::clicked, this, &RunsWidget::onDrawClicked);
 	connect(ui->btDrawRemove, &QAbstractButton::clicked, this, &RunsWidget::onDrawRemoveClicked);
+	connect(ui->chkUseAllMaps, &QCheckBox::toggled, this, [this](bool checked) {
+		auto evplugin = getPlugin<EventPlugin>();
+		auto stage_config = evplugin->stageConfig(selectedStageId());
+		stage_config.useAllMaps = checked;
+		evplugin->appDbConfig().setStageConfig(selectedStageId(), stage_config);
+	});
 }
 
 RunsWidget::~RunsWidget()
@@ -138,6 +144,10 @@ void RunsWidget::reload()
 	bool is_relays = getPlugin<EventPlugin>()->eventConfig().isRelays();
 	int stage_id = is_relays? m_cbxLeg->currentData().toInt(): selectedStageId();
 	int class_id = m_cbxClasses->currentData().toInt();
+	{
+		QSignalBlocker blocker(ui->chkUseAllMaps);
+		ui->chkUseAllMaps->setChecked(getPlugin<EventPlugin>()->stageConfig(selectedStageId()).useAllMaps);
+	}
 	ui->wRunsTableWidget->reload(stage_id, class_id, m_chkShowOffRace->isChecked(), QString(), 0, m_chkShowOnTrack->isChecked());
 }
 
