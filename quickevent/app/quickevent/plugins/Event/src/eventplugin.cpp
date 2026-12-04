@@ -1258,8 +1258,9 @@ QString copy_sql_table(const QString &table_name, const QSqlRecord &dest_rec, qf
 	const bool is_config_table = table_name == QLatin1String("config");
 	// config.ckey was renamed to config.id in 3.10.0
 	const auto src_config_key = src_rec.contains(QStringLiteral("ckey"))? QStringLiteral("ckey"): QStringLiteral("id");
+	const bool is_qxchanges_table = table_name == QLatin1String("qxchanges");
 	// qxchanges.data_id (always runs.id) was replaced by foreign_table + foreign_id
-	const bool is_import_qxchanges_data_id = table_name == QLatin1String("qxchanges")
+	const bool is_import_qxchanges_data_id = is_qxchanges_table
 			&& src_rec.contains("data_id") && !src_rec.contains("foreign_id")
 			&& dest_rec.contains("foreign_id") && dest_rec.contains("foreign_table");
 	if(is_import_qxchanges_data_id) {
@@ -1276,7 +1277,7 @@ QString copy_sql_table(const QString &table_name, const QSqlRecord &dest_rec, qf
 		return ret;
 	}
 	// resolve source column indexes and conversions once, not for every row
-	enum class ColKind { Plain, IsRunningFromOffRace, IsRunningNotNull, ForeignTableFromDataId };
+	enum class ColKind { Plain, IsRunningFromOffRace, IsRunningNotNull, ForeignTableFromDataId, CreatedNotNull };
 	struct ColPlan { ColKind kind; int srcIx; QMetaType type; };
 	QList<ColPlan> plan;
 	plan.reserve(rec.count());
@@ -1304,6 +1305,11 @@ QString copy_sql_table(const QString &table_name, const QSqlRecord &dest_rec, qf
 			p.kind = ColKind::ForeignTableFromDataId;
 			p.srcIx = from_q.fieldIndex(QStringLiteral("data_id"));
 		}
+		else if(is_qxchanges_table && fld_name == QLatin1String("created")) {
+			// qxchanges.created cannot be NULL since db ver 3.6.0
+			p.kind = ColKind::CreatedNotNull;
+			p.srcIx = from_q.fieldIndex(fld_name);
+		}
 		else {
 			p.srcIx = from_q.fieldIndex(fld_name);
 		}
@@ -1326,6 +1332,7 @@ QString copy_sql_table(const QString &table_name, const QSqlRecord &dest_rec, qf
 		plan << p;
 	}
 	const int config_key_ix = is_config_table? from_q.fieldIndex(src_config_key): -1;
+	const auto copy_time = QDateTime::currentDateTimeUtc();
 	bool has_id_int = false;
 	while(from_q.next()) {
 		// db.version is inserted by create script already
@@ -1347,6 +1354,13 @@ QString copy_sql_table(const QString &table_name, const QSqlRecord &dest_rec, qf
 				break;
 			case ColKind::ForeignTableFromDataId:
 				v = v.isNull()? QVariant(QMetaType(QMetaType::QString)): QVariant(QStringLiteral("runs"));
+				break;
+			case ColKind::CreatedNotNull:
+				v.convert(p.type);
+				if(!v.toDateTime().isValid()) {
+					// creation time is not known, use the same value as the column default
+					v = copy_time;
+				}
 				break;
 			}
 			to_q.bindValue(i, v);
