@@ -1,7 +1,9 @@
 #include "coreplugin.h"
+#include "shortcuts.h"
 #include "widgets/appstatusbar.h"
 #include "widgets/settingsdialog.h"
 #include "widgets/reportssettingspage.h"
+#include "widgets/shortcutsdialog.h"
 
 #include <plugins/Event/src/eventplugin.h>
 
@@ -154,10 +156,15 @@ void CorePlugin::onInstalled()
 		a_help->setText(tr("&Help"));
 		{
 			auto *a = new qfw::Action(tr("&Documentation"));
-			a->setShortcut(QKeySequence::HelpContents);
+			a->setShortcut(Shortcuts::Documentation);
 			connect(a, &qfw::Action::triggered, this, []() {
 				QDesktopServices::openUrl(QUrl("https://github.com/Quick-Box/quickevent/wiki"));
 			});
+			a_help->addActionInto(a);
+		}
+		{
+			auto *a = new qfw::Action(tr("&Keyboard shortcuts"));
+			connect(a, &qfw::Action::triggered, this, &CorePlugin::showShortcuts);
 			a_help->addActionInto(a);
 			a_help->addSeparatorInto();
 		}
@@ -234,6 +241,12 @@ void CorePlugin::aboutQt()
 {
 	qff::MainWindow *fwk = qff::MainWindow::frameWork();
 	QMessageBox::aboutQt(fwk , tr("About Qt"));
+}
+
+void CorePlugin::showShortcuts()
+{
+	ShortcutsDialog dlg(qff::MainWindow::frameWork());
+	dlg.exec();
 }
 
 }

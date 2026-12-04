@@ -1,4 +1,5 @@
 #include "runsplugin.h"
+#include "shortcuts.h"
 
 #include "runstablemodel.h"
 #include "runssettingspage.h"
@@ -200,7 +201,7 @@ void RunsPlugin::onInstalled()
 {
 	qfLogFuncFrame();
 	qff::MainWindow *fwk = qff::MainWindow::frameWork();
-	auto [part_widget, runs_widget] = qff::initPluginWidget<RunsWidget, PartWidget>(tr("&Runs"), featureId());
+	auto [part_widget, runs_widget] = qff::initPluginWidget<RunsWidget, PartWidget>(tr("&Runs"), featureId(), Shortcuts::ModuleRuns);
 	m_partWidget = part_widget;
 	m_runsWidget = runs_widget;
 	getPlugin<Core::CorePlugin>()->settingsDialog()->addPage(new RunsSettingsPage());
@@ -226,7 +227,7 @@ void RunsPlugin::onInstalled()
 		connect(dw, &qff::DockWidget::visibilityChanged, ew, &EventStatisticsWidget::onVisibleChanged);
 
 		auto *a = dw->toggleViewAction();
-		a->setShortcut(QKeySequence("ctrl+shift+E"));
+		a->setShortcut(Shortcuts::EventStatistics);
 		fwk->menuBar()->actionForPath("view")->addActionInto(a);
 
 		m_eventStatisticsDockWidget = dw;
@@ -244,7 +245,7 @@ void RunsPlugin::onInstalled()
 		connect(dw, &qff::DockWidget::visibilityChanged, ew, &Event::services::qx::QxLateEntriesWidget::onVisibleChanged);
 
 		auto *a = dw->toggleViewAction();
-		// a->setShortcut(QKeySequence("ctrl+shift+E"));
+		a->setShortcut(Shortcuts::LateEntries);
 		fwk->menuBar()->actionForPath("view")->addActionInto(a);
 
 		m_qxLateRegistrationsDockWidget = dw;

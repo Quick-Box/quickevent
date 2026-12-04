@@ -1,4 +1,5 @@
 #include "speakerplugin.h"
+#include "shortcuts.h"
 #include "speakerwidget.h"
 
 #include <qf/gui/framework/mainwindow.h>
@@ -24,7 +25,7 @@ SpeakerPlugin::SpeakerPlugin(QObject *parent)
 void SpeakerPlugin::onInstalled()
 {
 	qfLogFuncFrame();
-	qff::initPluginWidget<SpeakerWidget, PartWidget>(tr("&Speaker"), featureId());
+	qff::initPluginWidget<SpeakerWidget, PartWidget>(tr("&Speaker"), featureId(), Shortcuts::ModuleSpeaker);
 }
 
 }

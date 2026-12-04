@@ -140,6 +140,13 @@ LogWidget::LogWidget(QWidget *parent)
 		a->setSeparator(true);
 		tableMenuButton()->addAction(a);
 	}
+	{
+		auto *a = new QAction(this);
+		a->setShortcut(QKeySequence(tr("Ctrl+Shift+W", "resize columns to contents")));
+		a->setShortcutContext(Qt::WidgetWithChildrenShortcut);
+		connect(a, &QAction::triggered, this, &LogWidget::on_btResizeColumns_clicked);
+		addAction(a);
+	}
 
 	//ui->tableView->horizontalHeader()->setSectionHidden(0, true);
 	ui->tableView->horizontalHeader()->setSectionsMovable(true);

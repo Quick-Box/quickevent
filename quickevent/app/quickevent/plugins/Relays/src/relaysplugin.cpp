@@ -1,4 +1,5 @@
 #include "relaysplugin.h"
+#include "shortcuts.h"
 #include "relaydocument.h"
 #include "relaywidget.h"
 #include "relayswidget.h"
@@ -94,7 +95,7 @@ void RelaysPlugin::assignFirstLegStartTime(int relay_id)
 
 void RelaysPlugin::onInstalled()
 {
-	auto [part_widget, relays_widget] = qff::initPluginWidget<RelaysWidget, PartWidget>(tr("&Relays"), featureId());
+	auto [part_widget, relays_widget] = qff::initPluginWidget<RelaysWidget, PartWidget>(tr("&Relays"), featureId(), Shortcuts::ModuleRelays);
 	m_partWidget = part_widget;
 	Q_UNUSED(relays_widget)
 
