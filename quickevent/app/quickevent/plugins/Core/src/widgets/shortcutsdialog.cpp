@@ -112,14 +112,14 @@ QString ShortcutsDialog::rowsHtml(const QString &filter) const
 	const QString match_color = qf::gui::isDarkTheme() ? "olive" : "yellow";
 	auto cell = [&is_match, &match_color](const QString &text, bool bold) {
 		QString ret = is_match(text)
-				? "<td style=\"white-space: nowrap;\" bgcolor=\"" + match_color + "\">"
-				: QString("<td style=\"white-space: nowrap;\">");
+				? R"(<td style="white-space: nowrap;" bgcolor=")" + match_color + R"(">)"
+				: QString(R"(<td style="white-space: nowrap;">)");
 		ret += bold ? "<b>" + text.toHtmlEscaped() + "</b>" : text.toHtmlEscaped();
 		return ret + "</td>";
 	};
-	QString html = "<table border=\"1\" cellspacing=\"0\" cellpadding=\"4\" style=\"border-collapse: collapse;\"><tr><th align=\"left\">"
-			+ tr("Module").toHtmlEscaped() + "</th><th align=\"left\">"
-			+ tr("Shortcut").toHtmlEscaped() + "</th><th align=\"left\">"
+	QString html = R"(<table border="1" cellspacing="0" cellpadding="4" style="border-collapse: collapse;"><tr><th align="left">)"
+			+ tr("Module").toHtmlEscaped() + R"(</th><th align="left">)"
+			+ tr("Shortcut").toHtmlEscaped() + R"(</th><th align="left">)"
 			+ tr("Action").toHtmlEscaped() + "</th></tr>";
 	for(const auto &row : m_rows) {
 		if(!filter_ascii.isEmpty() && !is_match(row.module) && !is_match(row.keys) && !is_match(row.action)) {
