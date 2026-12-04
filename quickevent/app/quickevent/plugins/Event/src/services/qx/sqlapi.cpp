@@ -106,6 +106,46 @@ RpcValue recIdToRpcValue(const qf::core::sql::RecId &id)
 	return RpcValue(static_cast<RpcValue::Int>(id.toInt64()));
 }
 
+qf::core::sql::RecSqlCommand rpcValueToRecSqlCommand(const RpcValue &rv)
+{
+	using qf::core::sql::RecOp;
+	const auto &map = rv.asMap();
+	if (map.size() != 1) {
+		throw qf::core::Exception(QStringLiteral("Invalid SQL command: %1").arg(QString::fromStdString(rv.toCpon())));
+	}
+	const auto &[op, params] = *map.begin();
+	qf::core::sql::RecSqlCommand ret;
+	if (op == "Create") {
+		ret.op = RecOp::Insert;
+	}
+	else if (op == "Update") {
+		ret.op = RecOp::Update;
+	}
+	else if (op == "Delete") {
+		ret.op = RecOp::Delete;
+	}
+	else {
+		throw qf::core::Exception(QStringLiteral("Unknown SQL command: %1").arg(QString::fromStdString(op)));
+	}
+	const auto &params_map = params.asMap();
+	const auto &table = params_map.valref("table");
+	const auto &id = params_map.valref("id");
+	const auto &record = params_map.valref("record");
+	if (!table.isString()
+			|| (ret.op != RecOp::Insert && !id.isString() && !id.isInt() && !id.isUInt())
+			|| (ret.op != RecOp::Delete && !record.isMap())) {
+		throw qf::core::Exception(QStringLiteral("Invalid SQL command params: %1").arg(QString::fromStdString(rv.toCpon())));
+	}
+	ret.table = QString::fromStdString(table.asString());
+	if (ret.op != RecOp::Insert) {
+		ret.id = rpcValueToRecId(id);
+	}
+	if (ret.op != RecOp::Delete) {
+		ret.record = shv::coreqt::rpc::rpcValueToQVariant(record).toMap();
+	}
+	return ret;
+}
+
 //==============================================
 // SqlApi
 //==============================================
@@ -273,6 +313,23 @@ bool SqlApi::drop(const std::string &table, const qf::core::sql::RecId &id)
 {
 	auto *qxsql = qf::gui::framework::Application::instance()->qxSql();
 	return qxsql->deleteRecord(QString::fromStdString(table), id, this);
+}
+
+RpcValue::List SqlApi::transactionBatch(const RpcValue &commands)
+{
+	if (!commands.isList()) {
+		throw qf::core::Exception("List of SQL commands expected");
+	}
+	QList<qf::core::sql::RecSqlCommand> sql_commands;
+	for (const auto &command : commands.asList()) {
+		sql_commands << rpcValueToRecSqlCommand(command);
+	}
+	auto *qxsql = qf::gui::framework::Application::instance()->qxSql();
+	RpcValue::List ret;
+	for (const auto &id : qxsql->transactionBatch(sql_commands, this)) {
+		ret.push_back(recIdToRpcValue(id));
+	}
+	return ret;
 }
 
 }

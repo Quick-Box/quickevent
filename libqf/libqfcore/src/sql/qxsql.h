@@ -45,6 +45,17 @@ struct QFCORE_DECL_EXPORT ExecResult
 	std::optional<int64_t> lastInsertId = 0;
 };
 
+/// Single command of transactionBatch()
+struct QFCORE_DECL_EXPORT RecSqlCommand
+{
+	RecOp op = RecOp::Update;
+	QString table;
+	/// not used by Insert
+	RecId id = {};
+	/// not used by Delete
+	Record record = {};
+};
+
 class QFCORE_DECL_EXPORT QxSqlApi
 {
 public:
@@ -85,6 +96,9 @@ public:
 	QueryResult query(const QString &query, const QVariantMap &params) override;
 	ExecResult exec(const QString &query, const QVariantMap &params) override;
 	void transaction(const QString &query, const QVariantList &params);
+	/// Executes all the commands in order in a single transaction, returns the record ID for each of them.
+	/// Throws and changes nothing when any command fails, Update or Delete of a record which does not exist is a failure too.
+	QList<RecId> transactionBatch(const QList<RecSqlCommand> &commands, const QString &issuer);
 private:
 	QSqlDatabase m_db;
 };
@@ -111,6 +125,8 @@ public:
 	std::optional<Record> readRecord(const QString &table, const RecId &id, const std::optional<QStringList> &fields = std::nullopt);
 	bool updateRecord(const QString &table, const RecId &id, const Record &record, QObject *source);
 	bool deleteRecord(const QString &table, const RecId &id, QObject *source);
+	/// recChng() is emitted for each command after the whole batch is committed, see QxSqlApiImpl::transactionBatch()
+	QList<RecId> transactionBatch(const QList<RecSqlCommand> &commands, QObject *source);
 
 	void emitRecInserted(const QString &table, const RecId &id, const QVariantMap &record, QObject *source);
 	void emitRecUpdated(const QString &table, const RecId &id, const QVariantMap &record, QObject *source);
