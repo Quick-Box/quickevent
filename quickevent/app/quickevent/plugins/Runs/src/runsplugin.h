@@ -31,6 +31,8 @@ namespace qf::core::sql { class QueryBuilder; }
 
 class RunsWidget;
 
+namespace quickevent::core::exporters { class IofResultsDelta; }
+
 namespace Runs {
 
 class RunsPlugin : public qf::gui::framework::Plugin
@@ -160,7 +162,9 @@ public:
 	void export_resultsHtmlStageWithLaps();
 	void export_resultsHtmlNStages();
     QString startListStageIofXml30(int stage_id, quickevent::gui::ReportOptionsDialog::VacantsOption vacants_option);
-	QString resultsIofXml30Stage(int stage_id);
+	/// @param delta when set, only results changed since the last committed export are exported (status="Delta"),
+	/// empty string is returned when nothing changed
+	QString resultsIofXml30Stage(int stage_id, quickevent::core::exporters::IofResultsDelta *delta = nullptr);
 	int competitorForRun(int run_id);
 	int runForCompetitorStage(int competitor_id, int stage_id);
 

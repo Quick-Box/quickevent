@@ -5,6 +5,8 @@
 
 #include "../service.h"
 
+#include <quickevent/core/exporters/iofresultsdelta.h>
+
 #include <QMap>
 #include <QHash>
 #include <QSet>
@@ -52,7 +54,8 @@ public:
 	static QString serviceName();
 	QString serviceDescription() const override;
 
-	void exportResultsIofXml3();
+	/// uploads results changed since the last successful upload, @param full_list uploads complete results
+	void exportResultsIofXml3(bool full_list = false);
 	void exportStartListIofXml3(std::function<void()> on_success = nullptr);
 	void processChanges(std::function<void()> on_done = nullptr);
 	void loadSettings() override;
@@ -128,6 +131,8 @@ private:
 	QSet<int> m_runsInsertedFromOFeed;
 	/// failures of changelog entries by protocol id, the entry is given up after the limit (lost on restart)
 	QHash<int, int> m_changeFailures;
+	/// results uploaded last time, used to upload only changed results (IOF XML status="Delta")
+	quickevent::core::exporters::IofResultsDelta m_resultsDelta;
 	QNetworkAccessManager *m_networkManager = nullptr;
 	const QString OFEED_API_URL = "https://api.orienteerfeed.com";
 	bool m_eventImageStartupAttempted = false;

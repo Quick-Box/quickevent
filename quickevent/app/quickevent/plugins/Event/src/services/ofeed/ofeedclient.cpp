@@ -259,24 +259,33 @@ void OFeedClient::stop()
 	m_runChangeFlushTimer->stop();
 	m_pendingRunChanges.clear();
 	m_pendingNewRuns.clear();
+	m_resultsDelta.reset();
 }
 
-void OFeedClient::exportResultsIofXml3()
+void OFeedClient::exportResultsIofXml3(bool full_list)
 {
 	if (m_resultsExportInProgress) {
 		qfDebug() << serviceName() << "results upload already in progress, skipping";
 		return;
 	}
-	m_resultsExportInProgress = true;
+
+	if (full_list) {
+		m_resultsDelta.reset();
+	}
 
 	int current_stage = getPlugin<EventPlugin>()->currentStageId();
 	bool is_relays = getPlugin<EventPlugin>()->eventConfig().isRelays();
 
 	QString str = is_relays
-					  ? getPlugin<RelaysPlugin>()->resultsIofXml30()
-					  : getPlugin<RunsPlugin>()->resultsIofXml30Stage(current_stage);
+					  ? getPlugin<RelaysPlugin>()->resultsIofXml30(&m_resultsDelta)
+					  : getPlugin<RunsPlugin>()->resultsIofXml30Stage(current_stage, &m_resultsDelta);
+	if (str.isEmpty()) {
+		qfDebug() << serviceName() << "no results changes, skipping upload";
+		return;
+	}
+	m_resultsExportInProgress = true;
 
-	sendFile(tr("results upload"), "/rest/v1/upload/iof", str, nullptr, [this]() {
+	sendFile(tr("results upload"), "/rest/v1/upload/iof", str, [this]() { m_resultsDelta.commit(); }, [this]() {
 		m_resultsExportInProgress = false;
 	});
 }

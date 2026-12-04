@@ -24,6 +24,7 @@
 #include <quickevent/core/si/punchrecord.h>
 #include <quickevent/core/runstatus.h>
 #include <quickevent/core/classdef.h>
+#include <quickevent/core/exporters/iofresultsdelta.h>
 
 #include <qf/gui/framework/application.h>
 #include <qf/gui/framework/mainwindow.h>
@@ -951,6 +952,7 @@ qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QSt
 	//console.info("currentStageTable query:", reportModel.effectiveQuery());
 	model.reload();
 	qf::core::utils::TreeTable tt = model.toTreeTable();
+	tt.setValue("event", getPlugin<EventPlugin>()->eventConfig().toVariantMap());
 
 	{
 		qf::core::sql::QueryBuilder qb;
@@ -1216,8 +1218,11 @@ QString RunsPlugin::iofResultListStatus(int stage_id)
 	return (q.next() && q.value(0).toInt() > 0)? QStringLiteral("Snapshot"): QStringLiteral("Complete");
 }
 
-QString RunsPlugin::resultsIofXml30Stage(int stage_id)
+QString RunsPlugin::resultsIofXml30Stage(int stage_id, quickevent::core::exporters::IofResultsDelta *delta)
 {
+	const QString full_status = iofResultListStatus(stage_id);
+	const bool is_delta = delta && delta->begin(stage_id, full_status);
+	bool has_changes = false;
 	qf::core::utils::TreeTable tt1 = stageResultsTable(stage_id, QString(), 0, false, true, 0, /*apply_result_list_mode=*/false);
 	const auto &event_config = getPlugin<EventPlugin>()->eventConfig();
 	bool is_iof_race = event_config.iofRace;
@@ -1256,7 +1261,7 @@ QString RunsPlugin::resultsIofXml30Stage(int stage_id)
 		"ResultList",
 		QVariantMap{
 			{"xmlns", "http://www.orienteering.org/datastandard/3.0"},
-			{"status", iofResultListStatus(stage_id)},
+			{"status", is_delta ? QStringLiteral("Delta") : full_status},
 			{"iofVersion", "3.0"},
 			{"creator", QStringLiteral("QuickEvent %1").arg(QCoreApplication::applicationVersion())},
 			{"createTime", datetime_to_string(QDateTime::currentDateTime())},
@@ -1322,8 +1327,9 @@ QString RunsPlugin::resultsIofXml30Stage(int stage_id)
 				QVariantList{"Climb", tt1_row.value(QStringLiteral("courses.climb")) },
 			}
 		);
+		const QVariantList class_info = class_result;
 		qf::core::utils::TreeTable tt2 = tt1_row.table();
-		if (tt2.rowCount() == 0 && is_iof_race)
+		if (tt2.rowCount() == 0 && (is_iof_race || is_delta))
 			continue; // not save empty class results
 		int course_id = tt1_row.value(QStringLiteral("courses.id")).toInt();
 		quickevent::core::CourseDef course_def = courseForCourseId(course_id);
@@ -1444,9 +1450,19 @@ QString RunsPlugin::resultsIofXml30Stage(int stage_id)
 				result.insert(result.count(), QVariantList{"ControlCard", si_id});
 			}
 			person_result.insert(person_result.count(), result);
+			if (delta && !delta->isChanged(tt2_row.value(QStringLiteral("runs.id")).toInt(), class_info, person_result)) {
+				continue;
+			}
 			class_result.insert(class_result.count(), person_result);
 		}
+		if (is_delta && class_result.count() == class_info.count()) {
+			continue; // no changes in class
+		}
+		has_changes = true;
 		result_list.insert(result_list.count(), class_result);
+	}
+	if (is_delta && !has_changes) {
+		return QString();
 	}
 
 	qf::core::utils::HtmlUtils::FromXmlListOptions opts;

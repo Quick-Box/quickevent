@@ -4,6 +4,7 @@ add_library(libquickeventcore SHARED
     src/coursedef.cpp
     src/exporters/fileexporter.cpp
     src/exporters/htmlfileexporter.cpp
+    src/exporters/iofresultsdelta.cpp
     src/exporters/stageresultscsvexporter.cpp
     src/exporters/stageresultshtmlexporter.cpp
     src/exporters/stagestartlisthtmlexporter.cpp

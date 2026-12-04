@@ -387,7 +387,7 @@ void OFeedClientWidget::onBtExportResultsXml30Clicked()
 	if(svc) {
 		saveSettings();
 		qfInfo() << OFeedClient::serviceName() + " [results - manual upload]";
-		svc->exportResultsIofXml3();
+		svc->exportResultsIofXml3(true);
 	}
 }
 

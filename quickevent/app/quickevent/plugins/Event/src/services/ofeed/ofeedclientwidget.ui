@@ -352,7 +352,7 @@
             <item>
              <widget class="ToggleSwitch" name="uploadResultsOnOffButton">
               <property name="toolTip">
-               <string>Enable or disable automatic upload of the results</string>
+               <string>Automatic upload sends only results changed since the last successful upload (IOF XML ResultList status Delta). Service start and the Export results button send complete results.</string>
               </property>
               <property name="checkable">
                <bool>true</bool>
@@ -362,7 +362,7 @@
             <item>
              <widget class="QLabel" name="uploadResultsOnOffLabel">
               <property name="text">
-               <string>Upload results</string>
+               <string>Upload changed results</string>
               </property>
              </widget>
             </item>
