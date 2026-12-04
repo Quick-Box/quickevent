@@ -91,7 +91,7 @@ const std::vector<MetaMethod> &SqlApiNode::metaMethods()
 		{METH_READ, MetaMethod::Flag::None, "{s:table,i|s:id,{s}|n:fields}", "{s|i|b|t|n}|n", AccessLevel::Read},
 		{METH_UPDATE, MetaMethod::Flag::None, "{s:table,i|s:id,{s|i|b|t|n}:record}", "b", AccessLevel::Write},
 		{METH_DELETE, MetaMethod::Flag::None, "{s:table,i|s:id}", "b", AccessLevel::Write},
-		{METH_TRANSACTION_BATCH, MetaMethod::Flag::None, "{[{{s:table,{s|i|b|t|n}:record}|n:Create,{s:table,i|s:id,{s|i|b|t|n}:record}|n:Update,{s:table,i|s:id}|n:Delete}]:commands,s|n:issuer}", "[i|s]", AccessLevel::Write},
+		{METH_TRANSACTION_BATCH, MetaMethod::Flag::None, "{[{{s:table,{s|i|b|t|n}:record}|n:Create,{s:table,i|s:id,{s|i|b|t|n}:record,{s|i|b|t|n}|n:expected}|n:Update,{s:table,i|s:id}|n:Delete}]:commands,s|n:issuer}", "[i|s]", AccessLevel::Write},
 	};
 	return meta_methods;
 }

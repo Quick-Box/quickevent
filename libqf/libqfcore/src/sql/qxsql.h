@@ -54,6 +54,9 @@ struct QFCORE_DECL_EXPORT RecSqlCommand
 	RecId id = {};
 	/// not used by Delete
 	Record record = {};
+	/// Values the record must have before the Update, the command fails when any of them differs.
+	/// It prevents overwriting of a change made by somebody else in the meantime. Not used by Insert and Delete.
+	std::optional<Record> expected = {};
 };
 
 class QFCORE_DECL_EXPORT QxSqlApi
@@ -72,7 +75,8 @@ public:
 
 	RecId createRecord(const QString &table, const Record &record, const QString &issuer);
 	std::optional<Record> readRecord(const QString &table, const RecId &id, const std::optional<QStringList> &fields = std::nullopt);
-	bool updateRecord(const QString &table, const RecId &id, const Record &record, const QString &issuer);
+	/// The record is updated only if it still has the expected values
+	bool updateRecord(const QString &table, const RecId &id, const Record &record, const QString &issuer, const std::optional<Record> &expected = std::nullopt);
 	bool deleteRecord(const QString &table, const RecId &id, const QString &issuer);
 protected:
 	struct IdFilter
@@ -97,7 +101,8 @@ public:
 	ExecResult exec(const QString &query, const QVariantMap &params) override;
 	void transaction(const QString &query, const QVariantList &params);
 	/// Executes all the commands in order in a single transaction, returns the record ID for each of them.
-	/// Throws and changes nothing when any command fails, Update or Delete of a record which does not exist is a failure too.
+	/// Throws and changes nothing when any command fails, Update or Delete of a record which does not exist is a failure too,
+	/// as well as Update of a record which does not have the expected values.
 	QList<RecId> transactionBatch(const QList<RecSqlCommand> &commands, const QString &issuer);
 private:
 	QSqlDatabase m_db;

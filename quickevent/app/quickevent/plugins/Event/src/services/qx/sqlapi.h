@@ -32,7 +32,7 @@ struct SqlQueryAndParams
 shv::chainpack::RpcValue qxRecChngToRpcValue(const qf::core::sql::QxRecChng &chng);
 qf::core::sql::RecId rpcValueToRecId(const shv::chainpack::RpcValue &rv);
 shv::chainpack::RpcValue recIdToRpcValue(const qf::core::sql::RecId &id);
-/// Parses {"Create":{table,record}}, {"Update":{table,id,record}} or {"Delete":{table,id}}, throws on anything else
+/// Parses {"Create":{table,record}}, {"Update":{table,id,record,expected?}} or {"Delete":{table,id}}, throws on anything else
 qf::core::sql::RecSqlCommand rpcValueToRecSqlCommand(const shv::chainpack::RpcValue &rv);
 
 
