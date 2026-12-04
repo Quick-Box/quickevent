@@ -18,7 +18,8 @@ namespace {
 class Transaction
 {
 public:
-	Transaction(QSqlDatabase db) : m_db(db) {
+	// QSqlQuery uses the default connection when db is not valid, the transaction must do the same
+	Transaction(const QSqlDatabase &db) : m_db(db.isValid()? db: QSqlDatabase::database()) {
 		if (!m_db.transaction()) {
 			qfWarning() << "BEGIN transaction error:" << m_db.lastError().text();
 			throw std::runtime_error("BEGIN transaction error");
@@ -236,6 +237,39 @@ void QxSqlApiImpl::transaction(const QString &query, const QVariantList &params)
 	QxSqlApi::transaction(query, params, m_db);
 }
 
+QList<RecId> QxSqlApiImpl::transactionBatch(const QList<RecSqlCommand> &commands, const QString &issuer)
+{
+	auto exec_command = [this, &issuer](const RecSqlCommand &command) {
+		bool found = false;
+		switch (command.op) {
+		case RecOp::Insert:
+			return createRecord(command.table, command.record, issuer);
+		case RecOp::Update:
+			found = updateRecord(command.table, command.id, command.record, issuer);
+			break;
+		case RecOp::Delete:
+			found = deleteRecord(command.table, command.id, issuer);
+			break;
+		}
+		if (!found) {
+			throw qf::core::Exception(QStringLiteral("Record %1 does not exist in %2").arg(command.id.toString(), command.table));
+		}
+		return command.id;
+	};
+	Transaction transaction(m_db);
+	QList<RecId> ids;
+	for (const auto &command : commands) {
+		try {
+			ids << exec_command(command);
+		}
+		catch (const qf::core::Exception &e) {
+			throw qf::core::Exception(QStringLiteral("Batch command %1: %2").arg(ids.size()).arg(e.message()));
+		}
+	}
+	transaction.commit();
+	return ids;
+}
+
 //================================================================
 // QxSql
 //================================================================
@@ -309,6 +343,21 @@ bool QxSql::deleteRecord(const QString &table, const RecId &id, QObject *source)
 					 source);
 	}
 	return ok;
+}
+
+QList<RecId> QxSql::transactionBatch(const QList<RecSqlCommand> &commands, QObject *source)
+{
+	auto ids = m_sqlApi.transactionBatch(commands, m_issuer);
+	for (qsizetype i = 0; i < commands.size(); ++i) {
+		const auto &command = commands[i];
+		emit recChng(qf::core::sql::QxRecChng{.table = command.table,
+											  .id = ids[i],
+											  .record = command.op == RecOp::Delete? Record{}: command.record,
+											  .op = command.op,
+											  .issuer = m_issuer},
+					 source);
+	}
+	return ids;
 }
 
 void QxSql::emitRecInserted(const QString &table, const RecId &id, const QVariantMap &record, QObject *source)
