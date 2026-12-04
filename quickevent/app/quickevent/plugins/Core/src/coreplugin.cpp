@@ -1,18 +1,18 @@
 #include "coreplugin.h"
+#include "shortcuts.h"
 #include "widgets/appstatusbar.h"
 #include "widgets/settingsdialog.h"
 #include "widgets/reportssettingspage.h"
+#include "widgets/shortcutsdialog.h"
 
 #include <plugins/Event/src/eventplugin.h>
 
 #include <qf/gui/framework/mainwindow.h>
 #include <qf/gui/action.h>
 #include <qf/gui/menubar.h>
-#include <qf/gui/style.h>
 
 #include <qf/core/sql/connection.h>
 #include <qf/core/log.h>
-#include <qf/core/collator.h>
 #include <qf/core/utils/crypt.h>
 
 #include <QCoreApplication>
@@ -23,13 +23,6 @@
 #include <QActionGroup>
 #include <QDesktopServices>
 #include <QUrl>
-#include <QDialog>
-#include <QDialogButtonBox>
-#include <QTextBrowser>
-#include <QVBoxLayout>
-#include <QScreen>
-#include <QLineEdit>
-#include <QTextDocument>
 
 namespace qfw = qf::gui;
 namespace qff = qf::gui::framework;
@@ -163,7 +156,7 @@ void CorePlugin::onInstalled()
 		a_help->setText(tr("&Help"));
 		{
 			auto *a = new qfw::Action(tr("&Documentation"));
-			a->setShortcut(QKeySequence::HelpContents);
+			a->setShortcut(Shortcuts::Documentation);
 			connect(a, &qfw::Action::triggered, this, []() {
 				QDesktopServices::openUrl(QUrl("https://github.com/Quick-Box/quickevent/wiki"));
 			});
@@ -252,109 +245,7 @@ void CorePlugin::aboutQt()
 
 void CorePlugin::showShortcuts()
 {
-	auto key = [](const QString &portable_text) {
-		return QKeySequence(portable_text).toString(QKeySequence::NativeText);
-	};
-	// "Ctrl+" on Windows/Linux, Cmd symbol on macOS
-	QString ctrl = key("Ctrl+A");
-	ctrl.chop(1);
-	const QString ctrl_enter = ctrl + tr("Enter");
-
-	const QString runs = tr("Runs");
-	const QString card_reader = tr("Card reader");
-	const QString classes = tr("Classes");
-	const QString relay_editor = tr("Relay editor");
-	const QString all_tables = tr("All tables");
-	const QString whole_app = tr("Whole application");
-
-	struct Row
-	{
-		QString module;
-		QString keys;
-		QString action;
-	};
-	// ponytail: hand-maintained list, add new shortcuts here too
-	const QList<Row> rows {
-		{whole_app, QKeySequence(QKeySequence::HelpContents).toString(QKeySequence::NativeText), tr("Documentation")},
-		{whole_app, key("F2") + " / " + key("F3") + " / " + key("F4") + " / " + key("F6") + " / " + key("F7"), tr("Switch to Classes / Runs / Card reader / Relays / Speaker")},
-		{whole_app, key("Ctrl+Shift+S"), tr("Services panel")},
-		{whole_app, key("Ctrl+Shift+R"), tr("Registrations panel")},
-		{whole_app, key("Ctrl+Shift+A"), tr("Event statistics panel")},
-		{whole_app, key("Ctrl+Shift+D"), tr("Late entries panel")},
-		{whole_app, key("Ctrl+Shift+L"), tr("Application log panel")},
-		{runs, key("Ctrl+P"), tr("Print results of current stage (Print > Results > Current stage)")},
-		{card_reader, ctrl_enter, tr("Assign card to runner")},
-		{classes, key("Ctrl+L"), tr("Classes layout (Edit > Classes layout)")},
-		{relay_editor, key("Ctrl+Ins") + " / " + key("Ctrl+Del"), tr("Add / remove leg")},
-		{relay_editor, key("Ctrl+U") + " / " + key("Ctrl+D"), tr("Move leg up / down")},
-		{relay_editor, key("Ctrl+R"), tr("Reload legs")},
-		{all_tables, key("Ctrl+F"), tr("Filter table")},
-		{all_tables, key("Ctrl+C") + " / " + key("Ctrl+V"), tr("Copy / paste selected cells")},
-		{all_tables, key("Ctrl+R"), tr("Reload table data")},
-		{all_tables, key("Ctrl+Ins") + " / " + key("Ctrl+Del"), tr("Insert row / delete selected rows")},
-		{all_tables, key("Ctrl+D"), tr("Clone row")},
-		{all_tables, ctrl_enter + " / " + key("Ctrl+Z"), tr("Save / revert row changes")},
-		{all_tables, key("Ctrl+Shift+W"), tr("Resize columns to contents (also in Application log)")},
-		{all_tables, key("Ctrl+Shift+T"), tr("Edit cell content")},
-		{all_tables, key("Ctrl+Shift+L") + " / " + key("Ctrl+Shift+E"), tr("Set NULL / value in selection")},
-		{all_tables, tr("Enter"), tr("Edit cell or open row editor")},
-		{all_tables, tr("Typing") + " / " + key("Esc"), tr("Search in current column / cancel search")},
-		{tr("Print preview, classes drawing, award designer"), ctrl + tr("wheel") + " / " + ctrl + tr("drag"), tr("Zoom / move view")},
-	};
-
-	auto rows_html = [&rows](const QString &filter) {
-		// match and highlight the same way as the table filter (TableViewProxyModel)
-		const QByteArray filter_ascii = qf::core::Collator::toAscii7(QLocale::Czech, filter, true);
-		auto is_match = [&filter_ascii](const QString &s) {
-			return !filter_ascii.isEmpty() && qf::core::Collator::toAscii7(QLocale::Czech, s, true).contains(filter_ascii);
-		};
-		const QString match_color = qf::gui::isDarkTheme() ? "olive" : "yellow";
-		auto cell = [&is_match, &match_color](const QString &text, bool bold) {
-			QString ret = is_match(text)
-					? "<td style=\"white-space: nowrap;\" bgcolor=\"" + match_color + "\">"
-					: QString("<td style=\"white-space: nowrap;\">");
-			ret += bold ? "<b>" + text.toHtmlEscaped() + "</b>" : text.toHtmlEscaped();
-			return ret + "</td>";
-		};
-		QString html = "<table border=\"1\" cellspacing=\"0\" cellpadding=\"4\" style=\"border-collapse: collapse;\"><tr><th align=\"left\">"
-				+ tr("Module").toHtmlEscaped() + "</th><th align=\"left\">"
-				+ tr("Shortcut").toHtmlEscaped() + "</th><th align=\"left\">"
-				+ tr("Action").toHtmlEscaped() + "</th></tr>";
-		for(const auto &row : rows) {
-			if(!filter_ascii.isEmpty() && !is_match(row.module) && !is_match(row.keys) && !is_match(row.action)) {
-				continue;
-			}
-			html += "<tr>" + cell(row.module, false) + cell(row.keys, true) + cell(row.action, false) + "</tr>";
-		}
-		html += "</table>";
-		return html;
-	};
-
-	QDialog dlg(qff::MainWindow::frameWork());
-	dlg.setWindowTitle(tr("Keyboard shortcuts"));
-	auto *ly = new QVBoxLayout(&dlg);
-	auto *ed_search = new QLineEdit();
-	ed_search->setPlaceholderText(tr("Search"));
-	ed_search->setClearButtonEnabled(true);
-	ly->addWidget(ed_search);
-	auto *browser = new QTextBrowser();
-	browser->setHtml(rows_html(QString()));
-	connect(ed_search, &QLineEdit::textChanged, browser, [browser, rows_html](const QString &text) {
-		browser->setHtml(rows_html(text.trimmed()));
-	});
-	ly->addWidget(browser);
-	auto *button_box = new QDialogButtonBox(QDialogButtonBox::Close);
-	connect(button_box, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
-	ly->addWidget(button_box);
-	{
-		// fit the whole table without scrolling, up to 90 % of the screen
-		auto *doc = browser->document();
-		doc->setTextWidth(-1);
-		const int frame = 2 * browser->frameWidth() + 4;
-		const QSize content_size = doc->size().toSize() + QSize(frame, frame);
-		const QSize max_size = dlg.screen()->availableGeometry().size() * 0.9;
-		browser->setMinimumSize(content_size.boundedTo(max_size));
-	}
+	ShortcutsDialog dlg(qff::MainWindow::frameWork());
 	dlg.exec();
 }
 

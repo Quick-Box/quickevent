@@ -1,4 +1,5 @@
 #include "eventplugin.h"
+#include "shortcuts.h"
 #include "connectdbdialogwidget.h"
 #include "connectionsettings.h"
 #include "eventdialogwidget.h"
@@ -443,7 +444,7 @@ void EventPlugin::onInstalled()
 
 		auto *a = m_servicesDockWidget->toggleViewAction();
 		//a->setCheckable(true);
-		a->setShortcut(QKeySequence("ctrl+shift+S"));
+		a->setShortcut(Shortcuts::Services);
 		fwk->menuBar()->actionForPath("view")->addActionInto(a);
 	}
 	{
@@ -459,7 +460,7 @@ void EventPlugin::onInstalled()
 
 			auto *a = m_registrationsDockWidget->toggleViewAction();
 			//a->setCheckable(true);
-			a->setShortcut(QKeySequence("ctrl+shift+R"));
+			a->setShortcut(Shortcuts::Registrations);
 			fwk->menuBar()->actionForPath("view")->addActionInto(a);
 		}
 		auto core_plugin = qf::gui::framework::getPlugin<Core::CorePlugin>();

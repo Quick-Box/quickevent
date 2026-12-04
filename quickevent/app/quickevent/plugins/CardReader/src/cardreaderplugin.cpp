@@ -1,4 +1,5 @@
 #include "cardreaderplugin.h"
+#include "shortcuts.h"
 #include "cardcheckerclassiccpp.h"
 #include "cardcheckerfreeordercpp.h"
 #include "cardreaderwidget.h"
@@ -61,7 +62,7 @@ void CardReaderPlugin::onInstalled()
 	m_cardCheckers << new CardCheckerClassicCpp(this);
 	m_cardCheckers << new CardCheckerFreeOrderCpp(this);
 
-	qff::initPluginWidget<CardReaderWidget, PartWidget>(tr("Card reader"), featureId(), Qt::Key_F4);
+	qff::initPluginWidget<CardReaderWidget, PartWidget>(tr("Card reader"), featureId(), Shortcuts::ModuleCardReader);
 
 	auto *racom_client = new services::RacomClient(this);
 	Event::services::Service::addService(racom_client);

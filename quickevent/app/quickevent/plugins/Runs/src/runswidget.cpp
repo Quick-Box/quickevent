@@ -1,4 +1,5 @@
 #include "runswidget.h"
+#include "shortcuts.h"
 #include "ui_runswidget.h"
 #include "runstablemodel.h"
 #include "runsplugin.h"
@@ -190,7 +191,7 @@ void RunsWidget::settleDownInPartWidget(::PartWidget *part_widget)
 		{
 			{
 				auto *a = new qfw::Action(tr("&Current stage"));
-				a->setShortcut("Ctrl+P");
+				a->setShortcut(Shortcuts::PrintCurrentStageResults);
 				connect(a, &qfw::Action::triggered, getPlugin<RunsPlugin>(), &Runs::RunsPlugin::report_resultsClasses);
 				m->addActionInto(a);
 			}
