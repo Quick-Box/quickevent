@@ -6,6 +6,11 @@ QMenu::item, QMenuBar::item {
 	background-color: transparent;
 }
 
+/* explicit padding makes Qt size menu items from CSS, otherwise shortcut text overlaps in Windows11 style */
+QMenu::item {
+	padding: 4px 24px 4px 12px;
+}
+
 QMenu::item:disabled, QMenuBar::item:disabled {
 	color: gray;
 }
@@ -17,6 +22,10 @@ QMenu::item:selected, QMenuBar::item:selected {
 
 QMenu::item:pressed, QMenuBar::item:pressed {
 	background: darkgray;
+}
+
+QDockWidget::title {
+	padding: 3px 5px;
 }
 
 qf--gui--framework--PartSwitch {
