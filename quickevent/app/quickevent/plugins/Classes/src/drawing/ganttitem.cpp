@@ -14,6 +14,8 @@
 
 #include <QJsonDocument>
 
+#include <algorithm>
+
 namespace qfs = qf::core::sql;
 using qf::gui::framework::getPlugin;
 using Event::EventPlugin;
@@ -23,6 +25,7 @@ using namespace drawing;
 GanttItem::GanttItem(QGraphicsItem *parent)
 	: Super(parent), IGanttItem(this)
 {
+	setPen(QApplication::palette().color(QPalette::Text));
 	m_ganttRuler = new GanttRuler(this);
 }
 
@@ -269,6 +272,35 @@ void GanttItem::highlightClash(const ClassClash &clash)
 void GanttItem::setClashTypesToCheck(const QSet<ClassItem::ClashType> &clash_types)
 {
 	m_clashTypesToCheck = clash_types;
+	checkClassClash();
+}
+
+void GanttItem::sortStartSlots()
+{
+	if(m_startSlotItems.size() < 2)
+		return;
+
+	const QList<StartSlotItem*> previous_order = m_startSlotItems;
+	auto firstClass = [](StartSlotItem *slot) -> const ClassData* {
+		if(!slot || slot->classItemCount() == 0)
+			return nullptr;
+		return &slot->classItemAt(0)->data();
+	};
+
+	std::ranges::stable_sort(m_startSlotItems,
+		[&firstClass](StartSlotItem *a, StartSlotItem *b) {
+			const ClassData *da = firstClass(a);
+			const ClassData *db = firstClass(b);
+			if(!da || !db)
+				return da != nullptr; // Empty slots follow non-empty slots.
+			return QString::localeAwareCompare(da->className(), db->className()) < 0;
+		});
+
+	if(m_startSlotItems == previous_order)
+		return;
+
+	updateGeometry(); // Also refreshes the slot indices stored in each ClassData.
+	ganttScene()->setDirty(true);
 	checkClassClash();
 }
 

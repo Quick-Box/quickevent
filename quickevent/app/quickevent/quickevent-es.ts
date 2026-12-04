@@ -1546,9 +1546,14 @@ Si continúas, se eliminará esta distinción</translation>
         <translation>Categorías</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classesplugin.cpp" line="287"/>
+        <location filename="plugins/Classes/src/classesplugin.cpp" line="298"/>
         <source>Cannot find id for code: %1</source>
         <translation>No se puede encontrar el id para el control: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/classesplugin.cpp" line="326"/>
+        <source>Course assigned to %1 competitor(s) could not be restored, these courses are missing in the import: %2</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1888,37 +1893,37 @@ Configure la columna &quot;Intervalo&quot; para todas las clases antes de contin
         <translation>E%1</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="491"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="499"/>
         <source>Delete all courses definitions for stage %1?</source>
         <translation>¿Borrar la definición de recorridos para la etapa %1?</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="513"/>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="696"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="522"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="705"/>
         <source>Warning</source>
         <translation>Advertencia</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="513"/>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="696"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="522"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="705"/>
         <source>Import does not yet support relays.</source>
         <translation>La importación aún no soporta relevos.</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="517"/>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="587"/>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="701"/>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="772"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="526"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="596"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="710"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="781"/>
         <source>Open file</source>
         <translation>Abrir archivo</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="701"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="710"/>
         <source>XML files (*.xml);; All files (*)</source>
         <translation>Archivos XML (*.xml);; Todos los archivos (*)</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/classeswidget.cpp" line="894"/>
+        <location filename="plugins/Classes/src/classeswidget.cpp" line="903"/>
         <source>Class name &apos;%1&apos; seems to be combined, separate it to more classes?</source>
         <translation>La categoría &quot;%1&quot; parece estar combinada, ¿desea separarla en más categorías?</translation>
     </message>
@@ -2984,93 +2989,93 @@ Configure la columna &quot;Intervalo&quot; para todas las clases antes de contin
 <context>
     <name>Default</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="5"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="5"/>
         <source>NO_REG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="6"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="6"/>
         <source>Relay:</source>
         <translation>Relevo:</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="7"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="7"/>
         <source>Leg:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="8"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="8"/>
         <source>Check:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="9"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="9"/>
         <source>SI:</source>
         <translation>Pinza:</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="10"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="10"/>
         <source>Start:</source>
         <translation>Salida:</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="11"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="11"/>
         <source>Finish:</source>
         <translation>Meta:</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="12"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="12"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="13"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="13"/>
         <source>DISQ</source>
         <translation>DSQ</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="14"/>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="15"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="14"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="15"/>
         <source>-----</source>
         <translation>-----</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="16"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="16"/>
         <source>!!! RENTED CARD !!!</source>
         <translation>!!! Chip alquilado !!!</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="18"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="18"/>
         <source>current placement = </source>
         <translation>Posición actual = </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="19"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="19"/>
         <source>loss to leading runner = </source>
         <translation>Tiempo detrás del líder = </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="20"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="20"/>
         <source>loss to best splits =  </source>
         <translation>Tiempo perdido respecto del mejor parcial=  </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="21"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="21"/>
         <source>average pace = </source>
         <translation>Ritmo promedio = </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="22"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="22"/>
         <source>extra punches = </source>
         <translation>Picadas adicionales = </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="17"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="17"/>
         <source>BAD CHECK !!!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="23"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="23"/>
         <source>SIAC battery: </source>
         <translation>Batería SIAC: </translation>
     </message>
@@ -7700,147 +7705,147 @@ Por favor, elija una plantilla primero.</translation>
         <translation>Formulario</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="99"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="101"/>
         <source>Class</source>
         <translation>Categoría</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="100"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="102"/>
         <source>Club</source>
         <translation>Club</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="101"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="103"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="102"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="104"/>
         <source>Number</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="103"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="105"/>
         <source>Note</source>
         <translation>Notas</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="135"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="137"/>
         <source>&amp;Class </source>
         <translation>&amp;Categoría </translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="158"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="161"/>
         <source>&amp;Relays</source>
         <translation>&amp;Relevos</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="160"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="163"/>
         <source>&amp;Assign numbers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="165"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="168"/>
         <source>&amp;Import bibs from CSV</source>
         <translation>&amp;Importar dorsales desde CSV</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="176"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="179"/>
         <source>&amp;Print</source>
         <translation>&amp;Imprimir</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="178"/>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="210"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="181"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="213"/>
         <source>&amp;Start list</source>
         <translation>&amp;Listado de horas de salida</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="179"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="182"/>
         <source>&amp;Classes</source>
         <translation>&amp;Categorías</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="182"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="185"/>
         <source>C&amp;lubs</source>
         <translation>C&amp;lubs</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="186"/>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="216"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="189"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="219"/>
         <source>&amp;Results</source>
         <translation>&amp;Resultados</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="188"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="191"/>
         <source>&amp;After n legs</source>
         <translation>&amp;Después de n relevistas</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="193"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="196"/>
         <source>&amp;Overall</source>
         <oldsource>&amp;Overal</oldsource>
         <translation>&amp;Globales</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="198"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="201"/>
         <source>Overall condensed</source>
         <translation>Globales (sin relevistas)</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="209"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="212"/>
         <source>E&amp;xport</source>
         <translation>E&amp;xportar</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="212"/>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="218"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="215"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="221"/>
         <source>IOF-XML 3.0</source>
         <translation>IOF XML 3.0</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="806"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="809"/>
         <source>vac</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="808"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="811"/>
         <source>Enter number of new vacants</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="808"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="811"/>
         <source>Vacants count for class %1 :</source>
         <translation>Número de vacantes en la categoria %1:</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="833"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="836"/>
         <source>--- all ---</source>
         <translation>--- todos ---</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="279"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="282"/>
         <source>Edit Relay</source>
         <oldsource>Edit  Relay</oldsource>
         <translation>Editar equipo</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="98"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="100"/>
         <source>Id</source>
         <translation>Id</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="104"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="106"/>
         <source>Is Running</source>
         <translation>Está corriendo</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="105"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="107"/>
         <source>Legs</source>
         <translation type="unfinished">Relevistas</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="105"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="107"/>
         <source>Color indication :
  * red - relay has no leg
  * magenta - one or more legs are missing
@@ -7851,132 +7856,132 @@ Por favor, elija una plantilla primero.</translation>
  * amarillo - demasiados relevistas</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="170"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="173"/>
         <source>Add new &amp;vacants</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="203"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="206"/>
         <source>A&amp;wards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="282"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="285"/>
         <source>Save and &amp;next</source>
         <translation>Guardar y &amp;continuar</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="314"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="317"/>
         <source>Really delete all the selected relays? This action cannot be reverted.</source>
         <translation>Desea borrar todos los equipos seleccionados? Esta acción no puede deshacerse.</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="327"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="330"/>
         <source>Confirm deletion of %1 relays.</source>
         <translation>Confirmar el borrado de %1 equipos.</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="347"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="350"/>
         <source>Dialog</source>
         <translation>Formulario</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="347"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="350"/>
         <source>Assign relay numbers method</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="348"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="351"/>
         <source>Random number</source>
         <translation>Número aleatorio</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="348"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="351"/>
         <source>In alphabetical order</source>
         <translation>Orden alfabético</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="480"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="483"/>
         <source>Start list by classes</source>
         <translation>Listado de horas de salida por categorías</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="506"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="509"/>
         <source>Start list by clubs</source>
         <translation>Listado de horas de salida por clubes</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="537"/>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="564"/>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="591"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="540"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="567"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="594"/>
         <source>Results</source>
         <translation>Resultados</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="603"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="606"/>
         <source>Print Relay Awards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="636"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="639"/>
         <source>Save as %1</source>
         <translation>Guardar como %1</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="674"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="677"/>
         <source>Import UTF8 text file with comma separated values with first row as header.&lt;br/&gt;Separator is semicolon(;).&lt;br/&gt;Updates only existing relays (key is Club, Relay Name &amp; Class).</source>
         <oldsource>Import UTF8 text files with comma separated values with first row as header.&lt;br/&gt;Separator is semicolon(;).&lt;br/&gt;Updates only existing relays (key is Club, Relay Name &amp; Class).</oldsource>
         <translatorcomment>Importovat soubor s hodnotami oddělenými čárkou (CSV), včetně záhlaví, v kódování UTF-8.</translatorcomment>
         <translation>Importar archivo CSV UTF8 con la primera fila como cabecera.&lt;br/&gt;El separador es el punto y coma (;).&lt;br/&gt;Actualizar únicamente equipos existentes (identificar por: Club, Nombre del equipo y categoría).</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="675"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="678"/>
         <source>Each row should have following columns: &lt;ol&gt;&lt;li&gt;Club abbr &lt;i&gt;- key (part1)&lt;/i&gt;&lt;/li&gt;&lt;li&gt;Relay name &lt;i&gt;- key (part2)&lt;/i&gt;&lt;/li&gt;&lt;li&gt;Start number (Bib)&lt;/li&gt;&lt;li&gt;Class (Optional - if not filed, trying to guess from the starting number)&lt;/li&gt;&lt;/ol&gt;</source>
         <oldsource>Each row should have following columns: &lt;ol&gt;&lt;li&gt;Club abbr &lt;i&gt;- key (part1)&lt;/i&gt;&lt;/li&gt;&lt;li&gt;Relay name &lt;i&gt;- key (part2)&lt;/i&gt;&lt;/li&gt;&lt;li&gt;Start number (Bib)&lt;/li&gt;&lt;li&gt;Class (Optional - if not fileed, trying to guess from the starting number)&lt;/li&gt;&lt;/ol&gt;</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="687"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="690"/>
         <source>Open file</source>
         <translation>Abrir archivo</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="687"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="690"/>
         <source>CSV files (*.csv *.txt)</source>
         <translation>Archivos CSV (*.csv *.txt)</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="703"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="706"/>
         <source>Cannot open file &apos;%1&apos; for reading.</source>
         <translation>No se puede abrir el archivo «%1» para su lectura.</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="722"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="725"/>
         <source>Fields separation error, invalid CSV format, Error reading CSV line: [%1]</source>
         <translation>Error en la separación de los campos, formato CSV invalido. Error leyendo la línea: [%1]</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="732"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="735"/>
         <source>Error reading CSV line: [%1]</source>
         <translation>Error leyendo la línea: [%1]</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="743"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="746"/>
         <source>Cannot guess class name from bib: &apos;%1&apos;</source>
         <translation>No se puede saber el nombre de categoría del dorsal: «%1»</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="748"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="751"/>
         <source>Undefined class name: &apos;%1&apos;</source>
         <translation>Nombre de cateogoría sin definir: «%1»</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="785"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="788"/>
         <source>Information</source>
         <translation>Información</translation>
     </message>
     <message>
-        <location filename="plugins/Relays/src/relayswidget.cpp" line="785"/>
+        <location filename="plugins/Relays/src/relayswidget.cpp" line="788"/>
         <source>Import file finished. Imported %1 of %2 lines
 
 Press refresh button to show imported data.</source>
@@ -8143,29 +8148,29 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         <translation type="vanished">Inscripciones tardías</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="1449"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="1453"/>
         <source>E%1 IOF XML stage results</source>
         <translation>E%1 resultados de la etapa IOF XML</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2273"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2744"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2277"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2748"/>
         <source>Start list by classes</source>
         <translation>Horas de salida por categorías</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2307"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2843"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2311"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2847"/>
         <source>Start list by clubs</source>
         <translation>Horas de salida por clubes</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2338"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2342"/>
         <source>Start list for starters</source>
         <translation>Horas de salida por competidores</translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2375"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2379"/>
         <source>Start list by classes for %n stage(s)</source>
         <translation>
             <numerusform>Horas de salida por clases para la etapa %n</numerusform>
@@ -8173,7 +8178,7 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2411"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2415"/>
         <source>Start list by clubs for %n stage(s)</source>
         <translation>
             <numerusform>Horas de salida por clubs para la etapa %n</numerusform>
@@ -8181,8 +8186,8 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2439"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2469"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2443"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2473"/>
         <source>Results by classes</source>
         <translation>Resultados por categorías</translation>
     </message>
@@ -8191,8 +8196,8 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         <translation type="vanished">Diplomas etapa</translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2529"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2555"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2533"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2559"/>
         <source>Results after %n stage(s)</source>
         <oldsource>Results after %1 stages</oldsource>
         <translation>
@@ -8205,7 +8210,7 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         <translation type="vanished">Diplomas después de %1 etapas</translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2614"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2618"/>
         <source>Points after %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -8213,7 +8218,7 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2644"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2648"/>
         <source>Results by points after %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -8221,129 +8226,129 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2695"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2903"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2699"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2907"/>
         <source>length:</source>
         <translation>Distancia:</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2697"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2905"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2701"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2909"/>
         <source>climb:</source>
         <translation>desnivel acumulado:</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2700"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2798"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2909"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3039"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2704"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2802"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2913"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3043"/>
         <source>Top</source>
         <translation>Arriba</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2713"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2811"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2717"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2815"/>
         <source>St. Num</source>
         <translation>Dorsal</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2714"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2813"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2917"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3047"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3148"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2718"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2817"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2921"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3051"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3152"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2715"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2814"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2918"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3048"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3162"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2719"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2818"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2922"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3052"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3166"/>
         <source>Registration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2716"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2815"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2720"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2819"/>
         <source>SI</source>
         <translation>SI</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2717"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2816"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2721"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2820"/>
         <source>Start</source>
         <translation>Salida</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2812"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2816"/>
         <source>Class</source>
         <translation>Categoría</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2858"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2862"/>
         <source>Preparing data</source>
         <translation>Preparando datos</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2887"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3025"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2891"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3029"/>
         <source>Procesing class %1</source>
         <translation>Procesando categoría %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2908"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2912"/>
         <source>Splits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2916"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3046"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3147"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2920"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3050"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3151"/>
         <source>Place</source>
         <translation>Posición</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2919"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3049"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2923"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3053"/>
         <source>Club</source>
         <translation>Club</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2920"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3057"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3149"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2924"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3061"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3153"/>
         <source>Time</source>
         <translation>Tiempo</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2921"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3058"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3150"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2925"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3062"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3154"/>
         <source>Loss</source>
         <translation>Diferencia</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3097"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3101"/>
         <source>NC</source>
         <comment>Not Competing</comment>
         <translation>NC</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3100"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3104"/>
         <source>DISQ</source>
         <translation>DSQ</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3418"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3422"/>
         <source>E%1 IOF XML stage startlist</source>
         <translation>E%1 horas de salida de la etapa IOF XML</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2963"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3114"/>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3241"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2967"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3118"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3245"/>
         <source>Stage results</source>
         <translation>Resultados de la etapa</translation>
     </message>
@@ -8358,37 +8363,37 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2982"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2986"/>
         <source>Warning</source>
         <translation>Advertencia</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2982"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2986"/>
         <source>Export error</source>
         <translation>Error exportando</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2984"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2988"/>
         <source>Information</source>
         <translation>Información</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="2984"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="2988"/>
         <source>Results exported to %1</source>
         <translation>Resultados exportados a %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3004"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3008"/>
         <source>Overall results after stage %1</source>
         <translation>Resultados globales después de la etapa %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3054"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3058"/>
         <source>Stage %1</source>
         <translation>Etapa %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runsplugin.cpp" line="3155"/>
+        <location filename="plugins/Runs/src/runsplugin.cpp" line="3159"/>
         <source>FIN</source>
         <translation>FIN</translation>
     </message>
@@ -9003,200 +9008,200 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         <translation>Sortear categoría</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="81"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="82"/>
         <source>Relays first leg</source>
         <translation>Primeros relevistas del equipo</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="84"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="85"/>
         <source>Randomized equidistant clubs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="85"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="86"/>
         <source>Random number</source>
         <translation type="unfinished">Número aleatorio</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="86"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="87"/>
         <source>Equidistant clubs</source>
         <translation>Clubs equidistantes</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="87"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="88"/>
         <source>Stage 1 reverse order</source>
         <translation>Orden inverso de la etapa 1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="88"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="89"/>
         <source>Handicap</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="89"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="90"/>
         <source>Keep runners order</source>
         <translation>Mantener el orden de los corredores</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="90"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="91"/>
         <source>Grouped: C, B+A (PSOB DH12-14)</source>
         <translation>Agrupado: C, B+A (PSOB DH12-14)</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="91"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="92"/>
         <source>Grouped: C, B, A+E+R (PSOB DH16-20)</source>
         <translation>Agrupado: C, B, A+E+R (PSOB DH16-20)</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="92"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="93"/>
         <source>Grouped by ranking (PSOB DH21L)</source>
         <translation>Agrupado por ranking (PSOB DH21L)</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="118"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="119"/>
         <source>E%1</source>
         <translation>E%1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="425"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1377"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1424"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="410"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1362"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1386"/>
         <source>--- all ---</source>
         <translation>--- todos ---</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="156"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="157"/>
         <source>&amp;Print</source>
         <translation>&amp;Imprimir</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="158"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="289"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="159"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="290"/>
         <source>&amp;Start list</source>
         <translation>Listado de horas de &amp;salida</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="161"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="293"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="162"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="294"/>
         <source>&amp;Classes</source>
         <translation>&amp;Categorías</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="166"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="298"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="167"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="299"/>
         <source>C&amp;lubs</source>
         <translation>C&amp;lubs</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="171"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="172"/>
         <source>&amp;Starters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="177"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="178"/>
         <source>Classes n stages</source>
         <translation>Categorías n etapas</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="182"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="183"/>
         <source>Clubs n stages</source>
         <translation>Clubs n etapas</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="189"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="190"/>
         <source>&amp;Results</source>
         <translation>&amp;Resultados</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="192"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="193"/>
         <source>&amp;Current stage</source>
         <translation>&amp;Etapa actual</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="198"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="199"/>
         <source>Current stage for speaker</source>
         <translation>Etapa actual para el speaker</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="204"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="205"/>
         <source>Current stage awards</source>
         <translation>Diplomas de la etapa actual</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="210"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="211"/>
         <source>&amp;After n stages</source>
         <translation>&amp;Después de n etapas</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="215"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="216"/>
         <source>&amp;After n stages for speaker</source>
         <translation>&amp;Después de n etapas para el speaker</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="220"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="221"/>
         <source>N stages awards</source>
         <translation>Diplomas para N etapas</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="226"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="227"/>
         <source>Points after n stages condensed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="231"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="232"/>
         <source>Points after n stages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="239"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1293"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="240"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1278"/>
         <source>Competitors statistics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="245"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="246"/>
         <source>&amp;Competitors with rented cards</source>
         <translation>&amp;Competidores con chips alquilados</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="267"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="268"/>
         <source>Competitors with rented cards</source>
         <translation>Competidores con chips alquilados</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="276"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="277"/>
         <source>&amp;Import</source>
         <translation>&amp;Importar</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="278"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="279"/>
         <source>Start times</source>
         <translation>Horas de salida</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="279"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="280"/>
         <source>OB 2000</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="283"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="284"/>
         <source>O Checklist start report (YAML)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="288"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="289"/>
         <source>E&amp;xport</source>
         <translation>E&amp;portar</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="290"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="344"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="363"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="291"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="345"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="364"/>
         <source>&amp;HTML</source>
         <translation>&amp;HTML</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="303"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="304"/>
         <source>&amp;XML</source>
         <translation>&amp;XML</translation>
     </message>
@@ -9205,176 +9210,176 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         <translation type="vanished">&amp;IOF XML 3.0</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="321"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="356"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="322"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="357"/>
         <source>&amp;CSV</source>
         <translation>&amp;CSV</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="324"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="325"/>
         <source>&amp;SIME startlist (Starter Clock)</source>
         <translation>Horas de salida &amp;SIME (Reloj de salida)</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="329"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="330"/>
         <source>&amp;Startlist for TV Graphics</source>
         <translation>&amp;Horas de salida para gráficos de televisión</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="335"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="336"/>
         <source>Results</source>
         <translation>Resultados</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="340"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="341"/>
         <source>IOF XML &amp;3.0</source>
         <translation>IOF XML &amp;3.0</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="348"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="349"/>
         <source>HTML with &amp;splits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="352"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="367"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="353"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="368"/>
         <source>CSOS</source>
         <translation>CSOS</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1176"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1161"/>
         <source>Really delete all the selected competitors? This action cannot be reverted.</source>
         <translation type="unfinished">Desea borrar los competidores seleccionados? Esta acción no puede deshacerse.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1196"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1181"/>
         <source>Confirm deletion of %1 competitors.</source>
         <translation type="unfinished">Confirmar el borrado de %1 corredores.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1310"/>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1364"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1295"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1349"/>
         <source>Edit Competitor</source>
         <translation type="unfinished">Editar competidor</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1314"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1299"/>
         <source>Ok and &amp;next</source>
         <translation>Ok y &amp;continuar</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="336"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="337"/>
         <source>Current stage</source>
         <translation>Etapa actual</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="306"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="307"/>
         <source>&amp;IOF-XML 3.0 only runners</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="311"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="312"/>
         <source>IOF-XML 3.0 with &amp;vacants with time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="316"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="317"/>
         <source>IOF-XML 3.0 with &amp;all vacants</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="360"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="361"/>
         <source>Overall</source>
         <translation>Globales</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="375"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="376"/>
         <source>Stage </source>
         <translation>Etapa </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="385"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="386"/>
         <source> &amp;Class </source>
         <translation> &amp;Categoría </translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="414"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="404"/>
         <source>&amp;Leg </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="434"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="419"/>
         <source>Show o&amp;ff-race</source>
         <translation>Mostrar los que no corren en esta epata</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="435"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="420"/>
         <source>Include competitors who are not running in this stage</source>
         <translation>Incluir competidores que no están corriendo en esta etapa</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="441"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="426"/>
         <source>Show runners &amp;on track</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="442"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="427"/>
         <source>Show only runners who have started and are not finished yet. The list is not refreshed automatically, reload it to update.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="447"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="432"/>
         <source>&amp;Draw options</source>
         <translation>&amp;Opciones de sorteo</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="680"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="665"/>
         <source>Import O Checklist start report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="680"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="665"/>
         <source>YAML files (*.yaml *.yml)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="686"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="671"/>
         <source>Cannot open file &apos;%1&apos; for reading.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="691"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="676"/>
         <source>No runners found in file &apos;%1&apos;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="706"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="691"/>
         <source>Import</source>
         <translation>Importar</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="792"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="777"/>
         <source>Save as %1</source>
         <translation>Guardar como %1</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="870"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="855"/>
         <source>Draw all classes without draw lock?</source>
         <oldsource>Draw all clases without draw lock?</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="886"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="871"/>
         <source>Class is locked for drawing.</source>
         <translation>La categoría está bloqueada para el sorteo.</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1003"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="988"/>
         <source>Start interval is zero, proceed anyway?</source>
         <translation>El intervalo de salida es cero, ¿desea continuar de todos modos?</translation>
     </message>
     <message>
-        <location filename="plugins/Runs/src/runswidget.cpp" line="1083"/>
+        <location filename="plugins/Runs/src/runswidget.cpp" line="1068"/>
         <source>Reset all start times and unlock drawing for this class?</source>
         <oldsource>Reset all start times and unlock for drawing for this class?</oldsource>
         <translation>¿Desea resetear todas las horas de salida y desbloquear el sorteo para esta categoría?</translation>
@@ -9457,118 +9462,122 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
 <context>
     <name>TxtImporter</name>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="31"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="32"/>
         <source>Import windows-1250 coded fixed column size text files in CSOS format.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="32"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="33"/>
         <source>Each row should have following columns: &lt;ol&gt;&lt;li&gt;7 chars: Registration&lt;/li&gt;&lt;li&gt;1 space&lt;/li&gt;&lt;li&gt;10 chars: Class&lt;/li&gt;&lt;li&gt;1 space&lt;/li&gt;&lt;li&gt;10 chars: SI&lt;/li&gt;&lt;li&gt;1 space&lt;/li&gt;&lt;li&gt;25 chars: Name&lt;/li&gt;&lt;li&gt;1 space&lt;/li&gt;&lt;li&gt;2 chars: Licence&lt;/li&gt;&lt;li&gt;1 space&lt;/li&gt;&lt;li&gt;rest of line: Note&lt;/li&gt;&lt;/ol&gt;</source>
         <translation>Cada fila debe tener las siguientes columnas:&lt;ol&gt;&lt;li&gt;7 caracteres: nº de inscripción&lt;/li&gt;&lt;li&gt;1 espacio&lt;/li&gt;&lt;li&gt;10 caracteres: Categoría&lt;/li&gt;&lt;li&gt;1 espacio&lt;/li&gt;&lt;li&gt;10 caracteres: SI&lt;/li&gt;&lt;li&gt;1 espacio&lt;/li&gt;&lt;li&gt;25 caracteres: nombre&lt;/li&gt;&lt;li&gt;1 espacio&lt;/li&gt;&lt;li&gt;2 caracteres: Licencia&lt;/li&gt;&lt;li&gt;1 espacio&lt;/li&gt;&lt;li&gt;resto de la línea: notas&lt;/li&gt;&lt;/ol&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="51"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="111"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="155"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="281"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="395"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="509"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="52"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="112"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="156"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="286"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="400"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="514"/>
         <source>Open file</source>
         <translation>Abrir archivo</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="51"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="52"/>
         <source>CSOS files (*.txt)</source>
         <translation>archivo CSOS (*.txt)</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="57"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="117"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="161"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="298"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="412"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="526"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="58"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="118"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="162"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="303"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="417"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="531"/>
         <source>Cannot open file &apos;%1&apos; for reading.</source>
         <translation>No se puede abrir el archivo «%1» para su lectura.</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="96"/>
         <source>Import UTF8 text file with comma separated values with first row as header.&lt;br/&gt;Separator is comma(,)</source>
         <oldsource>Import comma separated values UTF8 text files with header.</oldsource>
-        <translation>Importar archivo CSV UTF8 con la primera fila como cabecera.&lt;br/&gt;Separador es la coma (,)</translation>
+        <translation type="vanished">Importar archivo CSV UTF8 con la primera fila como cabecera.&lt;br/&gt;Separador es la coma (,)</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="97"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="98"/>
         <source>Each row should have following columns: &lt;ol&gt;&lt;li&gt;Registration&lt;/li&gt;&lt;li&gt;Class&lt;/li&gt;&lt;li&gt;SI&lt;/li&gt;&lt;li&gt;LastName&lt;/li&gt;&lt;li&gt;FirstName&lt;/li&gt;&lt;li&gt;Licence&lt;/li&gt;&lt;li&gt;Note&lt;/li&gt;&lt;/ol&gt;</source>
         <translation>Cada fila debería tener las siguientes columnas:&lt;ol&gt;&lt;li&gt;Inscripción&lt;/li&gt;&lt;li&gt;Categoría&lt;/li&gt;&lt;li&gt;SI&lt;/li&gt;&lt;li&gt;Apellidos&lt;/li&gt;&lt;li&gt;Nombre&lt;/li&gt;&lt;li&gt;Licencia&lt;/li&gt;&lt;li&gt;Notas&lt;/li&gt;&lt;/ol&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="111"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="281"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="395"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="509"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="112"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="286"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="400"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="514"/>
         <source>CSV files (*.csv *.txt)</source>
         <translation>Archivos CSV (*.csv *.txt)</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="183"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="323"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="437"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="551"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="184"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="328"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="442"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="556"/>
         <source>Error reading CSV line: [%1]</source>
         <translation>Error leyendo la línea del CSV: [%1]</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="226"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="348"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="462"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="576"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="228"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="353"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="467"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="581"/>
         <source>Undefined class name: &apos;%1&apos;</source>
         <translation>Nombre de categoría sin definir: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="268"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="273"/>
         <source>Import UTF8 text file with comma separated values with first row as header.&lt;br/&gt;Separator is semicolon(;).&lt;br/&gt;Updates only existing runners (key is Czech registration).</source>
         <oldsource>Import comma separated values UTF8 text files with header.&lt;br/&gt;Separator is semicolon(;).&lt;br/&gt;Updates only existing runners (key is Czech registration).</oldsource>
         <translation>Importar archivo CSV UTF8 con la primera fila como cabecera.&lt;br/&gt;El separador es el punto y coma (;).&lt;br/&gt;Actualizar únicamente corredores existentes (los corredores son identificados por el número de registro checo).</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="269"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="274"/>
         <source>Each row should have following columns: &lt;ol&gt;&lt;li&gt;Registration &lt;i&gt;- key&lt;/i&gt;&lt;/li&gt;&lt;li&gt;SI&lt;/li&gt;&lt;li&gt;Class&lt;/li&gt;&lt;li&gt;Bib&lt;/li&gt;&lt;li&gt;Start time &lt;i&gt;(in format: &lt;b&gt;mmm.ss&lt;/b&gt; from zero time or &lt;b&gt;hh:mm:ss&lt;/b&gt;)&lt;/i&gt;&lt;/li&gt;&lt;/ol&gt; Only first column is mandatory, others can be empty.</source>
         <translation>Cada una de la filas debe tener las siguientes columnas:&lt;ol&gt;&lt;li&gt;Registro&lt;i&gt; - clave&lt;/i&gt;&lt;/li&gt;&lt;li&gt;Chip&lt;/li&gt;&lt;li&gt;Categoría&lt;/li&gt;&lt;li&gt;Dorsal&lt;/li&gt;&lt;li&gt;Hora de salida&lt;i&gt;(formato &lt;b&gt;mmm.ss&lt;/b&gt; desde la hora cero o &lt;b&gt;h:mm:ss&lt;/b&gt;)&lt;/i&gt;&lt;/li&gt;&lt;/ol&gt; La primera fila es la única obligatoria, las demás puedes estar vacías.</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="382"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="387"/>
         <source>Import UTF8 text file with comma separated values with first row as header.&lt;br/&gt;Separator is semicolon(;).&lt;br/&gt;Updates only existing runners (key is &lt;b&gt;id&lt;/b&gt; in module(table) &lt;b&gt;runs&lt;/b&gt;).</source>
         <oldsource>Import comma separated values UTF8 text files with header.&lt;br/&gt;Separator is semicolon(;).&lt;br/&gt;Updates only existing runners (key is &lt;b&gt;id&lt;/b&gt; in module(table) &lt;b&gt;runs&lt;/b&gt;).</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="383"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="388"/>
         <source>Each row should have following columns: &lt;ol&gt;&lt;li&gt;Runs Id &lt;i&gt;- key&lt;/i&gt;&lt;/li&gt;&lt;li&gt;SI&lt;/li&gt;&lt;li&gt;Class&lt;/li&gt;&lt;li&gt;Bib&lt;/li&gt;&lt;li&gt;Start time &lt;i&gt;(in format: &lt;b&gt;mmm.ss&lt;/b&gt; from zero time or &lt;b&gt;hh:mm:ss&lt;/b&gt;)&lt;/i&gt;&lt;/li&gt;&lt;/ol&gt; Only first column is mandatory, others can be empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="496"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="501"/>
         <source>Import UTF8 text file with comma separated values with first row as header.&lt;br/&gt;Separator is semicolon(;).&lt;br/&gt;Updates only existing runners (key is IOF ID).</source>
         <oldsource>Import comma separated values UTF8 text files with header.&lt;br/&gt;Separator is semicolon(;).&lt;br/&gt;Updates only existing runners (key is IOF ID).</oldsource>
         <translation>Importar archivo CSV UTF8 con la primera fila como cabecera.&lt;br/&gt;El separador es el punto y coma (;).&lt;br/&gt;Actualizar únicamente corredores existentes (los corredores son identificados por IOF ID).</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="497"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="502"/>
         <source>Each row should have following columns: &lt;ol&gt;&lt;li&gt;IOF ID &lt;i&gt;- key&lt;/i&gt;&lt;/li&gt;&lt;li&gt;SI&lt;/li&gt;&lt;li&gt;Class&lt;/li&gt;&lt;li&gt;Bib&lt;/li&gt;&lt;li&gt;Start time &lt;i&gt;(in format: &lt;b&gt;mmm.ss&lt;/b&gt; from zero time or &lt;b&gt;hh:mm:ss&lt;/b&gt;)&lt;/i&gt;&lt;/li&gt;&lt;/ol&gt; Only first column is mandatory, others can be empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="177"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="318"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="432"/>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="546"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="178"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="323"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="437"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="551"/>
         <source>Fields separation error, invalid CSV format, Error reading CSV line: [%1]</source>
         <translation>Formato CSV inválido. Error en el separador de campos. Error al leer la línea: [%1]</translation>
     </message>
     <message>
-        <location filename="plugins/Oris/src/txtimporter.cpp" line="155"/>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="97"/>
+        <source>Import UTF8 text file with comma separated values with &lt;b&gt;first row as header (it is not imported)&lt;/b&gt;.&lt;br/&gt;Separator is comma(,)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/txtimporter.cpp" line="156"/>
         <source>Oris ranking CSV files (*.txt *.csv)</source>
         <translation>Archivos CSV de ranking de ORIS (*.txt, *.csv)</translation>
     </message>
@@ -9611,27 +9620,27 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
 <context>
     <name>competitorsStatistics</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="35"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="35"/>
         <source>Competitors statistics</source>
         <translation>Estadísticas de los corredores</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="36"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="36"/>
         <source>Class name</source>
         <translation>Nombre de categoría</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="37"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="37"/>
         <source>maps</source>
         <translation>mapas</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="38"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="38"/>
         <source>res</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="39"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="39"/>
         <source>Sum</source>
         <translation>Total</translation>
     </message>
@@ -9639,24 +9648,24 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
 <context>
     <name>competitorsWithCardRent</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="40"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="40"/>
         <source>Competitors with rented cards in stage %1</source>
         <oldsource>Competitors with card lent in stage %1</oldsource>
         <translation>Competidores con chips alquilados en la etapa %1</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="41"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="41"/>
         <source>Off</source>
         <translation>Apagado</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="42"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="42"/>
         <source>Ret</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="43"/>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="44"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="43"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="44"/>
         <source>Y</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9668,44 +9677,44 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
         <translation type="vanished">Categoría: &lt;b&gt;%1&lt;/b&gt;, %2 corredores + %3 vacantes&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="277"/>
+        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="282"/>
         <source>class: &lt;b&gt;%1&lt;/b&gt;, %2 runners + %3 vacants = %4&lt;br/&gt;</source>
         <translation>categoría: &lt;b&gt;%1&lt;/b&gt;, %2 corredores + %3 vacantes = %4&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="282"/>
+        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="287"/>
         <source>first code &lt;b&gt;%1&lt;/b&gt;, course %2 - %3&lt;br/&gt;</source>
         <translation>Primer control &lt;b&gt;%1&lt;/b&gt;, recorrido %2 - %3&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="283"/>
+        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="288"/>
         <source>vacants before: %1, every: %2, after: %3&lt;br/&gt;</source>
         <translation>Vacantes antes: %1, cada: %2, después: %3&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="284"/>
+        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="289"/>
         <source>class start: %1, interval: %2, duration: %3, end: %4&lt;br/&gt;</source>
         <translation>Salida de la categoría: %1, intervalo: %2, duración: %3, final: %4&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="285"/>
+        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="290"/>
         <source>map count: %1</source>
         <translation>Número de mapas: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="295"/>
+        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="300"/>
         <source>, clash with: %1&lt;br/&gt;</source>
         <oldsource>clash with: %1&lt;br/&gt;</oldsource>
         <translation type="unfinished">, coincide con: %1&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="297"/>
+        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="302"/>
         <source>Drag the class to move it to another slot,&lt;br/&gt;right-click to edit its definition.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="485"/>
         <location filename="plugins/Classes/src/drawing/classitem.cpp" line="490"/>
+        <location filename="plugins/Classes/src/drawing/classitem.cpp" line="495"/>
         <source>Edit class</source>
         <oldsource>Edit Competitor</oldsource>
         <translation>Editar categoría</translation>
@@ -9714,13 +9723,13 @@ Pulsa el botón de actualizar para mostrar los datos importados.</translation>
 <context>
     <name>drawing::ClassdefsClashCheckItem</name>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="70"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="71"/>
         <source>Collision checking is disabled for this slot.
 Click to enable collision checking.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="72"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="73"/>
         <source>Collision checking is enabled for this slot.
 Click to disable collision checking.</source>
         <translation type="unfinished"></translation>
@@ -9802,107 +9811,117 @@ according to the current layout.</source>
     </message>
     <message>
         <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="85"/>
-        <source>Lock intervals</source>
+        <source>Sort by first class name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="86"/>
+        <source>Sort complete start slots by the name of their first class.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="93"/>
+        <source>Lock intervals</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="94"/>
         <source>Prevent changing start intervals with the mouse wheel or interval arrows.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="91"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="99"/>
         <source>Runners clash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="92"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="100"/>
         <source>Highlight classes overlapping in time which share the first control
 and whose start intervals would let two runners punch it at the same moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="93"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="101"/>
         <source>Courses clash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="94"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="102"/>
         <source>Highlight classes overlapping in time which run on the same course.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="117"/>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="267"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="125"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="275"/>
         <source>Show all conflicts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="119"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="127"/>
         <source>Show the list of start time conflicts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="132"/>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="183"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="140"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="191"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="133"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="141"/>
         <source>The start times layout has unsaved changes.
 Do you want to save them before closing?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="148"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="156"/>
         <source>E%1 Draw tool</source>
         <translation>E%1 herramienta de sorteo</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="163"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="171"/>
         <source>Start %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="167"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="175"/>
         <source>Start</source>
         <translation type="unfinished">Salida</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="184"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="192"/>
         <source>The current start layout has unsaved changes. Save them before switching starts?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="203"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="211"/>
         <source>Save classes start times</source>
         <oldsource>Save class start times</oldsource>
         <translation type="unfinished">Guardar horas de salida de categoría</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="204"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="212"/>
         <source>All the user edited classes start times and start intervals will be overridden.
 Do you want to save your changes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="244"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="252"/>
         <source>%1 × %2 — same course %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="246"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="254"/>
         <source>%1 × %2 — first control %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="250"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="258"/>
         <source>No conflicts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="267"/>
+        <location filename="plugins/Classes/src/drawing/drawingganttwidget.cpp" line="275"/>
         <source>Show all conflicts (%1)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9918,13 +9937,13 @@ Do you want to save your changes?</oldsource>
 <context>
     <name>drawing::SlotLockItem</name>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="162"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="163"/>
         <source>This slot is locked. Its first start time and interval cannot be changed.
 Click to unlock the slot.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="163"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="164"/>
         <source>Lock this slot&apos;s first start time and interval.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9936,79 +9955,79 @@ Click to unlock the slot.</source>
         <translation type="vanished">Use la rueda del ratón para ajustar el inicio de la hora de salida</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="426"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="428"/>
         <source>Start time of the first class in this slot [min].
 Use mouse wheel to change it, or right-click the slot header for more options.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="427"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="429"/>
         <source>Move the slot start 1 minute earlier</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="428"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="430"/>
         <source>Move the slot start 1 minute later</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="434"/>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="487"/>
-        <source>Start interval of classes in this slot [min].
-Use mouse wheel to change it, the value is set to all classes in the slot.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="435"/>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="488"/>
-        <source>Decrease the start interval by 1 minute</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="436"/>
         <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="489"/>
+        <source>Start interval of classes in this slot [min].
+Use mouse wheel to change it, the value is set to all classes in the slot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="437"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="490"/>
+        <source>Decrease the start interval by 1 minute</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="438"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="491"/>
         <source>Increase the start interval by 1 minute</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="439"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="441"/>
         <source>Start slot: drag the header to reorder slots,
 right-click for more options.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="499"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="501"/>
         <source>Classes in this slot have different start intervals (%1),
 editing is disabled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="530"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="532"/>
         <source>Append start slot</source>
         <translation>Añadir caja de salida</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="531"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="533"/>
         <source>Set slot start offset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="533"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="535"/>
         <source>Lock slot (first start and interval)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="536"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="538"/>
         <source>Ignore class clash check</source>
         <translation type="unfinished">Ignorar la comprobación de coincidencias de categorías</translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="556"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="558"/>
         <source>InputDialog</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="556"/>
+        <location filename="plugins/Classes/src/drawing/startslotheader.cpp" line="558"/>
         <source>Start slot offset [min]:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10016,7 +10035,7 @@ editing is disabled.</source>
 <context>
     <name>error</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="3"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="3"/>
         <source>!!! Error !!!</source>
         <translation>¡¡¡ Error !!!</translation>
     </message>
@@ -10024,7 +10043,7 @@ editing is disabled.</source>
 <context>
     <name>errorlong</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="4"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="4"/>
         <source>!!! Error !!!</source>
         <translation type="unfinished">¡¡¡ Error !!!</translation>
     </message>
@@ -10106,7 +10125,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>results</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="29"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="29"/>
         <source>Results</source>
         <translation>Resultados</translation>
     </message>
@@ -10114,7 +10133,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>results_condensed</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="30"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="30"/>
         <source>Results</source>
         <translation>Resultados</translation>
     </message>
@@ -10122,7 +10141,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>results_nstages</name>
     <message numerus="yes">
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="50"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="50"/>
         <source>Results after %n stage(s)</source>
         <oldsource>Results after %1 stages</oldsource>
         <translation>
@@ -10131,27 +10150,27 @@ Archivo de registro: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="45"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="45"/>
         <source>Reg</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="46"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="46"/>
         <source>Stage </source>
         <translation>Etapa </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="47"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="47"/>
         <source>Time</source>
         <translation>Tiempo</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="48"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="48"/>
         <source>Loss</source>
         <translation>Diferencia</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="49"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="49"/>
         <source>DISQ</source>
         <translation>DSQ</translation>
     </message>
@@ -10159,7 +10178,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>results_nstagesSpeaker</name>
     <message numerus="yes">
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="55"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="55"/>
         <source>Results after %n stage(s)</source>
         <oldsource>Results after %1 stages</oldsource>
         <translation>
@@ -10168,22 +10187,22 @@ Archivo de registro: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="51"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="51"/>
         <source>Club</source>
         <translation>Club</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="52"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="52"/>
         <source>Time</source>
         <translation>Tiempo</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="53"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="53"/>
         <source>Loss</source>
         <translation>Diferencia</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="54"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="54"/>
         <source>DISQ</source>
         <translation>DSQ</translation>
     </message>
@@ -10191,7 +10210,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>results_nstages_points</name>
     <message numerus="yes">
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="60"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="60"/>
         <source>Points after %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10199,22 +10218,22 @@ Archivo de registro: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="56"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="56"/>
         <source>Reg</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="57"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="57"/>
         <source>Stage </source>
         <translation type="unfinished">Etapa </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="58"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="58"/>
         <source>Points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="59"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="59"/>
         <source>Diff.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10222,7 +10241,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>results_nstages_points_condensed</name>
     <message numerus="yes">
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="64"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="64"/>
         <source>Points after %n stage(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -10230,17 +10249,17 @@ Archivo de registro: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="61"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="61"/>
         <source>Reg</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="62"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="62"/>
         <source>Result</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="63"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="63"/>
         <source>Diff.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10248,17 +10267,17 @@ Archivo de registro: %1</translation>
 <context>
     <name>results_stage</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="65"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="65"/>
         <source>Results by classes</source>
         <translation>Resultados por categorías</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="66"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="66"/>
         <source>length: </source>
         <translation>distancia: </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="67"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="67"/>
         <source>climb: </source>
         <translation>desnivel: </translation>
     </message>
@@ -10266,17 +10285,17 @@ Archivo de registro: %1</translation>
 <context>
     <name>results_stageSpeaker</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="68"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="68"/>
         <source>Results by classes</source>
         <translation>Resultados por categorías</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="69"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="69"/>
         <source>length: </source>
         <translation>distancia: </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="70"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="70"/>
         <source>climb: </source>
         <translation>desnivel: </translation>
     </message>
@@ -10319,27 +10338,27 @@ Archivo de registro: %1</translation>
 <context>
     <name>sicard</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="24"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="24"/>
         <source>E</source>
         <translation type="unfinished">MP</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="25"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="25"/>
         <source>Unassigned card !!!</source>
         <translation>!Chip no asignado!</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="26"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="26"/>
         <source>It will not be included in the results.</source>
         <translation>No será incluido en los resultados.</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="27"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="27"/>
         <source>FI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="28"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="28"/>
         <source>SIAC battery: </source>
         <translation type="unfinished">Batería SIAC: </translation>
     </message>
@@ -10347,18 +10366,18 @@ Archivo de registro: %1</translation>
 <context>
     <name>startList_classes</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="31"/>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="71"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="31"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="71"/>
         <source>Start list by classes</source>
         <translation>Listado de horas de salida por categorías</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="72"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="72"/>
         <source>length: </source>
         <translation>distancia: </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="73"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="73"/>
         <source>climb: </source>
         <translation>desnivel: </translation>
     </message>
@@ -10366,7 +10385,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>startList_classes_condensed</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="32"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="32"/>
         <source>Start list by classes</source>
         <translation>Horas de salida por categorías</translation>
     </message>
@@ -10374,7 +10393,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>startList_classes_nstages</name>
     <message numerus="yes">
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="78"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="78"/>
         <source>Start list by classes for %n stage(s)</source>
         <oldsource>Start list by classes</oldsource>
         <translation>
@@ -10383,22 +10402,22 @@ Archivo de registro: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="74"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="74"/>
         <source>Bib</source>
         <translation>Dorsal</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="75"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="75"/>
         <source>Registration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="76"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="76"/>
         <source>SI</source>
         <translation>SI</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="77"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="77"/>
         <source>Stage</source>
         <translation>Etapa</translation>
     </message>
@@ -10406,13 +10425,13 @@ Archivo de registro: %1</translation>
 <context>
     <name>startList_clubs</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="33"/>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="79"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="33"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="79"/>
         <source>Start list by clubs</source>
         <translation>Listado de horas de salida por clubs</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="80"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="80"/>
         <source>R </source>
         <translation type="unfinished"></translation>
     </message>
@@ -10420,7 +10439,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>startList_clubs_condensed</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="34"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="34"/>
         <source>Start list by clubs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10428,7 +10447,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>startList_clubs_nstages</name>
     <message numerus="yes">
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="85"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="85"/>
         <source>Start list by clubs for %n stage(s)</source>
         <oldsource>Start list by clubs</oldsource>
         <translation>
@@ -10437,22 +10456,22 @@ Archivo de registro: %1</translation>
         </translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="81"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="81"/>
         <source>Bib</source>
         <translation>Dorsal</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="82"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="82"/>
         <source>Registration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="83"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="83"/>
         <source>SI</source>
         <translation>SI</translation>
     </message>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="84"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="84"/>
         <source>Stage</source>
         <translation>Etapa</translation>
     </message>
@@ -10460,7 +10479,7 @@ Archivo de registro: %1</translation>
 <context>
     <name>startList_starters</name>
     <message>
-        <location filename="quickevent/app/quickevent/report_translations.cpp" line="86"/>
+        <location filename="../../../../build/quickbox.a.qe3/Desktop_Qt_6_12_1_llvm_mingw_64_bit/Debug/quickevent/app/quickevent/report_translations.cpp" line="86"/>
         <source>Start list for starters</source>
         <translation>Listado de horas de salida por competidores</translation>
     </message>

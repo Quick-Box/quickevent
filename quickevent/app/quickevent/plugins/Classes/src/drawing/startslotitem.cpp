@@ -12,12 +12,14 @@
 #include <QtGlobal>
 #include <QMimeData>
 #include <algorithm>
+#include <QPalette>
 
 using namespace drawing;
 
 StartSlotItem::StartSlotItem(QGraphicsItem *parent)
 	: Super(parent), IGanttItem(this)
 {
+	setPen(QApplication::palette().color(QPalette::Text));
 	m_config = {};
 	m_header = new StartSlotHeader(this);
 	//setFlag(QGraphicsItem::ItemIsSelectable);

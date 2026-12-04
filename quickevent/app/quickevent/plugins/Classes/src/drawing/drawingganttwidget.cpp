@@ -82,6 +82,14 @@ void DrawingGanttWidget::settleDownInDialog(qf::gui::dialogs::Dialog *dlg)
 	tb->addWidget(m_cbStart);
 	connect(m_cbStart, qOverload<int>(&QComboBox::currentIndexChanged), this, &DrawingGanttWidget::reloadSelectedStart);
 	tb->addSeparator();
+	auto *actSortSlots = new QAction(tr("Sort by first class name"), this);
+	actSortSlots->setToolTip(tr("Sort complete start slots by the name of their first class."));
+	tb->addAction(actSortSlots);
+	connect(actSortSlots, &QAction::triggered, this, [this] {
+		if(m_ganttScene->ganttItem())
+			m_ganttScene->ganttItem()->sortStartSlots();
+	});
+	tb->addSeparator();
 	m_cbLockIntervals = new QCheckBox(tr("Lock intervals"));
 	m_cbLockIntervals->setToolTip(tr("Prevent changing start intervals with the mouse wheel or interval arrows."));
 	connect(m_cbLockIntervals, &QCheckBox::toggled, m_ganttScene, &GanttScene::setIntervalsLocked);

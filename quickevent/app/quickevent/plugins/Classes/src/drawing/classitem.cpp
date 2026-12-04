@@ -9,6 +9,7 @@
 #include <qf/core/sql/query.h>
 #include <qf/core/assert.h>
 #include <qf/gui/dialogs/dialog.h>
+#include <qf/gui/style.h>
 
 #include <QDrag>
 #include <QJsonDocument>
@@ -63,11 +64,15 @@ ClassData::ClassData(const qf::core::sql::Query &q)
 ClassItem::ClassItem(QGraphicsItem *parent)
 	: Super(parent), IGanttItem(this)
 {
+	setPen(QApplication::palette().color(QPalette::Text));
 	int du_px = ganttScene()->displayUnit();
 	m_classText = new QGraphicsTextItem(this);
+	m_classText->setDefaultTextColor(QApplication::palette().color(QPalette::Text));
 	m_courseText = new QGraphicsTextItem(this);
+	m_courseText->setDefaultTextColor(QApplication::palette().color(QPalette::Text));
 	m_courseText->setPos(0, 2 * du_px);
 	m_classdefsText = new QGraphicsTextItem(this);
+	m_classdefsText->setDefaultTextColor(QApplication::palette().color(QPalette::Text));
 	m_classdefsText->setPos(0, 4 * du_px);
 	QRect r;
 	r.setHeight(ganttScene()->rowHeight());
@@ -395,7 +400,7 @@ void ClassItem::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
 		mime->setText(mime_text);
 
 		QPixmap pixmap(rect().size().toSize());
-		pixmap.fill(Qt::white);
+		pixmap.fill(QApplication::palette().color(QPalette::Base));
 
 		QPainter painter(&pixmap);
 		//painter.translate(15, 15);
