@@ -107,7 +107,7 @@ std::optional<Record> QxSqlApi::readRecord(const QString &table, const RecId &id
 	return std::nullopt;
 }
 
-bool QxSqlApi::updateRecord(const QString &table, const RecId &id, const Record &record, const QString &issuer)
+bool QxSqlApi::updateRecord(const QString &table, const RecId &id, const Record &record, const QString &issuer, const std::optional<Record> &expected)
 {
 	Q_UNUSED(issuer)
 	static const auto ID = QStringLiteral("id");
@@ -127,6 +127,19 @@ bool QxSqlApi::updateRecord(const QString &table, const RecId &id, const Record 
 	QString qs = QString("UPDATE %1 SET %2 WHERE id = :id").arg(table, keyVals.join(", "));
 	auto params = record;
 	params[ID] = id.toVariant();
+	if (expected) {
+		for (const auto &[key, val] : expected->asKeyValueRange()) {
+			if (val.isNull()) {
+				qs += QStringLiteral(" AND %1 IS NULL").arg(key);
+			}
+			else {
+				// the same column can be in the record too
+				const auto param = QStringLiteral("expected__") + key;
+				qs += QStringLiteral(" AND %1 = :%2").arg(key, param);
+				params[param] = val;
+			}
+		}
+	}
 	ExecResult res = exec(qs, params);
 	return res.numRowsAffected == 1;
 }
@@ -245,14 +258,18 @@ QList<RecId> QxSqlApiImpl::transactionBatch(const QList<RecSqlCommand> &commands
 		case RecOp::Insert:
 			return createRecord(command.table, command.record, issuer);
 		case RecOp::Update:
-			found = updateRecord(command.table, command.id, command.record, issuer);
+			found = updateRecord(command.table, command.id, command.record, issuer, command.expected);
 			break;
 		case RecOp::Delete:
 			found = deleteRecord(command.table, command.id, issuer);
 			break;
 		}
 		if (!found) {
-			throw qf::core::Exception(QStringLiteral("Record %1 does not exist in %2").arg(command.id.toString(), command.table));
+			auto msg = QStringLiteral("Record %1 does not exist in %2").arg(command.id.toString(), command.table);
+			if (command.op == RecOp::Update && command.expected) {
+				msg += QStringLiteral(" or it was changed in the meantime");
+			}
+			throw qf::core::Exception(msg);
 		}
 		return command.id;
 	};

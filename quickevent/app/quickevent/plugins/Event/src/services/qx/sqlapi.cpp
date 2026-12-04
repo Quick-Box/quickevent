@@ -131,9 +131,12 @@ qf::core::sql::RecSqlCommand rpcValueToRecSqlCommand(const RpcValue &rv)
 	const auto &table = params_map.valref("table");
 	const auto &id = params_map.valref("id");
 	const auto &record = params_map.valref("record");
+	const auto &expected = params_map.valref("expected");
+	const bool has_expected = expected.isValid() && !expected.isNull();
 	if (!table.isString()
 			|| (ret.op != RecOp::Insert && !id.isString() && !id.isInt() && !id.isUInt())
-			|| (ret.op != RecOp::Delete && !record.isMap())) {
+			|| (ret.op != RecOp::Delete && !record.isMap())
+			|| (has_expected && !expected.isMap())) {
 		throw qf::core::Exception(QStringLiteral("Invalid SQL command params: %1").arg(QString::fromStdString(rv.toCpon())));
 	}
 	ret.table = QString::fromStdString(table.asString());
@@ -142,6 +145,9 @@ qf::core::sql::RecSqlCommand rpcValueToRecSqlCommand(const RpcValue &rv)
 	}
 	if (ret.op != RecOp::Delete) {
 		ret.record = shv::coreqt::rpc::rpcValueToQVariant(record).toMap();
+	}
+	if (ret.op == RecOp::Update && has_expected) {
+		ret.expected = shv::coreqt::rpc::rpcValueToQVariant(expected).toMap();
 	}
 	return ret;
 }

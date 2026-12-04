@@ -315,40 +315,48 @@ void RunsTableModel::switchStartTimes(int r1, int r2)
 	const QVariant v2 = value(r2, col_runs_startTimeMs);
 	auto *qxsql = qf::gui::framework::Application::instance()->qxSql();
 
-	auto is_start_time_current = [qxsql](int run_id, const QVariant &start_time) {
+	auto set_start_time = [](int run_id, const QVariant &start_time, const QVariant &expected) {
+		return qf::core::sql::RecSqlCommand {
+			.op = qf::core::sql::RecOp::Update,
+			.table = RUNS,
+			.id = run_id,
+			.record = {{START_TIME_MS, start_time}},
+			.expected = QVariantMap {{START_TIME_MS, expected}},
+		};
+	};
+	auto is_start_time_changed = [qxsql](int run_id, const QVariant &start_time) {
 		const auto rec = qxsql->readRecord(RUNS, run_id, QStringList{START_TIME_MS});
 		if(!rec) {
-			return false;
+			return true;
 		}
 		const QVariant db_start_time = rec->value(START_TIME_MS);
-		return db_start_time.isNull() == start_time.isNull() && db_start_time.toInt() == start_time.toInt();
+		return db_start_time.isNull() != start_time.isNull() || db_start_time.toInt() != start_time.toInt();
 	};
 	QString err_msg;
+	bool switched = false;
 	try {
-		if(is_start_time_current(id1, v1) && is_start_time_current(id2, v2)) {
-			auto set_start_time = [](int run_id, const QVariant &start_time) {
-				return qf::core::sql::RecSqlCommand {
-					.op = qf::core::sql::RecOp::Update,
-					.table = RUNS,
-					.id = run_id,
-					.record = {{START_TIME_MS, start_time}},
-				};
-			};
-			// model rows are not edited, the view reloads the model on startTimesSwitched()
-			qxsql->transactionBatch({set_start_time(id1, v2), set_start_time(id2, v1)}, this);
-			for(const auto &[run_id, start_time] : {std::pair(id1, v2), std::pair(id2, v1)}) {
-				const QVariantMap dirty_vals {{RUNS + '.' + START_TIME_MS, start_time}};
-				getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_RUN_CHANGED, QVariantList {run_id, dirty_vals});
-			}
-			getPlugin<Runs::RunsPlugin>()->computeStageTime(id1);
-			getPlugin<Runs::RunsPlugin>()->computeStageTime(id2);
+		// model rows are not edited, the view reloads the model on startTimesSwitched()
+		qxsql->transactionBatch({set_start_time(id1, v2, v1), set_start_time(id2, v1, v2)}, this);
+		switched = true;
+		for(const auto &[run_id, start_time] : {std::pair(id1, v2), std::pair(id2, v1)}) {
+			const QVariantMap dirty_vals {{RUNS + '.' + START_TIME_MS, start_time}};
+			getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_RUN_CHANGED, QVariantList {run_id, dirty_vals});
 		}
-		else {
-			err_msg = tr("Mid-air collision switching start times, reload table and try it again.");
-		}
+		getPlugin<Runs::RunsPlugin>()->computeStageTime(id1);
+		getPlugin<Runs::RunsPlugin>()->computeStageTime(id2);
 	}
 	catch (const std::exception &e) {
 		err_msg = QString::fromUtf8(e.what());
+	}
+	if(!err_msg.isEmpty() && !switched) {
+		try {
+			if(is_start_time_changed(id1, v1) || is_start_time_changed(id2, v2)) {
+				err_msg = tr("Mid-air collision switching start times, reload table and try it again.");
+			}
+		}
+		catch (const std::exception &e) {
+			qfWarning() << "Cannot check start times:" << e.what();
+		}
 	}
 	emit startTimesSwitched(id1, id2, err_msg);
 }
