@@ -60,6 +60,7 @@ add_executable(quickevent
 	plugins/Core/src/widgets/settingspage.cpp
 	plugins/Core/src/widgets/settingsdialog.cpp
 	plugins/Core/src/widgets/settingsdialog.ui
+	plugins/Core/src/widgets/shortcutsdialog.cpp
 
 	plugins/Event/src/stageconfig.cpp plugins/Event/src/stageconfig.h
 	plugins/Event/src/connectdbdialogwidget.cpp

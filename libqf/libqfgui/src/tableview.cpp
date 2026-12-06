@@ -1544,8 +1544,8 @@ void TableView::createActions()
 	{
 		a = new Action(tr("Resize columns to contents"), this);
 		a->setIcon(qf::gui::Style::icon("zoom_fitwidth"));
-		//a->setShortcut(QKeySequence(tr("Ctrl+R", "reload SQL table")));
-		////a->setShortcutContext(Qt::WidgetShortcut);
+		a->setShortcut(QKeySequence(tr("Ctrl+Shift+W", "resize columns to contents")));
+		a->setShortcutContext(Qt::WidgetWithChildrenShortcut);
 		a->setOid("resizeColumnsToContents");
 		m_actionGroups[SizeActions] << a->oid();
 		m_actions[a->oid()] = a;

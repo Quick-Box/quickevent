@@ -8,6 +8,7 @@
 #include <qf/core/utils.h>
 
 #include <QWidget>
+#include <QKeySequence>
 
 class QHBoxLayout;
 
@@ -55,6 +56,9 @@ public:
 	void setFeatureId(QString id);
 	Q_SIGNAL void featureIdChanged(const QString &s);
 
+	QKeySequence shortcut() const { return m_shortcut; }
+	void setShortcut(const QKeySequence &shortcut) { m_shortcut = shortcut; }
+
 	Q_SLOT void loadPersistentSettings();
 
 	QIcon createIcon();
@@ -76,6 +80,7 @@ private:
 	QString m_title;
 	QString m_iconSource;
 	QString m_featureId;
+	QKeySequence m_shortcut;
 };
 
 }}}

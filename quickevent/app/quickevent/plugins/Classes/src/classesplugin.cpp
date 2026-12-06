@@ -1,4 +1,5 @@
 #include "classesplugin.h"
+#include "shortcuts.h"
 #include "classdocument.h"
 #include "classeswidget.h"
 
@@ -61,7 +62,7 @@ ClassesPlugin::ClassesPlugin(QObject *parent)
 
 void ClassesPlugin::onInstalled()
 {
-	qff::initPluginWidget<ClassesWidget, PartWidget>(tr("Classes"), featureId());
+	qff::initPluginWidget<ClassesWidget, PartWidget>(tr("Classes"), featureId(), Shortcuts::ModuleClasses);
 }
 
 QObject *ClassesPlugin::createClassDocument(QObject *parent)

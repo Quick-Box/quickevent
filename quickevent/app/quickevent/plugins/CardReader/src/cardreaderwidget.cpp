@@ -1,4 +1,5 @@
 #include "cardreaderwidget.h"
+#include "shortcuts.h"
 #include "ui_cardreaderwidget.h"
 #include "cardreadersettings.h"
 
@@ -699,7 +700,7 @@ void CardReaderWidget::createActions()
 {
 	{
 		auto *a = new qf::gui::Action(tr("Assign card to runner\tCtrl + Enter"), this);
-		a->setShortcut(Qt::CTRL | Qt::Key_Return); // Qt::Key_Return is the main enter key, Qt::Key_Enter is on the numeric keyboard
+		a->setShortcut(Shortcuts::AssignCardToRunner);
 		addAction(a);
 		connect(a, &QAction::triggered, this, &CardReaderWidget::assignRunnerToSelectedCard);
 		m_actAssignCard = a;

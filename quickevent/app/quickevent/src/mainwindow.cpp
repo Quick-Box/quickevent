@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "shortcuts.h"
 #include "loggerwidget.h"
 
 #include <plugins/Core/src/coreplugin.h>
@@ -42,7 +43,7 @@ void MainWindow::onPluginsLoaded()
 		dw->hide();
 		auto *a = dw->toggleViewAction();
 		//a->setCheckable(true);
-		a->setShortcut(QKeySequence("ctrl+shift+L"));
+		a->setShortcut(Shortcuts::ApplicationLog);
 		menuBar()->actionForPath("view")->addActionInto(a);
 	}
 

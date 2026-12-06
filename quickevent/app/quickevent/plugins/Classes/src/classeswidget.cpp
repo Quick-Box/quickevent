@@ -1,4 +1,5 @@
 #include "classeswidget.h"
+#include "shortcuts.h"
 #include "ui_classeswidget.h"
 
 #include "classesplugin.h"
@@ -259,7 +260,7 @@ void ClassesWidget::settleDownInPartWidget(::PartWidget *part_widget)
 	}
 	{
 		auto *a = new qfw::Action(tr("Classes &layout"));
-		a->setShortcut(tr("Ctrl+L"));
+		a->setShortcut(Shortcuts::ClassesLayout);
 		connect(a, &QAction::triggered, this, &ClassesWidget::edit_classes_layout);
 		a_edit->addActionInto(a);
 	}

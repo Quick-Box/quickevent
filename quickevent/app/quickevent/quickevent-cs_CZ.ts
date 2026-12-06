@@ -2674,6 +2674,11 @@ Zvažte nastavení intervalu pro všechny kategorie.</translation>
         <source>About Qt</source>
         <translation>O knihovně Qt</translation>
     </message>
+    <message>
+        <location filename="plugins/Core/src/coreplugin.cpp" line="166"/>
+        <source>&amp;Keyboard shortcuts</source>
+        <translation>&amp;Klávesové zkratky</translation>
+    </message>
 </context>
 <context>
     <name>Core::ReportsSettingsPage</name>
@@ -2847,6 +2852,214 @@ Zvažte nastavení intervalu pro všechny kategorie.</translation>
         <location filename="plugins/Core/src/widgets/settingsdialog.cpp" line="84"/>
         <source>%1 - open an event to change these settings</source>
         <translation>%1 - pro změnu tohoto nastavení otevři závod</translation>
+    </message>
+</context>
+<context>
+    <name>Core::ShortcutsDialog</name>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="22"/>
+        <source>Enter</source>
+        <translation>Enter</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="43"/>
+        <source>Runs</source>
+        <translation>Úseky / Etapy</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="44"/>
+        <source>Card reader</source>
+        <translation>Vyčítání SI čipů</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="45"/>
+        <source>Classes</source>
+        <translation>Kategorie</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="46"/>
+        <source>Relay editor</source>
+        <translation>Editor štafety</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="47"/>
+        <source>All tables</source>
+        <translation>Všechny tabulky</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="48"/>
+        <source>Whole application</source>
+        <translation>Celá aplikace</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="52"/>
+        <source>Documentation</source>
+        <translation>Dokumentace</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="53"/>
+        <source>Switch to Classes / Runs / Card reader / Relays / Speaker</source>
+        <translation>Přepnout na Kategorie, Úseky / Etapy, Vyčítání SI čipů, Štafety, Komentátor</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="54"/>
+        <source>Services panel</source>
+        <translation>Panel Služby</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="55"/>
+        <source>Registrations panel</source>
+        <translation>Panel Registrace</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="56"/>
+        <source>Event statistics panel</source>
+        <translation>Panel Statistiky závodu</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="57"/>
+        <source>Late entries panel</source>
+        <translation>Panel Dohlášky</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="58"/>
+        <source>Application log panel</source>
+        <translation>Panel Záznam činnosti aplikace</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="59"/>
+        <source>Print results of current stage (Print &gt; Results &gt; Current stage)</source>
+        <translation>Tisk výsledků aktuální etapy (Tisk &gt; Výsledky &gt; Aktuální etapa)</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="60"/>
+        <source>Assign card to runner</source>
+        <translation>Přiřadit čip závodníkovi</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="61"/>
+        <source>Classes layout (Edit &gt; Classes layout)</source>
+        <translation>Rozvržení startu kategorií (Upravit &gt; Rozvržení startu kategorií)</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="62"/>
+        <source>Add / remove leg</source>
+        <translation>Přidat / odebrat úsek</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="63"/>
+        <source>Move leg up / down</source>
+        <translation>Posunout úsek nahoru / dolů</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="64"/>
+        <source>Reload legs</source>
+        <translation>Obnovit úseky</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="65"/>
+        <source>Filter table</source>
+        <translation>Filtrovat v tabulce</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="66"/>
+        <source>Copy / paste selected cells</source>
+        <translation>Kopírovat / vložit označené buňky</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="67"/>
+        <source>Reload table data</source>
+        <translation>Obnovit data v tabulce</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="68"/>
+        <source>Insert row / delete selected rows</source>
+        <translation>Vložit řádek / odstranit vybrané řádky</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="69"/>
+        <source>Clone row</source>
+        <translation>Klonovat řádek</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="70"/>
+        <source>Save / revert row changes</source>
+        <translation>Uložit / vrátit úpravy řádku</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="71"/>
+        <source>Resize columns to contents (also in Application log)</source>
+        <translation>Přizpůsobit šířku sloupců obsahu (i v Záznamu činnosti aplikace)</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="72"/>
+        <source>Edit cell content</source>
+        <translation>Upravit obsah buňky</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="73"/>
+        <source>Set NULL / value in selection</source>
+        <translation>Nastavit NULL / hodnotu ve výběru</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="74"/>
+        <source>Edit cell or open row editor</source>
+        <translation>Upravit buňku nebo otevřít editor řádku</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="75"/>
+        <source>Typing</source>
+        <translation>Psaní</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="75"/>
+        <source>Search in current column / cancel search</source>
+        <translation>Hledat v aktuálním sloupci / zrušit hledání</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="76"/>
+        <source>Print preview, classes drawing, award designer</source>
+        <translation>Náhled tisku, rozvržení startu kategorií, designer diplomů</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="76"/>
+        <source>wheel</source>
+        <translation>kolečko</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="76"/>
+        <source>drag</source>
+        <translation>tažení</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="76"/>
+        <source>Zoom / move view</source>
+        <translation>Přiblížit / posunout pohled</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="79"/>
+        <source>Keyboard shortcuts</source>
+        <translation>Klávesové zkratky</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="82"/>
+        <source>Search</source>
+        <translation>Hledat</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="121"/>
+        <source>Module</source>
+        <translation>Modul</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="122"/>
+        <source>Shortcut</source>
+        <translation>Zkratka</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="123"/>
+        <source>Action</source>
+        <translation>Akce</translation>
     </message>
 </context>
 <context>
