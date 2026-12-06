@@ -2,7 +2,7 @@
 #include "qxeventservicewidget.h"
 #include "nodes.h"
 #include "sqlapinode.h"
-#include "lateentriesfeed.h"
+#include "qxchangesfeed.h"
 
 #include "../../eventplugin.h"
 
@@ -34,6 +34,8 @@ namespace Event::services::qx {
 
 namespace {
 constexpr auto SIG_EVENT_DB_MODE_CHANGED = "eventDbModeChng";
+// emitted on eventctl with the changed event record, must match qxeventd state::SIG_EVENT_RECORD_CHNG
+constexpr auto SIG_EVENT_RECORD_CHANGED = "eventRecordChng";
 }
 
 //===============================================
@@ -45,7 +47,7 @@ QxEventService::QxEventService(QObject *parent)
 {
 	new DotAppNode(m_rootNode);
 	m_sqlApiNode = new SqlApiNode(m_rootNode);
-	m_lateEntriesFeed = new LateEntriesFeed(this);
+	m_qxChangesFeed = new QxChangesFeed(this);
 
 	connect(m_rootNode, &shv::iotqt::node::ShvNode::sendRpcMessage, this, &QxEventService::sendRpcMessage);
 }
@@ -239,13 +241,21 @@ void QxEventService::onRpcMessageReceived(const shv::chainpack::RpcMessage &msg)
 		if (m_eventId == 0) {
 			return;
 		}
+		if (nt.signal() == SIG_EVENT_RECORD_CHANGED
+				&& nt.shvPath().asString() == eventctlShvPath().toStdString()) {
+			// emitted for every event, the record id tells which one
+			if (nt.params().asMap().value("id").toInt() == m_eventId) {
+				m_qxChangesFeed->setEventRecord(nt.params());
+			}
+			return;
+		}
 		if (nt.signal() == SIG_EVENT_DB_MODE_CHANGED
 				&& nt.shvPath().asString() == eventApiShvPath().toStdString()) {
 			onEventDbModeChanged(nt.params());
 		}
-		else if (nt.signal() == LateEntriesFeed::SIG_LAST_ID_CHNG
-				&& nt.shvPath().asString() == LateEntriesFeed::shvPath(m_eventId).toStdString()) {
-			m_lateEntriesFeed->sync();
+		else if (nt.signal() == QxChangesFeed::SIG_LAST_ID_CHNG
+				&& nt.shvPath().asString() == QxChangesFeed::shvPath(m_eventId).toStdString()) {
+			m_qxChangesFeed->sync();
 		}
 	}
 }
@@ -275,7 +285,8 @@ void QxEventService::subscribeChanges()
 		rpc_call->start();
 	};
 	subscribe(eventApiShvPath(), SIG_EVENT_DB_MODE_CHANGED);
-	subscribe(LateEntriesFeed::shvPath(m_eventId), LateEntriesFeed::SIG_LAST_ID_CHNG);
+	subscribe(eventctlShvPath(), SIG_EVENT_RECORD_CHANGED);
+	subscribe(QxChangesFeed::shvPath(m_eventId), QxChangesFeed::SIG_LAST_ID_CHNG);
 }
 
 shv::iotqt::rpc::RpcCall *QxEventService::createEventApiRpcCall(const QString &shv_path, const std::string &method, const shv::chainpack::RpcValue &params)
@@ -347,7 +358,7 @@ void QxEventService::setEventDbMode(const QString &db_mode)
 			setStatusMessage(tr("Event ID: %1 %2").arg(m_eventId).arg(m_eventDbMode).trimmed());
 		}
 	}
-	updateLateEntriesFeedActive();
+	updateQxChangesFeedActive();
 }
 
 void QxEventService::resetEventState()
@@ -356,10 +367,10 @@ void QxEventService::resetEventState()
 	setEventDbMode({});
 }
 
-void QxEventService::updateLateEntriesFeedActive()
+void QxEventService::updateQxChangesFeedActive()
 {
 	// the server queues late entries in the feed only in Replica mode, otherwise it writes them to its event DB
-	m_lateEntriesFeed->setActive(m_rpcConnection && m_rpcConnection->isBrokerConnected() && m_eventId > 0 && isEventDbModeReplica());
+	m_qxChangesFeed->setActive(m_rpcConnection && m_rpcConnection->isBrokerConnected() && m_eventId > 0 && isEventDbModeReplica());
 }
 
 } // namespace Event::services::qx

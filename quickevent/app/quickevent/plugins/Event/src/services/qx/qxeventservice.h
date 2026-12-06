@@ -11,7 +11,7 @@ namespace shv::chainpack { class RpcMessage; class RpcError; class RpcValue; }
 namespace Event::services::qx {
 
 class SqlApiNode;
-class LateEntriesFeed;
+class QxChangesFeed;
 
 class QxEventServiceSettings : public ServiceSettings
 {
@@ -84,12 +84,12 @@ private: // shv
 	void onEventDbModeChanged(const shv::chainpack::RpcValue &params);
 	void setEventDbMode(const QString &db_mode);
 	void resetEventState();
-	void updateLateEntriesFeedActive();
+	void updateQxChangesFeedActive();
 private: // shv
 	shv::iotqt::rpc::DeviceConnection *m_rpcConnection = nullptr;
 	shv::iotqt::node::ShvRootNode *m_rootNode;
 	SqlApiNode *m_sqlApiNode;
-	LateEntriesFeed *m_lateEntriesFeed;
+	QxChangesFeed *m_qxChangesFeed;
 private:
 	int m_eventId = 0;
 	QString m_eventDbMode;
