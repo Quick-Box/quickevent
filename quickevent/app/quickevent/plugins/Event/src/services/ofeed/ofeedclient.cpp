@@ -69,6 +69,11 @@ namespace Event::services {
 		/// failed changelog entry is retried this many times, then it is left unprocessed in OFeed
 		const int k_max_change_attempts = 10;
 
+		QByteArray basic_auth_header(const QString &event_id, const QString &event_password)
+		{
+			return "Basic " + (event_id + ":" + event_password).toUtf8().toBase64();
+		}
+
 		QString normalized_base_host_url(QString host_url)
 		{
 			host_url = host_url.trimmed();
@@ -572,7 +577,7 @@ void OFeedClient::uploadRentalCards(std::function<void(bool success, int count, 
 	multi_part->append(file_part);
 
 	QNetworkRequest request(QUrl(hostUrl() + "/rest/v1/events/" + eventId() + "/rental-cards/import"));
-	request.setRawHeader("Authorization", "Basic " + (eventId() + ":" + eventPassword()).toUtf8().toBase64());
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	QNetworkReply *reply = m_networkManager->post(request, multi_part);
 	multi_part->setParent(reply);
 
@@ -614,7 +619,7 @@ void OFeedClient::sendRentalCardReturned(int run_id, bool returned)
 		return;
 
 	QNetworkRequest request(QUrl(hostUrl() + "/rest/v1/events/" + eventId() + "/rental-cards/" + QString::number(card) + "/returned"));
-	request.setRawHeader("Authorization", "Basic " + (eventId() + ":" + eventPassword()).toUtf8().toBase64());
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 	QNetworkReply *reply = m_networkManager->sendCustomRequest(request, "PATCH", returned? QByteArray(R"({"returned":true})"): QByteArray(R"({"returned":false})"));
 	connect(reply, &QNetworkReply::finished, this, [reply, card]() {
@@ -764,7 +769,7 @@ void OFeedClient::syncCourses()
 	}
 	auto courses_request = [this](const QString &path) {
 		QNetworkRequest request(QUrl(hostUrl() + "/rest/v1/events/" + eventId() + "/courses" + path));
-		request.setRawHeader("Authorization", "Basic " + (eventId() + ":" + eventPassword()).toUtf8().toBase64());
+		request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 		request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 		return request;
 	};
@@ -1092,9 +1097,7 @@ void OFeedClient::refreshEventImageCache(std::function<void(bool, const QString 
 	base_url.setPath(QStringLiteral("/rest/v1/events/%1/image").arg(trimmed_event_id));
 
 	QNetworkRequest request(base_url);
-	const QString combined = trimmed_event_id + ":" + trimmed_event_password;
-	const QByteArray auth = "Basic " + combined.toUtf8().toBase64();
-	request.setRawHeader("Authorization", auth);
+	request.setRawHeader("Authorization", basic_auth_header(trimmed_event_id, trimmed_event_password));
 
 	QNetworkReply *reply = m_networkManager->get(request);
 	connect(reply, &QNetworkReply::finished, this, [this, reply, callback]() {
@@ -1332,8 +1335,7 @@ void OFeedClient::testConnection(const QString &host_url,
 
 	QNetworkRequest request(url);
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-	const QString combined = trimmed_event_id + ":" + trimmed_event_password;
-	request.setRawHeader("Authorization", "Basic " + combined.toUtf8().toBase64());
+	request.setRawHeader("Authorization", basic_auth_header(trimmed_event_id, trimmed_event_password));
 
 	QNetworkReply *reply = m_networkManager->post(request, QByteArray("{}"));
 
@@ -1446,8 +1448,7 @@ void OFeedClient::checkCredentials()
 
 	QNetworkRequest request(url);
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-	const QString combined = event_id + ":" + event_password;
-	request.setRawHeader("Authorization", "Basic " + combined.toUtf8().toBase64());
+	request.setRawHeader("Authorization", basic_auth_header(event_id, event_password));
 
 	QNetworkReply *reply = m_networkManager->post(request, QByteArray("{}"));
 
@@ -1490,12 +1491,6 @@ void OFeedClient::sendFile(QString name, QString request_path, QString file, std
 	// Create a multi-part request (like FormData in JS)
 	auto *multi_part = new QHttpMultiPart(QHttpMultiPart::FormDataType);
 
-	// Prepare the Authorization header with Bearer token
-	QString combined = eventId() + ":" + eventPassword();
-	QByteArray base_64_auth = combined.toUtf8().toBase64();
-	QString auth_value = "Basic " + QString(base_64_auth);
-	QByteArray auth_header = auth_value.toUtf8();
-
 	// Add eventId field
 	QHttpPart event_id_part;
 	event_id_part.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant(R"(form-data; name="eventId")"));
@@ -1522,7 +1517,7 @@ void OFeedClient::sendFile(QString name, QString request_path, QString file, std
 	// Create network request with authorization header
 	QUrl request_url(hostUrl() + request_path);
 	QNetworkRequest request(request_url);
-	request.setRawHeader("Authorization", auth_header);
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 
 	// Send request
 	QNetworkReply *reply = m_networkManager->post(request, multi_part);
@@ -1559,12 +1554,6 @@ void OFeedClient::sendCompetitorUpdate(QString json_body, int competitor_or_exte
 			 << "useExternalId:" << using_external_id
 			 << "body:" << json_body;
 
-	// Prepare the Authorization header base64 username:password
-	QString combined = eventId() + ":" + eventPassword();
-	QByteArray base_64_auth = combined.toUtf8().toBase64();
-	QString auth_value = "Basic " + QString(base_64_auth);
-	QByteArray auth_header = auth_value.toUtf8();
-
 	// Create the URL for the PUT request
 	QUrl url = hostUrl();
 	if (using_external_id)
@@ -1580,7 +1569,7 @@ void OFeedClient::sendCompetitorUpdate(QString json_body, int competitor_or_exte
 
 	// Create the network request
 	QNetworkRequest request(url);
-	request.setRawHeader("Authorization", auth_header);
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 
 	// Send request
@@ -1627,18 +1616,12 @@ void OFeedClient::sendCompetitorAdded(QString json_body, int run_id)
 {
 	m_createsInFlight.insert(run_id);
 
-	// Prepare the Authorization header base64 username:password
-	QString combined = eventId() + ":" + eventPassword();
-	QByteArray base_64_auth = combined.toUtf8().toBase64();
-	QString auth_value = "Basic " + QString(base_64_auth);
-	QByteArray auth_header = auth_value.toUtf8();
-
 	// Create the URL for the POST request
 	QUrl url(hostUrl() + "/rest/v1/events/" + eventId() + "/competitors");
 
 	// Create the network request
 	QNetworkRequest request(url);
-	request.setRawHeader("Authorization", auth_header);
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 
 	// Send request
@@ -1678,18 +1661,12 @@ void OFeedClient::sendCompetitorAdded(QString json_body, int run_id)
 
 void OFeedClient::sendCompetitorDeleted(int run_id)
 {
-	// Prepare the Authorization header base64 username:password
-	QString combined = eventId() + ":" + eventPassword();
-	QByteArray base_64_auth = combined.toUtf8().toBase64();
-	QString auth_value = "Basic " + QString(base_64_auth);
-	QByteArray auth_header = auth_value.toUtf8();
-
 	// Create the URL for the POST request
 	QUrl url(hostUrl() + "/rest/v1/events/" + eventId() + "/competitors/" + QString::number(run_id) + "/external-id");
 
 	// Create the network request
 	QNetworkRequest request(url);
-	request.setRawHeader("Authorization", auth_header);
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 
 	// Send request
@@ -1740,9 +1717,7 @@ void OFeedClient::sendGraphQLRequest(const QString &query,
 
 	// Add authorization header if required
 	if (withAuthorization) {
-		QString combined = eventId() + ":" + eventPassword();
-		QByteArray auth = "Basic " + combined.toUtf8().toBase64();
-		request.setRawHeader("Authorization", auth);
+		request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	}
 
 	// Construct the JSON payload for the GraphQL request
