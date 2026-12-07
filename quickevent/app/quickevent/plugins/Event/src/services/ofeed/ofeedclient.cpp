@@ -44,6 +44,7 @@
 #include <QJsonArray>
 #include <QSet>
 
+#include <algorithm>
 #include <iostream>
 #include <sstream>
 
@@ -126,6 +127,56 @@ namespace Event::services {
 			if (parsed_url.port() > 0)
 				base_url.setPort(parsed_url.port());
 			return base_url.toString();
+		}
+
+		OFeedConfig current_ofeed_config()
+		{
+			auto *event_plugin = getPlugin<EventPlugin>();
+			return event_plugin->appDbConfig().ofeedConfig(event_plugin->currentStageId());
+		}
+
+		void update_ofeed_config(const std::function<void(OFeedConfig &)> &update)
+		{
+			auto *event_plugin = getPlugin<EventPlugin>();
+			const int current_stage = event_plugin->currentStageId();
+			auto cfg = event_plugin->appDbConfig().ofeedConfig(current_stage);
+			update(cfg);
+			event_plugin->appDbConfig().setOfeedConfig(current_stage, cfg);
+		}
+
+		Receipts::ReceiptsConfig current_receipts_config()
+		{
+			auto *event_plugin = getPlugin<EventPlugin>();
+			return event_plugin->appDbConfig().receiptsConfig(event_plugin->currentStageId());
+		}
+
+		void update_receipts_config(const std::function<void(Receipts::ReceiptsConfig &)> &update)
+		{
+			auto *event_plugin = getPlugin<EventPlugin>();
+			const int current_stage = event_plugin->currentStageId();
+			auto cfg = event_plugin->appDbConfig().receiptsConfig(current_stage);
+			update(cfg);
+			event_plugin->appDbConfig().setReceiptsConfig(current_stage, cfg);
+		}
+
+		/// logs the OFeed REST response {error, results: {data}}, @return true if OFeed reports success
+		bool log_rest_response(const QByteArray &response, const QString &label)
+		{
+			const std::string prefix = OFeedClient::serviceName().toStdString() + " [" + label.toStdString() + "]";
+			const QJsonObject json_object = QJsonDocument::fromJson(response).object();
+			if (!json_object.contains("error") || json_object["error"].toBool()) {
+				qfError() << prefix + " Unexpected response: " << response;
+				return false;
+			}
+			const QJsonValue data = json_object["results"].toObject()["data"];
+			const QString message = data.isObject() ? data.toObject()["message"].toString() : data.toString();
+			if (message.isEmpty()) {
+				qfInfo() << prefix + ": ok, but no data message found.";
+			}
+			else {
+				qfInfo() << prefix + ": " << message;
+			}
+			return true;
 		}
 
 	}
@@ -845,16 +896,12 @@ void OFeedClient::flushRunChanges()
 
 QString OFeedClient::hostUrl() const
 {
-	int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	OFeedConfig cfg = getPlugin<EventPlugin>()->appDbConfig().ofeedConfig(current_stage);
-	return normalized_base_host_url(cfg.hostUrl);
+	return normalized_base_host_url(current_ofeed_config().hostUrl);
 }
 
 QString OFeedClient::eventId() const
 {
-	int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	OFeedConfig cfg = getPlugin<EventPlugin>()->appDbConfig().ofeedConfig(current_stage);
-	return cfg.eventId;
+	return current_ofeed_config().eventId;
 }
 
 QString OFeedClient::eventPassword() const
@@ -863,42 +910,33 @@ QString OFeedClient::eventPassword() const
 	return stageSetting(QStringLiteral("eventPassword"), current_stage).toString();
 }
 
-QDateTime OFeedClient::lastChangelogCall(const QString &origin) {
-    int current_stage = getPlugin<EventPlugin>()->currentStageId();
-    auto config = getPlugin<EventPlugin>()->appDbConfig().ofeedConfig(current_stage);
-    const bool is_office = origin == k_office_changelog_origin;
-    // Retrieve the stored value from the configuration, each origin is tracked separately
-    auto &last_call = is_office ? config.lastOfficeChangelogCall : config.lastStartChangelogCall;
-
-    // Check if the value exists
-    if (!last_call.isValid() || last_call.toString().isEmpty()) {
-        // No valid value exists, set the initial value
-        last_call = QDateTime::fromSecsSinceEpoch(0); // Default to Unix epoch (1970-01-01T00:00:00Z)
-        getPlugin<EventPlugin>()->appDbConfig().setOfeedConfig(current_stage, config);
-        // qDebug() << "No lastChangelogCall found. Setting initial value to:" << last_call.toString(Qt::ISODate);
-    }
-    return last_call;
+QDateTime OFeedClient::lastChangelogCall(const QString &origin)
+{
+	const bool is_office = origin == k_office_changelog_origin;
+	// each origin is tracked separately
+	const auto cfg = current_ofeed_config();
+	QDateTime last_call = is_office ? cfg.lastOfficeChangelogCall : cfg.lastStartChangelogCall;
+	if (!last_call.isValid() || last_call.toString().isEmpty()) {
+		// no valid value exists, set the initial value
+		last_call = QDateTime::fromSecsSinceEpoch(0); // Default to Unix epoch (1970-01-01T00:00:00Z)
+		setLastChangelogCall(origin, last_call);
+	}
+	return last_call;
 }
 
 bool OFeedClient::runXmlValidation()
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    return config.ofeedConfig(current_stage).runXmlValidation;
+	return current_ofeed_config().runXmlValidation;
 }
 
 bool OFeedClient::runStartChangesProcessing ()
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    return config.ofeedConfig(current_stage).runStartChangesProcessing;
+	return current_ofeed_config().runStartChangesProcessing;
 }
 
 bool OFeedClient::runOfficeChangesProcessing ()
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    return config.ofeedConfig(current_stage).runOfficeChangesProcessing;
+	return current_ofeed_config().runOfficeChangesProcessing;
 }
 
 // QString OFeedClient::receiptConfigKey(const QString &suffix) const
@@ -921,61 +959,37 @@ bool OFeedClient::runOfficeChangesProcessing ()
 
 bool OFeedClient::printEventImageOnReceipt() const
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    return config.receiptsConfig(current_stage).printImage;
+	return current_receipts_config().printImage;
 }
 
 void OFeedClient::setPrintEventImageOnReceipt(bool on)
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    auto print_config = config.receiptsConfig(current_stage);
-    print_config.printImage = on;
-    config.setReceiptsConfig(current_stage, print_config);
+	update_receipts_config([on](auto &cfg) { cfg.printImage = on; });
 }
 
 bool OFeedClient::printEventQrCodeOnReceipt() const
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    return config.receiptsConfig(current_stage).printQrCode;
+	return current_receipts_config().printQrCode;
 }
 
 void OFeedClient::setPrintEventQrCodeOnReceipt(bool on)
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    auto print_config = config.receiptsConfig(current_stage);
-    print_config.printQrCode = on;
-    config.setReceiptsConfig(current_stage, print_config);
+	update_receipts_config([on](auto &cfg) { cfg.printQrCode = on; });
 }
 
 int OFeedClient::receiptImageHeightMm() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.receiptsConfig(current_stage).imageHeightMm;
+	return current_receipts_config().imageHeightMm;
 }
 
 void OFeedClient::setReceiptImageHeightMm(int height_mm)
 {
-	if(height_mm < 10)
-		height_mm = 10;
-	else if(height_mm > 60)
-		height_mm = 60;
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	auto rc = config.receiptsConfig(current_stage);
-	rc.imageHeightMm = height_mm;
-	config.setReceiptsConfig(current_stage, rc);
+	update_receipts_config([height_mm](auto &cfg) { cfg.imageHeightMm = std::clamp(height_mm, 10, 60); });
 }
 
 QString OFeedClient::receiptEventLinkUrl() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	const QString custom_url = config.receiptsConfig(current_stage).linkUrl;
+	const QString custom_url = current_receipts_config().linkUrl;
 	if(!custom_url.isEmpty())
 		return custom_url;
 	return defaultReceiptEventLinkUrl();
@@ -996,19 +1010,12 @@ QString OFeedClient::defaultReceiptEventLinkUrl() const
 
 void OFeedClient::setReceiptEventLinkUrl(QString link_url)
 {
-	link_url = link_url.trimmed();
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	auto rc = config.receiptsConfig(current_stage);
-	rc.linkUrl = link_url;
-	config.setReceiptsConfig(current_stage, rc);
+	update_receipts_config([&link_url](auto &cfg) { cfg.linkUrl = link_url.trimmed(); });
 }
 
 QString OFeedClient::receiptEventQrCodeCaption() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.receiptsConfig(current_stage).qrCodeCaption;
+	return current_receipts_config().qrCodeCaption;
 }
 
 QString OFeedClient::defaultReceiptEventQrCodeCaption() const
@@ -1018,12 +1025,7 @@ QString OFeedClient::defaultReceiptEventQrCodeCaption() const
 
 void OFeedClient::setReceiptEventQrCodeCaption(QString caption)
 {
-	caption = caption.trimmed();
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	auto rc = config.receiptsConfig(current_stage);
-	rc.qrCodeCaption = caption;
-	config.setReceiptsConfig(current_stage, rc);
+	update_receipts_config([&caption](auto &cfg) { cfg.qrCodeCaption = caption.trimmed(); });
 }
 
 bool OFeedClient::hasCachedEventImage() const
@@ -1033,37 +1035,29 @@ bool OFeedClient::hasCachedEventImage() const
 
 QString OFeedClient::cachedEventImageBase64() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.receiptsConfig(current_stage).imageBase64;
+	return current_receipts_config().imageBase64;
 }
 
 QString OFeedClient::cachedEventImageFormat() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.receiptsConfig(current_stage).imageFormat;
+	return current_receipts_config().imageFormat;
 }
 
 void OFeedClient::setCachedEventImage(const QByteArray &raw_data, const QString &format)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	auto rc = config.receiptsConfig(current_stage);
-	rc.imageBase64 = QString::fromLatin1(raw_data.toBase64());
-	rc.imageFormat = format.toLower();
-	rc.imageHeightMm = Receipts::ReceiptsConfig::imageHeightMmForImage(raw_data, rc.imageHeightMm);
-	config.setReceiptsConfig(current_stage, rc);
+	update_receipts_config([&](auto &cfg) {
+		cfg.imageBase64 = QString::fromLatin1(raw_data.toBase64());
+		cfg.imageFormat = format.toLower();
+		cfg.imageHeightMm = Receipts::ReceiptsConfig::imageHeightMmForImage(raw_data, cfg.imageHeightMm);
+	});
 }
 
 void OFeedClient::clearCachedEventImage()
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	auto rc = config.receiptsConfig(current_stage);
-	rc.imageBase64.clear();
-	rc.imageFormat.clear();
-	config.setReceiptsConfig(current_stage, rc);
+	update_receipts_config([](auto &cfg) {
+		cfg.imageBase64.clear();
+		cfg.imageFormat.clear();
+	});
 }
 
 void OFeedClient::ensureEventImageCachedAtStartup()
@@ -1178,21 +1172,13 @@ void OFeedClient::refreshEventImageCache(std::function<void(bool, const QString 
 
 void OFeedClient::setHostUrl(QString hostUrl)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.hostUrl = hostUrl;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([&hostUrl](auto &cfg) { cfg.hostUrl = hostUrl; });
 	m_eventImageStartupAttempted = false;
 }
 
 void OFeedClient::setEventId(QString eventId)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.eventId = eventId;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([&eventId](auto &cfg) { cfg.eventId = eventId; });
 	m_eventImageStartupAttempted = false;
 }
 
@@ -1205,91 +1191,59 @@ void OFeedClient::setEventPassword(QString eventPassword)
 
 void OFeedClient::setLastChangelogCall(const QString &origin, QDateTime lastChangelogCall)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	if (origin == k_office_changelog_origin) {
-		cfg.lastOfficeChangelogCall = lastChangelogCall;
-	}
-	else {
-		cfg.lastStartChangelogCall = lastChangelogCall;
-	}
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([&](auto &cfg) {
+		if (origin == k_office_changelog_origin) {
+			cfg.lastOfficeChangelogCall = lastChangelogCall;
+		}
+		else {
+			cfg.lastStartChangelogCall = lastChangelogCall;
+		}
+	});
 }
 
 void OFeedClient::setRunXmlValidation(bool runXmlValidation)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.runXmlValidation = runXmlValidation;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([runXmlValidation](auto &cfg) { cfg.runXmlValidation = runXmlValidation; });
 }
 
 void OFeedClient::setRunStartChangesProcessing(bool runStartChangesProcessing)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.runStartChangesProcessing = runStartChangesProcessing;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([runStartChangesProcessing](auto &cfg) { cfg.runStartChangesProcessing = runStartChangesProcessing; });
 }
 
 void OFeedClient::setRunOfficeChangesProcessing(bool runOfficeChangesProcessing)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.runOfficeChangesProcessing = runOfficeChangesProcessing;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([runOfficeChangesProcessing](auto &cfg) { cfg.runOfficeChangesProcessing = runOfficeChangesProcessing; });
 }
 
 bool OFeedClient::uploadStartList()
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.ofeedConfig(current_stage).uploadStartList;
+	return current_ofeed_config().uploadStartList;
 }
 
 void OFeedClient::setUploadStartList(bool on)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.uploadStartList = on;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([on](auto &cfg) { cfg.uploadStartList = on; });
 }
 
 bool OFeedClient::uploadResults()
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.ofeedConfig(current_stage).uploadResults;
+	return current_ofeed_config().uploadResults;
 }
 
 void OFeedClient::setUploadResults(bool on)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.uploadResults = on;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([on](auto &cfg) { cfg.uploadResults = on; });
 }
 
 bool OFeedClient::uploadCourses()
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.ofeedConfig(current_stage).uploadCourses;
+	return current_ofeed_config().uploadCourses;
 }
 
 void OFeedClient::setUploadCourses(bool on)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.uploadCourses = on;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([on](auto &cfg) { cfg.uploadCourses = on; });
 	if (on && status() == Status::Running) {
 		syncCourses();
 	}
@@ -1297,18 +1251,12 @@ void OFeedClient::setUploadCourses(bool on)
 
 bool OFeedClient::introTourShowed() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	return config.ofeedConfig(current_stage).introTourShowed;
+	return current_ofeed_config().introTourShowed;
 }
 
 void OFeedClient::setIntroTourShowed(bool shown)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.introTourShowed = shown;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([shown](auto &cfg) { cfg.introTourShowed = shown; });
 }
 
 void OFeedClient::testConnection(const QString &host_url,
@@ -1588,24 +1536,7 @@ void OFeedClient::sendCompetitorUpdate(QString json_body, int competitor_or_exte
 					}
 				}
 				else {
-					QByteArray response = reply->readAll();
-					QJsonDocument json_response = QJsonDocument::fromJson(response);
-					QJsonObject json_object = json_response.object();
-
-					if (json_object.contains("error") && !json_object["error"].toBool()) {
-						ok = true;
-						QJsonObject results_object = json_object["results"].toObject();
-						QJsonObject data_object = results_object["data"].toObject();
-
-						if (data_object.contains("message")) {
-							QString data_message = data_object["message"].toString();
-							qfInfo() << serviceName().toStdString() + " [competitor details update]: " << data_message;
-						} else {
-							qfInfo() << serviceName().toStdString() + " [competitor details update]: ok, but no data message found.";
-						}
-					} else {
-						qfError() << serviceName().toStdString() + " [competitor details update] Unexpected response: " << response;
-					}
+					ok = log_rest_response(reply->readAll(), "competitor details update");
 				}
 				reply->deleteLater();
 				if (on_done)
@@ -1638,23 +1569,7 @@ void OFeedClient::sendCompetitorAdded(QString json_body, int run_id)
 					m_pendingNewRuns.insert(run_id);
 				}
 				else {
-					QByteArray response = reply->readAll();
-					QJsonDocument json_response = QJsonDocument::fromJson(response);
-					QJsonObject json_object = json_response.object();
-
-					if (json_object.contains("error") && !json_object["error"].toBool()) {
-						QJsonObject results_object = json_object["results"].toObject();
-						QJsonObject data_object = results_object["data"].toObject();
-
-						if (data_object.contains("message")) {
-							QString data_message = data_object["message"].toString();
-							qfInfo() << serviceName().toStdString() + " [new competitor]: " << data_message;
-						} else {
-							qfInfo() << serviceName().toStdString() + " [new competitor]: ok, but no data message found.";
-						}
-					} else {
-						qfError() << serviceName().toStdString() + " [new competitor] Unexpected response: " << response;
-					}
+					log_rest_response(reply->readAll(), "new competitor");
 				}
 				reply->deleteLater(); });
 }
@@ -1680,22 +1595,7 @@ void OFeedClient::sendCompetitorDeleted(int run_id)
 							  << "response:" << QString::fromUtf8(reply->readAll());
 				}
 				else {
-					QByteArray response = reply->readAll();
-					QJsonDocument json_response = QJsonDocument::fromJson(response);
-					QJsonObject json_object = json_response.object();
-
-					if (json_object.contains("error") && !json_object["error"].toBool()) {
-						QJsonObject results_object = json_object["results"].toObject();
-
-						if (results_object.contains("data")) {
-							QString data = results_object["data"].toString();
-							qfInfo() << serviceName().toStdString() + " [deleted competitor (external id)]: " << data;
-						} else {
-							qfInfo() << serviceName().toStdString() + " [deleted competitor (external id)]: ok, but no data message found.";
-						}
-					} else {
-						qfError() << serviceName().toStdString() + " [deleted competitor (external id)] Unexpected response: " << response;
-					}
+					log_rest_response(reply->readAll(), "deleted competitor (external id)");
 				}
 				reply->deleteLater(); });
 }
