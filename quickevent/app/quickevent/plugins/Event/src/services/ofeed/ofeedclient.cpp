@@ -20,6 +20,7 @@
 #include <plugins/Relays/src/relaysplugin.h>
 #include <plugins/Competitors/src/competitordocument.h>
 
+#include <quickevent/core/codedef.h>
 #include <quickevent/core/utils.h>
 
 #include <QCoreApplication>
@@ -61,6 +62,10 @@ namespace Event::services {
 		const QString k_office_changelog_origin = QStringLiteral("OFFICE");
 		/// window in which the record changes are collected before they are sent to OFeed
 		const int k_run_change_flush_msec = 100;
+		/// window in which the course changes are collected, a course import emits a record change for every course
+		const int k_courses_sync_msec = 2000;
+		/// source of the course definitions in OFeed, courses of another source cannot be changed
+		const QString k_courses_source = QStringLiteral("quickevent");
 		/// failed changelog entry is retried this many times, then it is left unprocessed in OFeed
 		const int k_max_change_attempts = 10;
 
@@ -133,6 +138,10 @@ OFeedClient::OFeedClient(QObject *parent)
 	m_runChangeFlushTimer = new QTimer(this);
 	m_runChangeFlushTimer->setSingleShot(true);
 	connect(m_runChangeFlushTimer, &QTimer::timeout, this, &OFeedClient::flushRunChanges);
+	m_coursesSyncTimer = new QTimer(this);
+	m_coursesSyncTimer->setSingleShot(true);
+	m_coursesSyncTimer->setInterval(k_courses_sync_msec);
+	connect(m_coursesSyncTimer, &QTimer::timeout, this, &OFeedClient::syncCourses);
 	connect(this, &OFeedClient::settingsChanged, this, &OFeedClient::init, Qt::QueuedConnection);
 	connect(qf::gui::framework::Application::instance()->qxSql(), &qf::core::sql::QxSql::recChng,
 			this, &OFeedClient::onQxRecChng, Qt::QueuedConnection);
@@ -180,6 +189,7 @@ void OFeedClient::startService()
 {
 	Super::run();
 	ensureEventImageCachedAtStartup();
+	syncCourses();
 	exportStartListAndResults();
 	m_exportTimer->start();
 	m_changesTimer->start();
@@ -257,6 +267,9 @@ void OFeedClient::stop()
 	m_changesProcessingInProgress = false;
 	m_processingOFeedChanges = false;
 	m_runChangeFlushTimer->stop();
+	m_coursesSyncTimer->stop();
+	m_coursesSyncInProgress = false;
+	m_coursesSyncPending = false;
 	m_pendingRunChanges.clear();
 	m_pendingNewRuns.clear();
 	m_resultsDelta.reset();
@@ -445,6 +458,16 @@ void OFeedClient::onQxRecChng(const qf::core::sql::QxRecChng &recchng, QObject *
 		return;
 	}
 
+	static const QSet<QString> course_tables{
+		QStringLiteral("courses"), QStringLiteral("coursecodes"), QStringLiteral("codes"),
+		QStringLiteral("classes"), QStringLiteral("classdefs"),
+	};
+	if (course_tables.contains(recchng.table)) {
+		// the whole course configuration is uploaded, so the changes are just collected for a while
+		m_coursesSyncTimer->start();
+		return;
+	}
+
 	int stage_id = getPlugin<EventPlugin>()->currentStageId();
 
 	if (recchng.table == QLatin1String("runs")) {
@@ -605,6 +628,192 @@ void OFeedClient::sendRentalCardReturned(int run_id, bool returned)
 		}
 		reply->deleteLater();
 	});
+}
+
+/// Course configuration of the current stage in the format of the OFeed course import
+/// (POST /rest/v1/events/{eventId}/courses/import), courses without a class are left out
+QJsonObject OFeedClient::coursesImportData() const
+{
+	using quickevent::core::CodeDef;
+	const int stage_id = getPlugin<EventPlugin>()->currentStageId();
+	QJsonArray controls;
+	QSet<QString> control_codes;
+	auto add_control = [&controls, &control_codes](const QString &code, CodeDef::Type type, bool radio, const QVariant &lat, const QVariant &lon) {
+		if (control_codes.contains(code)) {
+			return;
+		}
+		control_codes << code;
+		QJsonObject control{
+			{"code", code},
+			{"type", type == CodeDef::Type::Start? "START": type == CodeDef::Type::Finish? "FINISH": "CONTROL"},
+			{"radio", radio},
+		};
+		if (!lat.isNull() && !lon.isNull()) {
+			control["gps"] = QJsonObject{{"lat", lat.toDouble()}, {"lon", lon.toDouble()}};
+		}
+		controls.append(control);
+	};
+	// QE course need not contain the start and finish, OFeed requires a course running from START to FINISH
+	const QString start_code = CodeDef::codeToString(CodeDef::START_PUNCH_CODE + 1);
+	const QString finish_code = CodeDef::codeToString(CodeDef::FINISH_PUNCH_CODE + 1);
+	QJsonArray courses;
+	qf::core::sql::Query q;
+	q.exec("SELECT courses.id, courses.name, courses.length, courses.climb FROM courses"
+		" WHERE EXISTS (SELECT 1 FROM classdefs WHERE classdefs.courseId=courses.id AND classdefs.stageId=" QF_IARG(stage_id) ")"
+		" ORDER BY courses.id", qf::core::Exception::Throw);
+	while (q.next()) {
+		const int course_id = q.value(0).toInt();
+		QJsonArray steps;
+		bool has_start = false;
+		bool has_finish = false;
+		qf::core::sql::Query q2;
+		q2.exec("SELECT codes.code, codes.radio, codes.latitude, codes.longitude FROM coursecodes"
+			" JOIN codes ON codes.id=coursecodes.codeId"
+			" WHERE coursecodes.courseId=" QF_IARG(course_id)
+			" ORDER BY coursecodes.position", qf::core::Exception::Throw);
+		while (q2.next()) {
+			const int code = q2.value(0).toInt();
+			const auto type = CodeDef::codeToType(code);
+			// start must be the first and finish the last point of the course
+			if (type == CodeDef::Type::Invalid || (type == CodeDef::Type::Start && !steps.isEmpty()) || has_finish) {
+				continue;
+			}
+			has_start = has_start || type == CodeDef::Type::Start;
+			has_finish = type == CodeDef::Type::Finish;
+			const QString code_str = CodeDef::codeToString(code);
+			add_control(code_str, type, q2.value(1).toBool(), q2.value(2), q2.value(3));
+			steps.append(QJsonObject{{"code", code_str}});
+		}
+		if (!has_start) {
+			add_control(start_code, CodeDef::Type::Start, false, QVariant(), QVariant());
+			steps.prepend(QJsonObject{{"code", start_code}});
+		}
+		if (!has_finish) {
+			add_control(finish_code, CodeDef::Type::Finish, false, QVariant(), QVariant());
+			steps.append(QJsonObject{{"code", finish_code}});
+		}
+		QJsonObject course{
+			{"externalId", QString::number(course_id)},
+			{"name", q.value(1).toString()},
+			{"controls", steps},
+		};
+		if (!q.value(2).isNull()) {
+			course["length"] = q.value(2).toInt();
+		}
+		if (!q.value(3).isNull()) {
+			course["climb"] = q.value(3).toInt();
+		}
+		courses.append(course);
+	}
+	// classes without a course are sent too, so that OFeed drops their former course assignment
+	QJsonArray classes;
+	q.exec("SELECT classes.id, classes.name, classdefs.courseId FROM classdefs"
+		" JOIN classes ON classes.id=classdefs.classId"
+		" WHERE classdefs.stageId=" QF_IARG(stage_id)
+		" ORDER BY classes.id", qf::core::Exception::Throw);
+	while (q.next()) {
+		const QString class_id = QString::number(q.value(0).toInt());
+		QJsonArray course_ids;
+		if (!q.value(2).isNull()) {
+			course_ids.append(QString::number(q.value(2).toInt()));
+		}
+		// the IOF XML start list sends classes.id as the class Id
+		classes.append(QJsonObject{
+			{"externalId", class_id},
+			{"iofExternalId", class_id},
+			{"name", q.value(1).toString()},
+			{"courseExternalIds", course_ids},
+		});
+	}
+	return QJsonObject{
+		{"source", k_courses_source},
+		{"mode", "sync"},
+		{"controls", controls},
+		{"courses", courses},
+		{"classes", classes},
+	};
+}
+
+void OFeedClient::syncCourses()
+{
+	// ponytail: relay courses are assigned to the legs, they are not uploaded yet
+	if (status() != Status::Running || !uploadCourses() || getPlugin<EventPlugin>()->eventConfig().isRelays()) {
+		return;
+	}
+	if (m_coursesSyncInProgress) {
+		m_coursesSyncPending = true;
+		return;
+	}
+	QJsonObject data;
+	try {
+		data = coursesImportData();
+	}
+	catch (const std::exception &e) {
+		qfError() << serviceName().toStdString() + " [courses upload]: reading of the courses failed:" << e.what();
+		return;
+	}
+	if (data.value("courses").toArray().isEmpty()) {
+		// an empty sync would delete all the courses in OFeed
+		qfInfo() << serviceName().toStdString() + " [courses upload]: no course with a class, nothing to upload";
+		return;
+	}
+	auto courses_request = [this](const QString &path) {
+		QNetworkRequest request(QUrl(hostUrl() + "/rest/v1/events/" + eventId() + "/courses" + path));
+		request.setRawHeader("Authorization", "Basic " + (eventId() + ":" + eventPassword()).toUtf8().toBase64());
+		request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+		return request;
+	};
+	auto log_error = [](const char *operation, QNetworkReply *reply, const QJsonObject &json) {
+		QString msg = json.value("message").toString();
+		if (msg.isEmpty()) {
+			msg = reply->errorString();
+		}
+		qfError() << serviceName().toStdString() + " [courses upload]: " + operation + " failed:" << msg
+				  << "HTTP status:" << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()
+				  << "details:" << QJsonDocument(json.value("errors").toObject()).toJson(QJsonDocument::Compact);
+	};
+	m_coursesSyncInProgress = true;
+	// the sync mode requires the current revision of the course configuration in OFeed
+	QNetworkReply *reply = m_networkManager->get(courses_request(QString()));
+	connect(reply, &QNetworkReply::finished, this, [this, reply, data, courses_request, log_error]() mutable {
+		reply->deleteLater();
+		if (!m_coursesSyncInProgress) {
+			// service stopped meanwhile
+			return;
+		}
+		const QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
+		if (reply->error()) {
+			log_error("reading of the revision", reply, json);
+			finishCoursesSync();
+			return;
+		}
+		data["revision"] = json.value("results").toObject().value("data").toObject().value("revision").toInt();
+		QNetworkReply *post_reply = m_networkManager->post(courses_request(QStringLiteral("/import")), QJsonDocument(data).toJson(QJsonDocument::Compact));
+		connect(post_reply, &QNetworkReply::finished, this, [this, post_reply, log_error]() {
+			post_reply->deleteLater();
+			const QJsonObject json = QJsonDocument::fromJson(post_reply->readAll()).object();
+			if (post_reply->error()) {
+				log_error("upload", post_reply, json);
+			}
+			else {
+				const QJsonObject counts = json.value("results").toObject().value("data").toObject().value("counts").toObject();
+				qfInfo() << serviceName().toStdString() + " [courses upload]: created:" << counts.value("created").toInt()
+						 << "updated:" << counts.value("updated").toInt()
+						 << "unchanged:" << counts.value("unchanged").toInt()
+						 << "deleted:" << counts.value("deleted").toInt();
+			}
+			finishCoursesSync();
+		});
+	});
+}
+
+void OFeedClient::finishCoursesSync()
+{
+	m_coursesSyncInProgress = false;
+	if (m_coursesSyncPending) {
+		m_coursesSyncPending = false;
+		syncCourses();
+	}
 }
 
 void OFeedClient::flushRunChanges()
@@ -1057,6 +1266,25 @@ void OFeedClient::setUploadResults(bool on)
 	auto cfg = config.ofeedConfig(current_stage);
 	cfg.uploadResults = on;
 	config.setOfeedConfig(current_stage, cfg);
+}
+
+bool OFeedClient::uploadCourses()
+{
+	auto &config = getPlugin<EventPlugin>()->appDbConfig();
+	auto current_stage = config.eventConfig().currentStageId;
+	return config.ofeedConfig(current_stage).uploadCourses;
+}
+
+void OFeedClient::setUploadCourses(bool on)
+{
+	auto &config = getPlugin<EventPlugin>()->appDbConfig();
+	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
+	auto cfg = config.ofeedConfig(current_stage);
+	cfg.uploadCourses = on;
+	config.setOfeedConfig(current_stage, cfg);
+	if (on) {
+		syncCourses();
+	}
 }
 
 bool OFeedClient::introTourShowed() const

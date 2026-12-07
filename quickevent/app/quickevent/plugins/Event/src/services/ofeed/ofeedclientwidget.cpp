@@ -216,6 +216,7 @@ OFeedClientWidget::OFeedClientWidget(QWidget *parent)
 		ui->processOfficeChangesOnOffButton->setChecked(svc->runOfficeChangesProcessing());
 		ui->uploadStartListOnOffButton->setChecked(svc->uploadStartList());
 		ui->uploadResultsOnOffButton->setChecked(svc->uploadResults());
+		ui->uploadCoursesOnOffButton->setChecked(svc->uploadCourses());
 		updateCredentialStatus(svc->credentialsValid() == 1);
 		connect(svc, &OFeedClient::credentialsStatusChanged, this, &OFeedClientWidget::updateCredentialStatus);
 	}
@@ -269,6 +270,12 @@ OFeedClientWidget::OFeedClientWidget(QWidget *parent)
 			svc->setUploadResults(checked);
 		}
 		updateTimerIndicators();
+	});
+	connect(ui->uploadCoursesOnOffButton, &QAbstractButton::toggled, this, [this](bool checked) {
+		OFeedClient *svc = service();
+		if(svc) {
+			svc->setUploadCourses(checked);
+		}
 	});
 	connect(ui->btContinueToSynchronization, &QPushButton::clicked, this, [this]() {
 		ui->tabWidget->setCurrentWidget(ui->tabSynchronization);

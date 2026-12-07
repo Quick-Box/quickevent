@@ -382,6 +382,40 @@
            </layout>
           </item>
           <item>
+           <layout class="QHBoxLayout" name="uploadCoursesLayout">
+            <item>
+             <widget class="ToggleSwitch" name="uploadCoursesOnOffButton">
+              <property name="toolTip">
+               <string>Courses with a class are uploaded at the service start and whenever a course, its controls or the course of a class change. Courses removed in QuickEvent are deleted in OFeed.</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="uploadCoursesOnOffLabel">
+              <property name="text">
+               <string>Upload courses</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="uploadCoursesHorizontalSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
            <widget class="QLabel" name="exportIntervalDescription">
             <property name="text">
              <string>Start list and results are uploaded automatically in this interval. The buttons below upload them immediately.</string>

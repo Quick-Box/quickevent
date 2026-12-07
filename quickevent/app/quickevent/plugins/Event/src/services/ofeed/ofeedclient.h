@@ -79,6 +79,10 @@ public:
 	void setUploadStartList(bool on);
 	bool uploadResults();
 	void setUploadResults(bool on);
+	bool uploadCourses();
+	void setUploadCourses(bool on);
+	/// uploads the courses with a class of the current stage, OFeed deletes the courses missing in the upload
+	void syncCourses();
 	bool printEventImageOnReceipt() const;
 	void setPrintEventImageOnReceipt(bool on);
 	bool printEventQrCodeOnReceipt() const;
@@ -122,6 +126,7 @@ private:
 	QTimer *m_changesTimer = nullptr;
 	QTimer *m_credentialCheckTimer = nullptr;
 	QTimer *m_runChangeFlushTimer = nullptr;
+	QTimer *m_coursesSyncTimer = nullptr;
 	QMap<int, PendingRunChange> m_pendingRunChanges;
 	/// runs not created in OFeed yet (start time is required, but not set, or the create request failed)
 	QSet<int> m_pendingNewRuns;
@@ -143,6 +148,9 @@ private:
 	bool m_changesProcessingInProgress = false;
 	bool m_processingOFeedChanges = false;
 	bool m_startupCheckInProgress = false;
+	bool m_coursesSyncInProgress = false;
+	/// courses changed while the upload was running, they are uploaded again after it
+	bool m_coursesSyncPending = false;
 	/// export tick that was skipped because a changes cycle was running
 	bool m_exportDeferred = false;
 
@@ -173,6 +181,8 @@ private:
 	void queueRunChange(int run_id, const QString &table, const QVariantMap &fields);
 	void flushRunChanges();
 	void sendRentalCardReturned(int run_id, bool returned);
+	QJsonObject coursesImportData() const;
+	void finishCoursesSync();
 	void onRunChanged(int run_id, const QVariantMap &run_fields, const QVariantMap &competitor_fields);
 	void sendGraphQLRequest(const QString &query, const QJsonObject &variables, std::function<void(QJsonObject)> callback, bool withAuthorization);
 	void getChangesByOrigin(const QString &origin, std::function<void()> on_done = nullptr);
