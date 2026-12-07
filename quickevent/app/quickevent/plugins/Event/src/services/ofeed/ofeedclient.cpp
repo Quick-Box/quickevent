@@ -189,7 +189,9 @@ void OFeedClient::startService()
 {
 	Super::run();
 	ensureEventImageCachedAtStartup();
-	syncCourses();
+	if (uploadCourses()) {
+		syncCourses();
+	}
 	exportStartListAndResults();
 	m_exportTimer->start();
 	m_changesTimer->start();
@@ -464,7 +466,9 @@ void OFeedClient::onQxRecChng(const qf::core::sql::QxRecChng &recchng, QObject *
 	};
 	if (course_tables.contains(recchng.table)) {
 		// the whole course configuration is uploaded, so the changes are just collected for a while
-		m_coursesSyncTimer->start();
+		if (uploadCourses()) {
+			m_coursesSyncTimer->start();
+		}
 		return;
 	}
 
@@ -737,7 +741,8 @@ QJsonObject OFeedClient::coursesImportData() const
 void OFeedClient::syncCourses()
 {
 	// ponytail: relay courses are assigned to the legs, they are not uploaded yet
-	if (status() != Status::Running || !uploadCourses() || getPlugin<EventPlugin>()->eventConfig().isRelays()) {
+	if (getPlugin<EventPlugin>()->eventConfig().isRelays()) {
+		qfInfo() << serviceName().toStdString() + " [courses upload]: relay courses are not uploaded";
 		return;
 	}
 	if (m_coursesSyncInProgress) {
@@ -1282,7 +1287,7 @@ void OFeedClient::setUploadCourses(bool on)
 	auto cfg = config.ofeedConfig(current_stage);
 	cfg.uploadCourses = on;
 	config.setOfeedConfig(current_stage, cfg);
-	if (on) {
+	if (on && status() == Status::Running) {
 		syncCourses();
 	}
 }

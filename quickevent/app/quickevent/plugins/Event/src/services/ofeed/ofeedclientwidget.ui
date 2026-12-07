@@ -250,7 +250,7 @@
        <item>
         <widget class="QGroupBox" name="gbUploadData">
          <property name="title">
-          <string>Start list and results upload setup</string>
+          <string>Upload setup</string>
          </property>
          <layout class="QVBoxLayout" name="uploadDataLayout">
           <item>
@@ -352,7 +352,7 @@
             <item>
              <widget class="ToggleSwitch" name="uploadResultsOnOffButton">
               <property name="toolTip">
-               <string>Automatic upload sends only results changed since the last successful upload (IOF XML ResultList status Delta). Service start and the Export results button send complete results.</string>
+               <string>Automatic upload sends only results changed since the last successful upload (IOF XML ResultList status Delta). Service start and the Upload results button send complete results.</string>
               </property>
               <property name="checkable">
                <bool>true</bool>
@@ -418,7 +418,7 @@
           <item>
            <widget class="QLabel" name="exportIntervalDescription">
             <property name="text">
-             <string>Start list and results are uploaded automatically in this interval. The buttons below upload them immediately.</string>
+             <string>Start list and results are uploaded automatically in this interval, courses whenever they change. The buttons below upload them immediately.</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -443,14 +443,21 @@
             <item>
              <widget class="QPushButton" name="btExportStartListXml30">
               <property name="text">
-               <string>Export start list</string>
+               <string comment="button">Upload start list</string>
               </property>
              </widget>
             </item>
             <item>
              <widget class="QPushButton" name="btExportResultsXml30">
               <property name="text">
-               <string>Export results</string>
+               <string comment="button">Upload results</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btUploadCourses">
+              <property name="text">
+               <string comment="button">Upload courses</string>
               </property>
              </widget>
             </item>
@@ -1097,6 +1104,7 @@
  <tabstops>
   <tabstop>btExportStartListXml30</tabstop>
   <tabstop>btExportResultsXml30</tabstop>
+  <tabstop>btUploadCourses</tabstop>
  </tabstops>
  <customwidgets>
   <customwidget>

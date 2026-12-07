@@ -29,6 +29,7 @@ private:
 	void updateTimerIndicators();
 	void onBtExportResultsXml30Clicked();
 	void onBtExportStartListXml30Clicked();
+	void onBtUploadCoursesClicked();
 	void onBtProcessChangesClicked();
 	void onBtPasteSetupLinkClicked();
 	void onBtTestConnectionClicked();
