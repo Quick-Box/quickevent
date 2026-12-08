@@ -416,9 +416,43 @@
            </layout>
           </item>
           <item>
+           <layout class="QHBoxLayout" name="uploadRentalCardsLayout">
+            <item>
+             <widget class="ToggleSwitch" name="uploadRentalCardsOnOffButton">
+              <property name="toolTip">
+               <string>Cards from "Cards to rent" in the settings are uploaded at the service start and whenever they change. Ignored and deleted cards are set as not active in OFeed.</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="uploadRentalCardsOnOffLabel">
+              <property name="text">
+               <string>Upload rental cards</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="uploadRentalCardsHorizontalSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
            <widget class="QLabel" name="exportIntervalDescription">
             <property name="text">
-             <string>Start list and results are uploaded automatically in this interval, courses whenever they change. The buttons below upload them immediately.</string>
+             <string>Start list and results are uploaded automatically in this interval, courses and rental cards whenever they change. The buttons below upload them immediately.</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -458,6 +492,13 @@
              <widget class="QPushButton" name="btUploadCourses">
               <property name="text">
                <string comment="button">Upload courses</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btUploadRentalCards">
+              <property name="text">
+               <string comment="button">Upload rental cards</string>
               </property>
              </widget>
             </item>
@@ -1032,40 +1073,6 @@
             </item>
             <item>
              <spacer name="xmlValidationSpacer">
-              <property name="orientation">
-               <enum>Qt::Orientation::Horizontal</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>40</width>
-                <height>20</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="rentalCardsLayout">
-            <item>
-             <widget class="QPushButton" name="btUploadRentalCards">
-              <property name="toolTip">
-               <string>One-time upload of the cards from "Cards to rent" in the settings to OFeed.</string>
-              </property>
-              <property name="text">
-               <string>Upload rental cards</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLabel" name="lbRentalCardsResult">
-              <property name="text">
-               <string/>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <spacer name="rentalCardsSpacer">
               <property name="orientation">
                <enum>Qt::Orientation::Horizontal</enum>
               </property>

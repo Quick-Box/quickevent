@@ -217,6 +217,7 @@ OFeedClientWidget::OFeedClientWidget(QWidget *parent)
 		ui->uploadStartListOnOffButton->setChecked(svc->uploadStartList());
 		ui->uploadResultsOnOffButton->setChecked(svc->uploadResults());
 		ui->uploadCoursesOnOffButton->setChecked(svc->uploadCourses());
+		ui->uploadRentalCardsOnOffButton->setChecked(svc->uploadRentalCards());
 		updateCredentialStatus(svc->credentialsValid() == 1);
 		connect(svc, &OFeedClient::credentialsStatusChanged, this, &OFeedClientWidget::updateCredentialStatus);
 	}
@@ -276,6 +277,12 @@ OFeedClientWidget::OFeedClientWidget(QWidget *parent)
 		OFeedClient *svc = service();
 		if(svc) {
 			svc->setUploadCourses(checked);
+		}
+	});
+	connect(ui->uploadRentalCardsOnOffButton, &QAbstractButton::toggled, this, [this](bool checked) {
+		OFeedClient *svc = service();
+		if(svc) {
+			svc->setUploadRentalCards(checked);
 		}
 	});
 	connect(ui->btContinueToSynchronization, &QPushButton::clicked, this, [this]() {
@@ -456,21 +463,11 @@ void OFeedClientWidget::onBtPasteSetupLinkClicked()
 void OFeedClientWidget::onBtUploadRentalCardsClicked()
 {
 	OFeedClient *svc = service();
-	if(!svc) {
-		return;
+	if(svc) {
+		saveSettings();
+		qfInfo() << OFeedClient::serviceName() + " [rental cards - manual upload]";
+		svc->syncRentalCards();
 	}
-	ui->btUploadRentalCards->setEnabled(false);
-	ui->lbRentalCardsResult->setStyleSheet("color:#666;");
-	ui->lbRentalCardsResult->setText(tr("Uploading..."));
-	QPointer<OFeedClientWidget> widget_guard(this);
-	svc->uploadRentalCards([widget_guard](bool success, int count, const QString &error) {
-		if(!widget_guard) {
-			return;
-		}
-		widget_guard->ui->btUploadRentalCards->setEnabled(true);
-		widget_guard->ui->lbRentalCardsResult->setStyleSheet(success ? "color:#0a7a2f;" : "color:#b00020;");
-		widget_guard->ui->lbRentalCardsResult->setText(success ? OFeedClientWidget::tr("Uploaded rental cards: %1").arg(count) : error);
-	});
 }
 
 void OFeedClientWidget::onBtTestConnectionClicked()

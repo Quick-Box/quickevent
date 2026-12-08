@@ -83,6 +83,10 @@ public:
 	void setUploadCourses(bool on);
 	/// uploads the courses with a class of the current stage, OFeed deletes the courses missing in the upload
 	void syncCourses();
+	bool uploadRentalCards();
+	void setUploadRentalCards(bool on);
+	/// uploads the rental cards table (lentcards), "ignored" and deleted cards are uploaded as not active
+	void syncRentalCards();
 	bool printEventImageOnReceipt() const;
 	void setPrintEventImageOnReceipt(bool on);
 	bool printEventQrCodeOnReceipt() const;
@@ -105,7 +109,6 @@ public:
 						const QString &eventId,
 						const QString &eventPassword,
 						std::function<void(bool success, const QString &message)> callback);
-	void uploadRentalCards(std::function<void(bool success, int count, const QString &error)> callback);
 	int credentialsValid() const { return m_credentialsValid; }
 	int credentialCheckRemainingMs() const;
 	int credentialCheckIntervalMs() const;
@@ -127,6 +130,7 @@ private:
 	QTimer *m_credentialCheckTimer = nullptr;
 	QTimer *m_runChangeFlushTimer = nullptr;
 	QTimer *m_coursesSyncTimer = nullptr;
+	QTimer *m_rentalCardsSyncTimer = nullptr;
 	QMap<int, PendingRunChange> m_pendingRunChanges;
 	/// runs not created in OFeed yet (start time is required, but not set, or the create request failed)
 	QSet<int> m_pendingNewRuns;
@@ -151,6 +155,12 @@ private:
 	bool m_coursesSyncInProgress = false;
 	/// courses changed while the upload was running, they are uploaded again after it
 	bool m_coursesSyncPending = false;
+	bool m_rentalCardsSyncInProgress = false;
+	/// rental cards changed while the upload was running, they are uploaded again after it
+	bool m_rentalCardsSyncPending = false;
+	/// cards deleted from lentcards, OFeed does not delete cards, they are uploaded as not active
+	// ponytail: lost on restart, the card stays active in OFeed then, persist it if deleting cards gets common
+	QSet<int> m_deletedRentalCards;
 	/// export tick that was skipped because a changes cycle was running
 	bool m_exportDeferred = false;
 
@@ -183,6 +193,7 @@ private:
 	void sendRentalCardReturned(int run_id, bool returned);
 	QJsonObject coursesImportData() const;
 	void finishCoursesSync();
+	void finishRentalCardsSync();
 	void onRunChanged(int run_id, const QVariantMap &run_fields, const QVariantMap &competitor_fields);
 	void sendGraphQLRequest(const QString &query, const QJsonObject &variables, std::function<void(QJsonObject)> callback, bool withAuthorization);
 	void getChangesByOrigin(const QString &origin, std::function<void()> on_done = nullptr);

@@ -65,6 +65,8 @@ namespace Event::services {
 		const int k_run_change_flush_msec = 100;
 		/// window in which the course changes are collected, a course import emits a record change for every course
 		const int k_courses_sync_msec = 2000;
+		/// window in which the rental cards changes are collected, the whole table is uploaded
+		const int k_rental_cards_sync_msec = 2000;
 		/// source of the course definitions in OFeed, courses of another source cannot be changed
 		const QString k_courses_source = QStringLiteral("quickevent");
 		/// failed changelog entry is retried this many times, then it is left unprocessed in OFeed
@@ -198,6 +200,10 @@ OFeedClient::OFeedClient(QObject *parent)
 	m_coursesSyncTimer->setSingleShot(true);
 	m_coursesSyncTimer->setInterval(k_courses_sync_msec);
 	connect(m_coursesSyncTimer, &QTimer::timeout, this, &OFeedClient::syncCourses);
+	m_rentalCardsSyncTimer = new QTimer(this);
+	m_rentalCardsSyncTimer->setSingleShot(true);
+	m_rentalCardsSyncTimer->setInterval(k_rental_cards_sync_msec);
+	connect(m_rentalCardsSyncTimer, &QTimer::timeout, this, &OFeedClient::syncRentalCards);
 	connect(this, &OFeedClient::settingsChanged, this, &OFeedClient::init, Qt::QueuedConnection);
 	connect(qf::gui::framework::Application::instance()->qxSql(), &qf::core::sql::QxSql::recChng,
 			this, &OFeedClient::onQxRecChng, Qt::QueuedConnection);
@@ -247,6 +253,9 @@ void OFeedClient::startService()
 	ensureEventImageCachedAtStartup();
 	if (uploadCourses()) {
 		syncCourses();
+	}
+	if (uploadRentalCards()) {
+		syncRentalCards();
 	}
 	exportStartListAndResults();
 	m_exportTimer->start();
@@ -328,6 +337,9 @@ void OFeedClient::stop()
 	m_coursesSyncTimer->stop();
 	m_coursesSyncInProgress = false;
 	m_coursesSyncPending = false;
+	m_rentalCardsSyncTimer->stop();
+	m_rentalCardsSyncInProgress = false;
+	m_rentalCardsSyncPending = false;
 	m_pendingRunChanges.clear();
 	m_pendingNewRuns.clear();
 	m_resultsDelta.reset();
@@ -527,6 +539,16 @@ void OFeedClient::onQxRecChng(const qf::core::sql::QxRecChng &recchng, QObject *
 		}
 		return;
 	}
+	if (recchng.table == QLatin1String("lentcards")) {
+		if (recchng.op == qf::core::sql::RecOp::Delete) {
+			m_deletedRentalCards << static_cast<int>(recchng.id.toInt64());
+		}
+		// the whole table is uploaded, so the changes are just collected for a while
+		if (uploadRentalCards()) {
+			m_rentalCardsSyncTimer->start();
+		}
+		return;
+	}
 
 	int stage_id = getPlugin<EventPlugin>()->currentStageId();
 
@@ -592,31 +614,41 @@ void OFeedClient::queueRunChange(int run_id, const QString &table, const QVarian
 	}
 }
 
-/// One-time upload of the rental cards table (lentcards) to OFeed, "ignored" cards are uploaded as not active
-/// @param callback success, number of the cards stored by OFeed, error message
-void OFeedClient::uploadRentalCards(std::function<void(bool success, int count, const QString &error)> callback)
+void OFeedClient::syncRentalCards()
 {
+	if (m_rentalCardsSyncInProgress) {
+		m_rentalCardsSyncPending = true;
+		return;
+	}
 	QByteArray csv = "cardNumber,active\n";
+	QSet<int> deleted_cards = m_deletedRentalCards;
 	int count = 0;
 	try {
 		qf::core::sql::Query q;
 		q.exec("SELECT siId, ignored FROM lentcards ORDER BY siId", qf::core::Exception::Throw);
 		while (q.next()) {
-			csv += QByteArray::number(q.value(0).toInt()) + (q.value(1).toBool()? ",false\n": ",true\n");
+			const int card = q.value(0).toInt();
+			// deleted and inserted again
+			deleted_cards.remove(card);
+			csv += QByteArray::number(card) + (q.value(1).toBool()? ",false\n": ",true\n");
 			++count;
 		}
 	}
 	catch (const std::exception &e) {
-		callback(false, 0, tr("Reading of the rental cards failed: %1").arg(QString::fromUtf8(e.what())));
+		qfError() << serviceName().toStdString() + " [rental cards upload]: reading of the rental cards failed:" << e.what();
 		return;
 	}
+	for (int card : std::as_const(deleted_cards)) {
+		csv += QByteArray::number(card) + ",false\n";
+		++count;
+	}
 	if (count == 0) {
-		callback(true, 0, QString());
+		qfInfo() << serviceName().toStdString() + " [rental cards upload]: no rental card, nothing to upload";
 		return;
 	}
 	// the limit of the OFeed import
 	if (csv.size() > 200000) {
-		callback(false, 0, tr("There are too many rental cards, OFeed accepts the file up to 200 kB."));
+		qfError() << serviceName().toStdString() + " [rental cards upload]: there are too many rental cards, OFeed accepts the file up to 200 kB";
 		return;
 	}
 
@@ -629,26 +661,36 @@ void OFeedClient::uploadRentalCards(std::function<void(bool success, int count, 
 
 	QNetworkRequest request(QUrl(hostUrl() + "/rest/v1/events/" + eventId() + "/rental-cards/import"));
 	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
+	m_rentalCardsSyncInProgress = true;
 	QNetworkReply *reply = m_networkManager->post(request, multi_part);
 	multi_part->setParent(reply);
 
-	connect(reply, &QNetworkReply::finished, this, [reply, count, callback]() {
-		const QByteArray body = reply->readAll();
-		const QJsonObject json = QJsonDocument::fromJson(body).object();
+	connect(reply, &QNetworkReply::finished, this, [this, reply, count, deleted_cards]() {
+		reply->deleteLater();
+		const QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
 		if (reply->error()) {
 			QString msg = json.value("message").toString();
-			if (msg.isEmpty())
+			if (msg.isEmpty()) {
 				msg = reply->errorString();
-			qfError() << serviceName().toStdString() + " [rental cards import]: " << msg << "HTTP status:" << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
-			callback(false, 0, msg);
+			}
+			qfError() << serviceName().toStdString() + " [rental cards upload]: " << msg << "HTTP status:" << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 		}
 		else {
 			const int imported = json.value("results").toObject().value("imported").toInt(count);
-			qfInfo() << serviceName().toStdString() + " [rental cards import]: uploaded" << imported << "cards";
-			callback(true, imported, QString());
+			qfInfo() << serviceName().toStdString() + " [rental cards upload]: uploaded" << imported << "cards, deactivated deleted cards:" << deleted_cards.size();
+			m_deletedRentalCards.subtract(deleted_cards);
 		}
-		reply->deleteLater();
+		finishRentalCardsSync();
 	});
+}
+
+void OFeedClient::finishRentalCardsSync()
+{
+	m_rentalCardsSyncInProgress = false;
+	if (m_rentalCardsSyncPending) {
+		m_rentalCardsSyncPending = false;
+		syncRentalCards();
+	}
 }
 
 /// OFeed marks the rental card as returned, only the cards of the rental cards table are known there
@@ -1246,6 +1288,19 @@ void OFeedClient::setUploadCourses(bool on)
 	update_ofeed_config([on](auto &cfg) { cfg.uploadCourses = on; });
 	if (on && status() == Status::Running) {
 		syncCourses();
+	}
+}
+
+bool OFeedClient::uploadRentalCards()
+{
+	return current_ofeed_config().uploadRentalCards;
+}
+
+void OFeedClient::setUploadRentalCards(bool on)
+{
+	update_ofeed_config([on](auto &cfg) { cfg.uploadRentalCards = on; });
+	if (on && status() == Status::Running) {
+		syncRentalCards();
 	}
 }
 
