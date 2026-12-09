@@ -1744,6 +1744,86 @@ void EventPlugin::importEvent_qbe()
 	}
 }
 
+bool EventPlugin::replaceOpenEventData(const QString &src_file)
+{
+	qfLogFuncFrame() << src_file;
+	qff::MainWindow *fwk = qff::MainWindow::frameWork();
+	const QString event_name = eventDbName();
+	if(event_name.isEmpty()) {
+		qfd::MessageBox::showError(fwk, tr("No event is open."));
+		return false;
+	}
+	const bool is_single_file = connectionType() == ConnectionType::SingleFile;
+	// lower case suffix keeps the PostgreSQL schema name valid
+	const QString tmp_event_name = event_name + QStringLiteral("_import_tmp");
+	if((is_single_file? existingFileEventNames(): existingSqlEventNames()).contains(tmp_event_name)) {
+		// leftover of a previously interrupted replacement
+		deleteEvent(tmp_event_name);
+	}
+	if(!importEventFromFile(src_file, tmp_event_name)) {
+		return false;
+	}
+	closeEvent();
+	QString err_str;
+	if(is_single_file) {
+		// the open connection keeps the event file locked on Windows
+		{
+			QString conn_name;
+			{
+				qfs::Connection conn(QSqlDatabase::database());
+				conn_name = conn.connectionName();
+				conn.close();
+			}
+			QSqlDatabase::removeDatabase(conn_name);
+			QSqlDatabase::addDatabase("QSQLITE");
+		}
+		const QString event_fn = eventNameToFileName(event_name);
+		const QString tmp_fn = eventNameToFileName(tmp_event_name);
+		// backup without .qbe extension is not listed as an event
+		const QString backup_fn = event_fn + QStringLiteral(".bak");
+		QFile::remove(backup_fn);
+		if(!QFile::rename(event_fn, backup_fn)) {
+			err_str = tr("Cannot rename event file %1 to %2").arg(event_fn, backup_fn);
+		}
+		else if(!QFile::rename(tmp_fn, event_fn)) {
+			err_str = tr("Cannot rename event file %1 to %2").arg(tmp_fn, event_fn);
+			if(!QFile::rename(backup_fn, event_fn)) {
+				qfError() << "Cannot restore event file" << event_fn << "from" << backup_fn;
+			}
+		}
+		else if(!QFile::remove(backup_fn)) {
+			qfWarning() << "Cannot remove event file backup:" << backup_fn;
+		}
+		if(!err_str.isEmpty()) {
+			QFile::remove(tmp_fn);
+		}
+	}
+	else {
+		qfs::Connection conn(QSqlDatabase::database());
+		qfs::Query q(conn);
+		{
+			// DDL is transactional in PostgreSQL, the open event is kept if the rename fails
+			qfs::Transaction transaction(conn);
+			if(q.exec(QStringLiteral("DROP SCHEMA \"%1\" CASCADE").arg(event_name))
+					&& q.exec(QStringLiteral("ALTER SCHEMA \"%1\" RENAME TO \"%2\"").arg(tmp_event_name, event_name))) {
+				transaction.commit();
+			}
+			else {
+				err_str = tr("Cannot replace event schema '%1': %2").arg(event_name, q.lastErrorText());
+				transaction.rollback();
+			}
+		}
+		if(!err_str.isEmpty() && !q.exec(QStringLiteral("DROP SCHEMA \"%1\" CASCADE").arg(tmp_event_name))) {
+			qfError() << "Cannot drop schema" << tmp_event_name << ":" << q.lastErrorText();
+		}
+	}
+	if(!err_str.isEmpty()) {
+		qfd::MessageBox::showError(fwk, err_str);
+	}
+	const bool opened = openEvent(event_name);
+	return opened && err_str.isEmpty();
+}
+
 void EventPlugin::onServiceDockVisibleChanged(bool on)
 {
 	if(on && !m_servicesDockWidget->widget()) {
