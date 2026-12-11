@@ -226,6 +226,8 @@ private:
 	bool processCompetitorChange(const QString &type, int runs_id, const QJsonObject &competitor);
 	bool retryChange(int protocol_id);
 	void storeChange(const QJsonObject &change);
+	void syncEntryPayments(std::function<void()> on_done);
+	void processEntryPayments(const QJsonArray &entries);
 	QByteArray zlibCompress(QByteArray data);
 };
 

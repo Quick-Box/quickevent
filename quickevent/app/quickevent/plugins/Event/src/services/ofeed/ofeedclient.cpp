@@ -432,12 +432,16 @@ void OFeedClient::exportStartListIofXml3(std::function<void()> on_success)
 
 void OFeedClient::processChanges(std::function<void()> on_done)
 {
-	auto process_office = [this, on_done]() {
+	// payments are synced after the changes, so the new runners have their qxchanges rows already
+	auto sync_payments = [this, on_done]() {
+		syncEntryPayments(on_done);
+	};
+	auto process_office = [this, sync_payments]() {
 		if (runOfficeChangesProcessing()) {
-			getChangesByOrigin(k_office_changelog_origin, on_done);
+			getChangesByOrigin(k_office_changelog_origin, sync_payments);
 		}
-		else if (on_done) {
-			on_done();
+		else {
+			sync_payments();
 		}
 	};
 	if (runStartChangesProcessing()) {
@@ -2368,6 +2372,90 @@ void OFeedClient::storeChange(const QJsonObject &change)
 	catch (...)
 	{
 		qCritical() << "Unknown exception occurred while storing the change.";
+	}
+}
+
+/// downloads the paid flag of the OFeed entry orders to the qxchanges rows of the new runners
+void OFeedClient::syncEntryPayments(std::function<void()> on_done)
+{
+	// without changes processing there are no OFeed rows in qxchanges
+	if (!runStartChangesProcessing() && !runOfficeChangesProcessing()) {
+		if (on_done) {
+			on_done();
+		}
+		return;
+	}
+	const QString query = R"(
+	query EntryOrdersByEvent($eventId: String!) {
+		entryOrdersByEvent(eventId: $eventId) {
+			paid
+			status
+			items {
+				actionKey
+				competitor {
+					externalId
+				}
+			}
+		}
+	}
+	)";
+	QJsonObject variables;
+	variables["eventId"] = eventId();
+	sendGraphQLRequest(query, variables, [this, on_done](QJsonObject data) {
+		if (data.value("entryOrdersByEvent").isArray()) {
+			processEntryPayments(data.value("entryOrdersByEvent").toArray());
+		}
+		if (on_done) {
+			on_done();
+		}
+	}, true);
+}
+
+void OFeedClient::processEntryPayments(const QJsonArray &entries)
+{
+	// runs.id -> paid, only new entries are paid in QE (competitor_create rows)
+	QMap<int, bool> ofeed_paid;
+	for (const QJsonValue &entry_value : entries) {
+		const QJsonObject entry = entry_value.toObject();
+		const QString status = entry.value("status").toString();
+		if (status == QLatin1String("CANCELLED") || status == QLatin1String("REJECTED")) {
+			continue;
+		}
+		const bool paid = entry.value("paid").toBool();
+		for (const QJsonValue &item_value : entry.value("items").toArray()) {
+			const QJsonObject item = item_value.toObject();
+			if (item.value("actionKey").toString() != QLatin1String("NEW_ENTRY")) {
+				continue;
+			}
+			const int run_id = item.value("competitor").toObject().value("externalId").toString().toInt();
+			if (run_id > 0) {
+				ofeed_paid[run_id] = paid;
+			}
+		}
+	}
+	if (ofeed_paid.isEmpty()) {
+		return;
+	}
+
+	auto *app = qf::gui::framework::Application::instance();
+	try {
+		qf::core::sql::Query q;
+		q.execThrow(QStringLiteral("SELECT id, foreign_id, paid FROM qxchanges WHERE source='OFeed' AND data_type='competitor_create'"
+								   " AND foreign_table='runs' AND stage_id=%1").arg(getPlugin<EventPlugin>()->currentStageId()));
+		QList<QPair<int, bool>> changed;
+		while (q.next()) {
+			const int run_id = q.value("foreign_id").toInt();
+			if (ofeed_paid.contains(run_id) && ofeed_paid.value(run_id) != q.value("paid").toBool()) {
+				changed << qMakePair(q.value("id").toInt(), ofeed_paid.value(run_id));
+			}
+		}
+		// OFeed is the source of the payment status, a manual change in QE is overwritten
+		for (const auto &[change_id, paid] : std::as_const(changed)) {
+			app->qxSql()->updateRecord("qxchanges", change_id, qf::core::sql::Record { { "paid", paid } }, this);
+		}
+	}
+	catch (const std::exception &e) {
+		qfError() << tr("Failed to store payment status from OFeed: ") << e.what();
 	}
 }
 
