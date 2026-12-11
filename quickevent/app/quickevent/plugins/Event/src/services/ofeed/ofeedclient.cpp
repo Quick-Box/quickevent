@@ -1626,7 +1626,8 @@ void OFeedClient::onHeartbeatReply(QNetworkReply *reply, const QString &register
 		return;
 	}
 	else if (http_status == 409) {
-		setStatusMessage(tr("Event monitoring is not running"), NecroLogLevel::Warning);
+		qfWarning() << prefix << "HTTP 409" << message;
+		setStatusMessage(message.isEmpty() ? tr("Event monitoring is not running") : tr("Event monitoring is not running: %1").arg(message), NecroLogLevel::Warning);
 		next_msec = k_heartbeat_slow_msec;
 	}
 	else if (http_status == 429) {
