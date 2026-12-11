@@ -832,7 +832,8 @@ QJsonObject OFeedClient::coursesImportData() const
 	}
 	// classes without a course are sent too, so that OFeed drops their former course assignment
 	QJsonArray classes;
-	q.exec("SELECT classes.id, classes.name, classdefs.courseId FROM classdefs"
+	// OFeed ignores the class settings of the IOF XML start list for imported classes, the start mode has to be sent here
+	q.exec("SELECT classes.id, classes.name, classdefs.courseId, " + getPlugin<EventPlugin>()->startModeSqlExpression() + " AS startMode FROM classdefs"
 		" JOIN classes ON classes.id=classdefs.classId"
 		" WHERE classdefs.stageId=" QF_IARG(stage_id)
 		" ORDER BY classes.id", qf::core::Exception::Throw);
@@ -848,6 +849,7 @@ QJsonObject OFeedClient::coursesImportData() const
 			{"iofExternalId", class_id},
 			{"name", q.value(1).toString()},
 			{"courseExternalIds", course_ids},
+			{"settings", QJsonObject{{"startMode", q.value(3).toString()}}},
 		});
 	}
 	return QJsonObject{
