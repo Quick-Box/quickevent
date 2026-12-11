@@ -1249,9 +1249,14 @@ void OFeedClient::setEventId(QString eventId)
 
 void OFeedClient::setEventPassword(QString eventPassword)
 {
+	const bool changed = eventPassword != this->eventPassword();
 	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
 	setStageSetting(QStringLiteral("eventPassword"), current_stage, eventPassword);
 	m_eventImageStartupAttempted = false;
+	if (changed) {
+		// do not wait for the next heartbeat to clear a stale invalid credentials state
+		checkCredentials();
+	}
 }
 
 void OFeedClient::setLastChangelogCall(const QString &origin, QDateTime lastChangelogCall)

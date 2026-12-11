@@ -501,6 +501,9 @@ void OFeedClientWidget::onBtTestConnectionClicked()
 		widget_guard->ui->btTestConnection->setText(OFeedClientWidget::tr("Test connection"));
 		widget_guard->ui->lbConnectionTestResult->setStyleSheet(success ? "color:#0a7a2f;" : "color:#b00020;");
 		widget_guard->ui->lbConnectionTestResult->setText(message);
+		if(success) {
+			widget_guard->ui->lbCredentialWarning->setVisible(false);
+		}
 		widget_guard->updateTestConnectionState();
 	});
 }
