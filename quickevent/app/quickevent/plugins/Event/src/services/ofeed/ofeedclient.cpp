@@ -1534,7 +1534,8 @@ QString OFeedClient::sourceId()
 
 QString OFeedClient::instanceName()
 {
-	return QSettings().value(k_instance_name_key).toString();
+	const QString name = QSettings().value(k_instance_name_key).toString();
+	return name.isEmpty() ? QStringLiteral("ofeed-service") : name;
 }
 
 void OFeedClient::setInstanceName(const QString &name)

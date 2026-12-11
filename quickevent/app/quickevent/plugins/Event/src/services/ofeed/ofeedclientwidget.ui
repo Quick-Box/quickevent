@@ -198,66 +198,6 @@
         </widget>
        </item>
        <item>
-        <widget class="QGroupBox" name="gbMonitoring">
-         <property name="title">
-          <string>Monitoring</string>
-         </property>
-         <layout class="QFormLayout" name="monitoringForm">
-          <item row="0" column="0">
-           <widget class="QLabel" name="instanceNameLabel">
-            <property name="text">
-             <string>Instance name</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="1">
-           <widget class="QLineEdit" name="edInstanceName">
-            <property name="toolTip">
-             <string>Name of this computer shown in the OFeed monitoring</string>
-            </property>
-            <property name="maxLength">
-             <number>60</number>
-            </property>
-            <property name="placeholderText">
-             <string>e.g. Finish laptop</string>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="0">
-           <widget class="QLabel" name="heartbeatLabel">
-            <property name="text">
-             <string>Heartbeat</string>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="1">
-           <widget class="QLabel" name="lbHeartbeatStatus">
-            <property name="toolTip">
-             <string>Heartbeat confirms the activity of QuickEvent only, not the correctness of the uploaded data</string>
-            </property>
-            <property name="wordWrap">
-             <bool>true</bool>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="0">
-           <widget class="QLabel" name="sourceIdLabel">
-            <property name="text">
-             <string>Instance id</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="1">
-           <widget class="QLabel" name="lbSourceId">
-            <property name="textInteractionFlags">
-             <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
         <spacer name="tabConnectionSpacer">
          <property name="orientation">
           <enum>Qt::Orientation::Vertical</enum>
@@ -1050,69 +990,6 @@
          </property>
          <layout class="QVBoxLayout" name="additionalSettingsGroupLayout">
           <item>
-           <layout class="QFormLayout" name="additionalSettingsForm">
-            <property name="labelAlignment">
-             <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
-            </property>
-            <item row="0" column="0">
-             <widget class="QLabel" name="credentialCheckIntervalLabel">
-              <property name="text">
-               <string>Credential check interval</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <layout class="QHBoxLayout" name="credentialCheckIntervalRowLayout">
-              <item>
-               <layout class="QHBoxLayout" name="credentialCheckIntervalLayout">
-                <property name="spacing">
-                 <number>6</number>
-                </property>
-                <item>
-                 <widget class="QSpinBox" name="edCredentialCheckInterval">
-                  <property name="toolTip">
-                   <string>How often to verify OFeed credentials in the background</string>
-                  </property>
-                  <property name="alignment">
-                   <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-                  </property>
-                  <property name="suffix">
-                   <string> min</string>
-                  </property>
-                  <property name="minimum">
-                   <number>5</number>
-                  </property>
-                  <property name="maximum">
-                   <number>1440</number>
-                  </property>
-                  <property name="singleStep">
-                   <number>5</number>
-                  </property>
-                  <property name="value">
-                   <number>60</number>
-                  </property>
-                 </widget>
-                </item>
-               </layout>
-              </item>
-              <item>
-               <spacer name="credentialCheckIntervalSpacer">
-                <property name="orientation">
-                 <enum>Qt::Orientation::Horizontal</enum>
-                </property>
-                <property name="sizeHint" stdset="0">
-                 <size>
-                  <width>40</width>
-                  <height>20</height>
-                 </size>
-                </property>
-               </spacer>
-              </item>
-             </layout>
-            </item>
-           </layout>
-          </item>
-          <item>
            <layout class="QHBoxLayout" name="xmlValidationLayout">
             <item>
              <widget class="ToggleSwitch" name="additionalSettingsRunXmlValidation">
@@ -1133,6 +1010,122 @@
             </item>
             <item>
              <spacer name="xmlValidationSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="gbMonitoring">
+         <property name="title">
+          <string>Monitoring</string>
+         </property>
+         <layout class="QFormLayout" name="monitoringForm">
+          <item row="0" column="0">
+           <widget class="QLabel" name="instanceNameLabel">
+            <property name="text">
+             <string>Instance name</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="edInstanceName">
+            <property name="toolTip">
+             <string>Name of this computer shown in the OFeed monitoring</string>
+            </property>
+            <property name="maxLength">
+             <number>60</number>
+            </property>
+            <property name="placeholderText">
+             <string>e.g. Finish laptop</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="heartbeatLabel">
+            <property name="text">
+             <string>Heartbeat</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLabel" name="lbHeartbeatStatus">
+            <property name="toolTip">
+             <string>Heartbeat confirms the activity of QuickEvent only, not the correctness of the uploaded data</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="sourceIdLabel">
+            <property name="text">
+             <string>Instance id</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLabel" name="lbSourceId">
+            <property name="textInteractionFlags">
+             <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="credentialCheckIntervalLabel">
+            <property name="text">
+             <string>Credential check interval</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <layout class="QHBoxLayout" name="credentialCheckIntervalRowLayout">
+            <item>
+             <layout class="QHBoxLayout" name="credentialCheckIntervalLayout">
+              <property name="spacing">
+               <number>6</number>
+              </property>
+              <item>
+               <widget class="QSpinBox" name="edCredentialCheckInterval">
+                <property name="toolTip">
+                 <string>How often to verify OFeed credentials in the background</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                </property>
+                <property name="suffix">
+                 <string> min</string>
+                </property>
+                <property name="minimum">
+                 <number>5</number>
+                </property>
+                <property name="maximum">
+                 <number>1440</number>
+                </property>
+                <property name="singleStep">
+                 <number>5</number>
+                </property>
+                <property name="value">
+                 <number>60</number>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="credentialCheckIntervalSpacer">
               <property name="orientation">
                <enum>Qt::Orientation::Horizontal</enum>
               </property>
