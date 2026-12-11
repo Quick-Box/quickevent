@@ -11,11 +11,13 @@
 #include <QHash>
 #include <QSet>
 #include <QVariantMap>
+#include <QDateTime>
 
 #include <functional>
 
 class QTimer;
 class QNetworkAccessManager;
+class QNetworkReply;
 
 namespace qf::core::sql { struct QxRecChng; }
 
@@ -116,6 +118,12 @@ public:
 	int exportTimerIntervalMs() const;
 	int changesTimerRemainingMs() const;
 	int changesTimerIntervalMs() const;
+	/// identity of this installation in the OFeed live status monitoring, generated once
+	static QString sourceId();
+	static QString instanceName();
+	static void setInstanceName(const QString &name);
+	/// time of the last heartbeat confirmed by OFeed
+	QDateTime lastHeartbeatAt() const { return m_lastHeartbeatAt; }
 
 private:
 	/// changed fields of one runs record, collected between the flush timer shots
@@ -163,6 +171,13 @@ private:
 	QSet<int> m_deletedRentalCards;
 	/// export tick that was skipped because a changes cycle was running
 	bool m_exportDeferred = false;
+	QTimer *m_heartbeatTimer = nullptr;
+	bool m_heartbeatInFlight = false;
+	/// failed heartbeats in a row, used for the exponential backoff
+	int m_heartbeatFailures = 0;
+	/// host url and event id the device was registered for, registration is repeated when they change
+	QString m_registeredFor;
+	QDateTime m_lastHeartbeatAt;
 
 private:
 	qf::gui::framework::DialogWidget *createDetailWidget() override;
@@ -181,6 +196,10 @@ private:
 	void setCachedEventImage(const QByteArray &raw_data, const QString &format);
 	void clearCachedEventImage();
 	void checkCredentials();
+	/// registers the device first if not registered for the current event yet, then sends the heartbeat
+	void sendHeartbeat();
+	/// @param registered_for set for the registration reply, empty for the heartbeat one
+	void onHeartbeatReply(QNetworkReply *reply, const QString &registered_for);
 	void sendFile(QString name, QString request_path, QString file, std::function<void()> on_success = nullptr, std::function<void()> on_done = nullptr);
 	void sendCompetitorUpdate(QString json_body, int competitor_id, bool usingExternalId, std::function<void(bool)> on_done);
 	void sendCompetitorAdded(QString json_body, int run_id);

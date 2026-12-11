@@ -38,6 +38,7 @@ private:
 	void onBtOpenEventWebsiteClicked();
 	void updateTestConnectionState();
 	void updateCredentialStatus(bool valid);
+	void updateHeartbeatStatus();
 	void updateEventImagePreview();
 	void syncReceiptEventLinkWithDefaults();
 	QString defaultReceiptEventLink() const;

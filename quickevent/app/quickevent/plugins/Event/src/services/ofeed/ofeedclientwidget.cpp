@@ -220,6 +220,10 @@ OFeedClientWidget::OFeedClientWidget(QWidget *parent)
 		ui->uploadRentalCardsOnOffButton->setChecked(svc->uploadRentalCards());
 		updateCredentialStatus(svc->credentialsValid() == 1);
 		connect(svc, &OFeedClient::credentialsStatusChanged, this, &OFeedClientWidget::updateCredentialStatus);
+		ui->edInstanceName->setText(OFeedClient::instanceName());
+		ui->lbSourceId->setText(OFeedClient::sourceId());
+		updateHeartbeatStatus();
+		connect(svc, &OFeedClient::statusMessageChanged, this, &OFeedClientWidget::updateHeartbeatStatus);
 	}
 	m_exportTimerIndicator = new CircularTimerWidget(this);
 	m_exportTimerIndicator->setToolTip(tr("Time until next automatic export"));
@@ -392,6 +396,7 @@ bool OFeedClientWidget::saveSettings()
 		svc->setPrintEventQrCodeOnReceipt(ui->additionalSettingsPrintEventQrCodeOnReceipt->isChecked());
 		svc->setReceiptEventLinkUrl(ui->edReceiptEventLink->text().trimmed());
 		svc->setReceiptEventQrCodeCaption(ui->edReceiptEventQrCodeCaption->text().trimmed());
+		OFeedClient::setInstanceName(ui->edInstanceName->text());
 	}
 	return true;
 }
@@ -629,5 +634,26 @@ void OFeedClientWidget::updateCredentialStatus(bool valid)
 	ui->lbCredentialWarning->setVisible(known_invalid);
 	if(known_invalid)
 		ui->lbCredentialWarning->setStyleSheet(QStringLiteral("color:#b00020; background:#fff3cd; padding:4px; border-radius:3px;"));
+}
+
+void OFeedClientWidget::updateHeartbeatStatus()
+{
+	OFeedClient *svc = service();
+	if(!svc) {
+		return;
+	}
+	QString text = svc->statusMessage();
+	if(text.isEmpty()) {
+		text = svc->isRunning() ? tr("Connecting…") : tr("Service is not running");
+	}
+	// the status message can describe a later failure, keep the last confirmed heartbeat visible
+	const QDateTime last_heartbeat_at = svc->lastHeartbeatAt();
+	if(last_heartbeat_at.isValid()) {
+		text += "\n" + tr("Last confirmed heartbeat: %1").arg(last_heartbeat_at.toString(QStringLiteral("HH:mm:ss")));
+	}
+	ui->lbHeartbeatStatus->setText(text);
+	const NecroLogLevel level = svc->statusMessageLevel();
+	ui->lbHeartbeatStatus->setStyleSheet(level == NecroLogLevel::Error ? QStringLiteral("color:#b00020;")
+		: level == NecroLogLevel::Warning ? QStringLiteral("color:#b26a00;") : QString());
 }
 }

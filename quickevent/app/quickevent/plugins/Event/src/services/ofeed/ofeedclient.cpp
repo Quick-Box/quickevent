@@ -32,6 +32,9 @@
 #include <QNetworkReply>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QSysInfo>
+#include <QRandomGenerator>
+#include <QUuid>
 #include <QTextStream>
 #include <QTimer>
 #include <QDateTime>
@@ -71,6 +74,17 @@ namespace Event::services {
 		const QString k_courses_source = QStringLiteral("quickevent");
 		/// failed changelog entry is retried this many times, then it is left unprocessed in OFeed
 		const int k_max_change_attempts = 10;
+		/// live status monitoring, OFeed evaluates the device as delayed after 20 s without a heartbeat
+		const QByteArray k_source_type = QByteArrayLiteral("quickevent");
+		const int k_heartbeat_msec = 10000;
+		/// check interval while the event monitoring is not active or the request is refused
+		const int k_heartbeat_slow_msec = 30000;
+		const int k_heartbeat_max_backoff_msec = 60000;
+		const int k_heartbeat_timeout_msec = 5000;
+		const QString k_source_id_key = QStringLiteral("ofeed/sourceId");
+		const QString k_source_machine_id_key = QStringLiteral("ofeed/sourceMachineId");
+		const QString k_instance_name_key = QStringLiteral("ofeed/instanceName");
+		const int k_instance_name_max_length = 60;
 
 		QByteArray basic_auth_header(const QString &event_id, const QString &event_password)
 		{
@@ -204,6 +218,9 @@ OFeedClient::OFeedClient(QObject *parent)
 	m_rentalCardsSyncTimer->setSingleShot(true);
 	m_rentalCardsSyncTimer->setInterval(k_rental_cards_sync_msec);
 	connect(m_rentalCardsSyncTimer, &QTimer::timeout, this, &OFeedClient::syncRentalCards);
+	m_heartbeatTimer = new QTimer(this);
+	m_heartbeatTimer->setSingleShot(true);
+	connect(m_heartbeatTimer, &QTimer::timeout, this, &OFeedClient::sendHeartbeat);
 	connect(this, &OFeedClient::settingsChanged, this, &OFeedClient::init, Qt::QueuedConnection);
 	connect(qf::gui::framework::Application::instance()->qxSql(), &qf::core::sql::QxSql::recChng,
 			this, &OFeedClient::onQxRecChng, Qt::QueuedConnection);
@@ -261,6 +278,9 @@ void OFeedClient::startService()
 	m_exportTimer->start();
 	m_changesTimer->start();
 	m_credentialCheckTimer->start();
+	m_heartbeatFailures = 0;
+	m_registeredFor.clear();
+	sendHeartbeat();
 }
 
 void OFeedClient::setCredentialsInvalid()
@@ -326,6 +346,9 @@ void OFeedClient::stop()
 	m_exportTimer->stop();
 	m_changesTimer->stop();
 	m_credentialCheckTimer->stop();
+	// a reply on the way is ignored, see onHeartbeatReply()
+	m_heartbeatTimer->stop();
+	setStatusMessage({});
 	m_exportDeferred = false;
 	m_credentialsValid = -1;
 	m_credentialWarningShown = false;
@@ -1489,6 +1512,138 @@ void OFeedClient::checkCredentials()
 	});
 }
 
+QString OFeedClient::sourceId()
+{
+	QSettings settings;
+	QString source_id = settings.value(k_source_id_key).toString();
+	// settings copied to another computer must not share the identity of the original installation
+	const QString machine_id = QString::fromLatin1(QSysInfo::machineUniqueId());
+	if (source_id.isEmpty() || settings.value(k_source_machine_id_key).toString() != machine_id) {
+		source_id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+		settings.setValue(k_source_id_key, source_id);
+		settings.setValue(k_source_machine_id_key, machine_id);
+		qfInfo() << serviceName() << "new source id generated:" << source_id;
+	}
+	return source_id;
+}
+
+QString OFeedClient::instanceName()
+{
+	return QSettings().value(k_instance_name_key).toString();
+}
+
+void OFeedClient::setInstanceName(const QString &name)
+{
+	QSettings().setValue(k_instance_name_key, name.trimmed().left(k_instance_name_max_length));
+}
+
+void OFeedClient::sendHeartbeat()
+{
+	if (m_heartbeatInFlight || status() != Status::Running) {
+		return;
+	}
+	const QString event_id = eventId().trimmed();
+	const QString event_password = eventPassword().trimmed();
+	if (event_id.isEmpty() || event_password.isEmpty()) {
+		m_heartbeatTimer->start(k_heartbeat_slow_msec);
+		return;
+	}
+	// the event (stage) can change while the service is running, the device is registered again then
+	const QString registered_for = hostUrl() + '/' + event_id;
+	const bool registration = m_registeredFor != registered_for;
+	QJsonObject payload{
+		{"sourceType", QString::fromLatin1(k_source_type)},
+		{"sourceId", sourceId()},
+	};
+	const QString name = instanceName();
+	if (!name.isEmpty()) {
+		payload["name"] = name;
+	}
+	if (!registration) {
+		// every heartbeat is a new sample, a failed one is not repeated, so the queue cannot grow
+		payload["version"] = 1;
+		payload["messageId"] = QUuid::createUuid().toString(QUuid::WithoutBraces);
+		payload["measuredAt"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs);
+		payload["metrics"] = QJsonObject{{"appVersion", QCoreApplication::applicationVersion()}};
+	}
+	QNetworkRequest request(QUrl(hostUrl() + "/rest/v1/events/" + event_id + "/live-status/" + (registration ? "devices" : "heartbeat")));
+	request.setRawHeader("Authorization", basic_auth_header(event_id, event_password));
+	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+	request.setTransferTimeout(k_heartbeat_timeout_msec);
+	m_heartbeatInFlight = true;
+	QNetworkReply *reply = m_networkManager->post(request, QJsonDocument(payload).toJson(QJsonDocument::Compact));
+	connect(reply, &QNetworkReply::finished, this, [this, reply, registration, registered_for]() {
+		onHeartbeatReply(reply, registration ? registered_for : QString());
+	});
+}
+
+void OFeedClient::onHeartbeatReply(QNetworkReply *reply, const QString &registered_for)
+{
+	reply->deleteLater();
+	m_heartbeatInFlight = false;
+	if (status() != Status::Running) {
+		return;
+	}
+	const bool registration = !registered_for.isEmpty();
+	const std::string prefix = serviceName().toStdString() + (registration ? " [device registration]" : " [heartbeat]");
+	const int http_status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+	const QString message = QJsonDocument::fromJson(reply->readAll()).object().value("message").toString();
+	int next_msec = k_heartbeat_msec;
+	if (reply->error() == QNetworkReply::NoError) {
+		m_heartbeatFailures = 0;
+		if (m_credentialsValid == 0) {
+			m_credentialsValid = 1;
+			emit credentialsStatusChanged(true);
+		}
+		if (registration) {
+			qfInfo() << prefix << message << "source id:" << sourceId();
+			m_registeredFor = registered_for;
+			// the first heartbeat right after the registration
+			next_msec = 0;
+		}
+		else {
+			// duplicate: true is a success too
+			m_lastHeartbeatAt = QDateTime::currentDateTime();
+			setStatusMessage(tr("Heartbeat confirmed at %1").arg(m_lastHeartbeatAt.toString(QStringLiteral("HH:mm:ss"))));
+		}
+	}
+	else if (http_status == 401) {
+		qfWarning() << prefix << "HTTP 401" << message;
+		setCredentialsInvalid();
+		setStatusMessage(tr("Monitoring: invalid or expired event password"), NecroLogLevel::Error);
+		next_msec = k_heartbeat_slow_msec;
+	}
+	else if (http_status == 403) {
+		// the identity is kept, the heartbeat is stopped until the service is started again
+		qfWarning() << prefix << "HTTP 403" << message;
+		setStatusMessage(tr("Monitoring: access denied, the instance may have been revoked"), NecroLogLevel::Error);
+		return;
+	}
+	else if (http_status == 409) {
+		setStatusMessage(tr("Event monitoring is not running"), NecroLogLevel::Warning);
+		next_msec = k_heartbeat_slow_msec;
+	}
+	else if (http_status == 429) {
+		bool ok;
+		const int retry_after_sec = reply->rawHeader("Retry-After").toInt(&ok);
+		next_msec = ok && retry_after_sec > 0 ? retry_after_sec * 1000 : k_heartbeat_slow_msec;
+	}
+	else if (http_status >= 400 && http_status < 500) {
+		// 400, 413, 422: the rejected sample is not repeated, the next one is a new sample
+		qfError() << prefix << "HTTP" << http_status << message;
+		setStatusMessage(tr("Monitoring error: HTTP %1 %2").arg(http_status).arg(message), NecroLogLevel::Error);
+	}
+	else {
+		// 5xx, timeout, network error: exponential backoff with a random jitter
+		++m_heartbeatFailures;
+		next_msec = std::min(k_heartbeat_msec << std::min(m_heartbeatFailures, 3), k_heartbeat_max_backoff_msec);
+		next_msec += static_cast<int>(QRandomGenerator::global()->bounded(next_msec / 5 + 1));
+		qfWarning() << prefix << "HTTP" << http_status << reply->errorString();
+		setStatusMessage(tr("Monitoring: OFeed is not reachable, %1").arg(reply->errorString()), NecroLogLevel::Warning);
+	}
+	m_heartbeatTimer->start(next_msec);
+}
+
 void OFeedClient::sendFile(QString name, QString request_path, QString file, std::function<void()> on_success, std::function<void()> on_done)
 {
 	// Create a multi-part request (like FormData in JS)
@@ -1521,6 +1676,9 @@ void OFeedClient::sendFile(QString name, QString request_path, QString file, std
 	QUrl request_url(hostUrl() + request_path);
 	QNetworkRequest request(request_url);
 	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
+	// pairs the upload with the instance of the live status monitoring
+	request.setRawHeader("X-OFeed-Source-Type", k_source_type);
+	request.setRawHeader("X-OFeed-Source-Id", sourceId().toLatin1());
 
 	// Send request
 	QNetworkReply *reply = m_networkManager->post(request, multi_part);
