@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Synchronize data with the OFeed platform</string>
+   <string>OFeed - live data transfer</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>

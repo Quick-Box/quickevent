@@ -4425,8 +4425,8 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     <name>Event::services::OFeedClientWidget</name>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="14"/>
-        <source>Synchronize data with the OFeed platform</source>
-        <translation>Propojení s OFeed platformou</translation>
+        <source>OFeed - live data transfer</source>
+        <translation>OFeed - živý přenos dat</translation>
     </message>
     <message>
         <source>Service Setup</source>
