@@ -569,7 +569,9 @@ void OFeedClient::onQxRecChng(const qf::core::sql::QxRecChng &recchng, QObject *
 		return;
 	}
 	if (recchng.table == QLatin1String("lentcards")) {
-		if (recchng.op == qf::core::sql::RecOp::Delete) {
+		// an update can change the card number (siId), the id is the former one then,
+		// a card still in the table is dropped from the deleted ones by syncRentalCards()
+		if (recchng.op == qf::core::sql::RecOp::Delete || recchng.op == qf::core::sql::RecOp::Update) {
 			m_deletedRentalCards << static_cast<int>(recchng.id.toInt64());
 		}
 		// the whole table is uploaded, so the changes are just collected for a while
