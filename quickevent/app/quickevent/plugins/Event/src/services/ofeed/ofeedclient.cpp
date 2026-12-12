@@ -2054,9 +2054,11 @@ QDateTime OFeedClient::processCompetitorsChanges(QJsonArray data_array)
 		else if (type == "competitor_create")
 		{
 			// marked as processed in the async callback, only after the runner is stored
-			if (!processNewRunner(change) && retryChange(protocol_id) && change_created_at.isValid() && !first_failed.isValid())
+			const int new_run_id = processNewRunner(change);
+			if (new_run_id <= 0 && retryChange(protocol_id) && change_created_at.isValid() && !first_failed.isValid())
 				first_failed = change_created_at;
-			storeChange(change);
+			// externalId of a new entry is empty in the changelog, the run id is known only after the runner is stored
+			storeChange(change, new_run_id);
 			continue;
 		}
 		else
@@ -2242,8 +2244,8 @@ bool OFeedClient::retryChange(int protocol_id)
 }
 
 /// @param change competitor_create changelog entry with the competitor details
-/// @return false when the runner could not be stored (the entry is then retried by the next "since")
-bool OFeedClient::processNewRunner(const QJsonObject &change)
+/// @return runs.id of the stored runner, 0 when the runner could not be stored (the entry is then retried by the next "since")
+int OFeedClient::processNewRunner(const QJsonObject &change)
 {
 	const QJsonObject competitor = change.value("competitor").toObject();
 	const int protocol_id = change.value("id").toInt();
@@ -2268,7 +2270,7 @@ bool OFeedClient::processNewRunner(const QJsonObject &change)
 		catch (const std::exception &e) {
 			// creating the runner without knowing whether it exists could duplicate it
 			qfError() << tr("Lookup of the existing runner failed: ") << e.what();
-			return false;
+			return 0;
 		}
 	}
 
@@ -2293,7 +2295,7 @@ bool OFeedClient::processNewRunner(const QJsonObject &change)
 		catch (const std::exception &e) {
 			// e.g. class externalId from OFeed does not exist locally; leave the changelog entry unprocessed
 			qfError() << tr("Failed to store new runner (OFeed id): ") << ofeed_competitor_id << e.what();
-			return false;
+			return 0;
 		}
 
 		// Get runs.id for current stage
@@ -2321,16 +2323,18 @@ bool OFeedClient::processNewRunner(const QJsonObject &change)
 		if (retryChange(protocol_id) && created_at.isValid() && lastChangelogCall(origin) > created_at)
 			setLastChangelogCall(origin, created_at);
 	});
-	return true;
+	return run_id;
 }
 
-void OFeedClient::storeChange(const QJsonObject &change)
+/// @param runs_id run of the change, 0 to take it from the competitor externalId
+void OFeedClient::storeChange(const QJsonObject &change, int runs_id)
 {
 	int current_stage = getPlugin<EventPlugin>()->currentStageId();
 	auto competitor = change.value("competitor").toObject();
 
-	QString external_id_str = competitor["externalId"].toString();
-	int runs_id = external_id_str.toInt();
+	if (runs_id <= 0) {
+		runs_id = competitor["externalId"].toString().toInt();
+	}
 	int competitor_id = getPlugin<RunsPlugin>()->competitorForRun(runs_id);
 	QString no_data = "(undefined)";
 

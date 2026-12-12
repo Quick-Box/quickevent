@@ -222,10 +222,10 @@ private:
 	void processStatusChange(int runs_id, const QString &new_value);
 	void processNoteChange(int runs_id, const QString &new_value);
 	void processCorridorTimeUpdate(int runs_id, const QDateTime &created_at);
-	bool processNewRunner(const QJsonObject &change);
+	int processNewRunner(const QJsonObject &change);
 	bool processCompetitorChange(const QString &type, int runs_id, const QJsonObject &competitor);
 	bool retryChange(int protocol_id);
-	void storeChange(const QJsonObject &change);
+	void storeChange(const QJsonObject &change, int runs_id = 0);
 	void syncEntryPayments(std::function<void()> on_done);
 	void processEntryPayments(const QJsonArray &entries);
 	QByteArray zlibCompress(QByteArray data);
