@@ -173,6 +173,8 @@ private:
 	bool m_exportDeferred = false;
 	QTimer *m_heartbeatTimer = nullptr;
 	bool m_heartbeatInFlight = false;
+	/// incremented by stop(), replies of the requests sent before are ignored
+	int m_serviceGeneration = 0;
 	/// failed heartbeats in a row, used for the exponential backoff
 	int m_heartbeatFailures = 0;
 	/// host url and event id the device was registered for, registration is repeated when they change

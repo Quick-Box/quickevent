@@ -346,8 +346,10 @@ void OFeedClient::stop()
 	m_exportTimer->stop();
 	m_changesTimer->stop();
 	m_credentialCheckTimer->stop();
-	// a reply on the way is ignored, see onHeartbeatReply()
+	// replies on the way are ignored, they would mix with the requests of the next start
+	++m_serviceGeneration;
 	m_heartbeatTimer->stop();
+	m_heartbeatInFlight = false;
 	setStatusMessage({});
 	m_exportDeferred = false;
 	m_credentialsValid = -1;
@@ -692,7 +694,7 @@ void OFeedClient::syncRentalCards()
 	QNetworkReply *reply = m_networkManager->post(request, multi_part);
 	multi_part->setParent(reply);
 
-	connect(reply, &QNetworkReply::finished, this, [this, reply, count, deleted_cards]() {
+	connect(reply, &QNetworkReply::finished, this, [this, reply, count, deleted_cards, generation = m_serviceGeneration]() {
 		reply->deleteLater();
 		const QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
 		if (reply->error()) {
@@ -707,7 +709,10 @@ void OFeedClient::syncRentalCards()
 			qfInfo() << serviceName().toStdString() + " [rental cards upload]: uploaded" << imported << "cards, deactivated deleted cards:" << deleted_cards.size();
 			m_deletedRentalCards.subtract(deleted_cards);
 		}
-		finishRentalCardsSync();
+		// after a service restart the in-progress flag belongs to a newer upload
+		if (generation == m_serviceGeneration) {
+			finishRentalCardsSync();
+		}
 	});
 }
 
@@ -907,9 +912,9 @@ void OFeedClient::syncCourses()
 	m_coursesSyncInProgress = true;
 	// the sync mode requires the current revision of the course configuration in OFeed
 	QNetworkReply *reply = m_networkManager->get(courses_request(QString()));
-	connect(reply, &QNetworkReply::finished, this, [this, reply, data, courses_request, log_error]() mutable {
+	connect(reply, &QNetworkReply::finished, this, [this, reply, data, courses_request, log_error, generation = m_serviceGeneration]() mutable {
 		reply->deleteLater();
-		if (!m_coursesSyncInProgress) {
+		if (generation != m_serviceGeneration) {
 			// service stopped meanwhile
 			return;
 		}
@@ -921,7 +926,7 @@ void OFeedClient::syncCourses()
 		}
 		data["revision"] = json.value("results").toObject().value("data").toObject().value("revision").toInt();
 		QNetworkReply *post_reply = m_networkManager->post(courses_request(QStringLiteral("/import")), QJsonDocument(data).toJson(QJsonDocument::Compact));
-		connect(post_reply, &QNetworkReply::finished, this, [this, post_reply, log_error]() {
+		connect(post_reply, &QNetworkReply::finished, this, [this, post_reply, log_error, generation]() {
 			post_reply->deleteLater();
 			const QJsonObject json = QJsonDocument::fromJson(post_reply->readAll()).object();
 			if (post_reply->error()) {
@@ -934,7 +939,10 @@ void OFeedClient::syncCourses()
 						 << "unchanged:" << counts.value("unchanged").toInt()
 						 << "deleted:" << counts.value("deleted").toInt();
 			}
-			finishCoursesSync();
+			// after a service restart the in-progress flag belongs to a newer upload
+			if (generation == m_serviceGeneration) {
+				finishCoursesSync();
+			}
 		});
 	});
 }
@@ -1584,7 +1592,11 @@ void OFeedClient::sendHeartbeat()
 	request.setTransferTimeout(k_heartbeat_timeout_msec);
 	m_heartbeatInFlight = true;
 	QNetworkReply *reply = m_networkManager->post(request, QJsonDocument(payload).toJson(QJsonDocument::Compact));
-	connect(reply, &QNetworkReply::finished, this, [this, reply, registration, registered_for]() {
+	connect(reply, &QNetworkReply::finished, this, [this, reply, registration, registered_for, generation = m_serviceGeneration]() {
+		if (generation != m_serviceGeneration) {
+			reply->deleteLater();
+			return;
+		}
 		onHeartbeatReply(reply, registration ? registered_for : QString());
 	});
 }
