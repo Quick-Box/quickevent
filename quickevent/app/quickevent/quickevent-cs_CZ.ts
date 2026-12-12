@@ -4123,12 +4123,12 @@ https://liveresultat.orientering.se</translation>
         <translation type="obsolete">Kliknutím na Ne zapneš zpracování změn ještě před spuštěním služby.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="169"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="248"/>
         <source>OFeed event ID or password is not set.</source>
         <translation>Není nastaveno ID akce nebo heslo pro OFeed.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="212"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="297"/>
         <source>The service cannot be started, OFeed credentials check has not passed.
 
 %1
@@ -4141,158 +4141,156 @@ Please open OFeed service settings and update your credentials.</source>
 Otevř prosím nastavení služby OFeed a aktualizuj své přihlašovací údaje.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="224"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="309"/>
         <source>Do you really want to start the service without processing any changes from OFeed?</source>
         <translation>Opravdu chceš spustit službu bez zpracování jakýchkoli změn z OFeedu?</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="225"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="310"/>
         <source>Neither start changes from O Checklist nor late entries and changes from the office will be processed. Choose No to switch both of them on before the service starts.</source>
         <translation>Nebudou se zpracovávat změny ze startu z O Checklistu ani dohlášky a změny z kanceláře. Kliknutím na Ne zapneš obojí ještě před spuštěním služby.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="229"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="314"/>
         <source>Do you really want to start the service without processing start changes from O Checklist?</source>
         <translation>Opravdu chceš spustit službu bez zpracování změn ze startu z O Checklistu?</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="230"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="315"/>
         <source>Late entries and changes from the office will be processed. Choose No to switch the start changes processing on as well.</source>
         <translation>Dohlášky a změny z kanceláře se zpracovávat budou. Kliknutím na Ne zapneš i zpracování změn ze startu.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="234"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="319"/>
         <source>Do you really want to start the service without processing late entries and changes from the office?</source>
         <translation>Opravdu chceš spustit službu bez zpracování dohlášek a změn z kanceláře?</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="235"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="320"/>
         <source>Start changes from O Checklist will be processed. Choose No to switch the office changes processing on as well.</source>
         <translation>Změny ze startu z O Checklistu se zpracovávat budou. Kliknutím na Ne zapneš i zpracování změn z kanceláře.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="303"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="394"/>
         <source>results upload</source>
         <translation>nahrání výsledků</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="332"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="423"/>
         <source>start list upload</source>
         <translation>nahrání startovky</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="554"/>
         <source>Reading of the rental cards failed: %1</source>
-        <translation>Načtení zapůjčených čipů se nezdařilo: %1</translation>
+        <translation type="vanished">Načtení zapůjčených čipů se nezdařilo: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="563"/>
         <source>There are too many rental cards, OFeed accepts the file up to 200 kB.</source>
-        <translation>Je příliš mnoho zapůjčených čipů. OFeed přijímá soubor o velikosti maximálně 200 kB.</translation>
+        <translation type="vanished">Je příliš mnoho zapůjčených čipů. OFeed přijímá soubor o velikosti maximálně 200 kB.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="610"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="735"/>
         <source>Lookup of the rental card failed: </source>
         <translation>Vyhledání zapůjčeného čipu se nezdařilo: </translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1082"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1152"/>
         <source>Missing OFeed event credentials.</source>
         <translation>Chybí přihlašovací údaje k události v OFeedu.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1089"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1327"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1159"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1367"/>
         <source>Invalid OFeed URL.</source>
         <translation>Neplatné URL OFeedu.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1112"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1180"/>
         <source>No event image is available in OFeed.</source>
         <translation>V OFeedu není k dispozici žádný obrázek k akci.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1114"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1182"/>
         <source>Event image download failed: %1</source>
         <translation>Stažení obrázku akce se nezdařilo: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1119"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1187"/>
         <source>No event image payload received from OFeed.</source>
         <translation>Z OFeedu nebyla přijata žádná data obrázku k akci.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1129"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1197"/>
         <source>Event image cached as SVG.</source>
         <translation>Obrázek akce uložen do mezipaměti jako SVG.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1148"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1216"/>
         <source>Unsupported image format received from OFeed.</source>
         <translation>Z OFeedu byl přijat nepodporovaný formát obrázku.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1160"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1228"/>
         <source>Cannot encode cached event image.</source>
         <translation>Nelze zakódovat uložený obrázek akce.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1166"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1234"/>
         <source>Cached image encoding produced empty payload.</source>
         <translation>Kódování uloženého obrázku vytvořilo prázdná data.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1171"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1239"/>
         <source>Event image cached (%1x%2).</source>
         <translation>Obrázek akce uložen do mezipaměti (%1×%2).</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1321"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1361"/>
         <source>Please fill URL, event id, and password.</source>
         <translation>Vyplň prosím URL, ID akce a heslo.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1361"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1400"/>
         <source>Unexpected HTTP response</source>
         <translation>Neočekávaná odpověď HTTP</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1369"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1408"/>
         <source>Invalid JSON response.</source>
         <translation>Neplatná odpověď JSON.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1381"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1420"/>
         <source>Password has expired.</source>
         <translation>Platnost hesla vypršela.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1383"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1422"/>
         <source>Event ID mismatch.</source>
         <translation>Neshoda ID akce.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1385"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1424"/>
         <source>Authentication required.</source>
         <translation>Vyžadováno ověření.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1387"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1426"/>
         <source>Invalid credentials.</source>
         <translation>Neplatné přihlašovací údaje.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1395"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1434"/>
         <source>Event not found.</source>
         <translation>Akce nenalezena.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1479"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1517"/>
         <source>OFeed — Invalid Credentials</source>
         <translation>OFeed — Neplatné přihlašovací údaje</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1480"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1518"/>
         <source>OFeed password is invalid or has expired.
 
 Please open OFeed service settings and update your credentials.</source>
@@ -4301,9 +4299,49 @@ Please open OFeed service settings and update your credentials.</source>
 Otevř prosím nastavení služby OFeed a aktualizuj své přihlašovací údaje.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1872"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1619"/>
+        <source>Heartbeat confirmed at %1</source>
+        <translation>Heartbeat potvrzen v %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1625"/>
+        <source>Monitoring: invalid or expired event password</source>
+        <translation>Monitoring: heslo akce je neplatné nebo vypršelo</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1631"/>
+        <source>Monitoring: access denied, the instance may have been revoked</source>
+        <translation>Monitoring: přístup odepřen, instance mohla být zrušena</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1636"/>
+        <source>Event monitoring is not running</source>
+        <translation>Monitoring akce neběží</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1636"/>
+        <source>Event monitoring is not running: %1</source>
+        <translation>Monitoring akce neběží: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1647"/>
+        <source>Monitoring error: HTTP %1 %2</source>
+        <translation>Chyba monitoringu: HTTP %1 %2</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1655"/>
+        <source>Monitoring: OFeed is not reachable, %1</source>
+        <translation>Monitoring: OFeed není dostupný, %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="1973"/>
         <source>Exception occurred while getting changes by origin: </source>
         <translation>Došlo k výjimce při načítání změn podle původu: </translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2462"/>
+        <source>Failed to store payment status from OFeed: </source>
+        <translation>Nepodařilo se uložit stav platby z OFeedu: </translation>
     </message>
     <message>
         <source>Database query failed: </source>
@@ -4314,58 +4352,58 @@ Otevř prosím nastavení služby OFeed a aktualizuj své přihlašovací údaje
         <translation type="vanished">Startovní čas běhu %1 není platný, nebyl nastaven: %2</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2091"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2194"/>
         <source>Change %1 skipped, run %2 is not in the current stage</source>
         <translation>Změna %1 byla přeskočena, běh %2 není v aktuální fázi</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2100"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2203"/>
         <source>Change %1 skipped, competitor of the run %2 not found</source>
         <translation>Změna %1 byla přeskočena, závodník běhu %2 nebyl nalezen</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2117"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2220"/>
         <source>Class change skipped, class %1 does not exist in QE</source>
         <translation>Změna kategorie byla přeskočena, kategorie %1 v QE neexistuje</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2137"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2240"/>
         <source>Changelog entry %1 failed %2 times, giving up, it stays unprocessed in OFeed</source>
         <translation>Zpracování záznamu změn %1 selhalo %2krát. Další pokusy se ruší; záznam zůstává v OFeed nezpracovaný.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2169"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2272"/>
         <source>Lookup of the existing runner failed: </source>
         <translation>Vyhledání existujícího závodníka se nezdařilo: </translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2175"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2278"/>
         <source>Runner (OFeed id) %1 exists in QE already (run id %2), only the externalId is sent</source>
         <translation>Závodník (OFeed ID) %1 již v QE existuje (ID běhu %2), odesílá se pouze externalId</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2194"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2297"/>
         <source>Failed to store new runner (OFeed id): </source>
         <translation>Uložení nového závodníka (OFeed ID) se nezdařilo: </translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2219"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2322"/>
         <source>Failed to set externalId at OFeed, changelog entry %1</source>
         <translation>Nastavení externalId v OFeed se nezdařilo, záznam změn %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2019"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2031"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2051"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2068"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2080"/>
         <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2122"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2134"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2154"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2171"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2183"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2225"/>
         <source>Exception occurred while executing query: </source>
         <translation>Došlo k výjimce při provádění dotazu: </translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2035"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2055"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2138"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="2158"/>
         <source>Unknown exception occurred while executing query.</source>
         <translation>Došlo k neznámé výjimce při provádění dotazu.</translation>
     </message>
@@ -4374,7 +4412,7 @@ Otevř prosím nastavení služby OFeed a aktualizuj své přihlašovací údaje
         <translation type="obsolete">Nebyla přijata žádná data nebo došlo k chybě.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="152"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclient.cpp" line="231"/>
         <source>Platform for sharing data during a race, e.g. integration with OChecklist or the OFB visualization.
 https://orienteerfeed.com
 Docs: https://docs.orienteerfeed.com</source>
@@ -4396,13 +4434,13 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="264"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="483"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="524"/>
         <source>Interval</source>
         <translation>Interval</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="281"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="503"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="544"/>
         <source> sec</source>
         <translation> sek</translation>
     </message>
@@ -4446,7 +4484,7 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="115"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="569"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="574"/>
         <source>Fill Url and Event id to open event page</source>
         <translation>Vyplň URL a id akce pro možnost otevřít webovou stránku</translation>
     </message>
@@ -4482,7 +4520,7 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="179"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="499"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="501"/>
         <source>Test connection</source>
         <translation>Otestovat připojení</translation>
     </message>
@@ -4507,32 +4545,77 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
         <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Změny oproti zadanému origin (v tuto chvíli trvalá hodnota) se zpracovávají automaticky a zobrazují v modulu &lt;span style=&quot; font-weight:700;&quot;&gt;Pozdní registrace&lt;/span&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="948"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="989"/>
         <source>Additional settings</source>
         <translation>Rozšířené nastavení</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="959"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1032"/>
+        <source>Monitoring</source>
+        <translation>Monitoring</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1038"/>
+        <source>Instance name</source>
+        <translation>Název instance</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1045"/>
+        <source>Name of this computer shown in the OFeed monitoring</source>
+        <translation>Název tohoto počítače zobrazený v monitoringu OFeedu</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1051"/>
+        <source>e.g. Readout laptop</source>
+        <translation>např. Vyčítací pc</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1058"/>
+        <source>Heartbeat</source>
+        <translation>Heartbeat</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1065"/>
+        <source>Heartbeat confirms the activity of QuickEvent only, not the correctness of the uploaded data</source>
+        <translation>Heartbeat potvrzuje pouze činnost QuickEventu, nikoli správnost nahraných dat</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1075"/>
+        <source>Instance id</source>
+        <translation>ID instance</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1089"/>
         <source>Credential check interval</source>
         <translation>Interval kontroly přihlašovacích údajů</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="973"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1103"/>
         <source>How often to verify OFeed credentials in the background</source>
         <translation>Jak často se mají ověřovat přihlašovací údaje na pozadí</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="979"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1109"/>
         <source> min</source>
         <translation> min</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1029"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1007"/>
         <source>Run IOF XML validation</source>
         <translation>Provést IOF XML validaci</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="708"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="423"/>
+        <source>Cards from &quot;Cards to rent&quot; in the settings are uploaded at the service start and whenever they change. Ignored and deleted cards are set as not active in OFeed.</source>
+        <translation>Čipy z „Čipy k zapůjčení“ v nastavení se nahrávají při spuštění služby a při každé změně. Ignorované a smazané čipy se v OFeedu nastaví jako neaktivní.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="455"/>
+        <source>Start list and results are uploaded automatically in this interval, courses and rental cards whenever they change. The buttons below upload them immediately.</source>
+        <translation>Startovka a výsledky se v tomto intervalu nahrávají automaticky, tratě a zapůjčené čipy při každé změně. Tlačítky níže je nahraješ okamžitě.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="749"/>
         <source>Print the OFeed event image on receipts</source>
         <translation>Tisknout obrázek z OFeedu navrchu lístečku</translation>
     </message>
@@ -4547,13 +4630,13 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="234"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="578"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="583"/>
         <source>Fill in the credentials to continue with the synchronization setup</source>
         <translation>Vyplň přihlašovací údaje pro pokračování v nastavení synchronizace</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="237"/>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="677"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="718"/>
         <source>Continue →</source>
         <translation>Pokračovat →</translation>
     </message>
@@ -4571,27 +4654,27 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
         <translation type="vanished">Startovka a výsledky se v tomto intervalu nahrávají automaticky. Tlačítky níže je nahraješ okamžitě.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="497"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="538"/>
         <source>How often to download changes from OFeed, independent of the export interval</source>
         <translation>Jak často stahovat změny z OFeedu, nezávisle na intervalu exportu</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="609"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="650"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When one of the options is enabled, the changes are automatically downloaded in this interval, processed and visualized in the &lt;span style=&quot; font-weight:700;&quot;&gt;Late registrations&lt;/span&gt; module. The button below processes them immediately.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Když je jedna z možností povolena, změny se v tomto intervalu automaticky stahují, zpracují a zobrazí v modulu &lt;span style=&quot; font-weight:700;&quot;&gt;Pozdní registrace&lt;/span&gt;. Tlačítkem níže je zpracuješ okamžitě.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="634"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="675"/>
         <source>Fetch and process pending changes from OFeed</source>
         <translation>Načíst a zpracovat čekající změny z OFeedu</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="637"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="678"/>
         <source>Process changes</source>
         <translation>Zpracovat změny</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="543"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="584"/>
         <source>Enable or disable automatic processing of changes from the start</source>
         <translation>Zapnout nebo vypnout automatické zpracování změn ze startu</translation>
     </message>
@@ -4616,35 +4699,40 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
         <translation>Nahrávat tratě</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="421"/>
         <source>Start list and results are uploaded automatically in this interval, courses whenever they change. The buttons below upload them immediately.</source>
-        <translation>Startovka a výsledky se v tomto intervalu nahrávají automaticky, tratě při každé změně. Tlačítky níže je nahraješ okamžitě.</translation>
+        <translation type="vanished">Startovka a výsledky se v tomto intervalu nahrávají automaticky, tratě při každé změně. Tlačítky níže je nahraješ okamžitě.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="446"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="480"/>
         <source>Upload start list</source>
         <comment>button</comment>
         <translation>Nahrát startovku</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="453"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="487"/>
         <source>Upload results</source>
         <comment>button</comment>
         <translation>Nahrát výsledky</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="460"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="494"/>
         <source>Upload courses</source>
         <comment>button</comment>
         <translation>Nahrát tratě</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="553"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="501"/>
+        <source>Upload rental cards</source>
+        <comment>button</comment>
+        <translation>Nahrát zapůjčené čipy</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="594"/>
         <source>Process changes from start (O Checklist)</source>
         <translation>Zpracovat změny ze startu (O Checklistu)</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="577"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="618"/>
         <source>Enable or disable automatic processing of late entries and changes from the OFeed office</source>
         <translation>Zapnout nebo vypnout automatické zpracování dohlášek a změn z kanceláře OFeedu</translation>
     </message>
@@ -4669,7 +4757,7 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
         <translation type="vanished">Zapnout nebo vypnout automatické nahrávání výsledků</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="587"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="628"/>
         <source>Process late entries and changes from OFeed</source>
         <translation>Zpracovat dohlášky a změny z OFeedu</translation>
     </message>
@@ -4682,103 +4770,102 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
         <translation type="vanished">Nastavení lístečku</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="687"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="728"/>
         <source>3 · Receipt</source>
         <translation>3 · Lísteček</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="693"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="734"/>
         <source>Event image</source>
         <translation>Obrázek akce</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="740"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="781"/>
         <source>Receipt image height (max 60 mm)</source>
         <translation>Výška obrázku na lístečku (max 60 mm)</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="749"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="790"/>
         <source>Maximum printed height of the OFeed event image on receipts</source>
         <translation>Maximální tisknutelná výška obrázku z OFeedu na lísteček</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="752"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="793"/>
         <source> mm</source>
         <translation> mm</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="785"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="826"/>
         <source>Download event image from OFeed and update local cache</source>
         <translation>Stáhnout obrázek akce z OFeedu a aktualizovat uloženou hodnotu</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="788"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="829"/>
         <source>Refresh event image cache</source>
         <translation>Obnovit uložený obrázek</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="810"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="851"/>
         <source>Preview of the cached event image</source>
         <translation>Náhled uloženého obrázku akce</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="823"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="864"/>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="212"/>
         <source>No cached image</source>
         <translation>Žádný uložený obrázek</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="840"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="881"/>
         <source>QR code</source>
         <translation>QR kód</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="855"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="896"/>
         <source>Print QR code with event link on receipts</source>
         <translation>Tisknout QR kód s odkazem na akci na spodku lístečku</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="887"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="928"/>
         <source>Receipt event link</source>
         <translation>Odkaz na akci</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="894"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="935"/>
         <source>Link encoded into the printed QR code on receipts</source>
         <translation>Odkaz zakódovaný v tištěném QR kódu na lístečcích</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="897"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="938"/>
         <source>https://orienteerfeed.com/events/&lt;eventId&gt;?tab=results</source>
         <translation>https://orienteerfeed.com/events/&lt;eventId&gt;?tab=results</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="904"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="945"/>
         <source>Receipt QR caption</source>
         <translation>Popisek pod QR kódem</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="911"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="952"/>
         <source>Caption printed under the receipt QR code</source>
         <translation>Popis vytištěný pod QR kódem</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="914"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="955"/>
         <source>Live Results</source>
         <translation>Online výsledky</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="942"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="983"/>
         <source>Advanced</source>
         <translation>Rozšířené</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1053"/>
         <source>One-time upload of the cards from &quot;Cards to rent&quot; in the settings to OFeed.</source>
-        <translation>Jednorázové nahrání čipů z položky &quot;Čipy k zapůjčení&quot; v nastavení do OFeed.</translation>
+        <translation type="vanished">Jednorázové nahrání čipů z položky &quot;Čipy k zapůjčení&quot; v nastavení do OFeed.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="1056"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="433"/>
         <source>Upload rental cards</source>
         <translation>Nahrát zapůjčené čipy</translation>
     </message>
@@ -4811,7 +4898,7 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
         <translation type="vanished">Místo</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="472"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="513"/>
         <source>Process changes setup</source>
         <translation>Nastavení zpracování změn</translation>
     </message>
@@ -4867,72 +4954,85 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
         <translation>Podpora</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="224"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="229"/>
         <source>Time until next automatic export</source>
         <translation>Čas do dalšího automatického exportu</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="228"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="233"/>
         <source>Time until next changes download</source>
         <translation>Čas do dalšího stažení změn</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="232"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="237"/>
         <source>Time until next credential check</source>
         <translation>Čas do další kontroly přihlašovacích údajů</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="299"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="310"/>
         <source>Hide password value</source>
         <translation>Skrýt heslo</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="299"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="310"/>
         <source>Show password value</source>
         <translation>Zobrazit heslo</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="427"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="439"/>
         <source>No changes processing is switched on. Enable processing of requested changes in the settings.</source>
         <translation>Není zapnuto zpracování žádných změn. Povolte v nastavení zpracování požadovaných změn.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="452"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="464"/>
         <source>Setup link parsed. Credentials were filled in.</source>
         <translation>Odkaz vložen. Přihlašovací údaje byly nastaveny.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="464"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="650"/>
+        <source>Connecting…</source>
+        <translation>Připojování…</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="650"/>
+        <source>Service is not running</source>
+        <translation>Služba neběží</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="655"/>
+        <source>Last confirmed heartbeat: %1</source>
+        <translation>Poslední potvrzený heartbeat: %1</translation>
+    </message>
+    <message>
         <source>Uploading...</source>
-        <translation>Nahrávání...</translation>
+        <translation type="vanished">Nahrávání...</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="472"/>
         <source>Uploaded rental cards: %1</source>
-        <translation>Nahrané zapůjčené čipy: %1</translation>
+        <translation type="vanished">Nahrané zapůjčené čipy: %1</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="484"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="486"/>
         <source>Testing...</source>
         <translation>Zkouším...</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="486"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="488"/>
         <source>Testing connection...</source>
         <translation>Testování spojení...</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="515"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="520"/>
         <source>Refreshing image cache...</source>
         <translation>Obnovuji uložený obrázek...</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="569"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="574"/>
         <source>Open event page in browser</source>
         <translation>Otevřít akci v prohlížeči</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="577"/>
+        <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="582"/>
         <source>Continue with the synchronization setup</source>
         <translation>Pokračovat v nastavení synchronizace</translation>
     </message>
@@ -7623,17 +7723,17 @@ Nejprve se připoj k databázi (pracovní adresář nebo SQL server), poté vytv
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="124"/>
         <source>Clipboard does not contain OFeed setup link.</source>
-        <translation type="unfinished"></translation>
+        <translation>Schránka neobsahuje odkaz s přihlašovacími údaji OFeedu.</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="150"/>
         <source>Unsupported auth type &apos;%1&apos; in setup link.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nepodporovaný typ ověření &apos;%1&apos; v odkazu.</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.cpp" line="155"/>
         <source>Setup link must contain id and pwd (or password) query parameters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Odkaz musí obsahovat parametry id a pwd (nebo password).</translation>
     </message>
     <message>
         <location filename="plugins/Receipts/src/receiptssettingspage.cpp" line="33"/>

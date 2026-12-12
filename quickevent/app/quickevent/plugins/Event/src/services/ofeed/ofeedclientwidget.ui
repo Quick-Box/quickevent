@@ -1048,7 +1048,7 @@
              <number>60</number>
             </property>
             <property name="placeholderText">
-             <string>e.g. Finish laptop</string>
+             <string>e.g. Readout laptop</string>
             </property>
            </widget>
           </item>
