@@ -250,7 +250,7 @@
        <item>
         <widget class="QGroupBox" name="gbUploadData">
          <property name="title">
-          <string>Upload setup</string>
+          <string>Data upload setup</string>
          </property>
          <layout class="QVBoxLayout" name="uploadDataLayout">
           <item>
@@ -362,7 +362,7 @@
             <item>
              <widget class="QLabel" name="uploadResultsOnOffLabel">
               <property name="text">
-               <string>Upload changed results</string>
+               <string>Upload results (changes only)</string>
               </property>
              </widget>
             </item>
@@ -430,7 +430,7 @@
             <item>
              <widget class="QLabel" name="uploadRentalCardsOnOffLabel">
               <property name="text">
-               <string>Upload rental cards</string>
+               <string>Upload cards to rent</string>
               </property>
              </widget>
             </item>
@@ -452,7 +452,7 @@
           <item>
            <widget class="QLabel" name="exportIntervalDescription">
             <property name="text">
-             <string>Start list and results are uploaded automatically in this interval, courses and rental cards whenever they change. The buttons below upload them immediately.</string>
+             <string>Start list and results are uploaded automatically in this interval, courses and cards to rent whenever they change. The buttons below upload them immediately.</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -498,7 +498,7 @@
             <item>
              <widget class="QPushButton" name="btUploadRentalCards">
               <property name="text">
-               <string comment="button">Upload rental cards</string>
+               <string comment="button">Upload cards to rent</string>
               </property>
              </widget>
             </item>
@@ -647,7 +647,7 @@
           <item>
            <widget class="QLabel" name="processChangesDescription">
             <property name="text">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When one of the options is enabled, the changes are automatically downloaded in this interval, processed and visualized in the &lt;span style=&quot; font-weight:700;&quot;&gt;Late registrations&lt;/span&gt; module. The button below processes them immediately.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When one of the options is enabled, the changes are automatically downloaded in this interval, processed and visualized in the &lt;span style=&quot; font-weight:700;&quot;&gt;Late entries&lt;/span&gt; module. The button below processes them immediately.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>

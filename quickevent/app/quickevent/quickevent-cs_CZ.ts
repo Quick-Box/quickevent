@@ -4611,8 +4611,8 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="455"/>
-        <source>Start list and results are uploaded automatically in this interval, courses and rental cards whenever they change. The buttons below upload them immediately.</source>
-        <translation>Startovka a výsledky se v tomto intervalu nahrávají automaticky, tratě a zapůjčené čipy při každé změně. Tlačítky níže je nahraješ okamžitě.</translation>
+        <source>Start list and results are uploaded automatically in this interval, courses and cards to rent whenever they change. The buttons below upload them immediately.</source>
+        <translation>Startovka a výsledky se v tomto intervalu nahrávají automaticky, tratě a čipy k zapůjčení při každé změně. Tlačítky níže je nahraješ okamžitě.</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="749"/>
@@ -4660,8 +4660,8 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="650"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When one of the options is enabled, the changes are automatically downloaded in this interval, processed and visualized in the &lt;span style=&quot; font-weight:700;&quot;&gt;Late registrations&lt;/span&gt; module. The button below processes them immediately.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Když je jedna z možností povolena, změny se v tomto intervalu automaticky stahují, zpracují a zobrazí v modulu &lt;span style=&quot; font-weight:700;&quot;&gt;Pozdní registrace&lt;/span&gt;. Tlačítkem níže je zpracuješ okamžitě.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When one of the options is enabled, the changes are automatically downloaded in this interval, processed and visualized in the &lt;span style=&quot; font-weight:700;&quot;&gt;Late entries&lt;/span&gt; module. The button below processes them immediately.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Když je jedna z možností povolena, změny se v tomto intervalu automaticky stahují, zpracují a zobrazí v modulu &lt;span style=&quot; font-weight:700;&quot;&gt;Pozdní přihlášky&lt;/span&gt;. Tlačítkem níže je zpracuješ okamžitě.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="675"/>
@@ -4680,8 +4680,8 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="253"/>
-        <source>Upload setup</source>
-        <translation>Nastavení nahrávání</translation>
+        <source>Data upload setup</source>
+        <translation>Nastavení nahrávání dat</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="355"/>
@@ -4722,9 +4722,9 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="501"/>
-        <source>Upload rental cards</source>
+        <source>Upload cards to rent</source>
         <comment>button</comment>
-        <translation>Nahrát zapůjčené čipy</translation>
+        <translation>Nahrát čipy k zapůjčení</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="594"/>
@@ -4739,13 +4739,13 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="331"/>
         <source>Upload start list</source>
-        <translation>Nahrávat startovní listinu</translation>
+        <translation>Nahrávat startovku</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="365"/>
-        <source>Upload changed results</source>
+        <source>Upload results (changes only)</source>
         <oldsource>Upload results</oldsource>
-        <translation>Nahrávat změněné výsledky</translation>
+        <translation>Nahrávat výsledky (pouze změny)</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="321"/>
@@ -4866,8 +4866,8 @@ Dokumentace: https://docs.orienteerfeed.com</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/ofeed/ofeedclientwidget.ui" line="433"/>
-        <source>Upload rental cards</source>
-        <translation>Nahrát zapůjčené čipy</translation>
+        <source>Upload cards to rent</source>
+        <translation>Nahrávat čipy k zapůjčení</translation>
     </message>
     <message>
         <source>Upload Data</source>
