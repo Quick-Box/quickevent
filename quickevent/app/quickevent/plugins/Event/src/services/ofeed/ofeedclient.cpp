@@ -908,8 +908,8 @@ void OFeedClient::syncCourses()
 			msg = reply->errorString();
 		}
 		qfError() << serviceName().toStdString() + " [courses upload]: " + operation + " failed:" << msg
-				  << "HTTP status:" << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()
-				  << "details:" << QJsonDocument(json.value("errors").toObject()).toJson(QJsonDocument::Compact);
+					<< "HTTP status:" << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()
+					<< "details:" << QJsonDocument(json.value("errors").toObject()).toJson(QJsonDocument::Compact);
 	};
 	m_coursesSyncInProgress = true;
 	// the sync mode requires the current revision of the course configuration in OFeed
@@ -937,9 +937,9 @@ void OFeedClient::syncCourses()
 			else {
 				const QJsonObject counts = json.value("results").toObject().value("data").toObject().value("counts").toObject();
 				qfInfo() << serviceName().toStdString() + " [courses upload]: created:" << counts.value("created").toInt()
-						 << "updated:" << counts.value("updated").toInt()
-						 << "unchanged:" << counts.value("unchanged").toInt()
-						 << "deleted:" << counts.value("deleted").toInt();
+							<< "updated:" << counts.value("updated").toInt()
+							<< "unchanged:" << counts.value("unchanged").toInt()
+							<< "deleted:" << counts.value("deleted").toInt();
 			}
 			// after a service restart the in-progress flag belongs to a newer upload
 			if (generation == m_serviceGeneration) {
@@ -1576,11 +1576,8 @@ void OFeedClient::sendHeartbeat()
 	QJsonObject payload{
 		{"sourceType", QString::fromLatin1(k_source_type)},
 		{"sourceId", sourceId()},
+		{"name", instanceName()},
 	};
-	const QString name = instanceName();
-	if (!name.isEmpty()) {
-		payload["name"] = name;
-	}
 	if (!registration) {
 		// every heartbeat is a new sample, a failed one is not repeated, so the queue cannot grow
 		payload["version"] = 1;
@@ -2069,8 +2066,9 @@ QDateTime OFeedClient::processCompetitorsChanges(QJsonArray data_array)
 		{
 			// marked as processed in the async callback, only after the runner is stored
 			const int new_run_id = processNewRunner(change);
-			if (new_run_id <= 0 && retryChange(protocol_id) && change_created_at.isValid() && !first_failed.isValid())
+			if (new_run_id <= 0 && retryChange(protocol_id) && change_created_at.isValid() && !first_failed.isValid()) {
 				first_failed = change_created_at;
+			}
 			// externalId of a new entry is empty in the changelog, the run id is known only after the runner is stored
 			storeChange(change, new_run_id);
 			continue;
@@ -2459,7 +2457,7 @@ void OFeedClient::processEntryPayments(const QJsonArray &entries)
 	try {
 		qf::core::sql::Query q;
 		q.execThrow(QStringLiteral("SELECT id, foreign_id, paid FROM qxchanges WHERE source='OFeed' AND data_type='competitor_create'"
-								   " AND foreign_table='runs' AND stage_id=%1").arg(getPlugin<EventPlugin>()->currentStageId()));
+									" AND foreign_table='runs' AND stage_id=%1").arg(getPlugin<EventPlugin>()->currentStageId()));
 		QList<QPair<int, bool>> changed;
 		while (q.next()) {
 			const int run_id = q.value("foreign_id").toInt();
