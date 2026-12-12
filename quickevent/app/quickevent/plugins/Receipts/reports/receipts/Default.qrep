@@ -72,20 +72,20 @@
 					<Para textStyle="bold" htmlExportAttributes='{"lpt_textWidth": "8", "lpt_textAlign": "center", "lpt_textStyle": "bold"}'>{{band('isOk')|if:${'OK'|tr}:${'DISQ'|tr}}}</Para>
 				</Frame>
 				<Para width="%" htmlExportAttributes='{"lpt_textWidth": "%"}'/>
-				<Para width="{{select($lastRow, 14, 12)}}" textHAlign="AlignRight" textStyle="{{select(or($lastRow, eq(standCummulative, 1)), 'bold', '')}}" vinset="{{select($lastRow, 1, 0)}}"
+				<Para width="{{select($lastRow, 13, 11)}}" textHAlign="AlignRight" textStyle="{{select(or($lastRow, eq(standCummulative, 1)), 'bold', '')}}" vinset="{{select($lastRow, 1, 0)}}"
 					htmlExportAttributes="{{select(or($lastRow, eq(standCummulative, 1)), '{&quot;lpt_textWidth&quot;: &quot;7&quot;, &quot;lpt_textAlign&quot;: &quot;right&quot;, &quot;lpt_textStyle&quot;: &quot;bold&quot;}', '{&quot;lpt_textWidth&quot;: &quot;7&quot;, &quot;lpt_textAlign&quot;: &quot;right&quot;}')}}">{{stpTimeMs|positive|ogTimeSec|prefix: |default:${'-----'|tr}}}</Para>
 				<Para width="2" textStyle="{{select(or($lastRow, eq(standCummulative, 1)), 'bold', '')}}" vinset="{{select($lastRow, 1, 0)}}"
 					htmlExportAttributes="{{select(or($lastRow, eq(standCummulative, 1)), '{&quot;lpt_textWidth&quot;: &quot;2&quot;, &quot;lpt_textStyle&quot;: &quot;bold&quot;}', '{&quot;lpt_textWidth&quot;: &quot;2&quot;}')}}">{{select(and(gt(lapTimeMs, 0), or(not($lastRow), band('isOk'))), ' (', '')}}</Para>
-				<Para width="{{select($lastRow, 5, 4)}}" textHAlign="AlignHCenter" textStyle="{{select(or($lastRow, eq(standCummulative, 1)), 'bold', '')}}" vinset="{{select($lastRow, 1, 0)}}"
+				<Para width="{{select($lastRow, 6, 5)}}" textHAlign="AlignHCenter" textStyle="{{select(or($lastRow, eq(standCummulative, 1)), 'bold', '')}}" vinset="{{select($lastRow, 1, 0)}}"
 					htmlExportAttributes="{{select(or($lastRow, eq(standCummulative, 1)), '{&quot;lpt_textWidth&quot;: &quot;2&quot;, &quot;lpt_textAlign&quot;: &quot;center&quot;, &quot;lpt_textStyle&quot;: &quot;bold&quot;}', '{&quot;lpt_textWidth&quot;: &quot;2&quot;, &quot;lpt_textAlign&quot;: &quot;center&quot;}')}}">{{select(and(gt(lapTimeMs, 0), or(not($lastRow), band('isOk'))), standCummulative, '')}}</Para>
 				<Para width="1" textStyle="{{select(or($lastRow, eq(standCummulative, 1)), 'bold', '')}}" vinset="{{select($lastRow, 1, 0)}}"
 					htmlExportAttributes="{{select(or($lastRow, eq(standCummulative, 1)), '{&quot;lpt_textWidth&quot;: &quot;1&quot;, &quot;lpt_textStyle&quot;: &quot;bold&quot;}', '{&quot;lpt_textWidth&quot;: &quot;1&quot;}')}}">{{select(and(gt(lapTimeMs, 0), or(not($lastRow), band('isOk'))), ')', '')}}</Para>
 				<Para width="%" htmlExportAttributes='{"lpt_textWidth": "%"}'/>
-				<Para width="10" textHAlign="AlignRight" textStyle="{{select(eq(standLap, 1), 'bold', '')}}"
+				<Para width="9" textHAlign="AlignRight" textStyle="{{select(eq(standLap, 1), 'bold', '')}}"
 					htmlExportAttributes="{{select(eq(standLap, 1), '{&quot;lpt_textWidth&quot;: &quot;6&quot;, &quot;lpt_textAlign&quot;: &quot;right&quot;, &quot;lpt_textStyle&quot;: &quot;bold&quot;}', '{&quot;lpt_textWidth&quot;: &quot;6&quot;, &quot;lpt_textAlign&quot;: &quot;right&quot;}')}}">{{lapTimeMs|positive|ogTimeSec|default:${'-----'|tr}}}</Para>
 				<Para width="2" textStyle="{{select(eq(standLap, 1), 'bold', '')}}"
 					htmlExportAttributes="{{select(eq(standLap, 1), '{&quot;lpt_textWidth&quot;: &quot;2&quot;, &quot;lpt_textStyle&quot;: &quot;bold&quot;}', '{&quot;lpt_textWidth&quot;: &quot;2&quot;}')}}">{{select(gt(lapTimeMs, 0), ' (', '')}}</Para>
-				<Para width="4" textHAlign="AlignHCenter" textStyle="{{select(eq(standLap, 1), 'bold', '')}}"
+				<Para width="5" textHAlign="AlignHCenter" textStyle="{{select(eq(standLap, 1), 'bold', '')}}"
 					htmlExportAttributes="{{select(eq(standLap, 1), '{&quot;lpt_textWidth&quot;: &quot;2&quot;, &quot;lpt_textAlign&quot;: &quot;center&quot;, &quot;lpt_textStyle&quot;: &quot;bold&quot;}', '{&quot;lpt_textWidth&quot;: &quot;2&quot;, &quot;lpt_textAlign&quot;: &quot;center&quot;}')}}">{{select(gt(lapTimeMs, 0), standLap, '')}}</Para>
 				<Para width="1" textStyle="{{select(eq(standLap, 1), 'bold', '')}}"
 					htmlExportAttributes="{{select(eq(standLap, 1), '{&quot;lpt_textWidth&quot;: &quot;1&quot;, &quot;lpt_textStyle&quot;: &quot;bold&quot;}', '{&quot;lpt_textWidth&quot;: &quot;1&quot;}')}}">{{select(gt(lapTimeMs, 0), ')', '')}}</Para>
