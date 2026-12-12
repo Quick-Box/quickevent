@@ -792,13 +792,35 @@ QJsonObject OFeedClient::coursesImportData() const
 	// QE course need not contain the start and finish, OFeed requires a course running from START to FINISH
 	const QString start_code = CodeDef::codeToString(CodeDef::START_PUNCH_CODE + 1);
 	const QString finish_code = CodeDef::codeToString(CodeDef::FINISH_PUNCH_CODE + 1);
+	const bool is_relays = getPlugin<EventPlugin>()->eventConfig().isRelays();
 	QJsonArray courses;
 	qf::core::sql::Query q;
-	q.exec("SELECT courses.id, courses.name, courses.length, courses.climb FROM courses"
-		" WHERE EXISTS (SELECT 1 FROM classdefs WHERE classdefs.courseId=courses.id AND classdefs.stageId=" QF_IARG(stage_id) ")"
-		" ORDER BY courses.id", qf::core::Exception::Throw);
+	// relay course is not assigned in classdefs, it is found by its name 'relayNumber.leg' (see RunsPlugin::courseForRelay)
+	QHash<int, int> relay_number_to_class;
+	QHash<int, QJsonArray> relay_class_courses;
+	if (is_relays) {
+		q.exec("SELECT number, classId FROM relays WHERE number IS NOT NULL", qf::core::Exception::Throw);
+		while (q.next()) {
+			relay_number_to_class[q.value(0).toInt()] = q.value(1).toInt();
+		}
+		q.exec("SELECT courses.id, courses.name, courses.length, courses.climb FROM courses ORDER BY courses.id", qf::core::Exception::Throw);
+	}
+	else {
+		q.exec("SELECT courses.id, courses.name, courses.length, courses.climb FROM courses"
+			" WHERE EXISTS (SELECT 1 FROM classdefs WHERE classdefs.courseId=courses.id AND classdefs.stageId=" QF_IARG(stage_id) ")"
+			" ORDER BY courses.id", qf::core::Exception::Throw);
+	}
 	while (q.next()) {
 		const int course_id = q.value(0).toInt();
+		if (is_relays) {
+			const QStringList name_parts = q.value(1).toString().split('.');
+			bool ok = false;
+			const int relay_number = name_parts.value(0).toInt(&ok);
+			if (name_parts.size() != 2 || !ok || !relay_number_to_class.contains(relay_number)) {
+				continue;
+			}
+			relay_class_courses[relay_number_to_class.value(relay_number)].append(QString::number(course_id));
+		}
 		QJsonArray steps;
 		bool has_start = false;
 		bool has_finish = false;
@@ -850,8 +872,8 @@ QJsonObject OFeedClient::coursesImportData() const
 		" ORDER BY classes.id", qf::core::Exception::Throw);
 	while (q.next()) {
 		const QString class_id = QString::number(q.value(0).toInt());
-		QJsonArray course_ids;
-		if (!q.value(2).isNull()) {
+		QJsonArray course_ids = relay_class_courses.value(q.value(0).toInt());
+		if (!is_relays && !q.value(2).isNull()) {
 			course_ids.append(QString::number(q.value(2).toInt()));
 		}
 		// the IOF XML start list sends classes.id as the class Id
@@ -874,11 +896,6 @@ QJsonObject OFeedClient::coursesImportData() const
 
 void OFeedClient::syncCourses()
 {
-	// ponytail: relay courses are assigned to the legs, they are not uploaded yet
-	if (getPlugin<EventPlugin>()->eventConfig().isRelays()) {
-		qfInfo() << serviceName().toStdString() + " [courses upload]: relay courses are not uploaded";
-		return;
-	}
 	if (m_coursesSyncInProgress) {
 		m_coursesSyncPending = true;
 		return;
