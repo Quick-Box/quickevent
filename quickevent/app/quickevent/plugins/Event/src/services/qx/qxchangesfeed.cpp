@@ -232,7 +232,7 @@ void QxChangesFeed::trimRecords(qint64 up_to_id)
 			qfWarning() << "Trim qxChanges feed up to ID:" << up_to_id << "error:" << error.toString();
 			return;
 		}
-		qfInfo() << "QxChanges feed trimmed up to ID:" << up_to_id << "removed records:" << result.toInt64();
+		qfInfo() << "QxChanges feed trimmed up to ID:" << up_to_id << "trimmed records:" << result.toInt64();
 	});
 	rpc_call->start();
 }

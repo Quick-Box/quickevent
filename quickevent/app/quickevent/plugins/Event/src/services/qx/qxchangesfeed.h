@@ -49,6 +49,7 @@ struct LateEntryUpdate
 //   table by the card reader as if it was read by a station. The cards table does not track the source,
 //   a card read again after a failed trim is imported again, like a card read twice by a station.
 // Applied and refused records are trimmed from the feed, records of an unknown data_type are refused.
+// Trimmed records are not deleted by qxeventd, they are marked as trimmed and are not read anymore.
 class QxChangesFeed : public QObject
 {
 	Q_OBJECT

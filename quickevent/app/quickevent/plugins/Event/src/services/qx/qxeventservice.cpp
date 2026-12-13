@@ -369,7 +369,7 @@ void QxEventService::resetEventState()
 
 void QxEventService::updateQxChangesFeedActive()
 {
-	// the server queues late entries in the feed only in Replica mode, otherwise it writes them to its event DB
+	// the server queues changes in the feed only in Replica mode, otherwise it writes them to its event DB
 	m_qxChangesFeed->setActive(m_rpcConnection && m_rpcConnection->isBrokerConnected() && m_eventId > 0 && isEventDbModeReplica());
 }
 
