@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CardReader::services::RocClientWidget</class>
+ <widget class="QWidget" name="CardReader::services::RocClientWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>520</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>ROC client</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="gbSource">
+     <property name="title">
+      <string>Source</string>
+     </property>
+     <layout class="QFormLayout" name="formLayoutSource">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblSource">
+        <property name="text">
+         <string>Source</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="cbxSource"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblOResultsEventCaption">
+        <property name="text">
+         <string>OResults event</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="lblOResultsEvent"/>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="lblUrl">
+        <property name="text">
+         <string>URL</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLineEdit" name="edUrl">
+        <property name="placeholderText">
+         <string>https://example.com/roc</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="lblUnitId">
+        <property name="text">
+         <string>Unit ID</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QSpinBox" name="edUnitId">
+        <property name="maximum">
+         <number>2147483647</number>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="gbSettings">
+     <property name="title">
+      <string>Settings</string>
+     </property>
+     <layout class="QFormLayout" name="formLayoutSettings">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblPollInterval">
+        <property name="text">
+         <string>Download interval</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="edPollInterval">
+        <property name="suffix">
+         <string> s</string>
+        </property>
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>3600</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblStartCode">
+        <property name="text">
+         <string>Start station code</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="edStartCode">
+        <property name="toolTip">
+         <string>Code of the radio start station, saved as start S1. 0 = no mapping.</string>
+        </property>
+        <property name="maximum">
+         <number>999</number>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="lblFinishCode">
+        <property name="text">
+         <string>Finish station code</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QSpinBox" name="edFinishCode">
+        <property name="toolTip">
+         <string>Code of the radio finish station, saved as finish. 0 = no mapping.</string>
+        </property>
+        <property name="maximum">
+         <number>999</number>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btRedownload">
+     <property name="toolTip">
+      <string>Saves the settings and downloads all punches of the current stage again. Punches saved before with a different code are replaced.</string>
+     </property>
+     <property name="text">
+      <string>Download all again</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
