@@ -3,6 +3,7 @@
 #include "rocclient.h"
 
 #include <plugins/Event/src/services/oresultsclient.h>
+#include <plugins/Event/src/services/punchingtest/punchingtestservice.h>
 
 #include <qf/core/assert.h>
 
@@ -19,6 +20,7 @@ RocClientWidget::RocClientWidget(QWidget *parent)
 
 	ui->cbxSource->addItem(tr("OResults"), static_cast<int>(RocSource::OResults));
 	ui->cbxSource->addItem(tr("Custom URL"), static_cast<int>(RocSource::Custom));
+	ui->cbxSource->addItem(tr("Punching Test"), static_cast<int>(RocSource::PunchingTest));
 
 	RocClient *svc = service();
 	if (svc) {
@@ -31,16 +33,17 @@ RocClientWidget::RocClientWidget(QWidget *parent)
 		ui->edFinishCode->setValue(ss.finishCode());
 	}
 
-	QString oresults_event = tr("API key is not set in the OResults service");
-	auto *oresults = RocClient::oresultsClient();
-	if (oresults && !oresults->apiKey().isEmpty()) {
-		oresults_event = oresults->eventId() > 0
-			? QStringLiteral("%1 (ID %2)").arg(oresults->eventName()).arg(oresults->eventId())
-			: tr("Event ID will be resolved from the OResults API key");
-	}
-	ui->lblOResultsEvent->setText(oresults_event);
-
-	connect(ui->cbxSource, &QComboBox::currentIndexChanged, this, &RocClientWidget::updateSourceControls);
+	connect(ui->cbxSource, &QComboBox::currentIndexChanged, this, [this]() {
+		if (ui->cbxSource->currentData().toInt() == static_cast<int>(RocSource::PunchingTest)) {
+			// the same start code as the Punching Test sends, it sends no finish
+			auto *punching_test = RocClient::punchingTestService();
+			if (punching_test) {
+				ui->edStartCode->setValue(punching_test->settings().radioStartCode());
+			}
+			ui->edFinishCode->setValue(0);
+		}
+		updateSourceControls();
+	});
 	updateSourceControls();
 
 	if (svc) {
@@ -77,10 +80,26 @@ RocClient *RocClientWidget::service()
 
 void RocClientWidget::updateSourceControls()
 {
-	const bool is_custom = ui->cbxSource->currentData().toInt() == static_cast<int>(RocSource::Custom);
+	const auto source = static_cast<RocSource>(ui->cbxSource->currentData().toInt());
+	const bool is_custom = source == RocSource::Custom;
 	ui->edUrl->setEnabled(is_custom);
 	ui->edUnitId->setEnabled(is_custom);
 	ui->lblOResultsEvent->setEnabled(!is_custom);
+	if (source == RocSource::PunchingTest) {
+		const QUrl url = RocClient::punchingTestUrl();
+		ui->lblOResultsEventCaption->setText(tr("Punching Test"));
+		ui->lblOResultsEvent->setText(url.isEmpty() ? tr("Enable radio punches over ROC in the Punching Test service") : url.toString());
+		return;
+	}
+	QString oresults_event = tr("API key is not set in the OResults service");
+	auto *oresults = RocClient::oresultsClient();
+	if (oresults && !oresults->apiKey().isEmpty()) {
+		oresults_event = oresults->eventId() > 0
+			? QStringLiteral("%1 (ID %2)").arg(oresults->eventName()).arg(oresults->eventId())
+			: tr("Event ID will be resolved from the OResults API key");
+	}
+	ui->lblOResultsEventCaption->setText(tr("OResults event"));
+	ui->lblOResultsEvent->setText(oresults_event);
 }
 
 RocClientSettings RocClientWidget::settingsFromUi(RocClientSettings ss) const

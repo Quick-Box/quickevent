@@ -5,6 +5,7 @@
 
 #include <plugins/Event/src/eventplugin.h>
 #include <plugins/Event/src/services/oresultsclient.h>
+#include <plugins/Event/src/services/punchingtest/punchingtestservice.h>
 
 #include <quickevent/core/codedef.h>
 
@@ -68,6 +69,21 @@ std::optional<RocRecord> parseRocLine(const QString &line)
 OResultsClient *RocClient::oresultsClient()
 {
 	return qobject_cast<OResultsClient*>(Event::services::Service::serviceByName(OResultsClient::serviceName()));
+}
+
+Event::services::PunchingTestService *RocClient::punchingTestService()
+{
+	using Event::services::PunchingTestService;
+	return qobject_cast<PunchingTestService*>(Event::services::Service::serviceByName(PunchingTestService::serviceName()));
+}
+
+QUrl RocClient::punchingTestUrl()
+{
+	auto *punching_test = punchingTestService();
+	if (!punching_test || !punching_test->settings().rocServerEnabled()) {
+		return {};
+	}
+	return QUrl(QStringLiteral("http://localhost:%1/roc").arg(punching_test->settings().rocServerPort()));
 }
 
 RocClient::RocClient(QObject *parent)
@@ -159,6 +175,15 @@ void RocClient::poll()
 			return;
 		}
 		url = QUrl(ORESULTS_ROC_URL);
+	}
+	else if (static_cast<RocSource>(ss.source()) == RocSource::PunchingTest) {
+		url = punchingTestUrl();
+		// the Punching Test server ignores the unit ID
+		unit_id = 1;
+		if (url.isEmpty()) {
+			setStatusMessage(tr("Enable radio punches over ROC in the Punching Test service"), NecroLogLevel::Error);
+			return;
+		}
 	}
 	else {
 		url = QUrl(ss.url().trimmed());

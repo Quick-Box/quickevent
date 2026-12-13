@@ -2,15 +2,17 @@
 
 #include <plugins/Event/src/services/service.h>
 
+#include <QUrl>
+
 class QTimer;
 class QNetworkAccessManager;
 class QNetworkReply;
 
-namespace Event::services { class OResultsClient; }
+namespace Event::services { class OResultsClient; class PunchingTestService; }
 
 namespace CardReader::services {
 
-enum class RocSource { OResults, Custom };
+enum class RocSource { OResults, Custom, PunchingTest };
 
 class RocClientSettings : public Event::services::ServiceSettings
 {
@@ -51,6 +53,9 @@ public:
 	void redownloadAll(const RocClientSettings &new_settings);
 
 	static Event::services::OResultsClient *oresultsClient();
+	static Event::services::PunchingTestService *punchingTestService();
+	// ROC server of the Punching Test service, empty when it is disabled
+	static QUrl punchingTestUrl();
 private:
 	qf::gui::framework::DialogWidget *createDetailWidget() override;
 	void poll();
