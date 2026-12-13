@@ -226,7 +226,7 @@ void RocClient::resolveOResultsEventId()
 {
 	auto *oresults = oresultsClient();
 	const QString api_key = oresults ? oresults->apiKey() : QString();
-	if (api_key.isEmpty()) {
+	if (!oresults || api_key.isEmpty()) {
 		setStatusMessage(tr("Set the API key in the OResults service first"), NecroLogLevel::Error);
 		return;
 	}
