@@ -69,6 +69,7 @@ jobs:
             -B build-sqldrivers \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_PREFIX_PATH="$(brew --prefix libpq)" \
+            -DCMAKE_OSX_ARCHITECTURES="$(uname -m)" \
             -DFEATURE_sql_psql=ON
           cmake --build build-sqldrivers --target QPSQLDriverPlugin
           mkdir -p '${{ github.workspace }}/install/quickevent.app/Contents/PlugIns/sqldrivers'
