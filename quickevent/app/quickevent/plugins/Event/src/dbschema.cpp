@@ -97,12 +97,47 @@ bool migrate_31000(const Connection &conn)
 	return true;
 }
 
+bool migrate_31100(const Connection &conn)
+{
+	// events created by forked 3.9.0 builds may already have these columns
+	if (!has_column(conn, "runs", "clearTimeMs")) {
+		qfInfo() << "Adding clearTimeMs column to runs";
+		auto ok = exec_sql(conn,
+				QStringList {
+				"ALTER TABLE runs ADD COLUMN clearTimeMs integer",
+				"COMMENT ON COLUMN runs.clearTimeMs IS 'in miliseconds, from clear station backup memory'",
+				},
+				QStringList {
+				"ALTER TABLE runs ADD COLUMN clearTimeMs integer",
+				});
+		if (!ok) {
+			return false;
+		}
+	}
+	if (!has_column(conn, "stationsbackup", "stationMode")) {
+		qfInfo() << "Adding stationMode column to stationsbackup";
+		auto ok = exec_sql(conn,
+				QStringList {
+				"ALTER TABLE stationsbackup ADD COLUMN stationMode integer",
+				"COMMENT ON COLUMN stationsbackup.stationMode IS 'SPORTident station mode: 2 control, 3 start, 4 finish, 5 readout, 6 clear old, 7 clear, 10 check, 11 printout, 12 start trigger, 13 finish trigger, 18 to 21 SIAC beacon control, start, finish, readout'",
+				},
+				QStringList {
+				"ALTER TABLE stationsbackup ADD COLUMN stationMode integer",
+				});
+		if (!ok) {
+			return false;
+		}
+	}
+	return true;
+}
+
 // oldest event data version the migrations below can start from
 constexpr int MIN_MIGRATABLE_VERSION = 30900;
 
 // migration stack, append new migrations to the end
 constexpr Migration MIGRATIONS[] = {
 	{.version=31000, .apply=migrate_31000},
+	{.version=31100, .apply=migrate_31100},
 };
 
 constexpr bool migrations_are_ascending()
