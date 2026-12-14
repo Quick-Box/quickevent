@@ -8342,6 +8342,16 @@ Cuando varios corredores comparten una pinza SI, sus registros se asignan a cada
     </message>
     <message>
         <location line="+1"/>
+        <source>Status not OK</source>
+        <translation>Estado no OK</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Runner has status MP, DNF, OVRT or DISQ or a bad check, not counting NC</source>
+        <translation>El corredor tiene estado MP, DNF, OVRT o DISQ o un check incorrecto, sin contar NC</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Card readout</source>
         <translation>Lectura de pinza</translation>
     </message>
@@ -8573,7 +8583,7 @@ Cuando varios corredores comparten una pinza SI, sus registros se asignan a cada
         <translation type="vanished">Inscripciones tardías</translation>
     </message>
     <message>
-        <location line="+1505"/>
+        <location line="+1509"/>
         <source>E%1 IOF XML stage results</source>
         <translation>E%1 resultados de la etapa IOF XML</translation>
     </message>
@@ -8778,7 +8788,7 @@ Cuando varios corredores comparten una pinza SI, sus registros se asignan a cada
         <translation>Resultados de la etapa</translation>
     </message>
     <message>
-        <location line="-3328"/>
+        <location line="-3332"/>
         <source>Start time of the run %1 is not valid, not set: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8788,7 +8798,7 @@ Cuando varios corredores comparten una pinza SI, sus registros se asignan a cada
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3020"/>
+        <location line="+3024"/>
         <source>Warning</source>
         <translation>Advertencia</translation>
     </message>

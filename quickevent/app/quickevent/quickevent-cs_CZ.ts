@@ -8624,6 +8624,16 @@ Když více závodníků sdílí jeden SI čip, jeho záznamy se jim přiřadí 
     </message>
     <message>
         <location line="+1"/>
+        <source>Status not OK</source>
+        <translation>Stav není OK</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Runner has status MP, DNF, OVRT or DISQ or a bad check, not counting NC</source>
+        <translation>Závodník má stav MP, DNF, OVRT nebo DISQ nebo chybnou kontrolu, NC se nepočítá</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Card readout</source>
         <translation>Vyčtení čipu</translation>
     </message>
@@ -8855,7 +8865,7 @@ Když více závodníků sdílí jeden SI čip, jeho záznamy se jim přiřadí 
         <translation type="vanished">Pozdní registrace</translation>
     </message>
     <message>
-        <location line="+1505"/>
+        <location line="+1509"/>
         <source>E%1 IOF XML stage results</source>
         <translation>E%1 IOF XML etapové výsledky</translation>
     </message>
@@ -9065,12 +9075,12 @@ Když více závodníků sdílí jeden SI čip, jeho záznamy se jim přiřadí 
         <translation>Výsledky etapy</translation>
     </message>
     <message>
-        <location line="-3279"/>
+        <location line="-3283"/>
         <source>Late entries</source>
         <translation>Pozdní přihlášky</translation>
     </message>
     <message>
-        <location line="+3020"/>
+        <location line="+3024"/>
         <source>Warning</source>
         <translation>Upozornění</translation>
     </message>
@@ -9105,7 +9115,7 @@ Když více závodníků sdílí jeden SI čip, jeho záznamy se jim přiřadí 
         <translation>CÍL</translation>
     </message>
     <message>
-        <location line="-3242"/>
+        <location line="-3246"/>
         <source>Start time of the run %1 is not valid, not set: %2</source>
         <translation>Startovní čas běhu %1 není platný, nenastaven: %2</translation>
     </message>

@@ -7830,6 +7830,16 @@ When more runners share an SI card, its records are matched to them by start tim
     </message>
     <message>
         <location line="+1"/>
+        <source>Status not OK</source>
+        <translation>Статус не OK</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Runner has status MP, DNF, OVRT or DISQ or a bad check, not counting NC</source>
+        <translation>У участника статус MP, DNF, OVRT или DISQ либо неверная проверка, NC не учитывается</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Card readout</source>
         <translation>Считывание чипа</translation>
     </message>
@@ -8056,7 +8066,7 @@ When more runners share an SI card, its records are matched to them by start tim
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1505"/>
+        <location line="+1509"/>
         <source>E%1 IOF XML stage results</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8258,7 +8268,7 @@ When more runners share an SI card, its records are matched to them by start tim
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3328"/>
+        <location line="-3332"/>
         <source>Start time of the run %1 is not valid, not set: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8268,7 +8278,7 @@ When more runners share an SI card, its records are matched to them by start tim
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3020"/>
+        <location line="+3024"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>

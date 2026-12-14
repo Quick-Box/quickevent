@@ -8,6 +8,7 @@ constexpr EvidenceKey EVIDENCE_KEYS[] = {
 	{"checkTime", &StartEvidence::checkTime},
 	{"clearTime", &StartEvidence::clearTime},
 	{"finishTime", &StartEvidence::finishTime},
+	{"statusNotOk", &StartEvidence::statusNotOk},
 	{"cardReadout", &StartEvidence::cardReadout},
 	{"radioPunches", &StartEvidence::radioPunches},
 	{"backupCheck", &StartEvidence::backupCheck},

@@ -10,6 +10,7 @@ struct StartEvidence
 	bool checkTime = true; ///< runs.checkTimeMs
 	bool clearTime = true; ///< runs.clearTimeMs
 	bool finishTime = true; ///< runs.finishTimeMs
+	bool statusNotOk = true; ///< runs status MP, DNF, OVRT, DISQ or bad check, not NC
 	bool cardReadout = true; ///< cards
 	bool radioPunches = true; ///< punches
 	bool backupCheck = true; ///< stationsbackup of check stations
@@ -18,7 +19,7 @@ struct StartEvidence
 	bool backupOther = true; ///< stationsbackup of other stations: finish, control or unknown mode
 
 	bool isAnyBackup() const { return backupCheck || backupClear || backupStart || backupOther; }
-	bool isAny() const { return checkTime || clearTime || finishTime || cardReadout || radioPunches || isAnyBackup(); }
+	bool isAny() const { return checkTime || clearTime || finishTime || statusNotOk || cardReadout || radioPunches || isAnyBackup(); }
 };
 
 /// Options of the Find DNS runners dialog, stored in the event config table

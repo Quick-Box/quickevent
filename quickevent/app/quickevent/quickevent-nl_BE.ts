@@ -7647,6 +7647,16 @@ Als meerdere lopers een SI-kaart delen, worden de records op basis van starttijd
     </message>
     <message>
         <location line="+1"/>
+        <source>Status not OK</source>
+        <translation>Status niet OK</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Runner has status MP, DNF, OVRT or DISQ or a bad check, not counting NC</source>
+        <translation>Loper heeft status MP, DNF, OVRT of DISQ of een foute check, NC telt niet mee</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Card readout</source>
         <translation>Kaartuitlezing</translation>
     </message>
@@ -7873,7 +7883,7 @@ Als meerdere lopers een SI-kaart delen, worden de records op basis van starttijd
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1505"/>
+        <location line="+1509"/>
         <source>E%1 IOF XML stage results</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8070,7 +8080,7 @@ Als meerdere lopers een SI-kaart delen, worden de records op basis van starttijd
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3328"/>
+        <location line="-3332"/>
         <source>Start time of the run %1 is not valid, not set: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8080,7 +8090,7 @@ Als meerdere lopers een SI-kaart delen, worden de records op basis van starttijd
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3020"/>
+        <location line="+3024"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>

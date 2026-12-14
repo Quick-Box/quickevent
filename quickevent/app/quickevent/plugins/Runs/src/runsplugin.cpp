@@ -301,6 +301,8 @@ QList<RunsPlugin::NotStartedRun> RunsPlugin::runsWithoutStartEvidence(int stage_
 	const QString has_check = QStringLiteral("runs.checkTimeMs IS NOT NULL");
 	const QString has_clear = QStringLiteral("runs.clearTimeMs IS NOT NULL");
 	const QString has_finish = QStringLiteral("COALESCE(runs.finishTimeMs, 0)<>0");
+	// statuses given at or after the finish, notCompeting is set before the race and says nothing about the start
+	const QString has_status_not_ok = QStringLiteral("(runs.misPunch OR runs.badCheck OR runs.notFinish OR runs.overTime OR runs.disqualifiedByOrganizer)");
 	const QString has_assigned_card_readout = QStringLiteral("EXISTS (SELECT 1 FROM cards WHERE cards.runId=runs.id)");
 	const QString has_card_readout = record_exists_for_run(QStringLiteral("cards"));
 	const QString has_punch = record_exists_for_run(QStringLiteral("punches"));
@@ -325,6 +327,8 @@ QList<RunsPlugin::NotStartedRun> RunsPlugin::runsWithoutStartEvidence(int stage_
 	QStringList trusted_signs;
 	if(evidence.finishTime)
 		trusted_signs << has_finish;
+	if(evidence.statusNotOk)
+		trusted_signs << has_status_not_ok;
 	if(evidence.cardReadout)
 		trusted_signs << has_assigned_card_readout;
 	// signs found by SI card number, or copied by card number from station backup

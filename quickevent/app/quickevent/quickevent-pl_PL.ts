@@ -7652,6 +7652,16 @@ Gdy kilku zawodników dzieli kartę SI, jej zapisy są przypisywane do nich wed�
     </message>
     <message>
         <location line="+1"/>
+        <source>Status not OK</source>
+        <translation>Status nie OK</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Runner has status MP, DNF, OVRT or DISQ or a bad check, not counting NC</source>
+        <translation>Zawodnik ma status MP, DNF, OVRT lub DISQ albo błędny check, bez NC</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Card readout</source>
         <translation>Odczyt karty</translation>
     </message>
@@ -7878,7 +7888,7 @@ Gdy kilku zawodników dzieli kartę SI, jej zapisy są przypisywane do nich wed�
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1505"/>
+        <location line="+1509"/>
         <source>E%1 IOF XML stage results</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8080,7 +8090,7 @@ Gdy kilku zawodników dzieli kartę SI, jej zapisy są przypisywane do nich wed�
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3328"/>
+        <location line="-3332"/>
         <source>Start time of the run %1 is not valid, not set: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8090,7 +8100,7 @@ Gdy kilku zawodników dzieli kartę SI, jej zapisy są przypisywane do nich wed�
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3020"/>
+        <location line="+3024"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>

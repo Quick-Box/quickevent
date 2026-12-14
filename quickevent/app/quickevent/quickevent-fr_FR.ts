@@ -7896,6 +7896,16 @@ Lorsque plusieurs coureurs partagent une puce SI, ses enregistrements leur sont 
     </message>
     <message>
         <location line="+1"/>
+        <source>Status not OK</source>
+        <translation>Statut non OK</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Runner has status MP, DNF, OVRT or DISQ or a bad check, not counting NC</source>
+        <translation>Le coureur a le statut MP, DNF, OVRT ou DISQ ou un contrôle de départ incorrect, NC non compté</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Card readout</source>
         <translation>Lecture de puce</translation>
     </message>
@@ -8122,7 +8132,7 @@ Lorsque plusieurs coureurs partagent une puce SI, ses enregistrements leur sont 
         <translation>Statistiques de l&apos;évènement</translation>
     </message>
     <message>
-        <location line="+1505"/>
+        <location line="+1509"/>
         <source>E%1 IOF XML stage results</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8326,7 +8336,7 @@ Lorsque plusieurs coureurs partagent une puce SI, ses enregistrements leur sont 
         <translation>Résultats de l&apos;étape</translation>
     </message>
     <message>
-        <location line="-3328"/>
+        <location line="-3332"/>
         <source>Start time of the run %1 is not valid, not set: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8336,7 +8346,7 @@ Lorsque plusieurs coureurs partagent une puce SI, ses enregistrements leur sont 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3020"/>
+        <location line="+3024"/>
         <source>Warning</source>
         <translation>Avertissement</translation>
     </message>

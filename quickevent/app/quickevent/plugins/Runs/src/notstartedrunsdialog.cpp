@@ -82,6 +82,7 @@ NotStartedRunsDialog::NotStartedRunsDialog(int stage_id, int preselected_class_i
 		add_check_box(tr("Check time"), tr("Check time in the runs table"), &E::checkTime);
 		add_check_box(tr("Clear time"), tr("Clear time in the runs table"), &E::clearTime);
 		add_check_box(tr("Finish time"), tr("Finish time in the runs table"), &E::finishTime);
+		add_check_box(tr("Status not OK"), tr("Runner has status MP, DNF, OVRT or DISQ or a bad check, not counting NC"), &E::statusNotOk);
 		add_check_box(tr("Card readout"), tr("SI card read out at finish"), &E::cardReadout);
 		add_check_box(tr("Radio punches"), tr("Punches received online, e.g. from SRR"), &E::radioPunches);
 		add_check_box(tr("Backup: check stations"), tr("Station backup memory records of check stations"), &E::backupCheck);

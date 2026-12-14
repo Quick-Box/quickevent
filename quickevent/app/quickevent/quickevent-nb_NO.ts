@@ -7793,6 +7793,16 @@ Når flere løpere deler en SI-brikke, knyttes registreringene til dem etter sta
     </message>
     <message>
         <location line="+1"/>
+        <source>Status not OK</source>
+        <translation>Status ikke OK</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Runner has status MP, DNF, OVRT or DISQ or a bad check, not counting NC</source>
+        <translation>Løperen har status MP, DNF, OVRT eller DISQ eller feil sjekk, NC telles ikke</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Card readout</source>
         <translation>Brikkeavlesing</translation>
     </message>
@@ -8019,7 +8029,7 @@ Når flere løpere deler en SI-brikke, knyttes registreringene til dem etter sta
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1505"/>
+        <location line="+1509"/>
         <source>E%1 IOF XML stage results</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8216,7 +8226,7 @@ Når flere løpere deler en SI-brikke, knyttes registreringene til dem etter sta
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3328"/>
+        <location line="-3332"/>
         <source>Start time of the run %1 is not valid, not set: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8226,7 +8236,7 @@ Når flere løpere deler en SI-brikke, knyttes registreringene til dem etter sta
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3020"/>
+        <location line="+3024"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>
