@@ -4,6 +4,7 @@
 #include "runstablemodel.h"
 #include "runsplugin.h"
 #include "ochecklistimportdialog.h"
+#include "notstartedrunsdialog.h"
 
 #include <classnavigationbuttons.h>
 
@@ -150,6 +151,16 @@ void RunsWidget::reload()
 		ui->chkUseAllMaps->setChecked(getPlugin<EventPlugin>()->stageConfig(selectedStageId()).useAllMaps);
 	}
 	ui->wRunsTableWidget->reload(stage_id, class_id, m_chkShowOffRace->isChecked(), QString(), 0, m_chkShowOnTrack->isChecked());
+}
+
+void RunsWidget::markNotStartedRuns()
+{
+	if(!getPlugin<EventPlugin>()->isEventOpen())
+		return;
+	Runs::NotStartedRunsDialog dlg(selectedStageId(), m_cbxClasses->currentData().toInt(), this);
+	dlg.exec();
+	if(dlg.markedCount() > 0)
+		reload();
 }
 
 void RunsWidget::settleDownInPartWidget(::PartWidget *part_widget)
@@ -381,6 +392,15 @@ void RunsWidget::settleDownInPartWidget(::PartWidget *part_widget)
 		}
 	}
 
+	{
+		qfw::Action *a_tools = part_widget->menuBar()->actionForPath("tools", true);
+		a_tools->setText(tr("&Tools"));
+		auto *a = new qfw::Action(tr("Find &DNS runners automatically..."));
+		a->setToolTip(tr("Find runners without any sign of start, like check, readout or punch, and mark them as DNS"));
+		connect(a, &qfw::Action::triggered, this, &RunsWidget::markNotStartedRuns);
+		a_tools->addActionInto(a);
+	}
+
 	qfw::ToolBar *main_tb = part_widget->toolBar("main", true);
 	//main_tb->addAction(m_actCommOpen);
 	{
@@ -449,7 +469,7 @@ void RunsWidget::settleDownInPartWidget(::PartWidget *part_widget)
 	auto updateMenuEnabled = [part_widget]() {
 		auto *ep = getPlugin<EventPlugin>();
 		bool enabled = !(ep->isEventOpen() && ep->appDbConfig().eventConfig().isRelays());
-		for(const char *path : {"print", "import", "export"}) {
+		for(const char *path : {"print", "import", "export", "tools"}) {
 			if(auto *a = part_widget->menuBar()->actionForPath(path)) {
 				a->setEnabled(enabled);
 			}

@@ -30,6 +30,7 @@ constexpr auto OFEED = "ofeed";
 constexpr auto ORESULTS = "oresults";
 constexpr auto PUNCHING_TEST = "punchingtest";
 constexpr auto RADIO_SENDER = "radioSender";
+constexpr auto DNS_FINDER = "dnsFinder";
 
 QVariantMap changedValues(const QVariantMap &old_values, const QVariantMap &new_values)
 {
@@ -92,7 +93,7 @@ void AppDbConfig::load()
 			QString type = q.value(2).toString();
 			QVariant v = qf::core::Utils::retypeStringValue(val.toString(), type);
 			const auto group = key.section('.', 0, 0);
-			if (group == EVENT || group == RADIO_SENDER) {
+			if (group == EVENT || group == RADIO_SENDER || group == DNS_FINDER) {
 				set_group_value(group, key.section('.', 1), v);
 			} else if (group == STAGE || group == RECEIPTS || group == ORESULTS || group == OFEED || group == PUNCHING_TEST) {
 				auto stage_id = key.section('.', 1, 1).toInt();
@@ -107,6 +108,7 @@ void AppDbConfig::load()
 	Q_ASSERT(m_dbVersion > 0);
 
 	m_radioSenderConfig = services::RadioSenderConfig::fromVariantMap(config.value(RADIO_SENDER).toMap());
+	m_dnsFinderConfig = DnsFinderConfig::fromVariantMap(config.value(DNS_FINDER).toMap());
 	m_eventConfig = EventConfig::fromVariantMap(config.value(EVENT).toMap());
 	quickevent::core::og::TimeMs::setDefaultTimeMeasurementPrecision(m_eventConfig.timeMeasurementPrecision);
 
@@ -173,6 +175,26 @@ void AppDbConfig::save(const QString &prefix, const QVariantMap &data)
 			qxsql->createRecord("config", record, nullptr);
 		}
 	}
+}
+
+void AppDbConfig::setDnsFinderConfig(const DnsFinderConfig &config)
+{
+	const QVariantMap changed_values = changedValues(m_dnsFinderConfig.toVariantMap(), config.toVariantMap());
+	m_dnsFinderConfig = config;
+	save(DNS_FINDER, changed_values);
+}
+
+void AppDbConfig::reloadDnsFinderConfig()
+{
+	using namespace qf::core::sql;
+	Query q(Connection::forName());
+	q.exec(QStringLiteral("SELECT id, cvalue, ctype FROM config WHERE id LIKE '%1.%'").arg(DNS_FINDER), qf::core::Exception::Throw);
+	QVariantMap values;
+	while(q.next()) {
+		const QString key = q.value(0).toString().section('.', 1);
+		values[key] = qf::core::Utils::retypeStringValue(q.value(1).toString(), q.value(2).toString());
+	}
+	m_dnsFinderConfig = DnsFinderConfig::fromVariantMap(values);
 }
 
 void AppDbConfig::setRadioSenderConfig(const services::RadioSenderConfig &config)
