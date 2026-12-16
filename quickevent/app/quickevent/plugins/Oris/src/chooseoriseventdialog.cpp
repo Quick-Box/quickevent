@@ -89,6 +89,11 @@ void ChooseOrisEventDialog::load()
 		m_completer->setFilterMode(Qt::MatchContains);
 		m_completer->setCaseSensitivity(Qt::CaseInsensitive);
 		ui->cbxOrisEvent->setCompleter(m_completer);
+	}, [this]() {
+		// loading cancelled or failed
+		if(ui->cbxOrisEvent->count() == 0) {
+			reject();
+		}
 	});
 }
 

@@ -7320,6 +7320,26 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
         <translation>Nelze najít ORIS ID pro provedení synchronizace.</translation>
     </message>
     <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="100"/>
+        <source>Downloading data from ORIS ...</source>
+        <translation>Stahuji data z ORISu ...</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="101"/>
+        <source>ORIS data synchronization</source>
+        <translation>Synchronizace dat s ORISem</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="111"/>
+        <source>Download of data from ORIS was cancelled.</source>
+        <translation>Stahování dat z ORISu bylo zrušeno.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="100"/>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
         <location filename="plugins/Oris/src/orisimporter.cpp" line="693"/>
         <source>New entries</source>
         <translation>Nové přihlášky</translation>
@@ -7343,6 +7363,101 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
         <location filename="plugins/Oris/src/orisimporter.cpp" line="708"/>
         <source>Save without drops</source>
         <translation>Uložit bez smazaných</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="756"/>
+        <source>Keep note from QuickEvent</source>
+        <translation>Ponechat poznámku z QuickEventu</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="757"/>
+        <source>Keep SI card from QuickEvent</source>
+        <translation>Ponechat SI čip z QuickEventu</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="761"/>
+        <source>Set deleted entries as not running</source>
+        <translation>Smazané nastavit jako nestartující</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="762"/>
+        <source>Deleted entries are kept in QuickEvent, set as not running in all stages and marked in the note.</source>
+        <translation>Smazané přihlášky zůstanou v QuickEventu, ve všech etapách se nastaví jako nestartující a do poznámky se doplní informace o odhlášení.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="935"/>
+        <source>Unregistered in ORIS</source>
+        <translation>Odhlášen v ORISu</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="765"/>
+        <source>Changes between ORIS and QuickEvent</source>
+        <translation>Přehled změn mezi ORISem a QuickEventem</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="764"/>
+        <source>Highlighted cells show changes in format: value in QuickEvent -&gt; value from ORIS</source>
+        <translation>Zvýrazněné buňky ukazují změnu ve tvaru: hodnota v QuickEventu -&gt; hodnota z ORISu</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="772"/>
+        <source>Resize columns to contents</source>
+        <translation>Přizpůsobit šířku sloupců obsahu</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="783"/>
+        <source>Class ID</source>
+        <translation>ID kategorie</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="784"/>
+        <source>Class</source>
+        <translation>Kategorie</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="785"/>
+        <source>Last name</source>
+        <translation>Příjmení</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="786"/>
+        <source>First name</source>
+        <translation>Jméno</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="787"/>
+        <source>Reg</source>
+        <translation>Reg. č.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="788"/>
+        <source>IOF ID</source>
+        <translation>IOF ID</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="789"/>
+        <source>SI reg</source>
+        <translation>SI reg</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="790"/>
+        <source>Lic</source>
+        <translation>Lic</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="791"/>
+        <source>Runs</source>
+        <translation>Úseky / Etapy</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="792"/>
+        <source>Note</source>
+        <translation>Poznámka</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="793"/>
+        <source>Import ID</source>
+        <translation>Importované ID</translation>
     </message>
     <message>
         <location filename="plugins/Oris/src/orisimporter.cpp" line="715"/>

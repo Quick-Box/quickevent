@@ -26,13 +26,16 @@ AppStatusBar::AppStatusBar(QWidget *parent)
 	addPermanentWidget(m_btCurrentStage);
 
 	m_progress = new QProgressBar(this);
-	m_progress->setMinimumWidth(200);
-	m_progress->setMaximumWidth(200);
+	m_progress->setMinimumWidth(400);
+	m_progress->setMaximumWidth(400);
+	m_progress->setStyleSheet("QProgressBar { background-color: rgb(50, 50, 50); border: 1px solid black; color: white; font-weight: bold; text-align: center; }"
+							  " QProgressBar::chunk { background-color: orange; }");
 	addWidget(m_progress);
 
 	m_lblMessage = new QLabel(this);
 	m_lblMessage->setFrameShape(QFrame::Panel);
 	m_lblMessage->setFrameShadow(QFrame::Plain);
+	m_lblMessage->setStyleSheet("background-color: orange; color: black; font-weight: bold; padding: 0 6px;");
 	addWidget(m_lblMessage, 1);
 
 	showProgress(QString(), 0, 0);
