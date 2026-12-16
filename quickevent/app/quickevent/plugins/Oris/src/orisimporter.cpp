@@ -43,6 +43,7 @@
 #include <QNetworkAccessManager>
 #include <QVBoxLayout>
 
+#include <algorithm>
 #include <set>
 
 using qf::gui::framework::getPlugin;
@@ -680,7 +681,7 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 			};
 			auto is_field_dirty = [](Competitors::CompetitorDocument *doc, const QString &fldn) {
 				if(fldn == QLatin1String(KEY_RUNS)) {
-					return !(Runs(doc->property(KEY_RUNS)) == Runs(doc->property(KEY_ORIG_RUNS)));
+					return doc->property(KEY_RUNS).toList() != doc->property(KEY_ORIG_RUNS).toList();
 				}
 				if(fldn == QLatin1String("className")) {
 					return doc->isDirty(QLatin1String("classId"));
@@ -837,12 +838,9 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 				if(doc->mode() != Competitors::CompetitorDocument::ModeEdit) {
 					return true;
 				}
-				for(const auto &fldn : fields) {
-					if(is_field_dirty(doc, fldn)) {
-						return true;
-					}
-				}
-				return false;
+				return std::ranges::any_of(fields, [&](const QString &fldn) {
+					return is_field_dirty(doc, fldn);
+				});
 			};
 			auto update_items = [&]() {
 				const QString filter = ed_filter->text().trimmed();
