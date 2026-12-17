@@ -779,6 +779,10 @@ void SiTaskReadCard8::onSiMessageReceived(const SIMessageData &msg)
 					logCardRead().nospace() << "RBAT : " << " 0x" << QString::number(rbat, 16);
 					logCardRead().nospace() << "LBAT : " << " 0x" << QString::number(lbat, 16) << " " << (lbat == 0xAA? "OK": "LOW");
 					m_card.batteryStatus = battery_status;
+					// reserve records keep the first start/finish punch, same 4B format as main records
+					m_card.startReserveTime  = SIPunch(data, base + 0x58).time;
+					m_card.finishReserveTime = SIPunch(data, base + 0x5C).time;
+					logCardRead() << "Start reserve:" << *m_card.startReserveTime << "finish reserve:" << *m_card.finishReserveTime;
 
 					sendCommand((int)SIMessageData::Command::GetSICard8, QByteArray(1, (char)(block_number + 1)));
 				}

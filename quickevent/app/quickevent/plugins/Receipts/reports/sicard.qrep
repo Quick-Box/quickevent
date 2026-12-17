@@ -31,6 +31,12 @@
 					<Para hinset="1" width="15" textHAlign="AlignRight" htmlExportAttributes='{"lpt_textWidth": "%", "lpt_textAlign": "right"}'>Finish:</Para>
 					<Para width="%" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{add(mul(finishTime, 1000), finishTimeMs)|siTime}}</Para>
 				</Frame>
+				<Frame width="%" layout="LayoutHorizontal" visible="{{data|key:finishReserveTime|if:true:false}}">
+					<Para width="15" htmlExportAttributes='{"lpt_textWidth": "7", "lpt_textAlign": "left"}'>${'Start R:'|tr}</Para>
+					<Para width="%" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{mul(data|key:startReserveTime, 1000)|siTime}}</Para>
+					<Para hinset="1" width="15" textHAlign="AlignRight" htmlExportAttributes='{"lpt_textWidth": "%", "lpt_textAlign": "right"}'>${'Finish R:'|tr}</Para>
+					<Para width="%" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{mul(data|key:finishReserveTime, 1000)|siTime}}</Para>
+				</Frame>
 			</Frame>
 			<Detail width="%" layout="LayoutHorizontal" expandChildFrames="true"
 				borderTop="{{select($lastRow, 'black1', '')}}"
