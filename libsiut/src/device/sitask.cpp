@@ -488,6 +488,8 @@ void SiTaskReadCard6::onSiMessageReceived(const SIMessageData &msg)
 				m_card.checkTime  = check_time;
 				m_card.startTime  = start_time;
 				m_card.finishTime = finish_time;
+				// SI6 has separate clear and check records, clearTime is for display only
+				m_card.clearTime = clear_time;
 
 				if(!m_withAutosend) {
 					sendCommand((int)SIMessageData::Command::GetSICard6, QByteArray(1, 0x06));
@@ -783,6 +785,11 @@ void SiTaskReadCard8::onSiMessageReceived(const SIMessageData &msg)
 					m_card.startReserveTime  = SIPunch(data, base + 0x58).time;
 					m_card.finishReserveTime = SIPunch(data, base + 0x5C).time;
 					logCardRead() << "Start reserve:" << *m_card.startReserveTime << "finish reserve:" << *m_card.finishReserveTime;
+					// block 0 0x08 is shared by clear and check (last punch wins), block 3 0x38 keeps the clear punch only.
+					// SI Config+ shows 0x38 as "Clear reserve" and 0x08 as "Check" only when it differs from 0x38.
+					// checkTime is kept as clear-or-check like for other cards, clearTime is for display only.
+					m_card.clearTime = SIPunch(data, base + 0x38).time;
+					logCardRead() << "Clear:" << *m_card.clearTime;
 
 					sendCommand((int)SIMessageData::Command::GetSICard8, QByteArray(1, (char)(block_number + 1)));
 				}

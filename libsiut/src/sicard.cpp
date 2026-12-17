@@ -45,6 +45,9 @@ SICard SICard::fromVariantMap(const QVariantMap &m)
 		card.startReserveTime = m.value(QStringLiteral("startReserveTime")).toInt();
 	if (m.contains(QStringLiteral("finishReserveTime")))
 		card.finishReserveTime = m.value(QStringLiteral("finishReserveTime")).toInt();
+	if (m.contains(QStringLiteral("clearTime"))) {
+		card.clearTime = m.value(QStringLiteral("clearTime")).toInt();
+	}
 	return card;
 }
 
@@ -67,6 +70,9 @@ QVariantMap SICard::toVariantMap() const
 		m[QStringLiteral("startReserveTime")] = *startReserveTime;
 	if (finishReserveTime.has_value())
 		m[QStringLiteral("finishReserveTime")] = *finishReserveTime;
+	if (clearTime.has_value()) {
+		m[QStringLiteral("clearTime")] = *clearTime;
+	}
 	return m;
 }
 
@@ -86,6 +92,9 @@ QString SICard::toString() const
 	QStringList sl;
 	sl << tr("stationNumber: %1").arg(stationNumber);
 	sl << tr("cardNumber: %1").arg(cardNumber);
+	if (clearTime.has_value()) {
+		sl << tr("clear: %1").arg(time_str(*clearTime));
+	}
 	sl << tr("check: %1").arg(time_str(checkTime));
 	sl << tr("start: %1").arg(time_str(startTime));
 	sl << tr("finish: %1").arg(time_str(finishTime));
