@@ -53,12 +53,29 @@ jobs:
       - name: Install
         run: cmake --install '${{ github.workspace }}/build'
 
-      - name: Install PostgreSQL driver
+      - name: Build PostgreSQL driver
+        # Built against the bundled Qt: brew's qt-postgresql tracks a newer Qt (plugin won't load)
+        # and has no bottles on Intel (builds all of Qt from source).
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+          HOMEBREW_NO_INSTALL_UPGRADE: 1
+          QT_SRC: qtbase-everywhere-src-6.11.3
         run: |
-          brew install qt-postgresql
+          brew list libpq >/dev/null 2>&1 || brew install libpq
+          curl -L "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/${QT_SRC}.tar.xz" -o qtbase.tar.xz
+          tar -xf qtbase.tar.xz
+          qt-cmake -G Ninja \
+            -S "${QT_SRC}/src/plugins/sqldrivers" \
+            -B build-sqldrivers \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$(brew --prefix libpq)" \
+            -DCMAKE_OSX_ARCHITECTURES="$(uname -m)" \
+            -DFEATURE_sql_psql=ON
+          cmake --build build-sqldrivers --target QPSQLDriverPlugin
           mkdir -p '${{ github.workspace }}/install/quickevent.app/Contents/PlugIns/sqldrivers'
-          cp $(brew --prefix qt-postgresql)/share/qt/plugins/sqldrivers/libqsqlpsql.dylib \
-             '${{ github.workspace }}/install/quickevent.app/Contents/PlugIns/sqldrivers/'
+          find build-sqldrivers -name libqsqlpsql.dylib -exec cp {} \
+             '${{ github.workspace }}/install/quickevent.app/Contents/PlugIns/sqldrivers/' \;
+          test -f '${{ github.workspace }}/install/quickevent.app/Contents/PlugIns/sqldrivers/libqsqlpsql.dylib'
 
       - name: Bundle Typst binary
         run: |
