@@ -8,6 +8,7 @@
 class QUrl;
 class QJsonDocument;
 class QNetworkAccessManager;
+class QProgressDialog;
 
 class OrisImporter : public QObject
 {
@@ -37,6 +38,8 @@ private:
 	QNetworkAccessManager *networkAccessManager();
 private:
 	QNetworkAccessManager *m_networkAccessManager = nullptr;
+	QProgressDialog *m_downloadProgressDialog = nullptr;
+	int m_pendingDownloadCount = 0;
 };
 
 #endif // ORISIMPORTER_H
