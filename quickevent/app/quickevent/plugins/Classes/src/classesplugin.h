@@ -46,8 +46,9 @@ public:
 	int createClass(const QString &class_name);
 	void dropClass(int class_id);
 	void createCourses(int stage_id, const QList<ImportCourseDef> &courses, const QList<quickevent::core::CodeDef> &codes, bool delete_current);
-	void deleteCourses(int stage_id);
-	void gcCourses();
+	/// @return ids of the deleted courses
+	QList<int> deleteCourses(int stage_id);
+	QList<int> gcCourses();
 
 	Q_SLOT void onInstalled();
 	Q_SIGNAL void nativeInstalled();

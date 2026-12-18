@@ -7,8 +7,10 @@
 #include <QDialogButtonBox>
 
 #include <qf/gui/dialogs/messagebox.h>
+#include <qf/gui/framework/application.h>
 
 #include <qf/core/sql/query.h>
+#include <qf/core/sql/qxsql.h>
 #include <qf/core/sql/transaction.h>
 #include <qf/core/assert.h>
 
@@ -83,6 +85,7 @@ void EditCourseCodesWidget::save()
 			q.exec(qfc::Exception::Throw);
 		}
 		transaction.commit();
+		qf::gui::framework::Application::instance()->qxSql()->emitRecUpdated(QStringLiteral("courses"), m_courseId, QVariantMap(), this);
 		emit courseCodesSaved();
 	}
 	catch (qfc::Exception &ex) {

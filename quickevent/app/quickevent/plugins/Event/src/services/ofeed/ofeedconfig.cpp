@@ -21,6 +21,8 @@ OFeedConfig OFeedConfig::fromVariantMap(const QVariantMap& map)
     config.runOfficeChangesProcessing = map.value("runOfficeChangesProcessing", config.runOfficeChangesProcessing).toBool();
     config.uploadStartList = map.value("uploadStartList", config.uploadStartList).toBool();
     config.uploadResults = map.value("uploadResults", config.uploadResults).toBool();
+	config.uploadCourses = map.value("uploadCourses", config.uploadCourses).toBool();
+	config.uploadRentalCards = map.value("uploadRentalCards", config.uploadRentalCards).toBool();
     config.introTourShowed = map.value("introTourShowed", config.introTourShowed).toBool();
     return config;
 }
@@ -37,6 +39,8 @@ QVariantMap OFeedConfig::toVariantMap() const
     map["runOfficeChangesProcessing"] = runOfficeChangesProcessing;
     map["uploadStartList"] = uploadStartList;
     map["uploadResults"] = uploadResults;
+	map["uploadCourses"] = uploadCourses;
+	map["uploadRentalCards"] = uploadRentalCards;
     map["introTourShowed"] = introTourShowed;
     return map;
 }
