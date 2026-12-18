@@ -11,6 +11,7 @@ struct OResultsConfig
 	QVariantMap toVariantMap() const;
 
 	QString eventName;
+	int eventId = 0;
 };
 
 } // namespace Event::services

@@ -6,6 +6,7 @@
 #include "cardreadersettingspage.h"
 #include "services/racomclient.h"
 #include "services/qropunch.h"
+#include "services/roc/rocclient.h"
 
 #include "../../Core/src/coreplugin.h"
 #include "../../Core/src/widgets/settingsdialog.h"
@@ -68,6 +69,8 @@ void CardReaderPlugin::onInstalled()
 	Event::services::Service::addService(racom_client);
 	auto *qr_o_punch = new services::QrOPunch(this);
 	Event::services::Service::addService(qr_o_punch);
+	auto *roc_client = new services::RocClient(this);
+	Event::services::Service::addService(roc_client);
 
 	auto core_plugin = getPlugin<Core::CorePlugin>();
 	core_plugin->settingsDialog()->addPage(new CardReaderSettingsPage());

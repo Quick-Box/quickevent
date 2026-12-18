@@ -7,6 +7,7 @@
 
 #include <qf/gui/framework/mainwindow.h>
 #include <qf/core/assert.h>
+#include <qf/core/sql/query.h>
 
 #include <QDialog>
 
@@ -35,6 +36,21 @@ PunchingTestServiceWidget::PunchingTestServiceWidget(QWidget *parent)
 		ui->edMispunchRate->setValue(ss.mispunchRate());
 		ui->cbxShameStartEnabled->setChecked(ss.shameStartEnabled());
 		ui->edShameStartOffsetMin->setValue(ss.shameStartOffsetMin());
+		ui->grpRocServer->setChecked(ss.rocServerEnabled());
+		ui->edRocServerPort->setValue(ss.rocServerPort());
+		QString radio_codes = ss.radioCodes();
+		if (radio_codes.isEmpty()) {
+			// Suggested from the codes marked as radio
+			QStringList codes;
+			qf::core::sql::Query q;
+			q.exec(QStringLiteral("SELECT code FROM codes WHERE radio ORDER BY code"));
+			while (q.next()) {
+				codes << q.value(0).toString();
+			}
+			radio_codes = codes.join(',');
+		}
+		ui->edRadioCodes->setText(radio_codes);
+		ui->edRadioStartCode->setValue(ss.radioStartCode());
 	}
 }
 
@@ -73,6 +89,10 @@ void PunchingTestServiceWidget::saveSettings()
 		ss.setMispunchRate(ui->edMispunchRate->value());
 		ss.setShameStartEnabled(ui->cbxShameStartEnabled->isChecked());
 		ss.setShameStartOffsetMin(ui->edShameStartOffsetMin->value());
+		ss.setRocServerEnabled(ui->grpRocServer->isChecked());
+		ss.setRocServerPort(ui->edRocServerPort->value());
+		ss.setRadioCodes(ui->edRadioCodes->text().trimmed());
+		ss.setRadioStartCode(ui->edRadioStartCode->value());
 		svc->setSettings(ss);
 	}
 }

@@ -39,7 +39,8 @@ public:
 	QString apiKey() const;
 	void setApiKey(QString apiKey);
 	QString eventName() const;
-	void setEventName(const QString &name);
+	int eventId() const;
+	void setEventInfo(const QString &name, int id);
 	QNetworkReply *getEventInfo(const QString &apiKey);
 private:
 	QTimer *m_exportTimer = nullptr;

@@ -1047,6 +1047,169 @@ https://github.com/sakhnik/qr-o-punch</translation>
     </message>
 </context>
 <context>
+    <name>CardReader::services::RocClient</name>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclient.cpp" line="114"/>
+        <source>ROC client</source>
+        <translation>ROC klient</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclient.cpp" line="119"/>
+        <source>Downloads radio punches over the ROC protocol, for example from OResults.</source>
+        <translation>Stahuje rádiová ražení přes protokol ROC, např. z OResults.</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclient.cpp" line="184"/>
+        <source>Enable radio punches over ROC in the Punching Test service</source>
+        <translation>Zapni rádiová ražení přes ROC ve službě Generátor ražení</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclient.cpp" line="192"/>
+        <source>ROC URL or unit ID is not set</source>
+        <translation>Není nastavena ROC URL nebo ID jednotky</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclient.cpp" line="218"/>
+        <source>ROC request failed: %1</source>
+        <translation>ROC požadavek selhal: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclient.cpp" line="230"/>
+        <source>Set the API key in the OResults service first</source>
+        <translation>Nejprve nastav API klíč ve službě OResults</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclient.cpp" line="242"/>
+        <source>Cannot get OResults event: %1</source>
+        <translation>Nelze načíst závod z OResults: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclient.cpp" line="248"/>
+        <source>OResults event lookup returned no event ID</source>
+        <translation>OResults nevrátil ID závodu</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="plugins/CardReader/src/services/roc/rocclient.cpp" line="300"/>
+        <source>Received %n punch(es), last ID %1</source>
+        <translation>
+            <numerusform>Přijato %n ražení, poslední ID %1</numerusform>
+            <numerusform>Přijato %n ražení, poslední ID %1</numerusform>
+            <numerusform>Přijato %n ražení, poslední ID %1</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>CardReader::services::RocClientWidget</name>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="14"/>
+        <source>ROC client</source>
+        <translation>ROC klient</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="20"/>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="26"/>
+        <source>Source</source>
+        <translation>Zdroj</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="36"/>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.cpp" line="101"/>
+        <source>OResults event</source>
+        <translation>Závod v OResults</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="46"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="53"/>
+        <source>https://example.com/roc</source>
+        <translation>https://example.com/roc</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="60"/>
+        <source>Unit ID</source>
+        <translation>ID jednotky</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="77"/>
+        <source>Settings</source>
+        <translation>Nastavení</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="83"/>
+        <source>Download interval</source>
+        <translation>Interval stahování</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="90"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="103"/>
+        <source>Start station code</source>
+        <translation>Kód startovní kontroly</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="110"/>
+        <source>Code of the radio start station, saved as start S1. 0 = no mapping.</source>
+        <translation>Kód rádiové startovní kontroly, ukládá se jako start S1. 0 = bez přiřazení.</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="120"/>
+        <source>Finish station code</source>
+        <translation>Kód cílové kontroly</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="127"/>
+        <source>Code of the radio finish station, saved as finish. 0 = no mapping.</source>
+        <translation>Kód rádiové cílové kontroly, ukládá se jako cíl. 0 = bez přiřazení.</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="140"/>
+        <source>Saves the settings and downloads all punches of the current stage again. Punches saved before with a different code are replaced.</source>
+        <translation>Uloží nastavení a znovu stáhne všechna ražení aktuální etapy. Dříve uložená ražení s jiným kódem budou nahrazena.</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.ui" line="143"/>
+        <source>Download all again</source>
+        <translation>Stáhnout vše znovu</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.cpp" line="21"/>
+        <source>OResults</source>
+        <translation>OResults</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.cpp" line="22"/>
+        <source>Custom URL</source>
+        <translation>Vlastní URL</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.cpp" line="23"/>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.cpp" line="90"/>
+        <source>Punching Test</source>
+        <translation>Generátor ražení</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.cpp" line="91"/>
+        <source>Enable radio punches over ROC in the Punching Test service</source>
+        <translation>Zapni rádiová ražení přes ROC ve službě Generátor ražení</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.cpp" line="94"/>
+        <source>API key is not set in the OResults service</source>
+        <translation>Ve službě OResults není nastaven API klíč</translation>
+    </message>
+    <message>
+        <location filename="plugins/CardReader/src/services/roc/rocclientwidget.cpp" line="99"/>
+        <source>Event ID will be resolved from the OResults API key</source>
+        <translation>ID závodu se zjistí podle API klíče OResults</translation>
+    </message>
+</context>
+<context>
     <name>CardReaderWidget</name>
     <message>
         <location filename="plugins/CardReader/src/cardreaderwidget.cpp" line="673"/>
@@ -5173,75 +5336,81 @@ V případě chyb neváhejte napsat na support@oresults.eu</translation>
 <context>
     <name>Event::services::PunchingTestService</name>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="48"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="66"/>
         <source>Punching Test</source>
         <translation>Generátor ražení</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="57"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="75"/>
         <source>Do you really want to start the %1 service?</source>
-        <translation>Chceš službu %1 opravdu spustit?</translation>
+        <translation>Opravdu chceš spustit službu %1?</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="60"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="78"/>
         <source>The service generates test readout data into the currently open event. It is dedicated for testing and development purposes only and must not be started for a real event.</source>
-        <translation>Tahle služba generuje testovací readout data do právě otevřeného závodu. Je určená jen pro testování a vývoj – pro reálný závod ji nespouštěj.</translation>
+        <translation>Tato služba generuje testovací data vyčtení do právě otevřeného závodu. Je určena pouze pro testování a vývoj – pro skutečný závod ji nespouštěj.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="79"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="102"/>
         <source>Running, interval: %1 s</source>
         <translation>Běží, interval: %1 s</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="154"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="364"/>
         <source>No event open</source>
         <translation>Není otevřený závod</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="246"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="381"/>
         <source>No eligible runners left</source>
-        <translation>Žádní vhodní závodníci</translation>
+        <translation>Nezbývají žádní vhodní závodníci</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="251"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="386"/>
         <source>Punches have been generated for all runners, the service was stopped.</source>
         <translation>Pro všechny závodníky byly vygenerovány záznamy o ražení, služba byla zastavena.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="252"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="387"/>
         <source>Punches have been generated for all runners in classes %1, the service was stopped.</source>
-        <translation>Pro všechny závodníky v kategorii %1 byly vygenerovány záznamy o ražení, služba byla zastavena.</translation>
+        <translation>Pro všechny závodníky v kategoriích %1 byly vygenerovány záznamy o ražení, služba byla zastavena.</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="241"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="534"/>
+        <source>Cannot start ROC server on port %1: %2</source>
+        <translation>Nelze spustit ROC server na portu %1: %2</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="376"/>
         <source>Waiting for handover, %1 legs</source>
         <translation>Čeká se na předávku, %1 úseků</translation>
     </message>
     <message>
-        <source>TEST</source>
-        <translation type="vanished">TEST</translation>
-    </message>
-    <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="298"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="433"/>
         <source>TEST, data for: %1, SI %2</source>
         <translation>TEST, data pro: %1, SI %2</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="299"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="434"/>
         <source>TEST, data for: %1, no SI</source>
         <translation>TEST, data pro: %1, bez SI</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="416"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="507"/>
+        <source>Card SI %1, %2 controls, radio punches: +%3 / %4</source>
+        <translation>Čip SI %1, %2 kontrol, rádiová ražení: +%3 / %4</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="511"/>
         <source>Card SI %1, %2 controls</source>
         <translation>Čip SI %1, %2 kontrol</translation>
     </message>
     <message>
-        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="38"/>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservice.cpp" line="56"/>
         <source>For learning the program and testing. Generates random punch data simulating situations that can occur during a real race. Generated data has TEST written in the last column.
 Do not run it in a live race!</source>
         <translation>Pro výuku programu a testování. Generuje náhodná data ražení a simuluje situace, které mohou nastat během skutečného závodu. Vygenerovaná data mají v posledním sloupci napsáno TEST.
-Nespouštějte během ostrého závodu!</translation>
+Nespouštěj během ostrého závodu!</translation>
     </message>
 </context>
 <context>
@@ -5254,7 +5423,7 @@ Nespouštějte během ostrého závodu!</translation>
     <message>
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="20"/>
         <source>Generates fake SI card readouts for registered runners at a fixed interval. Each readout simulates realistic imperfections — missing punches, extra controls, unknown card numbers, and bad check times — to stress-test results processing without physical SI cards.</source>
-        <translation>Generuje falešná vyčítání SI čipů pro přihlášené závodníky v pravidelném intervalu. Každé vyčtení simuluje dle nastavené pravděpodobnosti realistické situace — chybějící ražení, kontroly navíc, neznámá čísla čipů a chybné časy kontroly čipu.
+        <translation>Generuje fiktivní vyčtení SI čipů pro přihlášené závodníky v pravidelném intervalu. Každé vyčtení simuluje dle nastavené pravděpodobnosti realistické situace — chybějící ražení, kontroly navíc, neznámá čísla čipů a chybné časy kontroly čipu.
 
 Slouží pro testování zpracování výsledků bez fyzických SI čipů.</translation>
     </message>
@@ -5276,12 +5445,12 @@ Slouží pro testování zpracování výsledků bez fyzických SI čipů.</tran
     <message>
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="75"/>
         <source>Class name, &apos;*&apos; matches anything, e.g. H21* for all classes starting with H21</source>
-        <translation>Název třídy, &apos;*&apos; odpovídá čemukoli, např. H21* pro všechny třídy začínající na H21</translation>
+        <translation>Název kategorie, &apos;*&apos; odpovídá čemukoli, např. H21* pro všechny kategorie začínající na H21</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="78"/>
         <source>e.g. H21*, empty = all classes</source>
-        <translation>např. H21*, prázdné = všechny třídy</translation>
+        <translation>např. H21*, prázdné = všechny kategorie</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="87"/>
@@ -5291,7 +5460,7 @@ Slouží pro testování zpracování výsledků bez fyzických SI čipů.</tran
     <message>
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="93"/>
         <source>Unknown card number (1 in)</source>
-        <translation>Neznámé číslo čip (1 z)</translation>
+        <translation>Neznámé číslo čipu (1 z)</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="116"/>
@@ -5301,7 +5470,7 @@ Slouží pro testování zpracování výsledků bez fyzických SI čipů.</tran
     <message>
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="139"/>
         <source>Missing finish punch (1 in)</source>
-        <translation>Neoražená cílová krabička  (1 z)</translation>
+        <translation>Neoražená cílová krabička (1 z)</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="162"/>
@@ -5321,7 +5490,7 @@ Slouží pro testování zpracování výsledků bez fyzických SI čipů.</tran
     <message>
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="217"/>
         <source>Mispunch / missed control (1 in)</source>
-        <translation>Chybné / chybějící ražení  (1 z)</translation>
+        <translation>Chybné / chybějící ražení (1 z)</translation>
     </message>
     <message>
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="243"/>
@@ -5352,6 +5521,46 @@ Slouží pro testování zpracování výsledků bez fyzických SI čipů.</tran
         <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="272"/>
         <source> min</source>
         <translation> min</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="288"/>
+        <source>Radio punches over ROC</source>
+        <translation>Rádiová ražení přes ROC</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="291"/>
+        <source>Serves radio punches of the runners in the forest over the ROC protocol, receive them with the ROC client service, source Custom, URL http://localhost:&lt;port&gt;/roc</source>
+        <translation>Poskytuje rádiová ražení závodníků v lese přes protokol ROC. Přijmeš je službou ROC klient se zdrojem Vlastní URL a URL http://localhost:&lt;port&gt;/roc</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="303"/>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="326"/>
+        <source>Radio controls</source>
+        <translation>Rádiové kontroly</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="333"/>
+        <source>e.g. 31,45,100</source>
+        <translation>např. 31,45,100</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="340"/>
+        <source>Start unit code</source>
+        <translation>Kód startovní jednotky</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="347"/>
+        <source>ROC code of the start unit, punched in the free start classes only. Set the same start code in the ROC client service.</source>
+        <translation>ROC kód startovní jednotky, razí se jen v kategoriích s volným startem. Stejný kód startu nastav i ve službě ROC klient.</translation>
+    </message>
+    <message>
+        <location filename="plugins/Event/src/services/punchingtest/punchingtestservicewidget.ui" line="353"/>
+        <source>none</source>
+        <translation>žádná</translation>
     </message>
 </context>
 <context>
