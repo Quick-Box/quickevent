@@ -88,7 +88,7 @@ bool OResultsClientWidget::saveSettings()
 		ss.setExportIntervalSec(ui->edExportInterval->value());
 		svc->setSettings(ss);
 		if (!m_testPassed)
-			svc->setEventName({});
+			svc->setEventInfo({}, 0);
 		svc->setApiKey(ui->edApiKey->text().trimmed());
 	}
 	return true;
@@ -115,7 +115,7 @@ void OResultsClientWidget::runTest(const QString &key, std::function<void(bool)>
 			QString name = doc.object().value("name").toString();
 			if (!name.isEmpty()) {
 				updateTestStatus(name);
-				svc->setEventName(name);
+				svc->setEventInfo(name, doc.object().value("id").toInt());
 				m_loadedApiKey = key;
 				ok = true;
 			} else {

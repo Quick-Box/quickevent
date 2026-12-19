@@ -29,6 +29,7 @@ private:
 	void updateTimerIndicators();
 	void onBtExportResultsXml30Clicked();
 	void onBtExportStartListXml30Clicked();
+	void onBtUploadCoursesClicked();
 	void onBtProcessChangesClicked();
 	void onBtPasteSetupLinkClicked();
 	void onBtTestConnectionClicked();
@@ -37,6 +38,7 @@ private:
 	void onBtOpenEventWebsiteClicked();
 	void updateTestConnectionState();
 	void updateCredentialStatus(bool valid);
+	void updateHeartbeatStatus();
 	void updateEventImagePreview();
 	void syncReceiptEventLinkWithDefaults();
 	QString defaultReceiptEventLink() const;

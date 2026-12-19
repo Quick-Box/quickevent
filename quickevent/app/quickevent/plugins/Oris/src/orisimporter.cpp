@@ -14,7 +14,7 @@
 #include <qf/gui/dialogs/messagebox.h>
 #include <qf/gui/framework/plugin.h>
 #include <qf/gui/dialogbuttonbox.h>
-#include <qf/gui/htmlviewwidget.h>
+#include <qf/gui/style.h>
 
 #include <qf/core/log.h>
 #include <qf/core/sql/query.h>
@@ -23,18 +23,27 @@
 #include <qf/core/utils/htmlutils.h>
 #include <qf/core/assert.h>
 
+#include <QCheckBox>
 #include <QDate>
+#include <QHeaderView>
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLabel>
+#include <QLineEdit>
 #include <QNetworkReply>
+#include <QProgressDialog>
 #include <QPushButton>
 #include <QTime>
+#include <QToolBar>
+#include <QTreeWidget>
 #include <QUrl>
 #include <QInputDialog>
 #include <QMessageBox>
 #include <QNetworkAccessManager>
+#include <QVBoxLayout>
 
+#include <algorithm>
 #include <set>
 
 using qf::gui::framework::getPlugin;
@@ -89,6 +98,29 @@ void OrisImporter::getJsonAndProcess(const QUrl &url, QObject *context, std::fun
 {
 	auto *manager = networkAccessManager();
 	auto *reply = manager->get(QNetworkRequest(url));
+	if(!m_downloadProgressDialog) {
+		m_downloadProgressDialog = new QProgressDialog(tr("Downloading data from ORIS ..."), tr("Cancel"), 0, 0, qf::gui::framework::MainWindow::frameWork());
+		m_downloadProgressDialog->setWindowTitle(tr("ORIS data synchronization"));
+		m_downloadProgressDialog->setWindowModality(Qt::WindowModal);
+		m_downloadProgressDialog->setMinimumWidth(400);
+		m_downloadProgressDialog->setMinimumDuration(0);
+		m_downloadProgressDialog->show();
+		connect(m_downloadProgressDialog, &QProgressDialog::canceled, manager, [manager]() {
+			for(auto *pending_reply : manager->findChildren<QNetworkReply*>()) {
+				pending_reply->abort();
+			}
+			qf::gui::dialogs::MessageBox::showInfo(qf::gui::framework::MainWindow::frameWork(), tr("Download of data from ORIS was cancelled."));
+		});
+	}
+	m_pendingDownloadCount++;
+	connect(reply, &QNetworkReply::finished, this, [this]() {
+		if(--m_pendingDownloadCount == 0) {
+			qf::gui::framework::MainWindow::frameWork()->hideProgress();
+			m_downloadProgressDialog->hide();
+			m_downloadProgressDialog->deleteLater();
+			m_downloadProgressDialog = nullptr;
+		}
+	});
 	connect(reply, &QNetworkReply::downloadProgress, reply, [reply](qint64 completed, qint64 total) {
 		qf::gui::framework::MainWindow *fwk = qf::gui::framework::MainWindow::frameWork();
 		fwk->showProgress(QString("%1/%2 %3").arg(completed).arg(total).arg(reply->url().toString()), completed, total);
@@ -111,7 +143,7 @@ void OrisImporter::getJsonAndProcess(const QUrl &url, QObject *context, std::fun
 				process_call_back(jsd);
 			}
 		}
-		else {
+		else if(reply->error() != QNetworkReply::OperationCanceledError) {
 			qf::gui::dialogs::MessageBox::showError(fwk, "http get error on: " + reply->url().toString() + ", " + reply->errorString());
 		}
 		reply->deleteLater();
@@ -470,6 +502,9 @@ public:
 const char KEY_IS_DATA_DIRTY[] = "isDataDirty";
 const char KEY_RUNS[] = "runs";
 const char KEY_ORIG_RUNS[] = "origRuns";
+const char KEY_ORIS_RUNS[] = "orisRuns";
+const char KEY_ORIS_NOTE[] = "orisNote";
+const char KEY_ORIS_SIID[] = "orisSiid";
 }
 
 void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success_callback)
@@ -483,6 +518,7 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 		static const QString json_fn = "EventEntries";
 		saveJsonBackup(json_fn, jsd);
 		qf::gui::framework::MainWindow *fwk = qf::gui::framework::MainWindow::frameWork();
+		QList<Competitors::CompetitorDocument*> doc_lst;
 		try {
 			int stage_cnt = getPlugin<EventPlugin>()->stageCount();
 			qf::core::sql::Query q;
@@ -503,7 +539,6 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 			int items_processed = 0;
 			int items_count = data.size();
 
-			QList<Competitors::CompetitorDocument*> doc_lst;
 			doc_lst.reserve(items_count);
 			//QSet<int> used_idsi;
 			for(auto it = data.constBegin(); it != data.constEnd(); ++it) {
@@ -592,6 +627,9 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 				doc->setValue("importId", import_id);
 				doc->setProperty(KEY_RUNS, runs);
 				doc->setProperty(KEY_ORIG_RUNS, orig_runs);
+				doc->setProperty(KEY_ORIS_RUNS, runs);
+				doc->setProperty(KEY_ORIS_NOTE, note);
+				doc->setProperty(KEY_ORIS_SIID, siid);
 				items_processed++;
 			}
 			for(const auto &[import_id, id] : imported_competitors.asKeyValueRange()) {
@@ -641,6 +679,15 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 					s = variant_to_string(doc->origValue(fldn));// + ":" + doc->origValue(fldn).typeName() + ":" + (doc->origValue(fldn).isNull()? "null": "");
 				return s;
 			};
+			auto is_field_dirty = [](Competitors::CompetitorDocument *doc, const QString &fldn) {
+				if(fldn == QLatin1String(KEY_RUNS)) {
+					return doc->property(KEY_RUNS).toList() != doc->property(KEY_ORIG_RUNS).toList();
+				}
+				if(fldn == QLatin1String("className")) {
+					return doc->isDirty(QLatin1String("classId"));
+				}
+				return doc->isDirty(fldn);
+			};
 			for(auto &doc : doc_lst) {
 				QVariantList tr = QVariantList() << QStringLiteral("tr");
 				if(doc->mode() == Competitors::CompetitorDocument::ModeInsert) {
@@ -654,18 +701,7 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 				else if(doc->mode() == Competitors::CompetitorDocument::ModeEdit) {
 					static QVariantMap green_attrs{{QStringLiteral("bgcolor"), QStringLiteral("khaki")}};
 					for(const auto &fldn : fields) {
-						bool is_dirty = false;
-						if(fldn == QLatin1String(KEY_RUNS)) {
-							Runs runs(doc->property(KEY_RUNS));
-							Runs orig_runs(doc->property(KEY_ORIG_RUNS));
-							is_dirty = !(runs == orig_runs);
-						}
-						else if(fldn == QLatin1String("className")) {
-							is_dirty = doc->isDirty(QLatin1String("classId"));
-						}
-						else {
-							is_dirty = doc->isDirty(fldn);
-						}
+						bool is_dirty = is_field_dirty(doc, fldn);
 						auto td = QVariantList() << QStringLiteral("td");
 						if(is_dirty) {
 							td << green_attrs;
@@ -705,13 +741,6 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 #endif
 			qf::gui::dialogs::Dialog dlg(QDialogButtonBox::Save | QDialogButtonBox::Cancel, fwk);
 			qf::gui::DialogButtonBox *bbx = dlg.buttonBox();
-			auto *bt_no_drops = new QPushButton(tr("Save without drops"));
-			auto no_drops = std::make_shared<bool>(false);
-			connect(bt_no_drops, &QPushButton::clicked, [no_drops]() {
-				*no_drops = true;
-			});
-			bbx->addButton(bt_no_drops, QDialogButtonBox::AcceptRole);
-
 			auto *bt_export = new QPushButton(tr("Export"));
 			connect(bt_export, &QPushButton::clicked, fwk, [fwk, html]() {
 				QString fn = qf::gui::dialogs::FileDialog::getSaveFileName(fwk, tr("Export as ..."), "changes.html", tr("HTML files *.html (*.html)"));
@@ -728,47 +757,205 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 			});
 			bbx->addButton(bt_export, QDialogButtonBox::ActionRole);
 
-			auto *w = new qf::gui::HtmlViewWidget();
-			dlg.setCentralWidget(w);
-			w->setHtmlText(html);
+			auto *central_widget = new QWidget();
+			auto *layout = new QVBoxLayout(central_widget);
+			auto *cbx_keep_note = new QCheckBox(tr("Keep note from QuickEvent"));
+			auto *cbx_keep_si = new QCheckBox(tr("Keep SI card from QuickEvent"));
+			auto *cbx_deleted_not_running = new QCheckBox(tr("Set deleted entries as not running"));
+			cbx_deleted_not_running->setToolTip(tr("Deleted entries are kept in QuickEvent, set as not running in all stages and marked in the note."));
+			auto *tool_bar = new QToolBar();
+			auto *tree = new QTreeWidget();
+			layout->addWidget(tool_bar);
+			layout->addWidget(new QLabel(tr("Highlighted cells show changes in format: value in QuickEvent -> value from ORIS")));
+			layout->addWidget(tree);
+			dlg.setCentralWidget(central_widget);
+			dlg.setWindowTitle(tr("Changes between ORIS and QuickEvent"));
+			dlg.resize(1200, 700);
+
+			QAction *act_resize = tool_bar->addAction(qf::gui::Style::icon("zoom_fitwidth"), tr("Resize columns to contents"));
+			connect(act_resize, &QAction::triggered, &dlg, [tree]() {
+				tree->header()->resizeSections(QHeaderView::ResizeToContents);
+			});
+			auto *lbl_filter = new QLabel();
+			lbl_filter->setPixmap(qf::gui::Style::instance()->pixmap("find"));
+			tool_bar->addWidget(lbl_filter);
+			auto *ed_filter = new QLineEdit();
+			ed_filter->setClearButtonEnabled(true);
+			ed_filter->setMaximumWidth(ed_filter->fontMetrics().horizontalAdvance('X') * 25);
+			tool_bar->addWidget(ed_filter);
+			tool_bar->addSeparator();
+			tool_bar->addWidget(cbx_keep_note);
+			tool_bar->addWidget(cbx_keep_si);
+			tool_bar->addWidget(cbx_deleted_not_running);
+
+			tree->setHeaderLabels({
+				tr("Class ID"),
+				tr("Class"),
+				tr("Last name"),
+				tr("First name"),
+				tr("Reg"),
+				tr("IOF ID"),
+				tr("SI reg"),
+				tr("Lic"),
+				tr("Runs"),
+				tr("Note"),
+				tr("Import ID"),
+			});
+			auto add_group = [tree]() {
+				auto *item = new QTreeWidgetItem(tree);
+				item->setFlags(item->flags() | Qt::ItemIsUserCheckable | Qt::ItemIsAutoTristate);
+				item->setCheckState(0, Qt::Checked);
+				item->setFirstColumnSpanned(true);
+				return item;
+			};
+			const QList<std::pair<QTreeWidgetItem*, QString>> groups {
+				{add_group(), tr("New entries")},
+				{add_group(), tr("Edited entries")},
+				{add_group(), tr("Deleted entries")},
+			};
+			QHash<Competitors::CompetitorDocument*, QTreeWidgetItem*> doc_items;
+			for(auto *doc : doc_lst) {
+				QTreeWidgetItem *group = nullptr;
+				if(doc->mode() == Competitors::CompetitorDocument::ModeInsert) {
+					group = groups[0].first;
+				}
+				else if(doc->mode() == Competitors::CompetitorDocument::ModeEdit && doc->property(KEY_IS_DATA_DIRTY).toBool()) {
+					group = groups[1].first;
+				}
+				else if(doc->mode() == Competitors::CompetitorDocument::ModeDelete) {
+					group = groups[2].first;
+				}
+				if(!group) {
+					continue;
+				}
+				auto *item = new QTreeWidgetItem(group);
+				item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
+				item->setCheckState(0, Qt::Checked);
+				doc_items[doc] = item;
+			}
+			// edited entry without remaining changes is hidden and not saved
+			auto has_changes = [&](Competitors::CompetitorDocument *doc) {
+				if(doc->mode() != Competitors::CompetitorDocument::ModeEdit) {
+					return true;
+				}
+				return std::ranges::any_of(fields, [&](const QString &fldn) {
+					return is_field_dirty(doc, fldn);
+				});
+			};
+			auto update_items = [&]() {
+				const QString filter = ed_filter->text().trimmed();
+				for(const auto &[doc, item] : doc_items.asKeyValueRange()) {
+					bool is_edit = doc->mode() == Competitors::CompetitorDocument::ModeEdit;
+					bool matches = filter.isEmpty();
+					for(int col = 0; col < fields.size(); ++col) {
+						bool is_dirty = is_edit && is_field_dirty(doc, fields[col]);
+						item->setText(col, is_dirty? orig_field_string(doc, fields[col]) + " -> " + field_string(doc, fields[col]): field_string(doc, fields[col]));
+						item->setBackground(col, is_dirty? QBrush(QColor("khaki")): QBrush());
+						item->setForeground(col, is_dirty? QBrush(Qt::black): QBrush());
+						matches = matches || item->text(col).contains(filter, Qt::CaseInsensitive);
+					}
+					item->setHidden(!matches || !has_changes(doc));
+				}
+				for(const auto &[group, caption] : groups) {
+					int visible_count = 0;
+					for(int i = 0; i < group->childCount(); ++i) {
+						if(!group->child(i)->isHidden()) {
+							visible_count++;
+						}
+					}
+					group->setText(0, QStringLiteral("%1 (%2)").arg(caption).arg(visible_count));
+					group->setHidden(visible_count == 0);
+				}
+			};
+			auto apply_keep_options = [&]() {
+				for(auto *doc : doc_lst) {
+					if(doc->mode() != Competitors::CompetitorDocument::ModeEdit) {
+						continue;
+					}
+					doc->setValue("note", cbx_keep_note->isChecked()? doc->origValue("note"): doc->property(KEY_ORIS_NOTE));
+					Runs runs(doc->property(KEY_ORIS_RUNS));
+					if(cbx_keep_si->isChecked()) {
+						doc->setSiid(doc->origValue("siId"));
+						Runs orig_runs(doc->property(KEY_ORIG_RUNS));
+						for(int i = 0; i < stage_cnt; ++i) {
+							Run run = runs.runAtStage(i+1);
+							Run orig_run = orig_runs.runAtStage(i+1);
+							run[QStringLiteral("siId")] = orig_run.value(QStringLiteral("siId"));
+							run[QStringLiteral("cardLent")] = orig_run.value(QStringLiteral("cardLent"));
+							runs.setRunAtStage(i+1, run);
+						}
+					}
+					else {
+						doc->setSiid(doc->property(KEY_ORIS_SIID));
+					}
+					doc->setProperty(KEY_RUNS, runs);
+				}
+				update_items();
+			};
+			connect(cbx_keep_note, &QCheckBox::toggled, &dlg, apply_keep_options);
+			connect(cbx_keep_si, &QCheckBox::toggled, &dlg, apply_keep_options);
+			connect(ed_filter, &QLineEdit::textChanged, &dlg, update_items);
+			cbx_keep_note->setChecked(true);
+			cbx_keep_si->setChecked(true);
+			tree->expandAll();
+			tree->header()->resizeSections(QHeaderView::ResizeToContents);
+
 			if(dlg.exec()) {
 				qfLogScope("importEventEntries");
 				qf::core::sql::Transaction transaction;
 				for(auto &doc : doc_lst) {
 					doc->setEmitDbEventsOnSave(false);
+					QTreeWidgetItem *item = doc_items.value(doc);
+					if(!item || item->checkState(0) != Qt::Checked || !has_changes(doc)) {
+						continue;
+					}
 					if(doc->mode() == Competitors::CompetitorDocument::ModeInsert || doc->mode() == Competitors::CompetitorDocument::ModeEdit) {
-						if(doc->property(KEY_IS_DATA_DIRTY).toBool()) {
-							doc->save();
-							Runs runs(doc->property(KEY_RUNS));
-							q.prepare("UPDATE runs"
-									  " SET siId=:siId, isRunning=:isRunning, cardLent=:cardLent"
-									  " WHERE competitorId=:competitorId AND stageId=:stageId", qf::core::Exception::Throw);
-							for (int i = 0; i < stage_cnt; ++i) {
-								int stage_id = i+1;
-								Run run = runs.runAtStage(stage_id);
-								q.bindValue(QStringLiteral(":siId"), run.siId());
-								q.bindValue(QStringLiteral(":isRunning"), run.isRunning());
-								q.bindValue(QStringLiteral(":cardLent"), run.cardLent());
-								q.bindValue(QStringLiteral(":competitorId"), doc->dataId());
-								q.bindValue(QStringLiteral(":stageId"), stage_id);
-								q.exec(qf::core::Exception::Throw);
-							}
+						doc->save();
+						Runs runs(doc->property(KEY_RUNS));
+						q.prepare("UPDATE runs"
+								  " SET siId=:siId, isRunning=:isRunning, cardLent=:cardLent"
+								  " WHERE competitorId=:competitorId AND stageId=:stageId", qf::core::Exception::Throw);
+						for (int i = 0; i < stage_cnt; ++i) {
+							int stage_id = i+1;
+							Run run = runs.runAtStage(stage_id);
+							q.bindValue(QStringLiteral(":siId"), run.siId());
+							q.bindValue(QStringLiteral(":isRunning"), run.isRunning());
+							q.bindValue(QStringLiteral(":cardLent"), run.cardLent());
+							q.bindValue(QStringLiteral(":competitorId"), doc->dataId());
+							q.bindValue(QStringLiteral(":stageId"), stage_id);
+							q.exec(qf::core::Exception::Throw);
 						}
 					}
 					else if(doc->mode() == Competitors::CompetitorDocument::ModeDelete) {
-						if(!*no_drops)
+						if(cbx_deleted_not_running->isChecked()) {
+							// keep competitor, unlink from ORIS so that next sync does not offer it again
+							const QString deleted_note = tr("Unregistered in ORIS");
+							QString note = doc->value("note").toString();
+							q.prepare("UPDATE competitors SET note=:note, importId=NULL WHERE id=:competitorId", qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":note"), note.isEmpty()? deleted_note: note + ' ' + deleted_note);
+							q.bindValue(QStringLiteral(":competitorId"), doc->dataId());
+							q.exec(qf::core::Exception::Throw);
+							q.prepare("UPDATE runs SET isRunning=:isRunning WHERE competitorId=:competitorId", qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":isRunning"), false);
+							q.bindValue(QStringLiteral(":competitorId"), doc->dataId());
+							q.exec(qf::core::Exception::Throw);
+						}
+						else {
 							doc->drop();
+						}
 					}
 				}
 				transaction.commit();
 			}
 			qDeleteAll(doc_lst);
+			doc_lst.clear();
 			getPlugin<EventPlugin>()->emitReloadDataRequest();
 			getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_COMPETITOR_COUNTS_CHANGED);
 			if(success_callback)
 				success_callback();
 		}
 		catch (qf::core::Exception &e) {
+			qDeleteAll(doc_lst);
 			qf::gui::dialogs::MessageBox::showException(fwk, e);
 		}
 	});

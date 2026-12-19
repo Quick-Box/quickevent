@@ -216,8 +216,14 @@ OFeedClientWidget::OFeedClientWidget(QWidget *parent)
 		ui->processOfficeChangesOnOffButton->setChecked(svc->runOfficeChangesProcessing());
 		ui->uploadStartListOnOffButton->setChecked(svc->uploadStartList());
 		ui->uploadResultsOnOffButton->setChecked(svc->uploadResults());
+		ui->uploadCoursesOnOffButton->setChecked(svc->uploadCourses());
+		ui->uploadRentalCardsOnOffButton->setChecked(svc->uploadRentalCards());
 		updateCredentialStatus(svc->credentialsValid() == 1);
 		connect(svc, &OFeedClient::credentialsStatusChanged, this, &OFeedClientWidget::updateCredentialStatus);
+		ui->edInstanceName->setText(OFeedClient::instanceName());
+		ui->lbSourceId->setText(OFeedClient::sourceId());
+		updateHeartbeatStatus();
+		connect(svc, &OFeedClient::statusMessageChanged, this, &OFeedClientWidget::updateHeartbeatStatus);
 	}
 	m_exportTimerIndicator = new CircularTimerWidget(this);
 	m_exportTimerIndicator->setToolTip(tr("Time until next automatic export"));
@@ -245,6 +251,7 @@ OFeedClientWidget::OFeedClientWidget(QWidget *parent)
 
 	connect(ui->btExportResultsXml30, &QPushButton::clicked, this, &OFeedClientWidget::onBtExportResultsXml30Clicked);
 	connect(ui->btExportStartListXml30, &QPushButton::clicked, this, &OFeedClientWidget::onBtExportStartListXml30Clicked);
+	connect(ui->btUploadCourses, &QPushButton::clicked, this, &OFeedClientWidget::onBtUploadCoursesClicked);
 	connect(ui->btProcessChanges, &QPushButton::clicked, this, &OFeedClientWidget::onBtProcessChangesClicked);
 	connect(ui->processChangesOnOffButton, &QAbstractButton::toggled, this, [this](bool checked) {
 		OFeedClient *svc = service();
@@ -269,6 +276,18 @@ OFeedClientWidget::OFeedClientWidget(QWidget *parent)
 			svc->setUploadResults(checked);
 		}
 		updateTimerIndicators();
+	});
+	connect(ui->uploadCoursesOnOffButton, &QAbstractButton::toggled, this, [this](bool checked) {
+		OFeedClient *svc = service();
+		if(svc) {
+			svc->setUploadCourses(checked);
+		}
+	});
+	connect(ui->uploadRentalCardsOnOffButton, &QAbstractButton::toggled, this, [this](bool checked) {
+		OFeedClient *svc = service();
+		if(svc) {
+			svc->setUploadRentalCards(checked);
+		}
 	});
 	connect(ui->btContinueToSynchronization, &QPushButton::clicked, this, [this]() {
 		ui->tabWidget->setCurrentWidget(ui->tabSynchronization);
@@ -377,6 +396,7 @@ bool OFeedClientWidget::saveSettings()
 		svc->setPrintEventQrCodeOnReceipt(ui->additionalSettingsPrintEventQrCodeOnReceipt->isChecked());
 		svc->setReceiptEventLinkUrl(ui->edReceiptEventLink->text().trimmed());
 		svc->setReceiptEventQrCodeCaption(ui->edReceiptEventQrCodeCaption->text().trimmed());
+		OFeedClient::setInstanceName(ui->edInstanceName->text());
 	}
 	return true;
 }
@@ -398,6 +418,16 @@ void OFeedClientWidget::onBtExportStartListXml30Clicked()
 		saveSettings();
 		qfInfo() << OFeedClient::serviceName() + " [startlist - manual upload]";
 		svc->exportStartListIofXml3();
+	}
+}
+
+void OFeedClientWidget::onBtUploadCoursesClicked()
+{
+	OFeedClient *svc = service();
+	if(svc) {
+		saveSettings();
+		qfInfo() << OFeedClient::serviceName() + " [courses - manual upload]";
+		svc->syncCourses();
 	}
 }
 
@@ -438,21 +468,11 @@ void OFeedClientWidget::onBtPasteSetupLinkClicked()
 void OFeedClientWidget::onBtUploadRentalCardsClicked()
 {
 	OFeedClient *svc = service();
-	if(!svc) {
-		return;
+	if(svc) {
+		saveSettings();
+		qfInfo() << OFeedClient::serviceName() + " [rental cards - manual upload]";
+		svc->syncRentalCards();
 	}
-	ui->btUploadRentalCards->setEnabled(false);
-	ui->lbRentalCardsResult->setStyleSheet("color:#666;");
-	ui->lbRentalCardsResult->setText(tr("Uploading..."));
-	QPointer<OFeedClientWidget> widget_guard(this);
-	svc->uploadRentalCards([widget_guard](bool success, int count, const QString &error) {
-		if(!widget_guard) {
-			return;
-		}
-		widget_guard->ui->btUploadRentalCards->setEnabled(true);
-		widget_guard->ui->lbRentalCardsResult->setStyleSheet(success ? "color:#0a7a2f;" : "color:#b00020;");
-		widget_guard->ui->lbRentalCardsResult->setText(success ? OFeedClientWidget::tr("Uploaded rental cards: %1").arg(count) : error);
-	});
 }
 
 void OFeedClientWidget::onBtTestConnectionClicked()
@@ -481,6 +501,9 @@ void OFeedClientWidget::onBtTestConnectionClicked()
 		widget_guard->ui->btTestConnection->setText(OFeedClientWidget::tr("Test connection"));
 		widget_guard->ui->lbConnectionTestResult->setStyleSheet(success ? "color:#0a7a2f;" : "color:#b00020;");
 		widget_guard->ui->lbConnectionTestResult->setText(message);
+		if(success) {
+			widget_guard->ui->lbCredentialWarning->setVisible(false);
+		}
 		widget_guard->updateTestConnectionState();
 	});
 }
@@ -614,5 +637,26 @@ void OFeedClientWidget::updateCredentialStatus(bool valid)
 	ui->lbCredentialWarning->setVisible(known_invalid);
 	if(known_invalid)
 		ui->lbCredentialWarning->setStyleSheet(QStringLiteral("color:#b00020; background:#fff3cd; padding:4px; border-radius:3px;"));
+}
+
+void OFeedClientWidget::updateHeartbeatStatus()
+{
+	OFeedClient *svc = service();
+	if(!svc) {
+		return;
+	}
+	QString text = svc->statusMessage();
+	if(text.isEmpty()) {
+		text = svc->isRunning() ? tr("Connecting…") : tr("Service is not running");
+	}
+	// the status message can describe a later failure, keep the last confirmed heartbeat visible
+	const QDateTime last_heartbeat_at = svc->lastHeartbeatAt();
+	if(last_heartbeat_at.isValid()) {
+		text += "\n" + tr("Last confirmed heartbeat: %1").arg(last_heartbeat_at.toString(QStringLiteral("HH:mm:ss")));
+	}
+	ui->lbHeartbeatStatus->setText(text);
+	const NecroLogLevel level = svc->statusMessageLevel();
+	ui->lbHeartbeatStatus->setStyleSheet(level == NecroLogLevel::Error ? QStringLiteral("color:#b00020;")
+		: level == NecroLogLevel::Warning ? QStringLiteral("color:#b26a00;") : QString());
 }
 }

@@ -283,6 +283,84 @@
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="grpRocServer">
+     <property name="title">
+      <string>Radio punches over ROC</string>
+     </property>
+     <property name="toolTip">
+      <string>Serves radio punches of the runners in the forest over the ROC protocol, receive them with the ROC client service, source Custom, URL http://localhost:&lt;port&gt;/roc</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>false</bool>
+     </property>
+     <layout class="QFormLayout" name="formRocServer">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblRocServerPort">
+        <property name="text">
+         <string>Port</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="edRocServerPort">
+        <property name="alignment">
+         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+        </property>
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>65535</number>
+        </property>
+        <property name="value">
+         <number>8088</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblRadioCodes">
+        <property name="text">
+         <string>Radio controls</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="edRadioCodes">
+        <property name="placeholderText">
+         <string>e.g. 31,45,100</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="lblRadioStartCode">
+        <property name="text">
+         <string>Start unit code</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QSpinBox" name="edRadioStartCode">
+        <property name="toolTip">
+         <string>ROC code of the start unit, punched in the free start classes only. Set the same start code in the ROC client service.</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+        </property>
+        <property name="specialValueText">
+         <string>none</string>
+        </property>
+        <property name="maximum">
+         <number>999</number>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <spacer name="verticalSpacer">
      <property name="orientation">
       <enum>Qt::Vertical</enum>
@@ -307,6 +385,10 @@
   <tabstop>edMispunchRate</tabstop>
   <tabstop>cbxShameStartEnabled</tabstop>
   <tabstop>edShameStartOffsetMin</tabstop>
+  <tabstop>grpRocServer</tabstop>
+  <tabstop>edRocServerPort</tabstop>
+  <tabstop>edRadioCodes</tabstop>
+  <tabstop>edRadioStartCode</tabstop>
  </tabstops>
  <resources/>
  <connections/>

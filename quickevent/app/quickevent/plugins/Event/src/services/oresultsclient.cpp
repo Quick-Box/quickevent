@@ -189,12 +189,19 @@ QString OResultsClient::eventName() const
 	return getPlugin<EventPlugin>()->appDbConfig().oresultsConfig(current_stage).eventName;
 }
 
-void OResultsClient::setEventName(const QString &name)
+int OResultsClient::eventId() const
+{
+	int current_stage = getPlugin<EventPlugin>()->currentStageId();
+	return getPlugin<EventPlugin>()->appDbConfig().oresultsConfig(current_stage).eventId;
+}
+
+void OResultsClient::setEventInfo(const QString &name, int id)
 {
 	int current_stage = getPlugin<EventPlugin>()->currentStageId();
 	auto &db = getPlugin<EventPlugin>()->appDbConfig();
 	auto cfg = db.oresultsConfig(current_stage);
 	cfg.eventName = name;
+	cfg.eventId = id;
 	db.setOresultsConfig(current_stage, cfg);
 }
 

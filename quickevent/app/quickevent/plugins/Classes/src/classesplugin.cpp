@@ -8,6 +8,7 @@
 #include <quickevent/core/codedef.h>
 #include <quickevent/core/si/punchrecord.h>
 
+#include <qf/gui/framework/application.h>
 #include <qf/gui/framework/mainwindow.h>
 #include <qf/gui/dialogs/messagebox.h>
 #include <qf/gui/action.h>
@@ -17,6 +18,7 @@
 #include <qf/core/exception.h>
 #include <qf/core/sql/query.h>
 #include <qf/core/sql/querybuilder.h>
+#include <qf/core/sql/qxsql.h>
 #include <qf/core/sql/transaction.h>
 #include <plugins/Event/src/eventplugin.h>
 #include "partwidget.h"
@@ -99,6 +101,7 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 		qf::core::sql::Query q;
 		// courses assigned to single runs, restored by name after re-import
 		QMap<int, QString> run_course_names;
+		QList<int> deleted_course_ids;
 		if (delete_current) {
 			q.exec("SELECT runs.id, courses.name FROM runs"
 				" JOIN courses ON courses.id=runs.courseId"
@@ -107,7 +110,7 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 				run_course_names[q.value(0).toInt()] = q.value(1).toString();
 			}
 			q.exec("UPDATE runs SET courseId=NULL WHERE stageId=" QF_IARG(stage_id), qf::core::Exception::Throw);
-			deleteCourses(stage_id);
+			deleted_course_ids = deleteCourses(stage_id);
 		}
 
 		QMap<int, quickevent::core::CodeDef> code_defs;
@@ -319,6 +322,14 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 			}
 		}
 		transaction.commit();
+		// the courses tables are written by plain SQL here, record changes must be emitted explicitly
+		auto *qxsql = qf::gui::framework::Application::instance()->qxSql();
+		for(int course_id : deleted_course_ids) {
+			qxsql->emitRecDeleted(QStringLiteral("courses"), course_id, this);
+		}
+		for(const auto &[name, course_id] : course_ids.asKeyValueRange()) {
+			qxsql->emitRecInserted(QStringLiteral("courses"), course_id, QVariantMap{{QStringLiteral("name"), name}}, this);
+		}
 		if(!missing_courses.isEmpty()) {
 			int not_restored_count = missing_courses.count();
 			missing_courses.removeDuplicates();
@@ -334,16 +345,23 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 	}
 }
 
-void ClassesPlugin::deleteCourses(int stage_id)
+QList<int> ClassesPlugin::deleteCourses(int stage_id)
 {
 	qf::core::sql::Query q;
 	q.exec("UPDATE classdefs SET courseId=NULL WHERE stageId=" QF_IARG(stage_id), qf::core::Exception::Throw);
-	gcCourses();
+	return gcCourses();
 }
 
-void ClassesPlugin::gcCourses()
+QList<int> ClassesPlugin::gcCourses()
 {
 	qf::core::sql::Query q;
+	QList<int> deleted_course_ids;
+	q.exec("SELECT courses.id FROM courses LEFT JOIN classdefs ON classdefs.courseId=courses.id"
+		" LEFT JOIN runs ON runs.courseId=courses.id"
+		" WHERE classdefs.Id IS NULL AND runs.id IS NULL", qf::core::Exception::Throw);
+	while(q.next()) {
+		deleted_course_ids << q.value(0).toInt();
+	}
 	q.exec("DELETE FROM coursecodes WHERE id IN ("
 		"SELECT coursecodes.id FROM coursecodes"
 		   " LEFT JOIN courses ON coursecodes.courseId=courses.id"
@@ -359,6 +377,7 @@ void ClassesPlugin::gcCourses()
 	q.exec("DELETE FROM codes WHERE id IN ("
 		"SELECT codes.id FROM codes LEFT JOIN coursecodes ON coursecodes.codeId=codes.id WHERE coursecodes.Id IS NULL"
 		   ")", qf::core::Exception::Throw);
+	return deleted_course_ids;
 }
 
 }

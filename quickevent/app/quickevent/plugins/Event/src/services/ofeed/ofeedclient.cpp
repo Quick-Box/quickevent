@@ -20,6 +20,7 @@
 #include <plugins/Relays/src/relaysplugin.h>
 #include <plugins/Competitors/src/competitordocument.h>
 
+#include <quickevent/core/codedef.h>
 #include <quickevent/core/utils.h>
 
 #include <QCoreApplication>
@@ -31,6 +32,9 @@
 #include <QNetworkReply>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QSysInfo>
+#include <QRandomGenerator>
+#include <QUuid>
 #include <QTextStream>
 #include <QTimer>
 #include <QDateTime>
@@ -43,6 +47,7 @@
 #include <QJsonArray>
 #include <QSet>
 
+#include <algorithm>
 #include <iostream>
 #include <sstream>
 
@@ -61,8 +66,30 @@ namespace Event::services {
 		const QString k_office_changelog_origin = QStringLiteral("OFFICE");
 		/// window in which the record changes are collected before they are sent to OFeed
 		const int k_run_change_flush_msec = 100;
+		/// window in which the course changes are collected, a course import emits a record change for every course
+		const int k_courses_sync_msec = 2000;
+		/// window in which the rental cards changes are collected, the whole table is uploaded
+		const int k_rental_cards_sync_msec = 2000;
+		/// source of the course definitions in OFeed, courses of another source cannot be changed
+		const QString k_courses_source = QStringLiteral("quickevent");
 		/// failed changelog entry is retried this many times, then it is left unprocessed in OFeed
 		const int k_max_change_attempts = 10;
+		/// live status monitoring, OFeed evaluates the device as delayed after 20 s without a heartbeat
+		const QByteArray k_source_type = QByteArrayLiteral("quickevent");
+		const int k_heartbeat_msec = 10000;
+		/// check interval while the event monitoring is not active or the request is refused
+		const int k_heartbeat_slow_msec = 30000;
+		const int k_heartbeat_max_backoff_msec = 60000;
+		const int k_heartbeat_timeout_msec = 5000;
+		const QString k_source_id_key = QStringLiteral("ofeed/sourceId");
+		const QString k_source_machine_id_key = QStringLiteral("ofeed/sourceMachineId");
+		const QString k_instance_name_key = QStringLiteral("ofeed/instanceName");
+		const int k_instance_name_max_length = 60;
+
+		QByteArray basic_auth_header(const QString &event_id, const QString &event_password)
+		{
+			return "Basic " + (event_id + ":" + event_password).toUtf8().toBase64();
+		}
 
 		QString normalized_base_host_url(QString host_url)
 		{
@@ -118,6 +145,56 @@ namespace Event::services {
 			return base_url.toString();
 		}
 
+		OFeedConfig current_ofeed_config()
+		{
+			auto *event_plugin = getPlugin<EventPlugin>();
+			return event_plugin->appDbConfig().ofeedConfig(event_plugin->currentStageId());
+		}
+
+		void update_ofeed_config(const std::function<void(OFeedConfig &)> &update)
+		{
+			auto *event_plugin = getPlugin<EventPlugin>();
+			const int current_stage = event_plugin->currentStageId();
+			auto cfg = event_plugin->appDbConfig().ofeedConfig(current_stage);
+			update(cfg);
+			event_plugin->appDbConfig().setOfeedConfig(current_stage, cfg);
+		}
+
+		Receipts::ReceiptsConfig current_receipts_config()
+		{
+			auto *event_plugin = getPlugin<EventPlugin>();
+			return event_plugin->appDbConfig().receiptsConfig(event_plugin->currentStageId());
+		}
+
+		void update_receipts_config(const std::function<void(Receipts::ReceiptsConfig &)> &update)
+		{
+			auto *event_plugin = getPlugin<EventPlugin>();
+			const int current_stage = event_plugin->currentStageId();
+			auto cfg = event_plugin->appDbConfig().receiptsConfig(current_stage);
+			update(cfg);
+			event_plugin->appDbConfig().setReceiptsConfig(current_stage, cfg);
+		}
+
+		/// logs the OFeed REST response {error, results: {data}}, @return true if OFeed reports success
+		bool log_rest_response(const QByteArray &response, const QString &label)
+		{
+			const std::string prefix = OFeedClient::serviceName().toStdString() + " [" + label.toStdString() + "]";
+			const QJsonObject json_object = QJsonDocument::fromJson(response).object();
+			if (!json_object.contains("error") || json_object["error"].toBool()) {
+				qfError() << prefix + " Unexpected response: " << response;
+				return false;
+			}
+			const QJsonValue data = json_object["results"].toObject()["data"];
+			const QString message = data.isObject() ? data.toObject()["message"].toString() : data.toString();
+			if (message.isEmpty()) {
+				qfInfo() << prefix + ": ok, but no data message found.";
+			}
+			else {
+				qfInfo() << prefix + ": " << message;
+			}
+			return true;
+		}
+
 	}
 
 OFeedClient::OFeedClient(QObject *parent)
@@ -133,6 +210,17 @@ OFeedClient::OFeedClient(QObject *parent)
 	m_runChangeFlushTimer = new QTimer(this);
 	m_runChangeFlushTimer->setSingleShot(true);
 	connect(m_runChangeFlushTimer, &QTimer::timeout, this, &OFeedClient::flushRunChanges);
+	m_coursesSyncTimer = new QTimer(this);
+	m_coursesSyncTimer->setSingleShot(true);
+	m_coursesSyncTimer->setInterval(k_courses_sync_msec);
+	connect(m_coursesSyncTimer, &QTimer::timeout, this, &OFeedClient::syncCourses);
+	m_rentalCardsSyncTimer = new QTimer(this);
+	m_rentalCardsSyncTimer->setSingleShot(true);
+	m_rentalCardsSyncTimer->setInterval(k_rental_cards_sync_msec);
+	connect(m_rentalCardsSyncTimer, &QTimer::timeout, this, &OFeedClient::syncRentalCards);
+	m_heartbeatTimer = new QTimer(this);
+	m_heartbeatTimer->setSingleShot(true);
+	connect(m_heartbeatTimer, &QTimer::timeout, this, &OFeedClient::sendHeartbeat);
 	connect(this, &OFeedClient::settingsChanged, this, &OFeedClient::init, Qt::QueuedConnection);
 	connect(qf::gui::framework::Application::instance()->qxSql(), &qf::core::sql::QxSql::recChng,
 			this, &OFeedClient::onQxRecChng, Qt::QueuedConnection);
@@ -180,10 +268,19 @@ void OFeedClient::startService()
 {
 	Super::run();
 	ensureEventImageCachedAtStartup();
+	if (uploadCourses()) {
+		syncCourses();
+	}
+	if (uploadRentalCards()) {
+		syncRentalCards();
+	}
 	exportStartListAndResults();
 	m_exportTimer->start();
 	m_changesTimer->start();
 	m_credentialCheckTimer->start();
+	m_heartbeatFailures = 0;
+	m_registeredFor.clear();
+	sendHeartbeat();
 }
 
 void OFeedClient::setCredentialsInvalid()
@@ -249,6 +346,11 @@ void OFeedClient::stop()
 	m_exportTimer->stop();
 	m_changesTimer->stop();
 	m_credentialCheckTimer->stop();
+	// replies on the way are ignored, they would mix with the requests of the next start
+	++m_serviceGeneration;
+	m_heartbeatTimer->stop();
+	m_heartbeatInFlight = false;
+	setStatusMessage({});
 	m_exportDeferred = false;
 	m_credentialsValid = -1;
 	m_credentialWarningShown = false;
@@ -257,6 +359,12 @@ void OFeedClient::stop()
 	m_changesProcessingInProgress = false;
 	m_processingOFeedChanges = false;
 	m_runChangeFlushTimer->stop();
+	m_coursesSyncTimer->stop();
+	m_coursesSyncInProgress = false;
+	m_coursesSyncPending = false;
+	m_rentalCardsSyncTimer->stop();
+	m_rentalCardsSyncInProgress = false;
+	m_rentalCardsSyncPending = false;
 	m_pendingRunChanges.clear();
 	m_pendingNewRuns.clear();
 	m_resultsDelta.reset();
@@ -326,12 +434,16 @@ void OFeedClient::exportStartListIofXml3(std::function<void()> on_success)
 
 void OFeedClient::processChanges(std::function<void()> on_done)
 {
-	auto process_office = [this, on_done]() {
+	// payments are synced after the changes, so the new runners have their qxchanges rows already
+	auto sync_payments = [this, on_done]() {
+		syncEntryPayments(on_done);
+	};
+	auto process_office = [this, sync_payments]() {
 		if (runOfficeChangesProcessing()) {
-			getChangesByOrigin(k_office_changelog_origin, on_done);
+			getChangesByOrigin(k_office_changelog_origin, sync_payments);
 		}
-		else if (on_done) {
-			on_done();
+		else {
+			sync_payments();
 		}
 	};
 	if (runStartChangesProcessing()) {
@@ -445,6 +557,30 @@ void OFeedClient::onQxRecChng(const qf::core::sql::QxRecChng &recchng, QObject *
 		return;
 	}
 
+	static const QSet<QString> course_tables{
+		QStringLiteral("courses"), QStringLiteral("coursecodes"), QStringLiteral("codes"),
+		QStringLiteral("classes"), QStringLiteral("classdefs"),
+	};
+	if (course_tables.contains(recchng.table)) {
+		// the whole course configuration is uploaded, so the changes are just collected for a while
+		if (uploadCourses()) {
+			m_coursesSyncTimer->start();
+		}
+		return;
+	}
+	if (recchng.table == QLatin1String("lentcards")) {
+		// an update can change the card number (siId), the id is the former one then,
+		// a card still in the table is dropped from the deleted ones by syncRentalCards()
+		if (recchng.op == qf::core::sql::RecOp::Delete || recchng.op == qf::core::sql::RecOp::Update) {
+			m_deletedRentalCards << static_cast<int>(recchng.id.toInt64());
+		}
+		// the whole table is uploaded, so the changes are just collected for a while
+		if (uploadRentalCards()) {
+			m_rentalCardsSyncTimer->start();
+		}
+		return;
+	}
+
 	int stage_id = getPlugin<EventPlugin>()->currentStageId();
 
 	if (recchng.table == QLatin1String("runs")) {
@@ -509,31 +645,41 @@ void OFeedClient::queueRunChange(int run_id, const QString &table, const QVarian
 	}
 }
 
-/// One-time upload of the rental cards table (lentcards) to OFeed, "ignored" cards are uploaded as not active
-/// @param callback success, number of the cards stored by OFeed, error message
-void OFeedClient::uploadRentalCards(std::function<void(bool success, int count, const QString &error)> callback)
+void OFeedClient::syncRentalCards()
 {
+	if (m_rentalCardsSyncInProgress) {
+		m_rentalCardsSyncPending = true;
+		return;
+	}
 	QByteArray csv = "cardNumber,active\n";
+	QSet<int> deleted_cards = m_deletedRentalCards;
 	int count = 0;
 	try {
 		qf::core::sql::Query q;
 		q.exec("SELECT siId, ignored FROM lentcards ORDER BY siId", qf::core::Exception::Throw);
 		while (q.next()) {
-			csv += QByteArray::number(q.value(0).toInt()) + (q.value(1).toBool()? ",false\n": ",true\n");
+			const int card = q.value(0).toInt();
+			// deleted and inserted again
+			deleted_cards.remove(card);
+			csv += QByteArray::number(card) + (q.value(1).toBool()? ",false\n": ",true\n");
 			++count;
 		}
 	}
 	catch (const std::exception &e) {
-		callback(false, 0, tr("Reading of the rental cards failed: %1").arg(QString::fromUtf8(e.what())));
+		qfError() << serviceName().toStdString() + " [rental cards upload]: reading of the rental cards failed:" << e.what();
 		return;
 	}
+	for (int card : std::as_const(deleted_cards)) {
+		csv += QByteArray::number(card) + ",false\n";
+		++count;
+	}
 	if (count == 0) {
-		callback(true, 0, QString());
+		qfInfo() << serviceName().toStdString() + " [rental cards upload]: no rental card, nothing to upload";
 		return;
 	}
 	// the limit of the OFeed import
 	if (csv.size() > 200000) {
-		callback(false, 0, tr("There are too many rental cards, OFeed accepts the file up to 200 kB."));
+		qfError() << serviceName().toStdString() + " [rental cards upload]: there are too many rental cards, OFeed accepts the file up to 200 kB";
 		return;
 	}
 
@@ -545,27 +691,40 @@ void OFeedClient::uploadRentalCards(std::function<void(bool success, int count, 
 	multi_part->append(file_part);
 
 	QNetworkRequest request(QUrl(hostUrl() + "/rest/v1/events/" + eventId() + "/rental-cards/import"));
-	request.setRawHeader("Authorization", "Basic " + (eventId() + ":" + eventPassword()).toUtf8().toBase64());
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
+	m_rentalCardsSyncInProgress = true;
 	QNetworkReply *reply = m_networkManager->post(request, multi_part);
 	multi_part->setParent(reply);
 
-	connect(reply, &QNetworkReply::finished, this, [reply, count, callback]() {
-		const QByteArray body = reply->readAll();
-		const QJsonObject json = QJsonDocument::fromJson(body).object();
+	connect(reply, &QNetworkReply::finished, this, [this, reply, count, deleted_cards, generation = m_serviceGeneration]() {
+		reply->deleteLater();
+		const QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
 		if (reply->error()) {
 			QString msg = json.value("message").toString();
-			if (msg.isEmpty())
+			if (msg.isEmpty()) {
 				msg = reply->errorString();
-			qfError() << serviceName().toStdString() + " [rental cards import]: " << msg << "HTTP status:" << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
-			callback(false, 0, msg);
+			}
+			qfError() << serviceName().toStdString() + " [rental cards upload]: " << msg << "HTTP status:" << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 		}
 		else {
 			const int imported = json.value("results").toObject().value("imported").toInt(count);
-			qfInfo() << serviceName().toStdString() + " [rental cards import]: uploaded" << imported << "cards";
-			callback(true, imported, QString());
+			qfInfo() << serviceName().toStdString() + " [rental cards upload]: uploaded" << imported << "cards, deactivated deleted cards:" << deleted_cards.size();
+			m_deletedRentalCards.subtract(deleted_cards);
 		}
-		reply->deleteLater();
+		// after a service restart the in-progress flag belongs to a newer upload
+		if (generation == m_serviceGeneration) {
+			finishRentalCardsSync();
+		}
 	});
+}
+
+void OFeedClient::finishRentalCardsSync()
+{
+	m_rentalCardsSyncInProgress = false;
+	if (m_rentalCardsSyncPending) {
+		m_rentalCardsSyncPending = false;
+		syncRentalCards();
+	}
 }
 
 /// OFeed marks the rental card as returned, only the cards of the rental cards table are known there
@@ -587,7 +746,7 @@ void OFeedClient::sendRentalCardReturned(int run_id, bool returned)
 		return;
 
 	QNetworkRequest request(QUrl(hostUrl() + "/rest/v1/events/" + eventId() + "/rental-cards/" + QString::number(card) + "/returned"));
-	request.setRawHeader("Authorization", "Basic " + (eventId() + ":" + eventPassword()).toUtf8().toBase64());
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 	QNetworkReply *reply = m_networkManager->sendCustomRequest(request, "PATCH", returned? QByteArray(R"({"returned":true})"): QByteArray(R"({"returned":false})"));
 	connect(reply, &QNetworkReply::finished, this, [reply, card]() {
@@ -605,6 +764,215 @@ void OFeedClient::sendRentalCardReturned(int run_id, bool returned)
 		}
 		reply->deleteLater();
 	});
+}
+
+/// Course configuration of the current stage in the format of the OFeed course import
+/// (POST /rest/v1/events/{eventId}/courses/import), courses without a class are left out
+QJsonObject OFeedClient::coursesImportData() const
+{
+	using quickevent::core::CodeDef;
+	const int stage_id = getPlugin<EventPlugin>()->currentStageId();
+	QJsonArray controls;
+	QSet<QString> control_codes;
+	auto add_control = [&controls, &control_codes](const QString &code, CodeDef::Type type, bool radio, const QVariant &lat, const QVariant &lon) {
+		if (control_codes.contains(code)) {
+			return;
+		}
+		control_codes << code;
+		QJsonObject control{
+			{"code", code},
+			{"type", type == CodeDef::Type::Start? "START": type == CodeDef::Type::Finish? "FINISH": "CONTROL"},
+			{"radio", radio},
+		};
+		if (!lat.isNull() && !lon.isNull()) {
+			control["gps"] = QJsonObject{{"lat", lat.toDouble()}, {"lon", lon.toDouble()}};
+		}
+		controls.append(control);
+	};
+	// QE course need not contain the start and finish, OFeed requires a course running from START to FINISH
+	const QString start_code = CodeDef::codeToString(CodeDef::START_PUNCH_CODE + 1);
+	const QString finish_code = CodeDef::codeToString(CodeDef::FINISH_PUNCH_CODE + 1);
+	const bool is_relays = getPlugin<EventPlugin>()->eventConfig().isRelays();
+	QJsonArray courses;
+	qf::core::sql::Query q;
+	// relay course is not assigned in classdefs, it is found by its name 'relayNumber.leg' (see RunsPlugin::courseForRelay)
+	QHash<int, int> relay_number_to_class;
+	QHash<int, QJsonArray> relay_class_courses;
+	if (is_relays) {
+		q.exec("SELECT number, classId FROM relays WHERE number IS NOT NULL", qf::core::Exception::Throw);
+		while (q.next()) {
+			relay_number_to_class[q.value(0).toInt()] = q.value(1).toInt();
+		}
+		q.exec("SELECT courses.id, courses.name, courses.length, courses.climb FROM courses ORDER BY courses.id", qf::core::Exception::Throw);
+	}
+	else {
+		q.exec("SELECT courses.id, courses.name, courses.length, courses.climb FROM courses"
+			" WHERE EXISTS (SELECT 1 FROM classdefs WHERE classdefs.courseId=courses.id AND classdefs.stageId=" QF_IARG(stage_id) ")"
+			" ORDER BY courses.id", qf::core::Exception::Throw);
+	}
+	while (q.next()) {
+		const int course_id = q.value(0).toInt();
+		if (is_relays) {
+			const QStringList name_parts = q.value(1).toString().split('.');
+			bool ok = false;
+			const int relay_number = name_parts.value(0).toInt(&ok);
+			if (name_parts.size() != 2 || !ok || !relay_number_to_class.contains(relay_number)) {
+				continue;
+			}
+			relay_class_courses[relay_number_to_class.value(relay_number)].append(QString::number(course_id));
+		}
+		QJsonArray steps;
+		bool has_start = false;
+		bool has_finish = false;
+		qf::core::sql::Query q2;
+		q2.exec("SELECT codes.code, codes.radio, codes.latitude, codes.longitude FROM coursecodes"
+			" JOIN codes ON codes.id=coursecodes.codeId"
+			" WHERE coursecodes.courseId=" QF_IARG(course_id)
+			" ORDER BY coursecodes.position", qf::core::Exception::Throw);
+		while (q2.next()) {
+			const int code = q2.value(0).toInt();
+			const auto type = CodeDef::codeToType(code);
+			// start must be the first and finish the last point of the course
+			if (type == CodeDef::Type::Invalid || (type == CodeDef::Type::Start && !steps.isEmpty()) || has_finish) {
+				continue;
+			}
+			has_start = has_start || type == CodeDef::Type::Start;
+			has_finish = type == CodeDef::Type::Finish;
+			const QString code_str = CodeDef::codeToString(code);
+			add_control(code_str, type, q2.value(1).toBool(), q2.value(2), q2.value(3));
+			steps.append(QJsonObject{{"code", code_str}});
+		}
+		if (!has_start) {
+			add_control(start_code, CodeDef::Type::Start, false, QVariant(), QVariant());
+			steps.prepend(QJsonObject{{"code", start_code}});
+		}
+		if (!has_finish) {
+			add_control(finish_code, CodeDef::Type::Finish, false, QVariant(), QVariant());
+			steps.append(QJsonObject{{"code", finish_code}});
+		}
+		QJsonObject course{
+			{"externalId", QString::number(course_id)},
+			{"name", q.value(1).toString()},
+			{"controls", steps},
+		};
+		if (!q.value(2).isNull()) {
+			course["length"] = q.value(2).toInt();
+		}
+		if (!q.value(3).isNull()) {
+			course["climb"] = q.value(3).toInt();
+		}
+		courses.append(course);
+	}
+	// classes without a course are sent too, so that OFeed drops their former course assignment
+	QJsonArray classes;
+	// OFeed ignores the class settings of the IOF XML start list for imported classes, the start mode has to be sent here
+	q.exec("SELECT classes.id, classes.name, classdefs.courseId, " + getPlugin<EventPlugin>()->startModeSqlExpression() + " AS startMode FROM classdefs"
+		" JOIN classes ON classes.id=classdefs.classId"
+		" WHERE classdefs.stageId=" QF_IARG(stage_id)
+		" ORDER BY classes.id", qf::core::Exception::Throw);
+	while (q.next()) {
+		const QString class_id = QString::number(q.value(0).toInt());
+		QJsonArray course_ids = relay_class_courses.value(q.value(0).toInt());
+		if (!is_relays && !q.value(2).isNull()) {
+			course_ids.append(QString::number(q.value(2).toInt()));
+		}
+		// the IOF XML start list sends classes.id as the class Id
+		classes.append(QJsonObject{
+			{"externalId", class_id},
+			{"iofExternalId", class_id},
+			{"name", q.value(1).toString()},
+			{"courseExternalIds", course_ids},
+			{"settings", QJsonObject{{"startMode", q.value(3).toString()}}},
+		});
+	}
+	return QJsonObject{
+		{"source", k_courses_source},
+		{"mode", "sync"},
+		{"controls", controls},
+		{"courses", courses},
+		{"classes", classes},
+	};
+}
+
+void OFeedClient::syncCourses()
+{
+	if (m_coursesSyncInProgress) {
+		m_coursesSyncPending = true;
+		return;
+	}
+	QJsonObject data;
+	try {
+		data = coursesImportData();
+	}
+	catch (const std::exception &e) {
+		qfError() << serviceName().toStdString() + " [courses upload]: reading of the courses failed:" << e.what();
+		return;
+	}
+	if (data.value("courses").toArray().isEmpty()) {
+		// an empty sync would delete all the courses in OFeed
+		qfInfo() << serviceName().toStdString() + " [courses upload]: no course with a class, nothing to upload";
+		return;
+	}
+	auto courses_request = [this](const QString &path) {
+		QNetworkRequest request(QUrl(hostUrl() + "/rest/v1/events/" + eventId() + "/courses" + path));
+		request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
+		request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+		return request;
+	};
+	auto log_error = [](const char *operation, QNetworkReply *reply, const QJsonObject &json) {
+		QString msg = json.value("message").toString();
+		if (msg.isEmpty()) {
+			msg = reply->errorString();
+		}
+		qfError() << serviceName().toStdString() + " [courses upload]: " + operation + " failed:" << msg
+					<< "HTTP status:" << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()
+					<< "details:" << QJsonDocument(json.value("errors").toObject()).toJson(QJsonDocument::Compact);
+	};
+	m_coursesSyncInProgress = true;
+	// the sync mode requires the current revision of the course configuration in OFeed
+	QNetworkReply *reply = m_networkManager->get(courses_request(QString()));
+	connect(reply, &QNetworkReply::finished, this, [this, reply, data, courses_request, log_error, generation = m_serviceGeneration]() mutable {
+		reply->deleteLater();
+		if (generation != m_serviceGeneration) {
+			// service stopped meanwhile
+			return;
+		}
+		const QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
+		if (reply->error()) {
+			log_error("reading of the revision", reply, json);
+			finishCoursesSync();
+			return;
+		}
+		data["revision"] = json.value("results").toObject().value("data").toObject().value("revision").toInt();
+		QNetworkReply *post_reply = m_networkManager->post(courses_request(QStringLiteral("/import")), QJsonDocument(data).toJson(QJsonDocument::Compact));
+		connect(post_reply, &QNetworkReply::finished, this, [this, post_reply, log_error, generation]() {
+			post_reply->deleteLater();
+			const QJsonObject json = QJsonDocument::fromJson(post_reply->readAll()).object();
+			if (post_reply->error()) {
+				log_error("upload", post_reply, json);
+			}
+			else {
+				const QJsonObject counts = json.value("results").toObject().value("data").toObject().value("counts").toObject();
+				qfInfo() << serviceName().toStdString() + " [courses upload]: created:" << counts.value("created").toInt()
+							<< "updated:" << counts.value("updated").toInt()
+							<< "unchanged:" << counts.value("unchanged").toInt()
+							<< "deleted:" << counts.value("deleted").toInt();
+			}
+			// after a service restart the in-progress flag belongs to a newer upload
+			if (generation == m_serviceGeneration) {
+				finishCoursesSync();
+			}
+		});
+	});
+}
+
+void OFeedClient::finishCoursesSync()
+{
+	m_coursesSyncInProgress = false;
+	if (m_coursesSyncPending) {
+		m_coursesSyncPending = false;
+		syncCourses();
+	}
 }
 
 void OFeedClient::flushRunChanges()
@@ -626,16 +994,12 @@ void OFeedClient::flushRunChanges()
 
 QString OFeedClient::hostUrl() const
 {
-	int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	OFeedConfig cfg = getPlugin<EventPlugin>()->appDbConfig().ofeedConfig(current_stage);
-	return normalized_base_host_url(cfg.hostUrl);
+	return normalized_base_host_url(current_ofeed_config().hostUrl);
 }
 
 QString OFeedClient::eventId() const
 {
-	int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	OFeedConfig cfg = getPlugin<EventPlugin>()->appDbConfig().ofeedConfig(current_stage);
-	return cfg.eventId;
+	return current_ofeed_config().eventId;
 }
 
 QString OFeedClient::eventPassword() const
@@ -644,42 +1008,33 @@ QString OFeedClient::eventPassword() const
 	return stageSetting(QStringLiteral("eventPassword"), current_stage).toString();
 }
 
-QDateTime OFeedClient::lastChangelogCall(const QString &origin) {
-    int current_stage = getPlugin<EventPlugin>()->currentStageId();
-    auto config = getPlugin<EventPlugin>()->appDbConfig().ofeedConfig(current_stage);
-    const bool is_office = origin == k_office_changelog_origin;
-    // Retrieve the stored value from the configuration, each origin is tracked separately
-    auto &last_call = is_office ? config.lastOfficeChangelogCall : config.lastStartChangelogCall;
-
-    // Check if the value exists
-    if (!last_call.isValid() || last_call.toString().isEmpty()) {
-        // No valid value exists, set the initial value
-        last_call = QDateTime::fromSecsSinceEpoch(0); // Default to Unix epoch (1970-01-01T00:00:00Z)
-        getPlugin<EventPlugin>()->appDbConfig().setOfeedConfig(current_stage, config);
-        // qDebug() << "No lastChangelogCall found. Setting initial value to:" << last_call.toString(Qt::ISODate);
-    }
-    return last_call;
+QDateTime OFeedClient::lastChangelogCall(const QString &origin)
+{
+	const bool is_office = origin == k_office_changelog_origin;
+	// each origin is tracked separately
+	const auto cfg = current_ofeed_config();
+	QDateTime last_call = is_office ? cfg.lastOfficeChangelogCall : cfg.lastStartChangelogCall;
+	if (!last_call.isValid() || last_call.toString().isEmpty()) {
+		// no valid value exists, set the initial value
+		last_call = QDateTime::fromSecsSinceEpoch(0); // Default to Unix epoch (1970-01-01T00:00:00Z)
+		setLastChangelogCall(origin, last_call);
+	}
+	return last_call;
 }
 
 bool OFeedClient::runXmlValidation()
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    return config.ofeedConfig(current_stage).runXmlValidation;
+	return current_ofeed_config().runXmlValidation;
 }
 
 bool OFeedClient::runStartChangesProcessing ()
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    return config.ofeedConfig(current_stage).runStartChangesProcessing;
+	return current_ofeed_config().runStartChangesProcessing;
 }
 
 bool OFeedClient::runOfficeChangesProcessing ()
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    return config.ofeedConfig(current_stage).runOfficeChangesProcessing;
+	return current_ofeed_config().runOfficeChangesProcessing;
 }
 
 // QString OFeedClient::receiptConfigKey(const QString &suffix) const
@@ -702,61 +1057,37 @@ bool OFeedClient::runOfficeChangesProcessing ()
 
 bool OFeedClient::printEventImageOnReceipt() const
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    return config.receiptsConfig(current_stage).printImage;
+	return current_receipts_config().printImage;
 }
 
 void OFeedClient::setPrintEventImageOnReceipt(bool on)
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    auto print_config = config.receiptsConfig(current_stage);
-    print_config.printImage = on;
-    config.setReceiptsConfig(current_stage, print_config);
+	update_receipts_config([on](auto &cfg) { cfg.printImage = on; });
 }
 
 bool OFeedClient::printEventQrCodeOnReceipt() const
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    return config.receiptsConfig(current_stage).printQrCode;
+	return current_receipts_config().printQrCode;
 }
 
 void OFeedClient::setPrintEventQrCodeOnReceipt(bool on)
 {
-    auto &config = getPlugin<EventPlugin>()->appDbConfig();
-    auto current_stage = config.eventConfig().currentStageId;
-    auto print_config = config.receiptsConfig(current_stage);
-    print_config.printQrCode = on;
-    config.setReceiptsConfig(current_stage, print_config);
+	update_receipts_config([on](auto &cfg) { cfg.printQrCode = on; });
 }
 
 int OFeedClient::receiptImageHeightMm() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.receiptsConfig(current_stage).imageHeightMm;
+	return current_receipts_config().imageHeightMm;
 }
 
 void OFeedClient::setReceiptImageHeightMm(int height_mm)
 {
-	if(height_mm < 10)
-		height_mm = 10;
-	else if(height_mm > 60)
-		height_mm = 60;
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	auto rc = config.receiptsConfig(current_stage);
-	rc.imageHeightMm = height_mm;
-	config.setReceiptsConfig(current_stage, rc);
+	update_receipts_config([height_mm](auto &cfg) { cfg.imageHeightMm = std::clamp(height_mm, 10, 60); });
 }
 
 QString OFeedClient::receiptEventLinkUrl() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	const QString custom_url = config.receiptsConfig(current_stage).linkUrl;
+	const QString custom_url = current_receipts_config().linkUrl;
 	if(!custom_url.isEmpty())
 		return custom_url;
 	return defaultReceiptEventLinkUrl();
@@ -777,19 +1108,12 @@ QString OFeedClient::defaultReceiptEventLinkUrl() const
 
 void OFeedClient::setReceiptEventLinkUrl(QString link_url)
 {
-	link_url = link_url.trimmed();
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	auto rc = config.receiptsConfig(current_stage);
-	rc.linkUrl = link_url;
-	config.setReceiptsConfig(current_stage, rc);
+	update_receipts_config([&link_url](auto &cfg) { cfg.linkUrl = link_url.trimmed(); });
 }
 
 QString OFeedClient::receiptEventQrCodeCaption() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.receiptsConfig(current_stage).qrCodeCaption;
+	return current_receipts_config().qrCodeCaption;
 }
 
 QString OFeedClient::defaultReceiptEventQrCodeCaption() const
@@ -799,12 +1123,7 @@ QString OFeedClient::defaultReceiptEventQrCodeCaption() const
 
 void OFeedClient::setReceiptEventQrCodeCaption(QString caption)
 {
-	caption = caption.trimmed();
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	auto rc = config.receiptsConfig(current_stage);
-	rc.qrCodeCaption = caption;
-	config.setReceiptsConfig(current_stage, rc);
+	update_receipts_config([&caption](auto &cfg) { cfg.qrCodeCaption = caption.trimmed(); });
 }
 
 bool OFeedClient::hasCachedEventImage() const
@@ -814,37 +1133,29 @@ bool OFeedClient::hasCachedEventImage() const
 
 QString OFeedClient::cachedEventImageBase64() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.receiptsConfig(current_stage).imageBase64;
+	return current_receipts_config().imageBase64;
 }
 
 QString OFeedClient::cachedEventImageFormat() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.receiptsConfig(current_stage).imageFormat;
+	return current_receipts_config().imageFormat;
 }
 
 void OFeedClient::setCachedEventImage(const QByteArray &raw_data, const QString &format)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	auto rc = config.receiptsConfig(current_stage);
-	rc.imageBase64 = QString::fromLatin1(raw_data.toBase64());
-	rc.imageFormat = format.toLower();
-	rc.imageHeightMm = Receipts::ReceiptsConfig::imageHeightMmForImage(raw_data, rc.imageHeightMm);
-	config.setReceiptsConfig(current_stage, rc);
+	update_receipts_config([&](auto &cfg) {
+		cfg.imageBase64 = QString::fromLatin1(raw_data.toBase64());
+		cfg.imageFormat = format.toLower();
+		cfg.imageHeightMm = Receipts::ReceiptsConfig::imageHeightMmForImage(raw_data, cfg.imageHeightMm);
+	});
 }
 
 void OFeedClient::clearCachedEventImage()
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	auto rc = config.receiptsConfig(current_stage);
-	rc.imageBase64.clear();
-	rc.imageFormat.clear();
-	config.setReceiptsConfig(current_stage, rc);
+	update_receipts_config([](auto &cfg) {
+		cfg.imageBase64.clear();
+		cfg.imageFormat.clear();
+	});
 }
 
 void OFeedClient::ensureEventImageCachedAtStartup()
@@ -878,9 +1189,7 @@ void OFeedClient::refreshEventImageCache(std::function<void(bool, const QString 
 	base_url.setPath(QStringLiteral("/rest/v1/events/%1/image").arg(trimmed_event_id));
 
 	QNetworkRequest request(base_url);
-	const QString combined = trimmed_event_id + ":" + trimmed_event_password;
-	const QByteArray auth = "Basic " + combined.toUtf8().toBase64();
-	request.setRawHeader("Authorization", auth);
+	request.setRawHeader("Authorization", basic_auth_header(trimmed_event_id, trimmed_event_password));
 
 	QNetworkReply *reply = m_networkManager->get(request);
 	connect(reply, &QNetworkReply::finished, this, [this, reply, callback]() {
@@ -961,118 +1270,109 @@ void OFeedClient::refreshEventImageCache(std::function<void(bool, const QString 
 
 void OFeedClient::setHostUrl(QString hostUrl)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.hostUrl = hostUrl;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([&hostUrl](auto &cfg) { cfg.hostUrl = hostUrl; });
 	m_eventImageStartupAttempted = false;
 }
 
 void OFeedClient::setEventId(QString eventId)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.eventId = eventId;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([&eventId](auto &cfg) { cfg.eventId = eventId; });
 	m_eventImageStartupAttempted = false;
 }
 
 void OFeedClient::setEventPassword(QString eventPassword)
 {
+	const bool changed = eventPassword != this->eventPassword();
 	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
 	setStageSetting(QStringLiteral("eventPassword"), current_stage, eventPassword);
 	m_eventImageStartupAttempted = false;
+	if (changed) {
+		// do not wait for the next heartbeat to clear a stale invalid credentials state
+		checkCredentials();
+	}
 }
 
 void OFeedClient::setLastChangelogCall(const QString &origin, QDateTime lastChangelogCall)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	if (origin == k_office_changelog_origin) {
-		cfg.lastOfficeChangelogCall = lastChangelogCall;
-	}
-	else {
-		cfg.lastStartChangelogCall = lastChangelogCall;
-	}
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([&](auto &cfg) {
+		if (origin == k_office_changelog_origin) {
+			cfg.lastOfficeChangelogCall = lastChangelogCall;
+		}
+		else {
+			cfg.lastStartChangelogCall = lastChangelogCall;
+		}
+	});
 }
 
 void OFeedClient::setRunXmlValidation(bool runXmlValidation)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.runXmlValidation = runXmlValidation;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([runXmlValidation](auto &cfg) { cfg.runXmlValidation = runXmlValidation; });
 }
 
 void OFeedClient::setRunStartChangesProcessing(bool runStartChangesProcessing)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.runStartChangesProcessing = runStartChangesProcessing;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([runStartChangesProcessing](auto &cfg) { cfg.runStartChangesProcessing = runStartChangesProcessing; });
 }
 
 void OFeedClient::setRunOfficeChangesProcessing(bool runOfficeChangesProcessing)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.runOfficeChangesProcessing = runOfficeChangesProcessing;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([runOfficeChangesProcessing](auto &cfg) { cfg.runOfficeChangesProcessing = runOfficeChangesProcessing; });
 }
 
 bool OFeedClient::uploadStartList()
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.ofeedConfig(current_stage).uploadStartList;
+	return current_ofeed_config().uploadStartList;
 }
 
 void OFeedClient::setUploadStartList(bool on)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.uploadStartList = on;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([on](auto &cfg) { cfg.uploadStartList = on; });
 }
 
 bool OFeedClient::uploadResults()
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	auto current_stage = config.eventConfig().currentStageId;
-	return config.ofeedConfig(current_stage).uploadResults;
+	return current_ofeed_config().uploadResults;
 }
 
 void OFeedClient::setUploadResults(bool on)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.uploadResults = on;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([on](auto &cfg) { cfg.uploadResults = on; });
+}
+
+bool OFeedClient::uploadCourses()
+{
+	return current_ofeed_config().uploadCourses;
+}
+
+void OFeedClient::setUploadCourses(bool on)
+{
+	update_ofeed_config([on](auto &cfg) { cfg.uploadCourses = on; });
+	if (on && status() == Status::Running) {
+		syncCourses();
+	}
+}
+
+bool OFeedClient::uploadRentalCards()
+{
+	return current_ofeed_config().uploadRentalCards;
+}
+
+void OFeedClient::setUploadRentalCards(bool on)
+{
+	update_ofeed_config([on](auto &cfg) { cfg.uploadRentalCards = on; });
+	if (on && status() == Status::Running) {
+		syncRentalCards();
+	}
 }
 
 bool OFeedClient::introTourShowed() const
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	return config.ofeedConfig(current_stage).introTourShowed;
+	return current_ofeed_config().introTourShowed;
 }
 
 void OFeedClient::setIntroTourShowed(bool shown)
 {
-	auto &config = getPlugin<EventPlugin>()->appDbConfig();
-	const int current_stage = getPlugin<EventPlugin>()->currentStageId();
-	auto cfg = config.ofeedConfig(current_stage);
-	cfg.introTourShowed = shown;
-	config.setOfeedConfig(current_stage, cfg);
+	update_ofeed_config([shown](auto &cfg) { cfg.introTourShowed = shown; });
 }
 
 void OFeedClient::testConnection(const QString &host_url,
@@ -1099,8 +1399,7 @@ void OFeedClient::testConnection(const QString &host_url,
 
 	QNetworkRequest request(url);
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-	const QString combined = trimmed_event_id + ":" + trimmed_event_password;
-	request.setRawHeader("Authorization", "Basic " + combined.toUtf8().toBase64());
+	request.setRawHeader("Authorization", basic_auth_header(trimmed_event_id, trimmed_event_password));
 
 	QNetworkReply *reply = m_networkManager->post(request, QByteArray("{}"));
 
@@ -1213,8 +1512,7 @@ void OFeedClient::checkCredentials()
 
 	QNetworkRequest request(url);
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-	const QString combined = event_id + ":" + event_password;
-	request.setRawHeader("Authorization", "Basic " + combined.toUtf8().toBase64());
+	request.setRawHeader("Authorization", basic_auth_header(event_id, event_password));
 
 	QNetworkReply *reply = m_networkManager->post(request, QByteArray("{}"));
 
@@ -1252,16 +1550,145 @@ void OFeedClient::checkCredentials()
 	});
 }
 
+QString OFeedClient::sourceId()
+{
+	QSettings settings;
+	QString source_id = settings.value(k_source_id_key).toString();
+	// settings copied to another computer must not share the identity of the original installation
+	const QString machine_id = QString::fromLatin1(QSysInfo::machineUniqueId());
+	if (source_id.isEmpty() || settings.value(k_source_machine_id_key).toString() != machine_id) {
+		source_id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+		settings.setValue(k_source_id_key, source_id);
+		settings.setValue(k_source_machine_id_key, machine_id);
+		qfInfo() << serviceName() << "new source id generated:" << source_id;
+	}
+	return source_id;
+}
+
+QString OFeedClient::instanceName()
+{
+	const QString name = QSettings().value(k_instance_name_key).toString();
+	return name.isEmpty() ? QStringLiteral("ofeed-service") : name;
+}
+
+void OFeedClient::setInstanceName(const QString &name)
+{
+	QSettings().setValue(k_instance_name_key, name.trimmed().left(k_instance_name_max_length));
+}
+
+void OFeedClient::sendHeartbeat()
+{
+	if (m_heartbeatInFlight || status() != Status::Running) {
+		return;
+	}
+	const QString event_id = eventId().trimmed();
+	const QString event_password = eventPassword().trimmed();
+	if (event_id.isEmpty() || event_password.isEmpty()) {
+		m_heartbeatTimer->start(k_heartbeat_slow_msec);
+		return;
+	}
+	// the event (stage) can change while the service is running, the device is registered again then
+	const QString registered_for = hostUrl() + '/' + event_id;
+	const bool registration = m_registeredFor != registered_for;
+	QJsonObject payload{
+		{"sourceType", QString::fromLatin1(k_source_type)},
+		{"sourceId", sourceId()},
+		{"name", instanceName()},
+	};
+	if (!registration) {
+		// every heartbeat is a new sample, a failed one is not repeated, so the queue cannot grow
+		payload["version"] = 1;
+		payload["messageId"] = QUuid::createUuid().toString(QUuid::WithoutBraces);
+		payload["measuredAt"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs);
+		payload["metrics"] = QJsonObject{{"appVersion", QCoreApplication::applicationVersion()}};
+	}
+	QNetworkRequest request(QUrl(hostUrl() + "/rest/v1/events/" + event_id + "/live-status/" + (registration ? "devices" : "heartbeat")));
+	request.setRawHeader("Authorization", basic_auth_header(event_id, event_password));
+	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+	request.setTransferTimeout(k_heartbeat_timeout_msec);
+	m_heartbeatInFlight = true;
+	QNetworkReply *reply = m_networkManager->post(request, QJsonDocument(payload).toJson(QJsonDocument::Compact));
+	connect(reply, &QNetworkReply::finished, this, [this, reply, registration, registered_for, generation = m_serviceGeneration]() {
+		if (generation != m_serviceGeneration) {
+			reply->deleteLater();
+			return;
+		}
+		onHeartbeatReply(reply, registration ? registered_for : QString());
+	});
+}
+
+void OFeedClient::onHeartbeatReply(QNetworkReply *reply, const QString &registered_for)
+{
+	reply->deleteLater();
+	m_heartbeatInFlight = false;
+	if (status() != Status::Running) {
+		return;
+	}
+	const bool registration = !registered_for.isEmpty();
+	const std::string prefix = serviceName().toStdString() + (registration ? " [device registration]" : " [heartbeat]");
+	const int http_status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+	const QString message = QJsonDocument::fromJson(reply->readAll()).object().value("message").toString();
+	int next_msec = k_heartbeat_msec;
+	if (reply->error() == QNetworkReply::NoError) {
+		m_heartbeatFailures = 0;
+		if (m_credentialsValid == 0) {
+			m_credentialsValid = 1;
+			emit credentialsStatusChanged(true);
+		}
+		if (registration) {
+			qfInfo() << prefix << message << "source id:" << sourceId();
+			m_registeredFor = registered_for;
+			// the first heartbeat right after the registration
+			next_msec = 0;
+		}
+		else {
+			// duplicate: true is a success too
+			m_lastHeartbeatAt = QDateTime::currentDateTime();
+			setStatusMessage(tr("Heartbeat confirmed at %1").arg(m_lastHeartbeatAt.toString(QStringLiteral("HH:mm:ss"))));
+		}
+	}
+	else if (http_status == 401) {
+		qfWarning() << prefix << "HTTP 401" << message;
+		setCredentialsInvalid();
+		setStatusMessage(tr("Monitoring: invalid or expired event password"), NecroLogLevel::Error);
+		next_msec = k_heartbeat_slow_msec;
+	}
+	else if (http_status == 403) {
+		// the identity is kept, the heartbeat is stopped until the service is started again
+		qfWarning() << prefix << "HTTP 403" << message;
+		setStatusMessage(tr("Monitoring: access denied, the instance may have been revoked"), NecroLogLevel::Error);
+		return;
+	}
+	else if (http_status == 409) {
+		qfWarning() << prefix << "HTTP 409" << message;
+		setStatusMessage(message.isEmpty() ? tr("Event monitoring is not running") : tr("Event monitoring is not running: %1").arg(message), NecroLogLevel::Warning);
+		next_msec = k_heartbeat_slow_msec;
+	}
+	else if (http_status == 429) {
+		bool ok;
+		const int retry_after_sec = reply->rawHeader("Retry-After").toInt(&ok);
+		next_msec = ok && retry_after_sec > 0 ? retry_after_sec * 1000 : k_heartbeat_slow_msec;
+	}
+	else if (http_status >= 400 && http_status < 500) {
+		// 400, 413, 422: the rejected sample is not repeated, the next one is a new sample
+		qfError() << prefix << "HTTP" << http_status << message;
+		setStatusMessage(tr("Monitoring error: HTTP %1 %2").arg(http_status).arg(message), NecroLogLevel::Error);
+	}
+	else {
+		// 5xx, timeout, network error: exponential backoff with a random jitter
+		++m_heartbeatFailures;
+		next_msec = std::min(k_heartbeat_msec << std::min(m_heartbeatFailures, 3), k_heartbeat_max_backoff_msec);
+		next_msec += static_cast<int>(QRandomGenerator::global()->bounded(next_msec / 5 + 1));
+		qfWarning() << prefix << "HTTP" << http_status << reply->errorString();
+		setStatusMessage(tr("Monitoring: OFeed is not reachable, %1").arg(reply->errorString()), NecroLogLevel::Warning);
+	}
+	m_heartbeatTimer->start(next_msec);
+}
+
 void OFeedClient::sendFile(QString name, QString request_path, QString file, std::function<void()> on_success, std::function<void()> on_done)
 {
 	// Create a multi-part request (like FormData in JS)
 	auto *multi_part = new QHttpMultiPart(QHttpMultiPart::FormDataType);
-
-	// Prepare the Authorization header with Bearer token
-	QString combined = eventId() + ":" + eventPassword();
-	QByteArray base_64_auth = combined.toUtf8().toBase64();
-	QString auth_value = "Basic " + QString(base_64_auth);
-	QByteArray auth_header = auth_value.toUtf8();
 
 	// Add eventId field
 	QHttpPart event_id_part;
@@ -1289,7 +1716,10 @@ void OFeedClient::sendFile(QString name, QString request_path, QString file, std
 	// Create network request with authorization header
 	QUrl request_url(hostUrl() + request_path);
 	QNetworkRequest request(request_url);
-	request.setRawHeader("Authorization", auth_header);
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
+	// pairs the upload with the instance of the live status monitoring
+	request.setRawHeader("X-OFeed-Source-Type", k_source_type);
+	request.setRawHeader("X-OFeed-Source-Id", sourceId().toLatin1());
 
 	// Send request
 	QNetworkReply *reply = m_networkManager->post(request, multi_part);
@@ -1326,12 +1756,6 @@ void OFeedClient::sendCompetitorUpdate(QString json_body, int competitor_or_exte
 			 << "useExternalId:" << using_external_id
 			 << "body:" << json_body;
 
-	// Prepare the Authorization header base64 username:password
-	QString combined = eventId() + ":" + eventPassword();
-	QByteArray base_64_auth = combined.toUtf8().toBase64();
-	QString auth_value = "Basic " + QString(base_64_auth);
-	QByteArray auth_header = auth_value.toUtf8();
-
 	// Create the URL for the PUT request
 	QUrl url = hostUrl();
 	if (using_external_id)
@@ -1347,7 +1771,7 @@ void OFeedClient::sendCompetitorUpdate(QString json_body, int competitor_or_exte
 
 	// Create the network request
 	QNetworkRequest request(url);
-	request.setRawHeader("Authorization", auth_header);
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 
 	// Send request
@@ -1366,24 +1790,7 @@ void OFeedClient::sendCompetitorUpdate(QString json_body, int competitor_or_exte
 					}
 				}
 				else {
-					QByteArray response = reply->readAll();
-					QJsonDocument json_response = QJsonDocument::fromJson(response);
-					QJsonObject json_object = json_response.object();
-
-					if (json_object.contains("error") && !json_object["error"].toBool()) {
-						ok = true;
-						QJsonObject results_object = json_object["results"].toObject();
-						QJsonObject data_object = results_object["data"].toObject();
-
-						if (data_object.contains("message")) {
-							QString data_message = data_object["message"].toString();
-							qfInfo() << serviceName().toStdString() + " [competitor details update]: " << data_message;
-						} else {
-							qfInfo() << serviceName().toStdString() + " [competitor details update]: ok, but no data message found.";
-						}
-					} else {
-						qfError() << serviceName().toStdString() + " [competitor details update] Unexpected response: " << response;
-					}
+					ok = log_rest_response(reply->readAll(), "competitor details update");
 				}
 				reply->deleteLater();
 				if (on_done)
@@ -1394,18 +1801,12 @@ void OFeedClient::sendCompetitorAdded(QString json_body, int run_id)
 {
 	m_createsInFlight.insert(run_id);
 
-	// Prepare the Authorization header base64 username:password
-	QString combined = eventId() + ":" + eventPassword();
-	QByteArray base_64_auth = combined.toUtf8().toBase64();
-	QString auth_value = "Basic " + QString(base_64_auth);
-	QByteArray auth_header = auth_value.toUtf8();
-
 	// Create the URL for the POST request
 	QUrl url(hostUrl() + "/rest/v1/events/" + eventId() + "/competitors");
 
 	// Create the network request
 	QNetworkRequest request(url);
-	request.setRawHeader("Authorization", auth_header);
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 
 	// Send request
@@ -1422,41 +1823,19 @@ void OFeedClient::sendCompetitorAdded(QString json_body, int run_id)
 					m_pendingNewRuns.insert(run_id);
 				}
 				else {
-					QByteArray response = reply->readAll();
-					QJsonDocument json_response = QJsonDocument::fromJson(response);
-					QJsonObject json_object = json_response.object();
-
-					if (json_object.contains("error") && !json_object["error"].toBool()) {
-						QJsonObject results_object = json_object["results"].toObject();
-						QJsonObject data_object = results_object["data"].toObject();
-
-						if (data_object.contains("message")) {
-							QString data_message = data_object["message"].toString();
-							qfInfo() << serviceName().toStdString() + " [new competitor]: " << data_message;
-						} else {
-							qfInfo() << serviceName().toStdString() + " [new competitor]: ok, but no data message found.";
-						}
-					} else {
-						qfError() << serviceName().toStdString() + " [new competitor] Unexpected response: " << response;
-					}
+					log_rest_response(reply->readAll(), "new competitor");
 				}
 				reply->deleteLater(); });
 }
 
 void OFeedClient::sendCompetitorDeleted(int run_id)
 {
-	// Prepare the Authorization header base64 username:password
-	QString combined = eventId() + ":" + eventPassword();
-	QByteArray base_64_auth = combined.toUtf8().toBase64();
-	QString auth_value = "Basic " + QString(base_64_auth);
-	QByteArray auth_header = auth_value.toUtf8();
-
 	// Create the URL for the POST request
 	QUrl url(hostUrl() + "/rest/v1/events/" + eventId() + "/competitors/" + QString::number(run_id) + "/external-id");
 
 	// Create the network request
 	QNetworkRequest request(url);
-	request.setRawHeader("Authorization", auth_header);
+	request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 
 	// Send request
@@ -1470,22 +1849,7 @@ void OFeedClient::sendCompetitorDeleted(int run_id)
 							  << "response:" << QString::fromUtf8(reply->readAll());
 				}
 				else {
-					QByteArray response = reply->readAll();
-					QJsonDocument json_response = QJsonDocument::fromJson(response);
-					QJsonObject json_object = json_response.object();
-
-					if (json_object.contains("error") && !json_object["error"].toBool()) {
-						QJsonObject results_object = json_object["results"].toObject();
-
-						if (results_object.contains("data")) {
-							QString data = results_object["data"].toString();
-							qfInfo() << serviceName().toStdString() + " [deleted competitor (external id)]: " << data;
-						} else {
-							qfInfo() << serviceName().toStdString() + " [deleted competitor (external id)]: ok, but no data message found.";
-						}
-					} else {
-						qfError() << serviceName().toStdString() + " [deleted competitor (external id)] Unexpected response: " << response;
-					}
+					log_rest_response(reply->readAll(), "deleted competitor (external id)");
 				}
 				reply->deleteLater(); });
 }
@@ -1507,9 +1871,7 @@ void OFeedClient::sendGraphQLRequest(const QString &query,
 
 	// Add authorization header if required
 	if (withAuthorization) {
-		QString combined = eventId() + ":" + eventPassword();
-		QByteArray auth = "Basic " + combined.toUtf8().toBase64();
-		request.setRawHeader("Authorization", auth);
+		request.setRawHeader("Authorization", basic_auth_header(eventId(), eventPassword()));
 	}
 
 	// Construct the JSON payload for the GraphQL request
@@ -1720,9 +2082,12 @@ QDateTime OFeedClient::processCompetitorsChanges(QJsonArray data_array)
 		else if (type == "competitor_create")
 		{
 			// marked as processed in the async callback, only after the runner is stored
-			if (!processNewRunner(change) && retryChange(protocol_id) && change_created_at.isValid() && !first_failed.isValid())
+			const int new_run_id = processNewRunner(change);
+			if (new_run_id <= 0 && retryChange(protocol_id) && change_created_at.isValid() && !first_failed.isValid()) {
 				first_failed = change_created_at;
-			storeChange(change);
+			}
+			// externalId of a new entry is empty in the changelog, the run id is known only after the runner is stored
+			storeChange(change, new_run_id);
 			continue;
 		}
 		else
@@ -1908,8 +2273,8 @@ bool OFeedClient::retryChange(int protocol_id)
 }
 
 /// @param change competitor_create changelog entry with the competitor details
-/// @return false when the runner could not be stored (the entry is then retried by the next "since")
-bool OFeedClient::processNewRunner(const QJsonObject &change)
+/// @return runs.id of the stored runner, 0 when the runner could not be stored (the entry is then retried by the next "since")
+int OFeedClient::processNewRunner(const QJsonObject &change)
 {
 	const QJsonObject competitor = change.value("competitor").toObject();
 	const int protocol_id = change.value("id").toInt();
@@ -1934,7 +2299,7 @@ bool OFeedClient::processNewRunner(const QJsonObject &change)
 		catch (const std::exception &e) {
 			// creating the runner without knowing whether it exists could duplicate it
 			qfError() << tr("Lookup of the existing runner failed: ") << e.what();
-			return false;
+			return 0;
 		}
 	}
 
@@ -1959,7 +2324,7 @@ bool OFeedClient::processNewRunner(const QJsonObject &change)
 		catch (const std::exception &e) {
 			// e.g. class externalId from OFeed does not exist locally; leave the changelog entry unprocessed
 			qfError() << tr("Failed to store new runner (OFeed id): ") << ofeed_competitor_id << e.what();
-			return false;
+			return 0;
 		}
 
 		// Get runs.id for current stage
@@ -1987,16 +2352,18 @@ bool OFeedClient::processNewRunner(const QJsonObject &change)
 		if (retryChange(protocol_id) && created_at.isValid() && lastChangelogCall(origin) > created_at)
 			setLastChangelogCall(origin, created_at);
 	});
-	return true;
+	return run_id;
 }
 
-void OFeedClient::storeChange(const QJsonObject &change)
+/// @param runs_id run of the change, 0 to take it from the competitor externalId
+void OFeedClient::storeChange(const QJsonObject &change, int runs_id)
 {
 	int current_stage = getPlugin<EventPlugin>()->currentStageId();
 	auto competitor = change.value("competitor").toObject();
 
-	QString external_id_str = competitor["externalId"].toString();
-	int runs_id = external_id_str.toInt();
+	if (runs_id <= 0) {
+		runs_id = competitor["externalId"].toString().toInt();
+	}
 	int competitor_id = getPlugin<RunsPlugin>()->competitorForRun(runs_id);
 	QString no_data = "(undefined)";
 
@@ -2038,6 +2405,90 @@ void OFeedClient::storeChange(const QJsonObject &change)
 	catch (...)
 	{
 		qCritical() << "Unknown exception occurred while storing the change.";
+	}
+}
+
+/// downloads the paid flag of the OFeed entry orders to the qxchanges rows of the new runners
+void OFeedClient::syncEntryPayments(std::function<void()> on_done)
+{
+	// without changes processing there are no OFeed rows in qxchanges
+	if (!runStartChangesProcessing() && !runOfficeChangesProcessing()) {
+		if (on_done) {
+			on_done();
+		}
+		return;
+	}
+	const QString query = R"(
+	query EntryOrdersByEvent($eventId: String!) {
+		entryOrdersByEvent(eventId: $eventId) {
+			paid
+			status
+			items {
+				actionKey
+				competitor {
+					externalId
+				}
+			}
+		}
+	}
+	)";
+	QJsonObject variables;
+	variables["eventId"] = eventId();
+	sendGraphQLRequest(query, variables, [this, on_done](QJsonObject data) {
+		if (data.value("entryOrdersByEvent").isArray()) {
+			processEntryPayments(data.value("entryOrdersByEvent").toArray());
+		}
+		if (on_done) {
+			on_done();
+		}
+	}, true);
+}
+
+void OFeedClient::processEntryPayments(const QJsonArray &entries)
+{
+	// runs.id -> paid, only new entries are paid in QE (competitor_create rows)
+	QMap<int, bool> ofeed_paid;
+	for (const QJsonValue &entry_value : entries) {
+		const QJsonObject entry = entry_value.toObject();
+		const QString status = entry.value("status").toString();
+		if (status == QLatin1String("CANCELLED") || status == QLatin1String("REJECTED")) {
+			continue;
+		}
+		const bool paid = entry.value("paid").toBool();
+		for (const QJsonValue &item_value : entry.value("items").toArray()) {
+			const QJsonObject item = item_value.toObject();
+			if (item.value("actionKey").toString() != QLatin1String("NEW_ENTRY")) {
+				continue;
+			}
+			const int run_id = item.value("competitor").toObject().value("externalId").toString().toInt();
+			if (run_id > 0) {
+				ofeed_paid[run_id] = paid;
+			}
+		}
+	}
+	if (ofeed_paid.isEmpty()) {
+		return;
+	}
+
+	auto *app = qf::gui::framework::Application::instance();
+	try {
+		qf::core::sql::Query q;
+		q.execThrow(QStringLiteral("SELECT id, foreign_id, paid FROM qxchanges WHERE source='OFeed' AND data_type='competitor_create'"
+									" AND foreign_table='runs' AND stage_id=%1").arg(getPlugin<EventPlugin>()->currentStageId()));
+		QList<QPair<int, bool>> changed;
+		while (q.next()) {
+			const int run_id = q.value("foreign_id").toInt();
+			if (ofeed_paid.contains(run_id) && ofeed_paid.value(run_id) != q.value("paid").toBool()) {
+				changed << qMakePair(q.value("id").toInt(), ofeed_paid.value(run_id));
+			}
+		}
+		// OFeed is the source of the payment status, a manual change in QE is overwritten
+		for (const auto &[change_id, paid] : std::as_const(changed)) {
+			app->qxSql()->updateRecord("qxchanges", change_id, qf::core::sql::Record { { "paid", paid } }, this);
+		}
+	}
+	catch (const std::exception &e) {
+		qfError() << tr("Failed to store payment status from OFeed: ") << e.what();
 	}
 }
 

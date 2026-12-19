@@ -11,11 +11,13 @@
 #include <QHash>
 #include <QSet>
 #include <QVariantMap>
+#include <QDateTime>
 
 #include <functional>
 
 class QTimer;
 class QNetworkAccessManager;
+class QNetworkReply;
 
 namespace qf::core::sql { struct QxRecChng; }
 
@@ -79,6 +81,14 @@ public:
 	void setUploadStartList(bool on);
 	bool uploadResults();
 	void setUploadResults(bool on);
+	bool uploadCourses();
+	void setUploadCourses(bool on);
+	/// uploads the courses with a class of the current stage, OFeed deletes the courses missing in the upload
+	void syncCourses();
+	bool uploadRentalCards();
+	void setUploadRentalCards(bool on);
+	/// uploads the rental cards table (lentcards), "ignored" and deleted cards are uploaded as not active
+	void syncRentalCards();
 	bool printEventImageOnReceipt() const;
 	void setPrintEventImageOnReceipt(bool on);
 	bool printEventQrCodeOnReceipt() const;
@@ -101,7 +111,6 @@ public:
 						const QString &eventId,
 						const QString &eventPassword,
 						std::function<void(bool success, const QString &message)> callback);
-	void uploadRentalCards(std::function<void(bool success, int count, const QString &error)> callback);
 	int credentialsValid() const { return m_credentialsValid; }
 	int credentialCheckRemainingMs() const;
 	int credentialCheckIntervalMs() const;
@@ -109,6 +118,12 @@ public:
 	int exportTimerIntervalMs() const;
 	int changesTimerRemainingMs() const;
 	int changesTimerIntervalMs() const;
+	/// identity of this installation in the OFeed live status monitoring, generated once
+	static QString sourceId();
+	static QString instanceName();
+	static void setInstanceName(const QString &name);
+	/// time of the last heartbeat confirmed by OFeed
+	QDateTime lastHeartbeatAt() const { return m_lastHeartbeatAt; }
 
 private:
 	/// changed fields of one runs record, collected between the flush timer shots
@@ -122,6 +137,8 @@ private:
 	QTimer *m_changesTimer = nullptr;
 	QTimer *m_credentialCheckTimer = nullptr;
 	QTimer *m_runChangeFlushTimer = nullptr;
+	QTimer *m_coursesSyncTimer = nullptr;
+	QTimer *m_rentalCardsSyncTimer = nullptr;
 	QMap<int, PendingRunChange> m_pendingRunChanges;
 	/// runs not created in OFeed yet (start time is required, but not set, or the create request failed)
 	QSet<int> m_pendingNewRuns;
@@ -143,8 +160,26 @@ private:
 	bool m_changesProcessingInProgress = false;
 	bool m_processingOFeedChanges = false;
 	bool m_startupCheckInProgress = false;
+	bool m_coursesSyncInProgress = false;
+	/// courses changed while the upload was running, they are uploaded again after it
+	bool m_coursesSyncPending = false;
+	bool m_rentalCardsSyncInProgress = false;
+	/// rental cards changed while the upload was running, they are uploaded again after it
+	bool m_rentalCardsSyncPending = false;
+	/// cards deleted from lentcards, OFeed does not delete cards, they are uploaded as not active
+	// ponytail: lost on restart, the card stays active in OFeed then, persist it if deleting cards gets common
+	QSet<int> m_deletedRentalCards;
 	/// export tick that was skipped because a changes cycle was running
 	bool m_exportDeferred = false;
+	QTimer *m_heartbeatTimer = nullptr;
+	bool m_heartbeatInFlight = false;
+	/// incremented by stop(), replies of the requests sent before are ignored
+	int m_serviceGeneration = 0;
+	/// failed heartbeats in a row, used for the exponential backoff
+	int m_heartbeatFailures = 0;
+	/// host url and event id the device was registered for, registration is repeated when they change
+	QString m_registeredFor;
+	QDateTime m_lastHeartbeatAt;
 
 private:
 	qf::gui::framework::DialogWidget *createDetailWidget() override;
@@ -163,6 +198,10 @@ private:
 	void setCachedEventImage(const QByteArray &raw_data, const QString &format);
 	void clearCachedEventImage();
 	void checkCredentials();
+	/// registers the device first if not registered for the current event yet, then sends the heartbeat
+	void sendHeartbeat();
+	/// @param registered_for set for the registration reply, empty for the heartbeat one
+	void onHeartbeatReply(QNetworkReply *reply, const QString &registered_for);
 	void sendFile(QString name, QString request_path, QString file, std::function<void()> on_success = nullptr, std::function<void()> on_done = nullptr);
 	void sendCompetitorUpdate(QString json_body, int competitor_id, bool usingExternalId, std::function<void(bool)> on_done);
 	void sendCompetitorAdded(QString json_body, int run_id);
@@ -173,6 +212,9 @@ private:
 	void queueRunChange(int run_id, const QString &table, const QVariantMap &fields);
 	void flushRunChanges();
 	void sendRentalCardReturned(int run_id, bool returned);
+	QJsonObject coursesImportData() const;
+	void finishCoursesSync();
+	void finishRentalCardsSync();
 	void onRunChanged(int run_id, const QVariantMap &run_fields, const QVariantMap &competitor_fields);
 	void sendGraphQLRequest(const QString &query, const QJsonObject &variables, std::function<void(QJsonObject)> callback, bool withAuthorization);
 	void getChangesByOrigin(const QString &origin, std::function<void()> on_done = nullptr);
@@ -182,10 +224,12 @@ private:
 	void processStatusChange(int runs_id, const QString &new_value);
 	void processNoteChange(int runs_id, const QString &new_value);
 	void processCorridorTimeUpdate(int runs_id, const QDateTime &created_at);
-	bool processNewRunner(const QJsonObject &change);
+	int processNewRunner(const QJsonObject &change);
 	bool processCompetitorChange(const QString &type, int runs_id, const QJsonObject &competitor);
 	bool retryChange(int protocol_id);
-	void storeChange(const QJsonObject &change);
+	void storeChange(const QJsonObject &change, int runs_id = 0);
+	void syncEntryPayments(std::function<void()> on_done);
+	void processEntryPayments(const QJsonArray &entries);
 	QByteArray zlibCompress(QByteArray data);
 };
 

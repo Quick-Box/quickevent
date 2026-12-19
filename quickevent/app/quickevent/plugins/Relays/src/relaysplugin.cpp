@@ -1028,7 +1028,7 @@ QString RelaysPlugin::startListIofXml30()
 		QVariantMap{
 			{"xmlns", "http://www.orienteering.org/datastandard/3.0"},
 			// IOF XSD requires Extensions children in a non-IOF namespace
-			{"xmlns:qe", "http://quickevent.cz/datastandard/extensions"},
+			{"xmlns:ofeed", "https://ofeed.live/xml/extensions/1"},
 			{"iofVersion", "3.0"},
 			{"creator", QStringLiteral("QuickEvent %1").arg(QCoreApplication::applicationVersion())},
 			{"createTime", datetime_to_string(QDateTime::currentDateTime())},
@@ -1107,7 +1107,7 @@ QString RelaysPlugin::startListIofXml30()
 				(max_competitors > 0) ? QVariantMap{{"maxNumberOfCompetitors", max_competitors}} : QVariantMap{},
 				QVariantList{"Id", tt_classes_row.value(QStringLiteral("classes.id"))},
 				QVariantList{"Name", tt_classes_row.value(QStringLiteral("classes.name")) },
-				QVariantList{"Extensions", QVariantList{"qe:StartMode", start_mode}},
+				QVariantList{"Extensions", QVariantList{"ofeed:StartMode", start_mode}},
 			}
 		);
 		for(int j=0; j<tt_teams.rowCount(); j++) {
