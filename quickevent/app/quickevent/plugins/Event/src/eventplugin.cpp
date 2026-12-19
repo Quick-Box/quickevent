@@ -321,7 +321,7 @@ int EventPlugin::msecToStageStartAM(int si_am_time_sec, int msec, int stage_id) 
 	if(stage_id == 0)
 		stage_id = currentStageId();
 	int stage_start_msec = stageStartDateTime(stage_id).time().msecsSinceStartOfDay();
-	int time_msec = quickevent::core::og::TimeMs::msecIntervalAM(stage_start_msec, (si_am_time_sec * 1000) + msec);
+	int time_msec = quickevent::core::og::TimeMs::msecIntervalFromStart00(stage_start_msec, (si_am_time_sec * 1000) + msec);
 	return time_msec;
 }
 
