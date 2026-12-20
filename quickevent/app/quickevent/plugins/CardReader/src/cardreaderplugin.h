@@ -43,6 +43,10 @@ public:
 
 	void emitSiTaskFinished(int task_type, QVariant result, QString reader_message = QString()) { emit siTaskFinished(task_type, result, reader_message); }
 	Q_SIGNAL void siTaskFinished(int task_type, QVariant result, QString reader_message = QString());
+
+	/// switch to the card reader and filter the readouts
+	void showCards(const QString &filter);
+	Q_SIGNAL void showCardsRequest(const QString &filter);
 private:
 	void onInstalled();
 

@@ -26,6 +26,7 @@ private:
 	void updateLastCheckLabel();
 	static QString legendHtml();
 	void onDoubleClicked(const QModelIndex &index);
+	void onCustomContextMenuRequest(const QPoint &pos);
 private:
 	FindingsModel *m_model = nullptr;
 	qf::gui::TableView *m_tableView = nullptr;

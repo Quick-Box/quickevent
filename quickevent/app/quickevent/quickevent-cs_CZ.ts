@@ -7012,8 +7012,18 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
     </message>
     <message>
         <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="124"/>
-        <source>Double click to edit the competitor</source>
-        <translation>Dvojklikem upravíš závodníka</translation>
+        <source>Double click to edit the competitor, right click to show readouts</source>
+        <translation>Dvojklikem upravíš závodníka, pravým tlačítkem zobrazíš vyčtení</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="257"/>
+        <source>Edit competitor</source>
+        <translation>Upravit závodníka</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="260"/>
+        <source>Show readouts in Card reader</source>
+        <translation>Zobrazit vyčtení ve Vyčítání SI čipů</translation>
     </message>
     <message>
         <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="135"/>

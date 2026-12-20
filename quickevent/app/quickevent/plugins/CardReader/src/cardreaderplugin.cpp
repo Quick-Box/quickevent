@@ -229,6 +229,12 @@ quickevent::core::si::CheckedCard CardReaderPlugin::checkCard(const quickevent::
 	return cc;
 }
 
+void CardReaderPlugin::showCards(const QString &filter)
+{
+	qff::MainWindow::frameWork()->setActivePart(featureId());
+	emit showCardsRequest(filter);
+}
+
 int CardReaderPlugin::saveCardToSql(const quickevent::core::si::ReadCard &read_card)
 {
 	{

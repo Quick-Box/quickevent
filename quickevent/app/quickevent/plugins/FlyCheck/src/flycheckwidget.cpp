@@ -2,6 +2,7 @@
 #include "flychecks.h"
 #include "partwidget.h"
 
+#include <plugins/CardReader/src/cardreaderplugin.h>
 #include <plugins/Event/src/eventplugin.h>
 #include <plugins/Runs/src/runswidget.h>
 
@@ -18,6 +19,7 @@
 #include <QDateTime>
 #include <QLabel>
 #include <QLocale>
+#include <QMenu>
 #include <QPushButton>
 #include <QStyle>
 #include <QTimer>
@@ -121,8 +123,10 @@ FlyCheckWidget::FlyCheckWidget(QWidget *parent)
 	m_tableView->setCloneRowEnabled(false);
 	m_tableView->setDirtyRowsMenuSectionEnabled(false);
 	m_tableView->setTableModel(m_model);
-	m_tableView->setToolTip(tr("Double click to edit the competitor"));
+	m_tableView->setToolTip(tr("Double click to edit the competitor, right click to show readouts"));
 	connect(m_tableView, &qf::gui::TableView::doubleClicked, this, &FlyCheckWidget::onDoubleClicked);
+	m_tableView->setContextMenuPolicy(Qt::CustomContextMenu);
+	connect(m_tableView, &qf::gui::TableView::customContextMenuRequested, this, &FlyCheckWidget::onCustomContextMenuRequest);
 
 	auto *tool_bar = new qf::gui::TableViewToolBar();
 	tool_bar->setTableView(m_tableView);
@@ -239,6 +243,29 @@ void FlyCheckWidget::onDoubleClicked(const QModelIndex &index)
 	const int competitor_id = m_model->tableRow(row).value(QStringLiteral("competitorId")).toInt();
 	if (competitor_id > 0) {
 		RunsWidget::showEditCompetitorDialog(competitor_id, this);
+	}
+}
+
+void FlyCheckWidget::onCustomContextMenuRequest(const QPoint &pos)
+{
+	const QModelIndex index = m_tableView->indexAt(pos);
+	if (!index.isValid()) {
+		return;
+	}
+	const auto &row = m_model->tableRow(m_tableView->toTableModelIndex(index).row());
+	const int competitor_id = row.value(QStringLiteral("competitorId")).toInt();
+	const int si_id = row.value(QStringLiteral("siId")).toInt();
+	QAction a_edit_competitor(tr("Edit competitor"), nullptr);
+	a_edit_competitor.setEnabled(competitor_id > 0);
+	// filter by SI covers all readouts of the card, also unassigned ones and other runners with the same card
+	QAction a_show_cards(tr("Show readouts in Card reader"), nullptr);
+	a_show_cards.setEnabled(si_id > 0);
+	QAction *a = QMenu::exec({&a_edit_competitor, &a_show_cards}, m_tableView->viewport()->mapToGlobal(pos));
+	if (a == &a_edit_competitor) {
+		RunsWidget::showEditCompetitorDialog(competitor_id, this);
+	}
+	else if (a == &a_show_cards) {
+		getPlugin<CardReader::CardReaderPlugin>()->showCards(QString::number(si_id));
 	}
 }
 

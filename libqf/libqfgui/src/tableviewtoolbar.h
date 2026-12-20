@@ -39,6 +39,8 @@ public:
 public:
 	void setTableView(TableView *table_view);
 	qf::gui::TableView* tableView() const { return m_tableView; }
+	/// sets the filter editor text, the table view is filtered as when typed
+	void setFilterString(const QString &s);
 signals:
 	void filterStringChanged(const QString &s);
 private:

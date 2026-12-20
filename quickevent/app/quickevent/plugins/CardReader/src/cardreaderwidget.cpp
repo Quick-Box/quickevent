@@ -451,6 +451,7 @@ void CardReaderWidget::settleDownInPartWidget(::PartWidget *part_widget)
 {
 	connect(part_widget, &::PartWidget::resetPartRequest, this, &CardReaderWidget::reset);
 	connect(part_widget, &::PartWidget::reloadPartRequest, this, &CardReaderWidget::reload);
+	connect(getPlugin<CardReaderPlugin>(), &CardReaderPlugin::showCardsRequest, ui->tblCardsTB, &qf::gui::TableViewToolBar::setFilterString);
 	{
 		qfw::Action *a_station = part_widget->menuBar()->actionForPath("station", true);
 		a_station->setText(tr("&Station"));
