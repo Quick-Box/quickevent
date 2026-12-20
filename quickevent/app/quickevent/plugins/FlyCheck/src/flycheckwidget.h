@@ -24,6 +24,7 @@ private:
 	void clear();
 	void setSummary(const QString &errors, const QString &warnings);
 	void updateLastCheckLabel();
+	static QString legendHtml();
 	void onDoubleClicked(const QModelIndex &index);
 private:
 	FindingsModel *m_model = nullptr;

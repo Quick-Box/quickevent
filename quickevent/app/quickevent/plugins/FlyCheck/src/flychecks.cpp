@@ -1,6 +1,7 @@
 #include "flychecks.h"
 
 #include <quickevent/core/codedef.h>
+#include <quickevent/core/og/timems.h>
 
 #include <qf/core/sql/query.h>
 
@@ -8,6 +9,7 @@
 #include <QSet>
 
 #include <algorithm>
+#include <cmath>
 #include <functional>
 #include <limits>
 
@@ -19,13 +21,21 @@ const auto RUNNER_NAME = QStringLiteral("COALESCE(competitors.lastName, '') || '
 const auto RUNNER_JOINS = QStringLiteral(
 	" LEFT JOIN competitors ON competitors.id=runs.competitorId"
 	" LEFT JOIN relays ON relays.id=runs.relayId"
-	" LEFT JOIN classes ON classes.id=COALESCE(relays.classId, competitors.classId)");
+	" LEFT JOIN classes ON classes.id=COALESCE(relays.classId, competitors.classId)"
+	" LEFT JOIN classdefs ON classdefs.classId=classes.id AND classdefs.stageId=runs.stageId");
+/// cards.startTime value when the start was not punched
+const auto NO_START_PUNCH = QStringLiteral("61166");
 
-/// columns: competitorId, siId, class name, competitor name, extra_column
-void addRunnerFindings(QList<Finding> &findings, Severity severity, CheckType type, int stage_id, const QString &condition, const QString &extra_column, const std::function<QString (const qf::core::sql::Query &)> &message)
+QString timeStr(const QVariant &msec)
+{
+	return quickevent::core::og::TimeMs(msec.toInt()).toString();
+}
+
+/// columns: competitorId, siId, class name, competitor name, extra_columns
+void addRunnerFindings(QList<Finding> &findings, Severity severity, CheckType type, int stage_id, const QString &condition, const QString &extra_columns, const std::function<QString (const qf::core::sql::Query &)> &message)
 {
 	qf::core::sql::Query q;
-	q.execThrow("SELECT runs.competitorId, runs.siId, classes.name, " + RUNNER_NAME + ", " + extra_column
+	q.execThrow("SELECT runs.competitorId, runs.siId, classes.name, " + RUNNER_NAME + ", " + extra_columns
 			+ " FROM runs" + RUNNER_JOINS
 			+ " WHERE runs.competitorId IS NOT NULL AND runs.isRunning AND runs.stageId=" + QString::number(stage_id)
 			+ " AND " + condition
@@ -153,6 +163,123 @@ void addRelayFindings(QList<Finding> &findings, int stage_id)
 	}
 }
 
+void addSameStartFirstControl(QList<Finding> &findings, int stage_id)
+{
+	// start list check, runners who punched the start are not bound to the start list
+	struct StartRun { Finding finding; QString startTime; };
+	qf::core::sql::Query q;
+	q.execThrow("SELECT runs.competitorId, runs.siId, classes.name, " + RUNNER_NAME + ", runs.startTimeMs,"
+			" (SELECT codes.code FROM coursecodes JOIN codes ON codes.id=coursecodes.codeId"
+			"  WHERE coursecodes.courseId=COALESCE(runs.courseId, classdefs.courseId)"
+			"  AND codes.code BETWEEN " + QString::number(quickevent::core::CodeDef::PUNCH_CODE_MIN) + " AND " + QString::number(quickevent::core::CodeDef::PUNCH_CODE_MAX)
+			+ " ORDER BY coursecodes.position LIMIT 1)"
+			" FROM runs" + RUNNER_JOINS
+			+ " WHERE runs.competitorId IS NOT NULL AND runs.isRunning AND runs.startTimeMs IS NOT NULL AND classdefs.startIntervalMin > 0"
+			+ " AND runs.stageId=" + QString::number(stage_id)
+			+ " AND NOT EXISTS (SELECT 1 FROM cards WHERE cards.runId=runs.id AND cards.startTime<>" + NO_START_PUNCH + ")"
+			+ " ORDER BY runs.startTimeMs, classes.name");
+	// (start minute, first code) -> runs
+	QMap<std::pair<int, int>, QList<StartRun>> groups;
+	while (q.next()) {
+		const int code = q.value(5).toInt();
+		if (code <= 0) {
+			continue;
+		}
+		const int start_min = static_cast<int>(std::floor(q.value(4).toInt() / 60000.));
+		const Finding f{Severity::Warning, CheckType::SameStartFirstControl, q.value(0).toInt(), q.value(1).toInt(), q.value(2).toString(), q.value(3).toString().trimmed(), {}};
+		groups[{start_min, code}] << StartRun{f, timeStr(q.value(4))};
+	}
+	for (auto it = groups.cbegin(); it != groups.cend(); ++it) {
+		const auto &runs = it.value();
+		if (runs.size() < 2) {
+			continue;
+		}
+		for (const auto &r : runs) {
+			QStringList others;
+			for (const auto &o : runs) {
+				if (&o != &r) {
+					others << QStringLiteral("%1 (%2)").arg(o.finding.name, o.finding.className);
+				}
+			}
+			Finding f = r.finding;
+			f.message = FlyChecks::tr("Start %1 in the same minute to the same first control %2 as %3").arg(r.startTime).arg(it.key().second).arg(others.join(QStringLiteral(", ")));
+			findings << f;
+		}
+	}
+}
+
+void addSameCourseClasses(QList<Finding> &findings, int stage_id)
+{
+	struct ClassBlock { QString name; int first; int last; int interval; };
+	qf::core::sql::Query q;
+	q.execThrow("SELECT classdefs.courseId, courses.name, classes.name, classdefs.startTimeMin, classdefs.lastStartTimeMin, classdefs.startIntervalMin"
+			" FROM classdefs JOIN classes ON classes.id=classdefs.classId JOIN courses ON courses.id=classdefs.courseId"
+			" WHERE classdefs.startIntervalMin > 0 AND classdefs.startTimeMin IS NOT NULL AND classdefs.stageId=" + QString::number(stage_id)
+			+ " ORDER BY classdefs.courseId, classdefs.startTimeMin");
+	int prev_course_id = 0;
+	ClassBlock prev;
+	while (q.next()) {
+		const int course_id = q.value(0).toInt();
+		const int first = q.value(3).toInt();
+		const ClassBlock cur{q.value(2).toString(), first, std::max(first, q.value(4).toInt()), q.value(5).toInt()};
+		if (course_id == prev_course_id) {
+			const QString classes = prev.name + QStringLiteral(", ") + cur.name;
+			const int gap = cur.first - prev.last;
+			const int required_gap = 2 * std::max(prev.interval, cur.interval);
+			if (cur.first <= prev.last) {
+				findings << Finding{Severity::Warning, CheckType::SameCourseInterleaved, 0, 0, classes, {},
+						FlyChecks::tr("Classes with the same course %1 start interleaved, %2 starts %3 - %4, %5 starts %6 - %7")
+						.arg(q.value(1).toString(), prev.name).arg(prev.first).arg(prev.last).arg(cur.name).arg(cur.first).arg(cur.last)};
+			}
+			else if (gap < required_gap) {
+				findings << Finding{Severity::Warning, CheckType::SameCourseGap, 0, 0, classes, {},
+						FlyChecks::tr("Classes with the same course %1 have start gap %2 min, at least %3 min (2 intervals) required")
+						.arg(q.value(1).toString()).arg(gap).arg(required_gap)};
+			}
+		}
+		prev_course_id = course_id;
+		prev = cur;
+	}
+}
+
+void addFastFirstControl(QList<Finding> &findings, int stage_id)
+{
+	// ponytail: fixed 50 % of course median, make it configurable if it gives false alarms
+	static constexpr int MIN_RUNNERS = 5;
+	struct Lap { Finding finding; int lapMs; };
+	qf::core::sql::Query q;
+	q.execThrow("SELECT runs.competitorId, runs.siId, classes.name, " + RUNNER_NAME + ", COALESCE(runs.courseId, classdefs.courseId), runlaps.code, runlaps.lapTimeMs"
+			" FROM runlaps JOIN runs ON runs.id=runlaps.runId" + RUNNER_JOINS
+			+ " WHERE runlaps.position=1 AND runlaps.lapTimeMs > 0 AND runs.competitorId IS NOT NULL AND runs.isRunning"
+			+ " AND runs.stageId=" + QString::number(stage_id)
+			+ " ORDER BY classes.name");
+	// (course, first code) -> laps
+	QMap<std::pair<int, int>, QList<Lap>> groups;
+	while (q.next()) {
+		const Finding f{Severity::Warning, CheckType::FastFirstControl, q.value(0).toInt(), q.value(1).toInt(), q.value(2).toString(), q.value(3).toString().trimmed(), {}};
+		groups[{q.value(4).toInt(), q.value(5).toInt()}] << Lap{f, q.value(6).toInt()};
+	}
+	for (auto it = groups.cbegin(); it != groups.cend(); ++it) {
+		const auto &laps = it.value();
+		if (laps.size() < MIN_RUNNERS) {
+			continue;
+		}
+		QList<int> times;
+		for (const auto &l : laps) {
+			times << l.lapMs;
+		}
+		std::sort(times.begin(), times.end());
+		const int median = times[times.size() / 2];
+		for (const auto &l : laps) {
+			if (l.lapMs < median / 2) {
+				Finding f = l.finding;
+				f.message = FlyChecks::tr("First control %1 after %2, median of the course is %3 (early start?)").arg(it.key().second).arg(timeStr(l.lapMs), timeStr(median));
+				findings << f;
+			}
+		}
+	}
+}
+
 }
 
 QList<Finding> FlyChecks::run(int stage_id, bool is_relays)
@@ -178,6 +305,31 @@ QList<Finding> FlyChecks::run(int stage_id, bool is_relays)
 	if (is_relays) {
 		addRelayFindings(findings, stage_id);
 	}
+	else {
+		addSameStartFirstControl(findings, stage_id);
+		addSameCourseClasses(findings, stage_id);
+		addRunnerFindings(findings, Severity::Warning, CheckType::StartPunchOutsideBlock, stage_id,
+				"classdefs.startIntervalMin > 0 AND classdefs.startTimeMin IS NOT NULL"
+				" AND EXISTS (SELECT 1 FROM cards WHERE cards.runId=runs.id AND cards.startTime<>" + NO_START_PUNCH + ")"
+				// one minute tolerance for punching the start unit just before the start signal
+				" AND (runs.startTimeMs < (classdefs.startTimeMin - 1) * 60000"
+				" OR runs.startTimeMs >= (COALESCE(classdefs.lastStartTimeMin, classdefs.startTimeMin) + classdefs.startIntervalMin) * 60000)",
+				"runs.startTimeMs, classdefs.startTimeMin, COALESCE(classdefs.lastStartTimeMin, classdefs.startTimeMin)",
+				[](const auto &q) { return tr("Start punch %1 outside the class start block %2 - %3").arg(timeStr(q.value(4))).arg(q.value(5).toInt()).arg(q.value(6).toInt()); });
+	}
+	addRunnerFindings(findings, Severity::Error, CheckType::BadCheck, stage_id,
+			"runs.badCheck",
+			"runs.checkTimeMs, runs.startTimeMs",
+			[](const auto &q) {
+				return q.value(4).isNull()
+						? tr("Card was not checked")
+						: tr("Check %1 is too long before start %2").arg(timeStr(q.value(4)), timeStr(q.value(5)));
+			});
+	addRunnerFindings(findings, Severity::Warning, CheckType::CheckMissing, stage_id,
+			"NOT runs.badCheck AND runs.checkTimeMs IS NULL"
+			" AND EXISTS (SELECT 1 FROM cards WHERE cards.runId=runs.id AND cards.startTime=" + NO_START_PUNCH + ")",
+			"NULL", [](const auto &) { return tr("Card has neither check nor start punch"); });
+	addFastFirstControl(findings, stage_id);
 	return findings;
 }
 
@@ -202,8 +354,41 @@ QString FlyChecks::checkName(CheckType type)
 	case CheckType::RelayLegMissing: return tr("Missing leg");
 	case CheckType::RelayLegDuplicate: return tr("Duplicate leg");
 	case CheckType::RelayLegOverCount: return tr("Leg out of range");
+	case CheckType::SameStartFirstControl: return tr("Same start and first control");
+	case CheckType::SameCourseInterleaved: return tr("Interleaved classes");
+	case CheckType::SameCourseGap: return tr("Small gap between classes");
+	case CheckType::BadCheck: return tr("Bad check");
+	case CheckType::CheckMissing: return tr("Missing check");
+	case CheckType::FastFirstControl: return tr("Fast first control");
+	case CheckType::StartPunchOutsideBlock: return tr("Start punch outside block");
 	}
 	return {};
+}
+
+}
+
+namespace FlyCheck {
+
+QList<FlyChecks::CheckInfo> FlyChecks::checkInfos()
+{
+	return {
+		{CheckType::DuplicateSi, Severity::Error, Scope::All, tr("More runners with the same SI who have not run yet, or who ran at the same time")},
+		{CheckType::MissingSi, Severity::Warning, Scope::All, tr("Running competitor without SI")},
+		{CheckType::LentCardNotReturned, Severity::Warning, Scope::All, tr("Lent card (lent flag or Lent cards table) read out, but not marked as returned")},
+		{CheckType::MultipleReadouts, Severity::Warning, Scope::All, tr("Card read out more times with different check, start, finish or punches")},
+		{CheckType::FinishedNotReadOut, Severity::Warning, Scope::All, tr("Finish punch received online (ROC, radio), but the card was not read out")},
+		{CheckType::BadCheck, Severity::Error, Scope::All, tr("Run marked as bad check, check is missing or older than allowed (Event > Edit event > Card check). Cards with one field for clear and check show the clear time.")},
+		{CheckType::CheckMissing, Severity::Warning, Scope::All, tr("Card read out without check and without start punch")},
+		{CheckType::FastFirstControl, Severity::Warning, Scope::All, tr("Split to the first control shorter than half of the course median (at least 5 runners), possible early start")},
+		{CheckType::SameStartFirstControl, Severity::Warning, Scope::Individual, tr("More runners start in the same minute to the same first control (classes with start interval, start punch is ignored)")},
+		{CheckType::SameCourseInterleaved, Severity::Warning, Scope::Individual, tr("Classes with the same course must start one after another")},
+		{CheckType::SameCourseGap, Severity::Warning, Scope::Individual, tr("Classes with the same course need the start gap of at least 2 start intervals")},
+		{CheckType::StartPunchOutsideBlock, Severity::Warning, Scope::Individual, tr("Start punch earlier than 1 min before the first start or after the last start of the class")},
+		{CheckType::RelayLegCountMissing, Severity::Error, Scope::Relays, tr("Relay class without leg count")},
+		{CheckType::RelayLegMissing, Severity::Error, Scope::Relays, tr("Relay without runner on a leg, the next runner cannot be read out")},
+		{CheckType::RelayLegDuplicate, Severity::Error, Scope::Relays, tr("More runners on the same leg of a relay")},
+		{CheckType::RelayLegOverCount, Severity::Error, Scope::Relays, tr("Leg number bigger than the class leg count")},
+	};
 }
 
 }

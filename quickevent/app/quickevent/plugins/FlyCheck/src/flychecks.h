@@ -18,6 +18,13 @@ enum class CheckType {
 	RelayLegMissing,
 	RelayLegDuplicate,
 	RelayLegOverCount,
+	SameStartFirstControl,
+	SameCourseInterleaved,
+	SameCourseGap,
+	BadCheck,
+	CheckMissing,
+	FastFirstControl,
+	StartPunchOutsideBlock,
 };
 
 struct Finding
@@ -38,6 +45,11 @@ public:
 	static QList<Finding> run(int stage_id, bool is_relays);
 	static QString severityName(Severity severity);
 	static QString checkName(CheckType type);
+	/// event types the check is run for
+	enum class Scope { All, Individual, Relays };
+	/// legend: checks in display order with severity and short description
+	struct CheckInfo { CheckType type; Severity severity; Scope scope; QString description; };
+	static QList<CheckInfo> checkInfos();
 };
 
 }

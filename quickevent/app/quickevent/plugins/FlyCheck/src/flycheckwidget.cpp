@@ -149,6 +149,11 @@ FlyCheckWidget::FlyCheckWidget(QWidget *parent)
 	auto *lyt_summary = new QHBoxLayout();
 	lyt_summary->addWidget(m_lblSummary);
 	setSummary({}, {});
+	lyt_summary->addSpacing(20);
+	auto *lbl_legend = new QLabel(QStringLiteral("<u>%1</u>").arg(tr("What is checked?")));
+	lbl_legend->setToolTip(legendHtml());
+	lbl_legend->setCursor(Qt::WhatsThisCursor);
+	lyt_summary->addWidget(lbl_legend);
 	lyt_summary->addStretch();
 
 	auto *lyt_tools = new QHBoxLayout();
@@ -204,6 +209,28 @@ void FlyCheckWidget::setSummary(const QString &errors, const QString &warnings)
 	// "??" until the checks are run
 	m_lblSummary->setText(QStringLiteral("<b>%1:</b> %2&nbsp;&nbsp;&nbsp;<b>%3:</b> %4")
 			.arg(tr("Errors"), errors.isEmpty() ? QStringLiteral("??") : errors, tr("Warnings"), warnings.isEmpty() ? QStringLiteral("??") : warnings));
+}
+
+QString FlyCheckWidget::legendHtml()
+{
+	const QList<std::pair<FlyChecks::Scope, QString>> scopes {
+		{FlyChecks::Scope::All, tr("All events")},
+		{FlyChecks::Scope::Individual, tr("Individual events")},
+		{FlyChecks::Scope::Relays, tr("Relays")},
+	};
+	const auto infos = FlyChecks::checkInfos();
+	QString html = QStringLiteral("<table cellspacing=\"0\" cellpadding=\"3\">");
+	for (const auto &[scope, scope_name] : scopes) {
+		html += QStringLiteral("<tr><td colspan=\"3\"><b>%1</b></td></tr>").arg(scope_name.toHtmlEscaped());
+		for (const auto &info : infos) {
+			if (info.scope == scope) {
+				html += QStringLiteral("<tr><td><nobr>%1</nobr></td><td><nobr>%2</nobr></td><td>%3</td></tr>")
+						.arg(FlyChecks::checkName(info.type).toHtmlEscaped(), FlyChecks::severityName(info.severity).toHtmlEscaped(), info.description.toHtmlEscaped());
+			}
+		}
+	}
+	html += QStringLiteral("</table>");
+	return html;
 }
 
 void FlyCheckWidget::onDoubleClicked(const QModelIndex &index)

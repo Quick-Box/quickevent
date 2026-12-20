@@ -7021,152 +7021,327 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
         <translation>&amp;Spustit kontrolu</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="183"/>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="153"/>
+        <source>What is checked?</source>
+        <translation>Co se kontroluje?</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="188"/>
         <source>Not checked yet</source>
         <translation>Zatím nezkontrolováno</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="190"/>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="195"/>
         <source>just now</source>
         <translation>právě teď</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="193"/>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="198"/>
         <source>%1 min ago</source>
         <translation>před %1 min</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="196"/>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="201"/>
         <source>%1 h %2 min ago</source>
         <translation>před %1 h %2 min</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="198"/>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="203"/>
         <source>Last check: %1</source>
         <translation>Poslední kontrola: %1</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="206"/>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="211"/>
         <source>Errors</source>
         <translation>Chyby</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="206"/>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="211"/>
         <source>Warnings</source>
         <translation>Varování</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="217"/>
+        <source>All events</source>
+        <translation>Všechny závody</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="218"/>
+        <source>Individual events</source>
+        <translation>Jednotlivci</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="219"/>
+        <source>Relays</source>
+        <translation>Štafety</translation>
     </message>
 </context>
 <context>
     <name>FlyCheck::FlyChecks</name>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="65"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="75"/>
         <source>SI is assigned to more runners who have not run yet</source>
         <translation>SI je přiřazeno více závodníkům, kteří ještě neběželi</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="72"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="82"/>
         <source>Runs with the same SI overlap in time</source>
         <translation>Běhy se stejným SI se časově překrývají</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="99"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="109"/>
         <source>Finish punch received, card not read out</source>
         <translation>Přijato ražení cíle, čip nebyl vyčten</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="100"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="110"/>
         <source>Finish punch received from unknown card, not read out</source>
         <translation>Přijato ražení cíle od neznámého čipu, čip nebyl vyčten</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="118"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="128"/>
         <source>Relay leg count is not set for class</source>
         <translation>Kategorie nemá nastavený počet úseků</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="141"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="151"/>
         <source>Leg %1 is assigned more than once</source>
         <translation>Úsek %1 je obsazen vícekrát</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="144"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="154"/>
         <source>Leg %1 is out of range 1 - %2</source>
         <translation>Úsek %1 je mimo rozsah 1 - %2</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="150"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="160"/>
         <source>Leg %1 is missing</source>
         <translation>Chybí úsek %1</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="165"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="205"/>
+        <source>Start %1 in the same minute to the same first control %2 as %3</source>
+        <translation>Start %1 ve stejné minutě na stejnou první kontrolu %2 jako %3</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="231"/>
+        <source>Classes with the same course %1 start interleaved, %2 starts %3 - %4, %5 starts %6 - %7</source>
+        <translation>Kategorie se stejnou tratí %1 startují prokládaně, %2 startuje %3 - %4, %5 startuje %6 - %7</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="236"/>
+        <source>Classes with the same course %1 have start gap %2 min, at least %3 min (2 intervals) required</source>
+        <translation>Kategorie se stejnou tratí %1 mají rozestup startu %2 min, požadováno alespoň %3 min (2 intervaly)</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="276"/>
+        <source>First control %1 after %2, median of the course is %3 (early start?)</source>
+        <translation>První kontrola %1 za %2, medián tratě je %3 (předčasný start?)</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="292"/>
         <source>SI not entered</source>
         <translation>Není zadáno SI</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="169"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="296"/>
         <source>Card was read out but not returned</source>
         <translation>Čip byl vyčten, ale nebyl vrácen</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="176"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="303"/>
         <source>Card read out %1 times with different data</source>
         <translation>Čip vyčten %1× s rozdílnými daty</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="187"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="318"/>
+        <source>Start punch %1 outside the class start block %2 - %3</source>
+        <translation>Ražení startu %1 mimo startovní blok kategorie %2 - %3</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="325"/>
+        <source>Card was not checked</source>
+        <translation>Čip nemá check</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="326"/>
+        <source>Check %1 is too long before start %2</source>
+        <translation>Check %1 je příliš dlouho před startem %2</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="331"/>
+        <source>Card has neither check nor start punch</source>
+        <translation>Čip nemá check ani ražení startu</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="339"/>
         <source>Error</source>
         <translation>Chyba</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="188"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="340"/>
         <source>Warning</source>
         <translation>Varování</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="196"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="348"/>
         <source>Duplicate SI</source>
         <translation>Duplicitní SI</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="197"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="349"/>
         <source>Missing SI</source>
         <translation>Chybí SI</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="198"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="350"/>
         <source>Lent card not returned</source>
         <translation>Nevrácený půjčený čip</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="199"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="351"/>
         <source>Multiple readouts</source>
         <translation>Vícenásobné vyčtení</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="200"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="352"/>
         <source>Finished, not read out</source>
         <translation>Doběhl, nevyčten</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="201"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="353"/>
         <source>Relay leg count</source>
         <translation>Počet úseků</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="202"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="354"/>
         <source>Missing leg</source>
         <translation>Chybějící úsek</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="203"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="355"/>
         <source>Duplicate leg</source>
         <translation>Duplicitní úsek</translation>
     </message>
     <message>
-        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="204"/>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="356"/>
         <source>Leg out of range</source>
         <translation>Úsek mimo rozsah</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="357"/>
+        <source>Same start and first control</source>
+        <translation>Stejný start a první kontrola</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="358"/>
+        <source>Interleaved classes</source>
+        <translation>Prokládané kategorie</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="359"/>
+        <source>Small gap between classes</source>
+        <translation>Malý rozestup kategorií</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="360"/>
+        <source>Bad check</source>
+        <translation>Chybný check</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="361"/>
+        <source>Missing check</source>
+        <translation>Chybí check</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="362"/>
+        <source>Fast first control</source>
+        <translation>Rychlá první kontrola</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="363"/>
+        <source>Start punch outside block</source>
+        <translation>Start mimo blok</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="375"/>
+        <source>More runners with the same SI who have not run yet, or who ran at the same time</source>
+        <translation>Více závodníků se stejným SI, kteří ještě neběželi, nebo běželi ve stejnou dobu</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="376"/>
+        <source>Running competitor without SI</source>
+        <translation>Startující závodník bez SI</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="377"/>
+        <source>Lent card (lent flag or Lent cards table) read out, but not marked as returned</source>
+        <translation>Půjčený čip (příznak půjčení nebo tabulka půjčovaných čipů) byl vyčten, ale není označen jako vrácený</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="378"/>
+        <source>Card read out more times with different check, start, finish or punches</source>
+        <translation>Čip vyčten vícekrát s rozdílným checkem, startem, cílem nebo raženími</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="379"/>
+        <source>Finish punch received online (ROC, radio), but the card was not read out</source>
+        <translation>Ražení cíle přišlo online (ROC, rádio), ale čip nebyl vyčten</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="380"/>
+        <source>Run marked as bad check, check is missing or older than allowed (Event &gt; Edit event &gt; Card check). Cards with one field for clear and check show the clear time.</source>
+        <translation>Běh označený jako chybný check, check chybí nebo je starší, než je povoleno (Závod &gt; Upravit závod &gt; Kontrola čipu před startem). Čipy s jedním polem pro clear i check ukazují čas clearu.</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="381"/>
+        <source>Card read out without check and without start punch</source>
+        <translation>Čip vyčten bez checku a bez ražení startu</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="382"/>
+        <source>Split to the first control shorter than half of the course median (at least 5 runners), possible early start</source>
+        <translation>Mezičas na první kontrolu kratší než polovina mediánu tratě (alespoň 5 závodníků), možný předčasný start</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="383"/>
+        <source>More runners start in the same minute to the same first control (classes with start interval, start punch is ignored)</source>
+        <translation>Více závodníků startuje ve stejné minutě na stejnou první kontrolu (kategorie se startovním intervalem, ražení startu se nebere v úvahu)</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="384"/>
+        <source>Classes with the same course must start one after another</source>
+        <translation>Kategorie se stejnou tratí musí startovat po sobě</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="385"/>
+        <source>Classes with the same course need the start gap of at least 2 start intervals</source>
+        <translation>Kategorie se stejnou tratí musí mít rozestup startu alespoň 2 startovní intervaly</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="386"/>
+        <source>Start punch earlier than 1 min before the first start or after the last start of the class</source>
+        <translation>Ražení startu dřív než 1 min před prvním startem nebo po posledním startu kategorie</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="387"/>
+        <source>Relay class without leg count</source>
+        <translation>Štafetová kategorie bez počtu úseků</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="388"/>
+        <source>Relay without runner on a leg, the next runner cannot be read out</source>
+        <translation>Štafeta bez závodníka na úseku, další závodník nepůjde vyčíst</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="389"/>
+        <source>More runners on the same leg of a relay</source>
+        <translation>Více závodníků na stejném úseku štafety</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="390"/>
+        <source>Leg number bigger than the class leg count</source>
+        <translation>Číslo úseku je větší než počet úseků kategorie</translation>
     </message>
 </context>
 <context>
