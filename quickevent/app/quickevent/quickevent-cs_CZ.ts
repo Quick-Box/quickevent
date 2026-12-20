@@ -3058,8 +3058,8 @@ Zvažte nastavení intervalu pro všechny kategorie.</translation>
     </message>
     <message>
         <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="53"/>
-        <source>Switch to Classes / Runs / Card reader / Relays / Speaker</source>
-        <translation>Přepnout na Kategorie, Úseky / Etapy, Vyčítání SI čipů, Štafety, Komentátor</translation>
+        <source>Switch to Classes / Runs / Card reader / Relays / Speaker / Fly check</source>
+        <translation>Přepnout na Kategorie, Úseky / Etapy, Vyčítání SI čipů, Štafety, Komentátor, Kontrola dat</translation>
     </message>
     <message>
         <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="54"/>
@@ -6958,6 +6958,215 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
         <source>Results by classes</source>
         <oldsource>Results by clases</oldsource>
         <translation>Výsledky po kategoriích</translation>
+    </message>
+</context>
+<context>
+    <name>FlyCheck::FlyCheckPlugin</name>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckplugin.cpp" line="18"/>
+        <source>Fly &amp;check</source>
+        <translation>Kontrola &amp;dat</translation>
+    </message>
+</context>
+<context>
+    <name>FlyCheck::FlyCheckWidget</name>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="66"/>
+        <source>Severity</source>
+        <translation>Závažnost</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="67"/>
+        <source>Check</source>
+        <translation>Kontrola</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="68"/>
+        <source>Class</source>
+        <translation>Kategorie</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="69"/>
+        <source>Competitor</source>
+        <translation>Závodník</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="70"/>
+        <source>SI</source>
+        <translation>SI</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="71"/>
+        <source>Description</source>
+        <translation>Popis</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="87"/>
+        <source>Competitor / relay</source>
+        <translation>Závodník / štafeta</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="87"/>
+        <source>Competitor</source>
+        <translation>Závodník</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="124"/>
+        <source>Double click to edit the competitor</source>
+        <translation>Dvojklikem upravíš závodníka</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="135"/>
+        <source>&amp;Run check</source>
+        <translation>&amp;Spustit kontrolu</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="183"/>
+        <source>Not checked yet</source>
+        <translation>Zatím nezkontrolováno</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="190"/>
+        <source>just now</source>
+        <translation>právě teď</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="193"/>
+        <source>%1 min ago</source>
+        <translation>před %1 min</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="196"/>
+        <source>%1 h %2 min ago</source>
+        <translation>před %1 h %2 min</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="198"/>
+        <source>Last check: %1</source>
+        <translation>Poslední kontrola: %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="206"/>
+        <source>Errors</source>
+        <translation>Chyby</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="206"/>
+        <source>Warnings</source>
+        <translation>Varování</translation>
+    </message>
+</context>
+<context>
+    <name>FlyCheck::FlyChecks</name>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="65"/>
+        <source>SI is assigned to more runners who have not run yet</source>
+        <translation>SI je přiřazeno více závodníkům, kteří ještě neběželi</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="72"/>
+        <source>Runs with the same SI overlap in time</source>
+        <translation>Běhy se stejným SI se časově překrývají</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="99"/>
+        <source>Finish punch received, card not read out</source>
+        <translation>Přijato ražení cíle, čip nebyl vyčten</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="100"/>
+        <source>Finish punch received from unknown card, not read out</source>
+        <translation>Přijato ražení cíle od neznámého čipu, čip nebyl vyčten</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="118"/>
+        <source>Relay leg count is not set for class</source>
+        <translation>Kategorie nemá nastavený počet úseků</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="141"/>
+        <source>Leg %1 is assigned more than once</source>
+        <translation>Úsek %1 je obsazen vícekrát</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="144"/>
+        <source>Leg %1 is out of range 1 - %2</source>
+        <translation>Úsek %1 je mimo rozsah 1 - %2</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="150"/>
+        <source>Leg %1 is missing</source>
+        <translation>Chybí úsek %1</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="165"/>
+        <source>SI not entered</source>
+        <translation>Není zadáno SI</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="169"/>
+        <source>Card was read out but not returned</source>
+        <translation>Čip byl vyčten, ale nebyl vrácen</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="176"/>
+        <source>Card read out %1 times with different data</source>
+        <translation>Čip vyčten %1× s rozdílnými daty</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="187"/>
+        <source>Error</source>
+        <translation>Chyba</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="188"/>
+        <source>Warning</source>
+        <translation>Varování</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="196"/>
+        <source>Duplicate SI</source>
+        <translation>Duplicitní SI</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="197"/>
+        <source>Missing SI</source>
+        <translation>Chybí SI</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="198"/>
+        <source>Lent card not returned</source>
+        <translation>Nevrácený půjčený čip</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="199"/>
+        <source>Multiple readouts</source>
+        <translation>Vícenásobné vyčtení</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="200"/>
+        <source>Finished, not read out</source>
+        <translation>Doběhl, nevyčten</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="201"/>
+        <source>Relay leg count</source>
+        <translation>Počet úseků</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="202"/>
+        <source>Missing leg</source>
+        <translation>Chybějící úsek</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="203"/>
+        <source>Duplicate leg</source>
+        <translation>Duplicitní úsek</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="204"/>
+        <source>Leg out of range</source>
+        <translation>Úsek mimo rozsah</translation>
     </message>
 </context>
 <context>

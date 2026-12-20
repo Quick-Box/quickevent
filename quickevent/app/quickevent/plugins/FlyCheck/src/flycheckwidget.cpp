@@ -1,0 +1,218 @@
+#include "flycheckwidget.h"
+#include "flychecks.h"
+#include "partwidget.h"
+
+#include <plugins/Event/src/eventplugin.h>
+#include <plugins/Runs/src/runswidget.h>
+
+#include <qf/core/exception.h>
+#include <qf/core/utils/table.h>
+#include <qf/gui/dialogs/messagebox.h>
+#include <qf/gui/framework/mainwindow.h>
+#include <qf/gui/model/tablemodel.h>
+#include <qf/gui/tableview.h>
+#include <qf/gui/tableviewtoolbar.h>
+
+#include <QApplication>
+#include <QHBoxLayout>
+#include <QDateTime>
+#include <QLabel>
+#include <QLocale>
+#include <QPushButton>
+#include <QStyle>
+#include <QTimer>
+#include <QVBoxLayout>
+
+#include <functional>
+
+using qf::gui::framework::getPlugin;
+using Event::EventPlugin;
+
+namespace FlyCheck {
+
+namespace {
+enum Column { ColSeverity, ColCheck, ColClass, ColName, ColSi, ColMessage };
+}
+
+/// in-memory model, reload() runs the checks again
+class FindingsModel : public qf::gui::model::TableModel
+{
+public:
+	using TableModel::TableModel;
+
+	std::function<qf::core::utils::Table ()> loadTable;
+
+	bool reload() override
+	{
+		if (loadTable) {
+			setTable(loadTable());
+		}
+		return TableModel::reload();
+	}
+	QVariant data(const QModelIndex &index, int role) const override
+	{
+		if (role == Qt::DecorationRole && index.column() == ColSeverity) {
+			const auto severity = static_cast<Severity>(tableRow(index.row()).value(QStringLiteral("severityId")).toInt());
+			return QApplication::style()->standardIcon(severity == Severity::Error ? QStyle::SP_MessageBoxCritical : QStyle::SP_MessageBoxWarning);
+		}
+		return TableModel::data(index, role);
+	}
+};
+
+FlyCheckWidget::FlyCheckWidget(QWidget *parent)
+	: Super(parent)
+{
+	m_model = new FindingsModel(this);
+	m_model->addColumn("severity", tr("Severity"));
+	m_model->addColumn("check", tr("Check"));
+	m_model->addColumn("className", tr("Class"));
+	m_model->addColumn("name", tr("Competitor"));
+	m_model->addColumn("siId", tr("SI"));
+	m_model->addColumn("message", tr("Description"));
+	m_model->loadTable = [this]() {
+		qf::core::utils::Table::FieldList fields;
+		for (const auto *name : {"severityId", "competitorId", "siId"}) {
+			fields << qf::core::utils::Table::Field(QString::fromLatin1(name), QMetaType::Int);
+		}
+		for (const auto *name : {"severity", "check", "className", "name", "message"}) {
+			fields << qf::core::utils::Table::Field(QString::fromLatin1(name), QMetaType::QString);
+		}
+		qf::core::utils::Table table(fields);
+		auto *event_plugin = getPlugin<EventPlugin>();
+		if (!event_plugin->isEventOpen()) {
+			setSummary({}, {});
+			return table;
+		}
+		const bool is_relays = event_plugin->eventConfig().isRelays();
+		m_model->setColumn(ColName, m_model->columnDefinition(ColName).setCaption(is_relays ? tr("Competitor / relay") : tr("Competitor")));
+		QList<Finding> findings;
+		try {
+			findings = FlyChecks::run(event_plugin->currentStageId(), is_relays);
+		}
+		catch (const qf::core::Exception &e) {
+			qf::gui::dialogs::MessageBox::showException(this, e);
+		}
+		int error_cnt = 0;
+		for (const auto &f : findings) {
+			if (f.severity == Severity::Error) {
+				error_cnt++;
+			}
+			auto &row = table.appendRow();
+			row.setValue("severityId", static_cast<int>(f.severity));
+			row.setValue("competitorId", f.competitorId);
+			if (f.siId > 0) {
+				row.setValue("siId", f.siId);
+			}
+			row.setValue("severity", FlyChecks::severityName(f.severity));
+			row.setValue("check", FlyChecks::checkName(f.type));
+			row.setValue("className", f.className);
+			row.setValue("name", f.name);
+			row.setValue("message", f.message);
+			row.clearEditFlags();
+		}
+		setSummary(QString::number(error_cnt), QString::number(findings.size() - error_cnt));
+		return table;
+	};
+
+	m_tableView = new qf::gui::TableView();
+	m_tableView->setReadOnly(true);
+	m_tableView->setInsertRowEnabled(false);
+	m_tableView->setRemoveRowEnabled(false);
+	m_tableView->setCloneRowEnabled(false);
+	m_tableView->setDirtyRowsMenuSectionEnabled(false);
+	m_tableView->setTableModel(m_model);
+	m_tableView->setToolTip(tr("Double click to edit the competitor"));
+	connect(m_tableView, &qf::gui::TableView::doubleClicked, this, &FlyCheckWidget::onDoubleClicked);
+
+	auto *tool_bar = new qf::gui::TableViewToolBar();
+	tool_bar->setTableView(m_tableView);
+	// Run check reloads the table and resizes the columns, only the filter is needed
+	for (auto *a : tool_bar->actions()) {
+		if (a->objectName() == QLatin1String("reload") || a->objectName() == QLatin1String("resizeColumnsToContents")) {
+			tool_bar->removeAction(a);
+		}
+	}
+	auto *bt_run = new QPushButton(tr("&Run check"));
+	connect(bt_run, &QPushButton::clicked, this, [this]() {
+		m_tableView->reload();
+		m_tableView->resizeColumnsToContents();
+		m_lastCheck = QDateTime::currentDateTime();
+		updateLastCheckLabel();
+	});
+	m_lblLastCheck = new QLabel();
+	updateLastCheckLabel();
+	auto *last_check_timer = new QTimer(this);
+	connect(last_check_timer, &QTimer::timeout, this, &FlyCheckWidget::updateLastCheckLabel);
+	last_check_timer->start(30 * 1000);
+
+	m_lblSummary = new QLabel();
+	auto *lyt_summary = new QHBoxLayout();
+	lyt_summary->addWidget(m_lblSummary);
+	setSummary({}, {});
+	lyt_summary->addStretch();
+
+	auto *lyt_tools = new QHBoxLayout();
+	lyt_tools->addWidget(tool_bar);
+	lyt_tools->addWidget(bt_run);
+	lyt_tools->addWidget(m_lblLastCheck);
+	lyt_tools->addStretch();
+
+	auto *layout = new QVBoxLayout(this);
+	layout->addLayout(lyt_summary);
+	layout->addLayout(lyt_tools);
+	layout->addWidget(m_tableView, 1);
+}
+
+void FlyCheckWidget::settleDownInPartWidget(::PartWidget *part_widget)
+{
+	connect(part_widget, &::PartWidget::resetPartRequest, this, &FlyCheckWidget::clear);
+	connect(getPlugin<EventPlugin>(), &EventPlugin::currentStageIdChanged, this, &FlyCheckWidget::clear);
+}
+
+void FlyCheckWidget::clear()
+{
+	m_model->clearRows();
+	setSummary({}, {});
+	m_lastCheck = {};
+	updateLastCheckLabel();
+}
+
+void FlyCheckWidget::updateLastCheckLabel()
+{
+	if (!m_lastCheck.isValid()) {
+		m_lblLastCheck->setText(tr("Not checked yet"));
+		m_lblLastCheck->setToolTip({});
+		return;
+	}
+	const auto min = m_lastCheck.secsTo(QDateTime::currentDateTime()) / 60;
+	QString ago;
+	if (min < 1) {
+		ago = tr("just now");
+	}
+	else if (min < 60) {
+		ago = tr("%1 min ago").arg(min);
+	}
+	else {
+		ago = tr("%1 h %2 min ago").arg(min / 60).arg(min % 60);
+	}
+	m_lblLastCheck->setText(tr("Last check: %1").arg(ago));
+	m_lblLastCheck->setToolTip(QLocale().toString(m_lastCheck, QLocale::ShortFormat));
+}
+
+void FlyCheckWidget::setSummary(const QString &errors, const QString &warnings)
+{
+	// "??" until the checks are run
+	m_lblSummary->setText(QStringLiteral("<b>%1:</b> %2&nbsp;&nbsp;&nbsp;<b>%3:</b> %4")
+			.arg(tr("Errors"), errors.isEmpty() ? QStringLiteral("??") : errors, tr("Warnings"), warnings.isEmpty() ? QStringLiteral("??") : warnings));
+}
+
+void FlyCheckWidget::onDoubleClicked(const QModelIndex &index)
+{
+	const int row = m_tableView->toTableModelIndex(index).row();
+	const int competitor_id = m_model->tableRow(row).value(QStringLiteral("competitorId")).toInt();
+	if (competitor_id > 0) {
+		RunsWidget::showEditCompetitorDialog(competitor_id, this);
+	}
+}
+
+}
