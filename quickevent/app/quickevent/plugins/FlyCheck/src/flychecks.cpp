@@ -25,7 +25,7 @@ const auto RUNNER_JOINS = QStringLiteral(
 	" LEFT JOIN relays ON relays.id=runs.relayId"
 	" LEFT JOIN classes ON classes.id=COALESCE(relays.classId, competitors.classId)"
 	" LEFT JOIN classdefs ON classdefs.classId=classes.id AND classdefs.stageId=runs.stageId");
-/// cards.startTime value when the start was not punched
+/// cards.startTime and cards.checkTime value when not punched
 const auto NO_START_PUNCH = QStringLiteral("61166");
 
 QString timeStr(const QVariant &msec)
@@ -128,10 +128,15 @@ void addFinishedNotReadOut(QList<Finding> &findings, int stage_id)
 	q.execThrow("SELECT DISTINCT punches.siId, runs.competitorId, classes.name, " + RUNNER_NAME
 			+ " FROM punches"
 			+ " LEFT JOIN runs ON runs.stageId=punches.stageId AND runs.siId=punches.siId AND runs.isRunning"
+			+ " AND NOT EXISTS (SELECT 1 FROM cards WHERE cards.runId=runs.id)"
 			+ RUNNER_JOINS
 			+ " WHERE punches.stageId=" + QString::number(stage_id)
 			+ " AND punches.code=" + QString::number(quickevent::core::CodeDef::FINISH_PUNCH_CODE)
-			+ " AND NOT EXISTS (SELECT 1 FROM cards WHERE cards.stageId=punches.stageId AND cards.siId=punches.siId)"
+			// a reused card is read out for the punch only if its run finished at the punch time or later
+			// ponytail: 1 min tolerance for station clock differences, finish without time is taken as read out
+			+ " AND NOT EXISTS (SELECT 1 FROM cards LEFT JOIN runs AS card_runs ON card_runs.id=cards.runId"
+			+ " WHERE cards.stageId=punches.stageId AND cards.siId=punches.siId"
+			+ " AND (card_runs.finishTimeMs IS NULL OR card_runs.finishTimeMs >= punches.timeMs - 60000))"
 			+ " ORDER BY punches.siId");
 	while (q.next()) {
 		const int competitor_id = q.value(1).toInt();
@@ -161,7 +166,7 @@ void addRelayFindings(QList<Finding> &findings, int stage_id)
 
 	// relay id -> (leg, competitor id)
 	QMap<int, QList<std::pair<int, int>>> relay_legs;
-	q.execThrow("SELECT relayId, leg, competitorId FROM runs WHERE relayId IS NOT NULL AND stageId=" + QString::number(stage_id));
+	q.execThrow("SELECT relayId, leg, competitorId FROM runs WHERE relayId IS NOT NULL AND isRunning AND competitorId IS NOT NULL AND stageId=" + QString::number(stage_id));
 	while (q.next()) {
 		relay_legs[q.value(0).toInt()] << std::make_pair(q.value(1).toInt(), q.value(2).toInt());
 	}
@@ -242,7 +247,12 @@ void addSameCourseClasses(QList<Finding> &findings, int stage_id)
 {
 	struct ClassBlock { QString name; int first; int last; int interval; };
 	qf::core::sql::Query q;
-	q.execThrow("SELECT classdefs.courseId, courses.name, classes.name, classdefs.startTimeMin, classdefs.lastStartTimeMin, classdefs.startIntervalMin"
+	// last start is estimated from the runner count when the start list is not drawn yet
+	q.execThrow("SELECT classdefs.courseId, courses.name, classes.name, classdefs.startTimeMin,"
+			" COALESCE(classdefs.lastStartTimeMin, classdefs.startTimeMin + classdefs.startIntervalMin * ("
+			"  SELECT COUNT(*) - 1 FROM runs JOIN competitors ON competitors.id=runs.competitorId"
+			"  WHERE competitors.classId=classdefs.classId AND runs.stageId=classdefs.stageId AND runs.isRunning)),"
+			" classdefs.startIntervalMin"
 			" FROM classdefs JOIN classes ON classes.id=classdefs.classId JOIN courses ON courses.id=classdefs.courseId"
 			" WHERE classdefs.startIntervalMin > 0 AND classdefs.startTimeMin IS NOT NULL AND classdefs.stageId=" + QString::number(stage_id)
 			+ " ORDER BY classdefs.courseId, classdefs.startTimeMin");
@@ -267,8 +277,11 @@ void addSameCourseClasses(QList<Finding> &findings, int stage_id)
 						.arg(q.value(1).toString()).arg(gap).arg(required_gap)};
 			}
 		}
+		// keep the class ending last, a long class can interleave more following classes
+		if (course_id != prev_course_id || cur.last >= prev.last) {
+			prev = cur;
+		}
 		prev_course_id = course_id;
-		prev = cur;
 	}
 }
 
@@ -347,15 +360,16 @@ QList<Finding> FlyChecks::run(int stage_id, bool is_relays)
 	}
 	addRunnerFindings(findings, Severity::Error, CheckType::BadCheck, stage_id,
 			"runs.badCheck",
-			"runs.checkTimeMs, runs.startTimeMs",
+			// runs.checkTimeMs is 0, not NULL, when the check was not punched
+			"runs.checkTimeMs, runs.startTimeMs, EXISTS (SELECT 1 FROM cards WHERE cards.runId=runs.id AND cards.checkTime=" + NO_START_PUNCH + ")",
 			[](const auto &q) {
-				return q.value(4).isNull()
+				return q.value(6).toBool()
 						? tr("Card was not checked")
 						: tr("Check %1 is too long before start %2").arg(timeStr(q.value(4)), timeStr(q.value(5)));
 			});
 	addRunnerFindings(findings, Severity::Warning, CheckType::CheckMissing, stage_id,
-			"NOT runs.badCheck AND runs.checkTimeMs IS NULL"
-			" AND EXISTS (SELECT 1 FROM cards WHERE cards.runId=runs.id AND cards.startTime=" + NO_START_PUNCH + ")",
+			"NOT runs.badCheck"
+			" AND EXISTS (SELECT 1 FROM cards WHERE cards.runId=runs.id AND cards.startTime=" + NO_START_PUNCH + " AND cards.checkTime=" + NO_START_PUNCH + ")",
 			"NULL", [](const auto &) { return tr("Card has neither check nor start punch"); });
 	addFastFirstControl(findings, stage_id);
 	return findings;
