@@ -197,7 +197,8 @@ CREATE TABLE {{eventId}}.clubs (
 	id serial PRIMARY KEY,
 	name character varying,
 	abbr character varying,
-	importId integer
+	importId integer,
+	region character varying
 );
 CREATE INDEX clubs_ix0 ON {{eventId}}.clubs (abbr);
 ;

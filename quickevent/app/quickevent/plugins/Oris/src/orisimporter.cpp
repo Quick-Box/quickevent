@@ -1041,7 +1041,7 @@ void OrisImporter::importClubs(std::function<void ()> success_callback)
 			qf::core::sql::Transaction transaction;
 			qf::core::sql::Query q;
 			q.exec("DELETE FROM clubs WHERE importId IS NOT NULL", qf::core::Exception::Throw);
-			q.prepare("INSERT INTO clubs (name, abbr, importId) VALUES (:name, :abbr, :importId)", qf::core::Exception::Throw);
+			q.prepare("INSERT INTO clubs (name, abbr, importId, region) VALUES (:name, :abbr, :importId, :region)", qf::core::Exception::Throw);
 			for(auto it = data.constBegin(); it != data.constEnd(); ++it) {
 				QJsonObject obj = it.value().toObject();
 				//Log.debug(JSON.stringify(obj, null, 2));
@@ -1051,6 +1051,7 @@ void OrisImporter::importClubs(std::function<void ()> success_callback)
 				q.bindValue(":abbr", abbr);
 				q.bindValue(":name", name);
 				q.bindValue(":importId", obj.value(QStringLiteral("ID")).toString().toInt());
+				q.bindValue(":region", obj.value(QStringLiteral("Region")).toString());
 				q.exec(qf::core::Exception::Throw);
 
 				items_processed++;

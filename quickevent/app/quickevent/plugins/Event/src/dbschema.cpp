@@ -97,12 +97,26 @@ bool migrate_31000(const Connection &conn)
 	return true;
 }
 
+bool migrate_31100(const Connection &conn)
+{
+	if (!has_column(conn, "clubs", "region")) {
+		qfInfo() << "Adding region column to clubs";
+		return exec_sql(conn,
+				QStringList {
+				"ALTER TABLE clubs ADD COLUMN region character varying",
+				},
+				std::nullopt);
+	}
+	return true;
+}
+
 // oldest event data version the migrations below can start from
 constexpr int MIN_MIGRATABLE_VERSION = 30900;
 
 // migration stack, append new migrations to the end
 constexpr Migration MIGRATIONS[] = {
 	{.version=31000, .apply=migrate_31000},
+	{.version=31100, .apply=migrate_31100},
 };
 
 constexpr bool migrations_are_ascending()

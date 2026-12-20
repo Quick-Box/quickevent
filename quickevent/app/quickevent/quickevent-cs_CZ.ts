@@ -7909,6 +7909,11 @@ Nejprve se připoj k databázi (pracovní adresář nebo SQL server), poté vytv
 <context>
     <name>PrintAwardsOptionsDialogWidget</name>
     <message>
+        <location filename="plugins/Runs/src/printawardsoptionsdialogwidget.ui" line="0"/>
+        <source>Region</source>
+        <translation>Oblast</translation>
+    </message>
+    <message>
         <location filename="plugins/Runs/src/printawardsoptionsdialogwidget.ui" line="14"/>
         <source>Dialog</source>
         <translation>Dialog</translation>
@@ -7976,6 +7981,11 @@ Nejprve se připoj k databázi (pracovní adresář nebo SQL server), poté vytv
 </context>
 <context>
     <name>PrintRelayAwardsOptionsDialogWidget</name>
+    <message>
+        <location filename="plugins/Relays/src/printrelayawardsoptionsdialogwidget.ui" line="0"/>
+        <source>Region</source>
+        <translation>Oblast</translation>
+    </message>
     <message>
         <location filename="plugins/Relays/src/printrelayawardsoptionsdialogwidget.ui" line="14"/>
         <source>Print Relay Awards</source>
@@ -11266,6 +11276,14 @@ Soubor s logem: %1</translation>
     </message>
 </context>
 <context>
+    <name>QuickEventReportHeader</name>
+    <message>
+        <location filename="../../../build-msvc-ninja/quickevent/app/quickevent/report_translations.cpp" line="0"/>
+        <source>Region</source>
+        <translation>Oblast</translation>
+    </message>
+</context>
+<context>
     <name>results_stage</name>
     <message>
         <location filename="../../../build-msvc-ninja/quickevent/app/quickevent/report_translations.cpp" line="65"/>
@@ -11400,6 +11418,11 @@ Soubor s logem: %1</translation>
 </context>
 <context>
     <name>startList_classes_nstages</name>
+    <message>
+        <location filename="../../../build-msvc-ninja/quickevent/app/quickevent/report_translations.cpp" line="0"/>
+        <source>Region</source>
+        <translation>Oblast</translation>
+    </message>
     <message numerus="yes">
         <location filename="../../../build-msvc-ninja/quickevent/app/quickevent/report_translations.cpp" line="78"/>
         <source>Start list by classes for %n stage(s)</source>

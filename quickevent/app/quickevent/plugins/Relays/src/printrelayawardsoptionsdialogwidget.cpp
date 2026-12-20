@@ -21,6 +21,7 @@ PrintRelayAwardsOptionsDialogWidget::PrintRelayAwardsOptionsDialogWidget(QWidget
 	ui->setupUi(this);
 
 	refreshTemplateList();
+	quickevent::gui::ReportOptionsDialog::fillRegionComboBox(ui->cbxRegion);
 
 	connect(ui->btnDesigner, &QPushButton::clicked, this, &PrintRelayAwardsOptionsDialogWidget::onDesignerClicked);
 }
@@ -69,6 +70,8 @@ QVariantMap PrintRelayAwardsOptionsDialogWidget::printOptions() const
 	ret["classFilterType"]   = filterOpts.classFilterType();
 	ret["useClassFilter"]    = filterOpts.isUseClassFilter();
 	ret["invertClassFilter"] = filterOpts.isInvertClassFilter();
+	ret["regionFilterText"] = ui->cbxRegion->currentData().toString();
+	ret["regionFilter"] = quickevent::gui::ReportOptionsDialog::sqlRegionWhereExpression(ui->cbxRegion->currentData().toString());
 
 	return ret;
 }
@@ -86,6 +89,7 @@ void PrintRelayAwardsOptionsDialogWidget::setPrintOptions(const QVariantMap &opt
 	ui->grpClassFilter->setChecked(opts.value("useClassFilter", false).toBool());
 	ui->edFilter->setText(opts.value("classFilterText").toString());
 	ui->chkClassFilterDoesntMatch->setChecked(opts.value("invertClassFilter", false).toBool());
+	ui->cbxRegion->setCurrentIndex(std::max(ui->cbxRegion->findData(opts.value("regionFilterText").toString()), 0));
 	int ft = opts.value("classFilterType", 0).toInt();
 	if (ft == 1)      ui->btRegExp->setChecked(true);
 	else if (ft == 2) ui->btClassNames->setChecked(true);

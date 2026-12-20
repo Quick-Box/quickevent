@@ -9,6 +9,8 @@
 #include <QDialog>
 #include <QVariantMap>
 
+class QComboBox;
+
 namespace quickevent {
 namespace gui {
 
@@ -75,6 +77,8 @@ public:
 		QF_VARIANTMAP_FIELD(bool, is, set, InvertClassFilter)
 		QF_VARIANTMAP_FIELD2(int, s, setS, tartListPrintVacantsOption, 0)
 		QF_VARIANTMAP_FIELD(bool, is, set, StartListPrintStartNumbers)
+		QF_VARIANTMAP_FIELD(bool, is, set, StartListPrintRegion)
+		QF_VARIANTMAP_FIELD(QString, r, setR, egionFilter)
 		QF_VARIANTMAP_FIELD2(int, s, setS, tagesCount, 1)
 		QF_VARIANTMAP_FIELD2(int, l, setL, egsCount, 1)
 		QF_VARIANTMAP_FIELD2(int, r, setR, esultNumPlaces, 9999)
@@ -94,6 +98,7 @@ public:
 	int exec() override;
 
 	void setStartListPrintVacantsVisible(bool b);
+	void setStartListPrintRegionVisible(bool b);
 	void setStartListForRelays();
 
 	QString persistentSettingsPath() override;
@@ -131,6 +136,10 @@ public:
 	Q_INVOKABLE int resultNumPlaces() const;
 	Q_INVOKABLE QString sqlWhereExpression(const int stage_id = 1) const;
 	static QString sqlWhereExpression(const Options &opts, const int stage_id);
+	/// condition on clubs.region for the competitors or relays query, empty if region is empty
+	static QString sqlRegionWhereExpression(const QString &region);
+	/// fills combo box with "All regions" item followed by regions found in clubs table
+	static void fillRegionComboBox(QComboBox *combo_box);
 	static QString getClassesForStartNumber(const int number, const int stage_id);
 protected:
 	//void showEvent(QShowEvent *event) override;

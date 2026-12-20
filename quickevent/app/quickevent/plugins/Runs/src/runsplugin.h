@@ -90,15 +90,15 @@ public:
 	static int latlng_distance(double lat1, double lng1, double lat2, double lng2);
 
 	Q_INVOKABLE int cardForRun(int run_id);
-	qf::core::utils::TreeTable currentStageResultsTable(const QString &class_filter = QString(), int max_competitors_in_class = 0, bool exclude_disq = false, int max_points = 0);
+	qf::core::utils::TreeTable currentStageResultsTable(const QString &class_filter = QString(), int max_competitors_in_class = 0, bool exclude_disq = false, int max_points = 0, const QString &competitor_filter = QString());
 	Q_INVOKABLE QVariant currentStageResultsTableData(const QString &class_filter, int max_competitors_in_class = 0, bool exclude_disq = false);
 
 	Q_INVOKABLE QVariant stageResultsTableData(int stage_id, const QString &class_filter, int max_competitors_in_class = 0, bool exclude_disq = false);
-	qf::core::utils::TreeTable stageResultsTable(int stage_id, const QString &class_filter = QString(), int max_competitors_in_class = 0, bool exclude_disq = false, bool add_laps = false, int max_points = 0, bool apply_result_list_mode = true);
+	qf::core::utils::TreeTable stageResultsTable(int stage_id, const QString &class_filter = QString(), int max_competitors_in_class = 0, bool exclude_disq = false, bool add_laps = false, int max_points = 0, bool apply_result_list_mode = true, const QString &competitor_filter = QString());
 
-	qf::core::utils::Table nstagesClassResultsTable(int stages_count, int class_id, int places = -1, bool exclude_disq = true, int max_points = 0, int best_results_count = 0);
-	qf::core::utils::TreeTable nstagesResultsTable(const QString &class_filter, int stages_count, int places = -1, bool exclude_disq = true);
-	qf::core::utils::TreeTable nstagesPointResultsTable(const QString &class_filter, int stages_count, int max_points, int places = -1, bool exclude_disq = true, int best_results_count = 0);
+	qf::core::utils::Table nstagesClassResultsTable(int stages_count, int class_id, int places = -1, bool exclude_disq = true, int max_points = 0, int best_results_count = 0, const QString &competitor_filter = QString());
+	qf::core::utils::TreeTable nstagesResultsTable(const QString &class_filter, int stages_count, int places = -1, bool exclude_disq = true, const QString &competitor_filter = QString());
+	qf::core::utils::TreeTable nstagesPointResultsTable(const QString &class_filter, int stages_count, int max_points, int places = -1, bool exclude_disq = true, int best_results_count = 0, const QString &competitor_filter = QString());
 	//Q_INVOKABLE QVariant nstagesResultsTableData(int stages_count, int places = -1, bool exclude_disq = true);
 	Q_INVOKABLE void showRunsTable(int stage_id, int class_id, bool show_offrace, const QString &sort_column = QString(), int select_competitor_id = 0);
 

@@ -296,7 +296,7 @@ struct Relay
 };
 }
 
-qf::core::utils::TreeTable RelaysPlugin::nLegsResultsTable(const QString &where_option, int leg_count, int places, bool exclude_not_finish)
+qf::core::utils::TreeTable RelaysPlugin::nLegsResultsTable(const QString &where_option, int leg_count, int places, bool exclude_not_finish, const QString &relay_filter)
 {
 	qfLogFuncFrame() << "leg cnt:" << leg_count;
 	qf::core::utils::TreeTable tt;
@@ -313,11 +313,15 @@ qf::core::utils::TreeTable RelaysPlugin::nLegsResultsTable(const QString &where_
 	qfs::Query q;
 	q.execThrow(qb.toString());
 	while(q.next()) {
+		qf::core::utils::TreeTable tt2 = nLegsClassResultsTable(q.value("classes.id").toInt(), leg_count, places, exclude_not_finish, relay_filter);
+		// relay filter (region) can leave class without relays, such class is not printed
+		if(!relay_filter.isEmpty() && tt2.rowCount() == 0) {
+			continue;
+		}
 		int ix = tt.appendRow();
 		qf::core::utils::TreeTableRow tt_row = tt.row(ix);
 		tt_row.setValue("classId", q.value("classes.id"));
 		tt_row.setValue("className", q.value("classes.name"));
-		qf::core::utils::TreeTable tt2 = nLegsClassResultsTable(q.value("classes.id").toInt(), leg_count, places, exclude_not_finish);
 		tt_row.appendTable(tt2);
 		tt.setRow(ix, tt_row);
 		//qfDebug() << tt2.toString();
@@ -343,7 +347,7 @@ QPair <int, QString> getClubFromName(QString name)
 }
 }
 
-qf::core::utils::TreeTable RelaysPlugin::nLegsClassResultsTable(int class_id, int leg_count, int max_places, bool exclude_not_finish)
+qf::core::utils::TreeTable RelaysPlugin::nLegsClassResultsTable(int class_id, int leg_count, int max_places, bool exclude_not_finish, const QString &relay_filter)
 {
 	const auto time_precision = qog::TimeMs::defaultTimeMeasurementPrecision();
 	int max_leg = 0;
@@ -375,7 +379,8 @@ qf::core::utils::TreeTable RelaysPlugin::nLegsClassResultsTable(int class_id, in
 				.from("relays")
 				.join("relays.club", "clubs.abbr")
 				.where("relays.classId=" QF_IARG(class_id))
-				.where("relays.isRunning");
+				.where("relays.isRunning")
+				.where(relay_filter);
 		q.execThrow(qb.toString());
 		while(q.next()) {
 			Relay r;

@@ -441,6 +441,13 @@
         </property>
        </widget>
       </item>
+      <item row="4" column="1">
+       <widget class="QCheckBox" name="chkStartOpts_PrintRegion">
+        <property name="text">
+         <string>Print region</string>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>
@@ -545,6 +552,16 @@
         </property>
        </widget>
       </item>
+      <item>
+       <widget class="QLabel" name="lblRegion">
+        <property name="text">
+         <string>Region</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="cbxRegion"/>
+      </item>
      </layout>
     </widget>
    </item>
@@ -593,10 +610,12 @@
   <tabstop>chkClassFilterDoesntMatch</tabstop>
   <tabstop>edNumPlaces</tabstop>
   <tabstop>chkExcludeDisq</tabstop>
+  <tabstop>cbxRegion</tabstop>
   <tabstop>edStartersOptionsLineSpacing</tabstop>
   <tabstop>cbxStartNumber</tabstop>
   <tabstop>cbxStartOpts_PrintVacants</tabstop>
   <tabstop>chkStartOpts_PrintStartNumbers</tabstop>
+  <tabstop>chkStartOpts_PrintRegion</tabstop>
   <tabstop>btStartTimes1</tabstop>
   <tabstop>btStartTimes2</tabstop>
   <tabstop>btStartOrder1</tabstop>
