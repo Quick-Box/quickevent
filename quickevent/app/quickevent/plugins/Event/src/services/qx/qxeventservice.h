@@ -17,13 +17,15 @@ class QxEventServiceSettings : public ServiceSettings
 {
 	using Super = ServiceSettings;
 
-	QF_VARIANTMAP_FIELD2(QString, s, setS, hvBrokerUrl, "tcp://localhost?user=qe&password=test")
+	QF_VARIANTMAP_FIELD(QString, s, setS, hvBrokerUrl)
 	QF_VARIANTMAP_FIELD2(bool, is, set, LocalBroker, false)
 	// API token is a secret, it must not be stored in the event DB config table,
 	// which is shared with other clients and with the server in Replica mode
 	QF_VARIANTMAP_FIELD(QString, a, setA, piToken)
 public:
 	QxEventServiceSettings(const QVariantMap &o = QVariantMap()) : Super(o) {}
+
+	static QString defaultBrokerUrl(bool is_local_host);
 };
 
 class QxEventService : public Service

@@ -293,6 +293,12 @@ target_sources(quickevent PRIVATE "${REPORT_TR_SOURCE}")
 target_include_directories(quickevent PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(quickevent PUBLIC libquickeventcore libquickeventgui libqfgui libsiut libshviotqt)
 
+# Password of the 'qe' user on a local qxeventd broker; injected by CI from a GitHub secret, never commit it
+set(QX_QE_PASSWORD "" CACHE STRING "Password of the qe user for the local qxeventd broker")
+if(QX_QE_PASSWORD)
+	target_compile_definitions(quickevent PRIVATE QX_QE_PASSWORD="${QX_QE_PASSWORD}")
+endif()
+
 # Extract version from appversion.h
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/src/appversion.h" APP_VERSION_H)
 string(REGEX MATCH "#define APP_VERSION \"([0-9.]+)\"" _ ${APP_VERSION_H})

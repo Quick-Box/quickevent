@@ -79,6 +79,9 @@ QxEventServiceWidget::QxEventServiceWidget(QWidget *parent)
 
 	connect(ui->btQxQxOrg, &QRadioButton::toggled, this, &QxEventServiceWidget::setConnectionType);
 	connect(ui->btLocalhost, &QRadioButton::toggled, this, &QxEventServiceWidget::setConnectionType);
+	connect(ui->btDefaultLocalhostUrl, &QAbstractButton::clicked, this, [this]() {
+		ui->edServerUrl->setText(QxEventServiceSettings::defaultBrokerUrl(true));
+	});
 	ui->btQxQxOrg->setChecked(!settings.isLocalBroker());
 }
 
@@ -131,13 +134,23 @@ bool QxEventServiceWidget::saveSettings()
 {
 	auto *svc = service();
 	if(svc) {
+		QUrl url;
 		auto ss = svc->qxSettings();
 		bool is_localhost = ui->btLocalhost->isChecked();
 		if (is_localhost) {
-			ss.setShvBrokerUrl(ui->edServerUrl->text());
+			auto s = ui->edServerUrl->text().trimmed();
+			if (s.isEmpty()) {
+				s = QxEventServiceSettings::defaultBrokerUrl(is_localhost);
+			}
+			url = QUrl(s);
+			if (!url.isValid()) {
+				return false;
+			}
 		} else {
-			ss.setShvBrokerUrl(brokerUrl());
+			url = QUrl(QxEventServiceSettings::defaultBrokerUrl(is_localhost));
+			Q_ASSERT(url.isValid());
 		}
+		ss.setShvBrokerUrl(url.toString());
 		ss.setLocalBroker(is_localhost);
 		ss.setApiToken(ui->edApiToken->text().trimmed());
 		svc->setSettings(ss);
@@ -250,26 +263,12 @@ void QxEventServiceWidget::requestEventDbModeChange(int index)
 void QxEventServiceWidget::setConnectionType()
 {
 	bool is_localhost = ui->btLocalhost->isChecked();
+	ui->frmLocalhostUrl->setVisible(is_localhost);
 	if (is_localhost) {
-		ui->lblUrl->setVisible(true);
-		ui->edServerUrl->setVisible(true);
+		ui->edServerUrl->setText(QxEventServiceSettings::defaultBrokerUrl(is_localhost));
 	} else {
-		ui->lblUrl->setVisible(false);
-		ui->edServerUrl->setVisible(false);
+		ui->edServerUrl->setText(QxEventServiceSettings::defaultBrokerUrl(is_localhost));
 	}
-}
-
-QString QxEventServiceWidget::brokerUrl() const
-{
-	bool is_localhost = ui->btLocalhost->isChecked();
-	if (is_localhost) {
-		return ui->edServerUrl->text();
-	}
-	auto url = QStringLiteral("tcp://%1?user=qe&%2=%3");
-	url = url.arg("qxqx.org");
-	url = url.arg("password");
-	url = url.arg("2ddf6394ea6");
-	return url;
 }
 
 struct QxEventServiceWidget::DbTransfer

@@ -39,6 +39,24 @@ constexpr auto SIG_EVENT_RECORD_CHANGED = "eventRecordChng";
 }
 
 //===============================================
+// QxEventServiceSettings
+//===============================================
+
+// QX_QE_PASSWORD is provided by the build system (CMake option, set from a CI secret)
+#ifndef QX_QE_PASSWORD
+#define QX_QE_PASSWORD ""
+#endif
+
+QString QxEventServiceSettings::defaultBrokerUrl(bool is_local_host)
+{
+	if (is_local_host) {
+		return QStringLiteral("tcp://localhost:3755?user=qe&password=test");
+	}
+	return QStringLiteral("tcp://qxqx.org:3755?user=qe&password=%1").arg(QStringLiteral(QX_QE_PASSWORD));
+}
+
+
+//===============================================
 // QxClientService
 //===============================================
 QxEventService::QxEventService(QObject *parent)

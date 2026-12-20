@@ -22,6 +22,8 @@ jobs:
 
       - name: Setup CMake
         uses: ./.github/actions/cmake
+        env:
+          QX_QE_PASSWORD: ${{ secrets.QX_QE_PASSWORD }}
         with:
           qt_version: 6.11.3
           use_qt6: ON

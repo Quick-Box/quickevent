@@ -35,7 +35,7 @@ private:
 	void setEventDbModeSelectorVisible(bool is_visible);
 	void requestEventDbModeChange(int index);
 	void setConnectionType();
-	QString brokerUrl() const;
+
 	struct DbTransfer;
 	std::shared_ptr<DbTransfer> createDbTransfer(const char *node_name);
 	void setDbTransferRunning(bool is_running, bool postpone_recchng_signals);
