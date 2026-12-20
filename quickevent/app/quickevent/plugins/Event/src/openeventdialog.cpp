@@ -258,6 +258,12 @@ OpenEventDialog::OpenEventDialog(const QList<EventInfo> &events, int appDbVersio
 
 	connect(ui->searchEdit, &QLineEdit::textChanged, proxy, &EventFilterProxy::setFilter);
 
+	auto *import_btn = ui->buttonBox->addButton(tr("Import event (*.qbe)"), QDialogButtonBox::ActionRole);
+	connect(import_btn, &QPushButton::clicked, this, [this]() {
+		m_selectedAction = RowAction::Import;
+		accept();
+	});
+
 	ui->legend->setText(
 		QStringLiteral("<span style='background:%1;border:1px solid gray'>&nbsp;&nbsp;&nbsp;</span> %2"
 		               "&nbsp;&nbsp;&nbsp;"

@@ -3057,6 +3057,21 @@ Zvažte nastavení intervalu pro všechny kategorie.</translation>
         <translation>Dokumentace</translation>
     </message>
     <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="0"/>
+        <source>Create event</source>
+        <translation>Vytvořit závod</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="53"/>
+        <source>Open event</source>
+        <translation>Otevřít závod</translation>
+    </message>
+    <message>
+        <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="0"/>
+        <source>Edit event</source>
+        <translation>Upravit závod</translation>
+    </message>
+    <message>
         <location filename="plugins/Core/src/widgets/shortcutsdialog.cpp" line="53"/>
         <source>Switch to Classes / Runs / Card reader / Relays / Speaker</source>
         <translation>Přepnout na Kategorie, Úseky / Etapy, Vyčítání SI čipů, Štafety, Komentátor</translation>
@@ -4003,6 +4018,11 @@ Použij: Soubor --&gt; Importovat --&gt; Závod (*.qbe) pro konverzi dat do aktu
 </context>
 <context>
     <name>Event::OpenEventDialog</name>
+    <message>
+        <location filename="plugins/Event/src/openeventdialog.cpp" line="0"/>
+        <source>Import event (*.qbe)</source>
+        <translation>Importovat závod (*.qbe)</translation>
+    </message>
     <message>
         <source>Open event</source>
         <translation type="obsolete">Otevřít závod</translation>
@@ -7910,8 +7930,8 @@ Nejprve se připoj k databázi (pracovní adresář nebo SQL server), poté vytv
     <name>PrintAwardsOptionsDialogWidget</name>
     <message>
         <location filename="plugins/Runs/src/printawardsoptionsdialogwidget.ui" line="14"/>
-        <source>Dialog</source>
-        <translation>Dialog</translation>
+        <source>Print Awards</source>
+        <translation>Tisk diplomů</translation>
     </message>
     <message>
         <location filename="plugins/Runs/src/printawardsoptionsdialogwidget.ui" line="25"/>

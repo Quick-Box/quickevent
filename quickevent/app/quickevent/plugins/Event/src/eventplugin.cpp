@@ -336,15 +336,16 @@ void EventPlugin::onInstalled()
 	connect(m_actConnectDb, &QAction::triggered, this, &EventPlugin::connectToSqlServer);
 
 	m_actOpenEvent = new qfw::Action(tr("&Open event"));
-	m_actOpenEvent->setShortcut(QKeySequence::Open);
+	m_actOpenEvent->setShortcut(Shortcuts::OpenEvent);
 	m_actOpenEvent->setEnabled(false);
 	connect(m_actOpenEvent, &QAction::triggered, this, [this]() { openEvent(); });
 
 	m_actCreateEvent = new qfw::Action(tr("Create eve&nt"));
-	//m_actCreateEvent->setShortcut("Ctrl+N");
+	m_actCreateEvent->setShortcut(Shortcuts::CreateEvent);
 	connect(m_actCreateEvent, &QAction::triggered, this, [this]() { createEvent({}, {}); });
 
 	m_actEditEvent = new qfw::Action(tr("E&dit event"));
+	m_actEditEvent->setShortcut(Shortcuts::EditEvent);
 	m_actEditEvent->setEnabled(false);
 	connect(m_actEditEvent, &QAction::triggered, this, &EventPlugin::editEvent);
 	connect(this, &EventPlugin::eventDbNameChanged, [this](const QString &event_name) {
@@ -1089,6 +1090,11 @@ bool EventPlugin::openEvent(const QString &_event_name)
 					: existingSqlEventNames();
 				if(db_event_names.isEmpty()) { ok = false; break; }
 				continue;
+			}
+			if(dlg.selectedAction() == OpenEventDialog::RowAction::Import) {
+				// importEvent_qbe() offers to open the imported event itself
+				importEvent_qbe();
+				return isEventOpen();
 			}
 			if(dlg.selectedAction() == OpenEventDialog::RowAction::Convert) {
 				const QString from_event = dlg.selectedEventId();

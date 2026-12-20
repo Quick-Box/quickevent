@@ -50,6 +50,9 @@ ShortcutsDialog::ShortcutsDialog(QWidget *parent)
 	// application shortcuts come from shortcuts.h, table, log and relay editor ones are only listed here
 	m_rows = {
 		{whole_app, keyText(Shortcuts::Documentation), tr("Documentation")},
+		{whole_app, keyText(Shortcuts::CreateEvent), tr("Create event")},
+		{whole_app, keyText(Shortcuts::OpenEvent), tr("Open event")},
+		{whole_app, keyText(Shortcuts::EditEvent), tr("Edit event")},
 		{whole_app, keyTexts({Shortcuts::ModuleClasses, Shortcuts::ModuleRuns, Shortcuts::ModuleCardReader, Shortcuts::ModuleRelays, Shortcuts::ModuleSpeaker}), tr("Switch to Classes / Runs / Card reader / Relays / Speaker")},
 		{whole_app, keyText(Shortcuts::Services), tr("Services panel")},
 		{whole_app, keyText(Shortcuts::Registrations), tr("Registrations panel")},
