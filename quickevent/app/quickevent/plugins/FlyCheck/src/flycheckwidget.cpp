@@ -257,7 +257,8 @@ void FlyCheckWidget::onCustomContextMenuRequest(const QPoint &pos)
 	const int si_id = row.value(QStringLiteral("siId")).toInt();
 	QAction a_edit_competitor(tr("Edit competitor"), nullptr);
 	a_edit_competitor.setEnabled(competitor_id > 0);
-	// filter by SI covers all readouts of the card, also unassigned ones and other runners with the same card
+	// filter by SI shows all readouts of the card, also unassigned ones and other runners with the same card;
+	// it is a substring match over all columns, so other rows containing the number may show up too
 	QAction a_show_cards(tr("Show readouts in Card reader"), nullptr);
 	a_show_cards.setEnabled(si_id > 0);
 	QAction *a = QMenu::exec({&a_edit_competitor, &a_show_cards}, m_tableView->viewport()->mapToGlobal(pos));
