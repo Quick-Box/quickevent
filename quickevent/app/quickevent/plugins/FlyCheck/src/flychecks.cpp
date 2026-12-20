@@ -5,6 +5,8 @@
 
 #include <qf/core/sql/query.h>
 
+#include <QJsonArray>
+#include <QJsonDocument>
 #include <QMap>
 #include <QSet>
 
@@ -89,6 +91,34 @@ void addDuplicateSi(QList<Finding> &findings, int stage_id)
 			}
 		}
 	}
+}
+
+/// runs read out more times with different check, start, finish or punches
+/// msec part of punches and auxiliary card data differ between readers, they are ignored
+QStringList runIdsWithDifferentReadouts(int stage_id)
+{
+	const QString stage = QString::number(stage_id);
+	qf::core::sql::Query q;
+	q.execThrow("SELECT runId, checkTime, startTime, finishTime, punches FROM cards WHERE stageId=" + stage
+			+ " AND runId IN (SELECT runId FROM cards WHERE stageId=" + stage + " AND runId > 0 GROUP BY runId HAVING COUNT(*) > 1)");
+	QMap<int, QSet<QString>> run_readouts;
+	while (q.next()) {
+		QStringList data {q.value(1).toString(), q.value(2).toString(), q.value(3).toString()};
+		// punches JSON: [[code, time, msec, ...], ...]
+		const auto punches = QJsonDocument::fromJson(q.value(4).toString().toUtf8()).array();
+		for (const auto &p : punches) {
+			const auto punch = p.toArray();
+			data << QStringLiteral("%1:%2").arg(punch.at(0).toInt()).arg(punch.at(1).toInt());
+		}
+		run_readouts[q.value(0).toInt()] << data.join(';');
+	}
+	QStringList ret;
+	for (auto it = run_readouts.cbegin(); it != run_readouts.cend(); ++it) {
+		if (it.value().size() > 1) {
+			ret << QString::number(it.key());
+		}
+	}
+	return ret;
 }
 
 void addFinishedNotReadOut(QList<Finding> &findings, int stage_id)
@@ -285,7 +315,6 @@ void addFastFirstControl(QList<Finding> &findings, int stage_id)
 QList<Finding> FlyChecks::run(int stage_id, bool is_relays)
 {
 	QList<Finding> findings;
-	const QString stage = QString::number(stage_id);
 	addDuplicateSi(findings, stage_id);
 	addRunnerFindings(findings, Severity::Warning, CheckType::MissingSi, stage_id,
 			"(runs.siId IS NULL OR runs.siId=0)",
@@ -294,13 +323,12 @@ QList<Finding> FlyChecks::run(int stage_id, bool is_relays)
 			"(runs.cardLent OR runs.siId IN (SELECT siId FROM lentcards WHERE NOT ignored)) AND NOT runs.cardReturned"
 			" AND EXISTS (SELECT 1 FROM cards WHERE cards.runId=runs.id)",
 			"NULL", [](const auto &) { return tr("Card was read out but not returned"); });
-	addRunnerFindings(findings, Severity::Warning, CheckType::MultipleReadouts, stage_id,
-			// repeated readout of the same card data is harmless
-			"runs.id IN (SELECT runId FROM cards WHERE stageId=" + stage + " GROUP BY runId HAVING COUNT(DISTINCT"
-			" COALESCE(CAST(checkTime AS VARCHAR), '') || ';' || COALESCE(CAST(startTime AS VARCHAR), '') || ';'"
-			" || COALESCE(CAST(finishTime AS VARCHAR), '') || ';' || COALESCE(punches, '')) > 1)",
-			"(SELECT COUNT(*) FROM cards WHERE cards.runId=runs.id)",
-			[](const auto &q) { return tr("Card read out %1 times with different data").arg(q.value(4).toInt()); });
+	if (const auto run_ids = runIdsWithDifferentReadouts(stage_id); !run_ids.isEmpty()) {
+		addRunnerFindings(findings, Severity::Warning, CheckType::MultipleReadouts, stage_id,
+				"runs.id IN (" + run_ids.join(',') + ")",
+				"(SELECT COUNT(*) FROM cards WHERE cards.runId=runs.id)",
+				[](const auto &q) { return tr("Card read out %1 times with different data").arg(q.value(4).toInt()); });
+	}
 	addFinishedNotReadOut(findings, stage_id);
 	if (is_relays) {
 		addRelayFindings(findings, stage_id);
