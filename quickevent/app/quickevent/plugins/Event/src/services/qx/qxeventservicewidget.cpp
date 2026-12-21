@@ -284,6 +284,8 @@ struct QxEventServiceWidget::DbTransfer
 	qsizetype offset = 0;
 	qsizetype size = 0;
 	qsizetype chunkSize = 0;
+	// generation of the downloaded server snapshot, read fails when it is replaced by a newer one
+	int64_t generation = 0;
 };
 
 std::shared_ptr<QxEventServiceWidget::DbTransfer> QxEventServiceWidget::createDbTransfer(const char *node_name)
@@ -416,7 +418,8 @@ void QxEventServiceWidget::pullEventDb()
 	}
 	setDbTransferRunning(true, false);
 	setMessage(tr("Creating event database snapshot"), MessageType::Progress);
-	callDbFileMethod(download, "snapshot", {}, [this, download](const RpcValue &) {
+	callDbFileMethod(download, "snapshotNow", {}, [this, download](const RpcValue &generation) {
+		download->generation = generation.toInt64();
 		callDbFileMethod(download, "stat", {}, [this, download](const RpcValue &stat) {
 			const auto &stat_map = stat.asIMap();
 			download->size = stat_map.value(FILE_STAT_SIZE).toInt64();
@@ -443,7 +446,7 @@ void QxEventServiceWidget::pullEventDbChunk(const std::shared_ptr<DbTransfer> &d
 
 	setMessage(tr("Downloading event database %1 / %2 kB").arg(download->offset / 1024).arg(download->size / 1024), MessageType::Progress);
 	auto chunk_size = std::min(download->chunkSize, download->size - download->offset);
-	RpcList params{RpcValue(download->offset), RpcValue(chunk_size)};
+	RpcList params{RpcValue(download->offset), RpcValue(chunk_size), RpcValue(download->generation)};
 	callDbFileMethod(download, "read", params, [this, download](const RpcValue &result) {
 		const auto &chunk = result.asBlob();
 		// the server can return less data than requested, but no data means that the file got shorter
@@ -466,7 +469,7 @@ void QxEventServiceWidget::verifyPulledEventDb(const std::shared_ptr<DbTransfer>
 	callDbFileMethod(download, "sha1", {}, [this, download](const RpcValue &result) {
 		const auto &server_sha1 = result.asBlob();
 		const auto sha1 = QCryptographicHash::hash(download->data, QCryptographicHash::Sha1);
-		// the snapshot can be replaced during the download by another client pulling the same event
+		// the snapshot can still be replaced after the last chunk was read
 		if (sha1 != QByteArray(reinterpret_cast<const char*>(server_sha1.data()), static_cast<qsizetype>(server_sha1.size()))) {
 			setMessage(tr("Event database pull error, downloaded data does not match the server SHA-1"), MessageType::Error);
 			setDbTransferRunning(false, false);
