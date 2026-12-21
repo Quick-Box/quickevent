@@ -97,12 +97,51 @@ bool migrate_31000(const Connection &conn)
 	return true;
 }
 
+bool migrate_31100(const Connection &conn)
+{
+	// rename column qxchanges.change_id to qxchanges.source_id
+	// add index on qxchanges (source, source_id)
+	return exec_sql(conn,
+			QStringList {
+			"ALTER TABLE qxchanges RENAME COLUMN change_id TO source_id",
+			"CREATE INDEX qxchanges_ix2 ON qxchanges (source, source_id)",
+			},
+			std::nullopt);
+}
+
+bool migrate_31200(const Connection &conn)
+{
+	// add surrogate primary key lentcards.id, then lentcards can be accessed by qxsql CRUD API like other tables
+	// siId is kept as a unique column
+	return exec_sql(conn,
+			QStringList {
+			"ALTER TABLE lentcards DROP CONSTRAINT lentcards_pkey",
+			"ALTER TABLE lentcards ADD COLUMN id serial PRIMARY KEY",
+			"ALTER TABLE lentcards ALTER COLUMN siId SET NOT NULL",
+			"ALTER TABLE lentcards ADD UNIQUE (siId)",
+			},
+			// SQLite cannot change primary key of existing table, it must be recreated
+			QStringList {
+			"ALTER TABLE lentcards RENAME TO lentcards_old",
+			"CREATE TABLE lentcards (\n"
+			"	id integer PRIMARY KEY,\n"
+			"	siId integer NOT NULL UNIQUE,\n"
+			"	ignored boolean NOT NULL DEFAULT 0,\n"
+			"	note character varying\n"
+			")",
+			"INSERT INTO lentcards (siId, ignored, note) SELECT siId, ignored, note FROM lentcards_old ORDER BY siId",
+			"DROP TABLE lentcards_old",
+			});
+}
+
 // oldest event data version the migrations below can start from
 constexpr int MIN_MIGRATABLE_VERSION = 30900;
 
 // migration stack, append new migrations to the end
 constexpr Migration MIGRATIONS[] = {
 	{.version=31000, .apply=migrate_31000},
+	{.version=31100, .apply=migrate_31100},
+	{.version=31200, .apply=migrate_31200},
 };
 
 constexpr bool migrations_are_ascending()

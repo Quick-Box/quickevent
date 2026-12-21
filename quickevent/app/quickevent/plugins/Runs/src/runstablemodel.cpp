@@ -15,11 +15,11 @@
 #include <qf/core/sql/qxrecchng.h>
 #include <qf/core/sql/query.h>
 #include <qf/core/sql/connection.h>
-#include <qf/core/sql/transaction.h>
-#include <qf/core/assert.h>
 
 #include <QMimeData>
 #include <QTimer>
+
+#include <utility>
 
 using qf::gui::framework::getPlugin;
 using Event::EventPlugin;
@@ -306,49 +306,56 @@ bool RunsTableModel::dropMimeData(const QMimeData *data, Qt::DropAction action, 
 void RunsTableModel::switchStartTimes(int r1, int r2)
 {
 	qfLogFuncFrame() << r1 << r2;
-	int col_stime = columnIndex("startTimeMs");
-	QF_ASSERT(col_stime >= 0, "Bad startTimeMs column!", return);
+	static const auto RUNS = QStringLiteral("runs");
+	static const auto START_TIME_MS = QStringLiteral("starttimems");
 
-	int id1 = value(r1, "runs.id").toInt();
-	int id2 = value(r2, "runs.id").toInt();
+	const int id1 = value(r1, col_runs_id).toInt();
+	const int id2 = value(r2, col_runs_id).toInt();
+	const QVariant v1 = value(r1, col_runs_startTimeMs);
+	const QVariant v2 = value(r2, col_runs_startTimeMs);
+	auto *qxsql = qf::gui::framework::Application::instance()->qxSql();
+
+	auto set_start_time = [](int run_id, const QVariant &start_time, const QVariant &expected) {
+		return qf::core::sql::RecSqlCommand {
+			.op = qf::core::sql::RecOp::Update,
+			.table = RUNS,
+			.id = run_id,
+			.record = {{START_TIME_MS, start_time}},
+			.expected = QVariantMap {{START_TIME_MS, expected}},
+		};
+	};
+	auto is_start_time_changed = [qxsql](int run_id, const QVariant &start_time) {
+		const auto rec = qxsql->readRecord(RUNS, run_id, QStringList{START_TIME_MS});
+		if(!rec) {
+			return true;
+		}
+		const QVariant db_start_time = rec->value(START_TIME_MS);
+		return db_start_time.isNull() != start_time.isNull() || db_start_time.toInt() != start_time.toInt();
+	};
 	QString err_msg;
-	QModelIndex ix1 = index(r1, col_stime);
-	QVariant v1 = ix1.data(Qt::EditRole);
-	QModelIndex ix2 = index(r2, col_stime);
-	QVariant v2 = ix2.data(Qt::EditRole);
-
-	bool is_single_user = sqlConnection().driverName().endsWith(QLatin1String("SQLITE"), Qt::CaseInsensitive);
-	if(is_single_user) {
-		setData(ix1, v2);
-		setData(ix2, v1);
-		postRow(r1, true);
-		postRow(r2, true);
+	bool switched = false;
+	try {
+		// model rows are not edited, the view reloads the model on startTimesSwitched()
+		qxsql->transactionBatch({set_start_time(id1, v2, v1), set_start_time(id2, v1, v2)}, this);
+		switched = true;
+		for(const auto &[run_id, start_time] : {std::pair(id1, v2), std::pair(id2, v1)}) {
+			const QVariantMap dirty_vals {{RUNS + '.' + START_TIME_MS, start_time}};
+			getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_RUN_CHANGED, QVariantList {run_id, dirty_vals});
+		}
+		getPlugin<Runs::RunsPlugin>()->computeStageTime(id1);
+		getPlugin<Runs::RunsPlugin>()->computeStageTime(id2);
 	}
-	else {
-		//qf::core::sql::Transaction transaction(sqlConnection());
-		auto t1 = v1.value<quickevent::core::og::TimeMs>();
-		auto t2 = v2.value<quickevent::core::og::TimeMs>();
-		int msec1 = -1, msec2 = -1;
-		qf::core::sql::Query q(sqlConnection());
-		QString qs = "SELECT id, startTimeMs FROM runs WHERE id IN (" QF_IARG(id1) ", " QF_IARG(id2) ")";
-		q.exec(qs, qf::core::Exception::Throw);
-		while(q.next()) {
-			int id = q.value("id").toInt();
-			if(id == id1)
-				msec1 = q.value("startTimeMs").toInt();
-			else if(id == id2)
-				msec2 = q.value("startTimeMs").toInt();
+	catch (const std::exception &e) {
+		err_msg = QString::fromUtf8(e.what());
+	}
+	if(!err_msg.isEmpty() && !switched) {
+		try {
+			if(is_start_time_changed(id1, v1) || is_start_time_changed(id2, v2)) {
+				err_msg = tr("Mid-air collision switching start times, reload table and try it again.");
+			}
 		}
-		qfDebug() << t1.msec() << msec1 << t2.msec() << msec2;
-		if(msec1 == t1.msec() && msec2 == t2.msec()) {
-			setData(ix1, v2);
-			setData(ix2, v1);
-			postRow(r1, qf::core::Exception::Throw);
-			postRow(r2, qf::core::Exception::Throw);
-			//transaction.commit();
-		}
-		else {
-			err_msg = tr("Mid-air collision switching start times, reload table and try it again.");
+		catch (const std::exception &e) {
+			qfWarning() << "Cannot check start times:" << e.what();
 		}
 	}
 	emit startTimesSwitched(id1, id2, err_msg);

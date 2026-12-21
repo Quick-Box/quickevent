@@ -23,6 +23,8 @@
 #include <QCryptographicHash>
 #include <QPointer>
 #include <QSaveFile>
+#include <QTemporaryDir>
+#include <QMessageBox>
 
 #include <algorithm>
 
@@ -58,6 +60,14 @@ QxEventServiceWidget::QxEventServiceWidget(QWidget *parent)
 	ui->edServerUrl->setText(settings.shvBrokerUrl());
 	ui->edApiToken->setText(svc->apiToken());
 	ui->edEventId->setValue(svc->eventId());
+	ui->cbxNewEventDbMode->addItems(QxEventService::eventDbModes());
+	setEventDbModeSelectorVisible(false);
+	// Set button opens the mode selector, the second click closes it without any change
+	connect(ui->btSetEventDbMode, &QAbstractButton::clicked, this, [this]() {
+		setEventDbModeSelectorVisible(!ui->cbxNewEventDbMode->isVisible());
+	});
+	// activated is emitted on user selection only
+	connect(ui->cbxNewEventDbMode, &QComboBox::activated, this, &QxEventServiceWidget::requestEventDbModeChange);
 	connect(ui->btStartStopService, &QAbstractButton::clicked, this, &QxEventServiceWidget::startStopService);
 	connect(svc, &Service::statusChanged, this, &QxEventServiceWidget::updateServiceStatus);
 	connect(svc, &Service::statusMessageChanged, this, &QxEventServiceWidget::updateServiceStatus);
@@ -69,6 +79,9 @@ QxEventServiceWidget::QxEventServiceWidget(QWidget *parent)
 
 	connect(ui->btQxQxOrg, &QRadioButton::toggled, this, &QxEventServiceWidget::setConnectionType);
 	connect(ui->btLocalhost, &QRadioButton::toggled, this, &QxEventServiceWidget::setConnectionType);
+	connect(ui->btDefaultLocalhostUrl, &QAbstractButton::clicked, this, [this]() {
+		ui->edServerUrl->setText(QxEventServiceSettings::defaultBrokerUrl(true));
+	});
 	ui->btQxQxOrg->setChecked(!settings.isLocalBroker());
 }
 
@@ -121,13 +134,23 @@ bool QxEventServiceWidget::saveSettings()
 {
 	auto *svc = service();
 	if(svc) {
+		QUrl url;
 		auto ss = svc->qxSettings();
 		bool is_localhost = ui->btLocalhost->isChecked();
 		if (is_localhost) {
-			ss.setShvBrokerUrl(ui->edServerUrl->text());
+			auto s = ui->edServerUrl->text().trimmed();
+			if (s.isEmpty()) {
+				s = QxEventServiceSettings::defaultBrokerUrl(is_localhost);
+			}
+			url = QUrl(s);
+			if (!url.isValid()) {
+				return false;
+			}
 		} else {
-			ss.setShvBrokerUrl(brokerUrl());
+			url = QUrl(QxEventServiceSettings::defaultBrokerUrl(is_localhost));
+			Q_ASSERT(url.isValid());
 		}
+		ss.setShvBrokerUrl(url.toString());
 		ss.setLocalBroker(is_localhost);
 		ss.setApiToken(ui->edApiToken->text().trimmed());
 		svc->setSettings(ss);
@@ -144,7 +167,7 @@ void QxEventServiceWidget::startStopService()
 	}
 	// service is started when the broker connection exists, even if it is not connected yet
 	if (svc->rpcConnection()) {
-		svc->stop();
+		svc->setRunning(false);
 	}
 	else {
 		if (!saveSettings()) {
@@ -166,6 +189,11 @@ void QxEventServiceWidget::updateServiceStatus()
 	ui->btStartStopService->setDisabled(m_dbTransferRunning);
 	ui->edEventId->setValue(svc->eventId());
 	ui->edEventDbMode->setText(svc->eventDbMode());
+	const bool can_change_db_mode = svc->isRunning() && svc->eventId() > 0 && !m_dbTransferRunning && !m_dbModeChangeRunning;
+	ui->btSetEventDbMode->setEnabled(can_change_db_mode);
+	if (!can_change_db_mode) {
+		setEventDbModeSelectorVisible(false);
+	}
 
 	QString status = svc->isRunning()? tr("running"): is_started? tr("connecting"): tr("stopped");
 	QString text = tr("Service %1").arg(status);
@@ -187,29 +215,60 @@ void QxEventServiceWidget::updateServiceStatus()
 	}
 }
 
-void QxEventServiceWidget::setConnectionType()
+void QxEventServiceWidget::setEventDbModeSelectorVisible(bool is_visible)
 {
-	bool is_localhost = ui->btLocalhost->isChecked();
-	if (is_localhost) {
-		ui->lblUrl->setVisible(true);
-		ui->edServerUrl->setVisible(true);
-	} else {
-		ui->lblUrl->setVisible(false);
-		ui->edServerUrl->setVisible(false);
+	if (is_visible) {
+		// no preselection, so that even the first item can be activated
+		ui->cbxNewEventDbMode->setCurrentIndex(-1);
+	}
+	ui->cbxNewEventDbMode->setVisible(is_visible);
+	ui->edEventDbMode->setVisible(!is_visible);
+	ui->btSetEventDbMode->setText(is_visible? tr("Cancel"): tr("Set"));
+	if (is_visible) {
+		ui->cbxNewEventDbMode->showPopup();
 	}
 }
 
-QString QxEventServiceWidget::brokerUrl() const
+void QxEventServiceWidget::requestEventDbModeChange(int index)
+{
+	auto *svc = service();
+	if (!svc) {
+		return;
+	}
+	const auto new_mode = ui->cbxNewEventDbMode->itemText(index);
+	const auto old_mode = svc->eventDbMode();
+	setEventDbModeSelectorVisible(false);
+	if (new_mode.isEmpty() || new_mode == old_mode) {
+		return;
+	}
+	if (!qf::gui::dialogs::MessageBox::askYesNo(this, tr("Change database mode of event %1 on the server from %2 to %3?")
+			.arg(svc->eventId()).arg(old_mode.isEmpty()? tr("unknown"): old_mode, new_mode), false)) {
+		return;
+	}
+	m_dbModeChangeRunning = true;
+	updateServiceStatus();
+	setMessage(tr("Changing event database mode to %1").arg(new_mode), MessageType::Progress);
+	svc->requestEventDbModeChange(new_mode, this, [this, new_mode](const QString &error) {
+		m_dbModeChangeRunning = false;
+		if (error.isEmpty()) {
+			setMessage(tr("Event database mode changed to %1").arg(new_mode));
+		}
+		else {
+			setMessage(tr("Event database mode change error: %1").arg(error), MessageType::Error);
+		}
+		updateServiceStatus();
+	});
+}
+
+void QxEventServiceWidget::setConnectionType()
 {
 	bool is_localhost = ui->btLocalhost->isChecked();
+	ui->frmLocalhostUrl->setVisible(is_localhost);
 	if (is_localhost) {
-		return ui->edServerUrl->text();
+		ui->edServerUrl->setText(QxEventServiceSettings::defaultBrokerUrl(is_localhost));
+	} else {
+		ui->edServerUrl->setText(QxEventServiceSettings::defaultBrokerUrl(is_localhost));
 	}
-	auto url = QStringLiteral("tcp://%1?user=qe&%2=%3");
-	url = url.arg("qxqx.org");
-	url = url.arg("password");
-	url = url.arg("2ddf6394ea6");
-	return url;
 }
 
 struct QxEventServiceWidget::DbTransfer
@@ -225,6 +284,8 @@ struct QxEventServiceWidget::DbTransfer
 	qsizetype offset = 0;
 	qsizetype size = 0;
 	qsizetype chunkSize = 0;
+	// generation of the downloaded server snapshot, read fails when it is replaced by a newer one
+	int64_t generation = 0;
 };
 
 std::shared_ptr<QxEventServiceWidget::DbTransfer> QxEventServiceWidget::createDbTransfer(const char *node_name)
@@ -248,7 +309,7 @@ std::shared_ptr<QxEventServiceWidget::DbTransfer> QxEventServiceWidget::createDb
 	auto transfer = std::make_shared<DbTransfer>();
 	transfer->rpc = rpc;
 	transfer->eventId = event_id;
-	transfer->shvPath = QStringLiteral("%1/%2/%3").arg(QxEventService::eventctlShvPath(svc->qxSettings().isLocalBroker())).arg(event_id).arg(QString::fromLatin1(node_name)).toStdString();
+	transfer->shvPath = QStringLiteral("%1/%2/%3").arg(QxEventService::eventctlShvPath()).arg(event_id).arg(QString::fromLatin1(node_name)).toStdString();
 	transfer->metaData = RpcValue::Map{{QX_API_TOKEN_META_KEY, svc->apiToken().toStdString()}};
 	return transfer;
 }
@@ -259,6 +320,7 @@ void QxEventServiceWidget::setDbTransferRunning(bool is_running, bool postpone_r
 	ui->btPullEventDb->setDisabled(is_running);
 	m_dbTransferRunning = is_running;
 	ui->btStartStopService->setDisabled(is_running);
+	updateServiceStatus();
 	// When transfer is finished, successfully or not, the server DB can accept recchng signals again
 	setRecChngSignalsPostponed(is_running && postpone_recchng_signals);
 }
@@ -356,7 +418,8 @@ void QxEventServiceWidget::pullEventDb()
 	}
 	setDbTransferRunning(true, false);
 	setMessage(tr("Creating event database snapshot"), MessageType::Progress);
-	callDbFileMethod(download, "snapshot", {}, [this, download](const RpcValue &) {
+	callDbFileMethod(download, "snapshotNow", {}, [this, download](const RpcValue &generation) {
+		download->generation = generation.toInt64();
 		callDbFileMethod(download, "stat", {}, [this, download](const RpcValue &stat) {
 			const auto &stat_map = stat.asIMap();
 			download->size = stat_map.value(FILE_STAT_SIZE).toInt64();
@@ -383,7 +446,7 @@ void QxEventServiceWidget::pullEventDbChunk(const std::shared_ptr<DbTransfer> &d
 
 	setMessage(tr("Downloading event database %1 / %2 kB").arg(download->offset / 1024).arg(download->size / 1024), MessageType::Progress);
 	auto chunk_size = std::min(download->chunkSize, download->size - download->offset);
-	RpcList params{RpcValue(download->offset), RpcValue(chunk_size)};
+	RpcList params{RpcValue(download->offset), RpcValue(chunk_size), RpcValue(download->generation)};
 	callDbFileMethod(download, "read", params, [this, download](const RpcValue &result) {
 		const auto &chunk = result.asBlob();
 		// the server can return less data than requested, but no data means that the file got shorter
@@ -406,7 +469,7 @@ void QxEventServiceWidget::verifyPulledEventDb(const std::shared_ptr<DbTransfer>
 	callDbFileMethod(download, "sha1", {}, [this, download](const RpcValue &result) {
 		const auto &server_sha1 = result.asBlob();
 		const auto sha1 = QCryptographicHash::hash(download->data, QCryptographicHash::Sha1);
-		// the snapshot can be replaced during the download by another client pulling the same event
+		// the snapshot can still be replaced after the last chunk was read
 		if (sha1 != QByteArray(reinterpret_cast<const char*>(server_sha1.data()), static_cast<qsizetype>(server_sha1.size()))) {
 			setMessage(tr("Event database pull error, downloaded data does not match the server SHA-1"), MessageType::Error);
 			setDbTransferRunning(false, false);
@@ -420,13 +483,66 @@ void QxEventServiceWidget::verifyPulledEventDb(const std::shared_ptr<DbTransfer>
 			setMessage(tr("Event database pull error, cannot decompress downloaded data"), MessageType::Error);
 			return;
 		}
-		savePulledEventDb(download);
+		processPulledEventDb(download);
 	}, PULL_DB_SHA1_TIMEOUT_MSEC);
+}
+
+void QxEventServiceWidget::processPulledEventDb(const std::shared_ptr<DbTransfer> &download)
+{
+	setMessage(tr("Event database pulled OK"));
+	QMessageBox mbx(QMessageBox::Question, tr("Pull DB"),
+					tr("Event database %1 pulled OK.\n\n"
+					   "Import pulled data to the currently open event, or save it as a file?").arg(download->eventId),
+					QMessageBox::Cancel, this);
+	auto *bt_import = mbx.addButton(tr("Import to open event"), QMessageBox::AcceptRole);
+	auto *bt_save = mbx.addButton(tr("Save as file"), QMessageBox::AcceptRole);
+	mbx.setDefaultButton(bt_save);
+	mbx.exec();
+	if (mbx.clickedButton() == bt_import) {
+		importPulledEventDb(download);
+	}
+	else if (mbx.clickedButton() == bt_save) {
+		savePulledEventDb(download);
+	}
+	else {
+		setMessage();
+	}
+}
+
+void QxEventServiceWidget::importPulledEventDb(const std::shared_ptr<DbTransfer> &download)
+{
+	auto *event_plugin = getPlugin<EventPlugin>();
+	const QString event_name = event_plugin->eventDbName();
+	if (!qf::gui::dialogs::MessageBox::askYesNo(this, tr("Replace all data of the open event '%1' with the data pulled from the server?\n\n"
+			"Local changes not present on the server will be lost.").arg(event_name), false)) {
+		setMessage();
+		return;
+	}
+	QTemporaryDir tmp_dir;
+	if (!tmp_dir.isValid()) {
+		setMessage(tr("Cannot create temporary directory: %1").arg(tmp_dir.errorString()), MessageType::Error);
+		return;
+	}
+	const QString file_name = tmp_dir.filePath(QStringLiteral("pulled-event.qbe"));
+	{
+		QFile f(file_name);
+		if (!f.open(QFile::WriteOnly) || f.write(download->data) != download->data.size()) {
+			setMessage(tr("Cannot write file %1: %2").arg(file_name, f.errorString()), MessageType::Error);
+			return;
+		}
+	}
+	setMessage(tr("Importing event database"), MessageType::Progress);
+	ui->lblStatus->repaint();
+	if (event_plugin->replaceOpenEventData(file_name)) {
+		setMessage(tr("Event database imported to event '%1'").arg(event_name));
+	}
+	else {
+		setMessage(tr("Event database import error, see application log for details"), MessageType::Error);
+	}
 }
 
 void QxEventServiceWidget::savePulledEventDb(const std::shared_ptr<DbTransfer> &download)
 {
-	setMessage(tr("Event database pulled OK"));
 	const QString ext = QStringLiteral(".qbe");
 	QString file_name = qf::gui::dialogs::FileDialog::getSaveFileName(this, tr("Save event database as"), QStringLiteral("event-%1%2").arg(download->eventId).arg(ext), tr("Quick Event files *%1 (*%1)").arg(ext));
 	if (file_name.isEmpty()) {

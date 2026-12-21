@@ -17,6 +17,7 @@ LentCardsSettingsPage::LentCardsSettingsPage(QWidget *parent)
 	ui->tblCardsTB->setTableView(ui->tblCards);
 	{
 		auto *m = new qfm::SqlTableModel(this);
+		m->addColumn("id", tr("Id")).setReadOnly(true);
 		m->addColumn("siId", tr("SI"));
 		m->addColumn("ignored", tr("Ignored"));
 		m->addColumn("note", tr("Note"));
