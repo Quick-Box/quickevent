@@ -38,6 +38,11 @@ public:
 	int finishTimeMs = 0;
 	PunchList punches;
 	std::optional<SiCardBatteryStatus> batteryStatus;
+	// SIAC keeps the first start/finish punch here, main startTime/finishTime hold the last one
+	std::optional<int> startReserveTime;
+	std::optional<int> finishReserveTime;
+	// SI6 and SIAC only, for display; checkTime still holds clear or check, like other cards
+	std::optional<int> clearTime;
 
 	SICard() = default;
 	SICard(int card_number) : cardNumber(card_number) {}
