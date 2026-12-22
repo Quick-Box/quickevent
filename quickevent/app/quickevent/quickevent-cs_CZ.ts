@@ -8094,6 +8094,46 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
         <translation>Smazané přihlášky</translation>
     </message>
     <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="481"/>
+        <source>Club</source>
+        <translation>Klub</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="482"/>
+        <source>Relay</source>
+        <translation>Štafeta</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="483"/>
+        <source>Leg</source>
+        <translation>Úsek</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="487"/>
+        <source>SI</source>
+        <translation>SI</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="514"/>
+        <source>New relays</source>
+        <translation>Nové štafety</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="515"/>
+        <source>Edited relays</source>
+        <translation>Upravené štafety</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="516"/>
+        <source>Deleted relays</source>
+        <translation>Smazané štafety</translation>
+    </message>
+    <message>
+        <location filename="plugins/Oris/src/orisimporter.cpp" line="526"/>
+        <source>Deleted relays are kept in QuickEvent, set as not running and marked in the note.</source>
+        <translation>Smazané štafety zůstanou v QuickEventu, nastaví se jako nestartující a do poznámky se doplní informace o odhlášení.</translation>
+    </message>
+    <message>
         <location filename="plugins/Oris/src/orisimporter.cpp" line="698"/>
         <source>Oris import report</source>
         <translation>Zpráva o importu z ORISu</translation>

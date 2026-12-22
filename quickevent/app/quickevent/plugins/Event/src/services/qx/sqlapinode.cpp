@@ -75,6 +75,7 @@ auto METH_CREATE = "create";
 auto METH_READ = "read";
 auto METH_UPDATE = "update";
 auto METH_DELETE = "delete";
+auto METH_TRANSACTION_BATCH = "transactionBatch";
 }
 
 const std::vector<MetaMethod> &SqlApiNode::metaMethods()
@@ -90,6 +91,7 @@ const std::vector<MetaMethod> &SqlApiNode::metaMethods()
 		{METH_READ, MetaMethod::Flag::None, "{s:table,i|s:id,{s}|n:fields}", "{s|i|b|t|n}|n", AccessLevel::Read},
 		{METH_UPDATE, MetaMethod::Flag::None, "{s:table,i|s:id,{s|i|b|t|n}:record}", "b", AccessLevel::Write},
 		{METH_DELETE, MetaMethod::Flag::None, "{s:table,i|s:id}", "b", AccessLevel::Write},
+		{METH_TRANSACTION_BATCH, MetaMethod::Flag::None, "{[{{s:table,{s|i|b|t|n}:record}|n:Create,{s:table,i|s:id,{s|i|b|t|n}:record,{s|i|b|t|n}|n:expected}|n:Update,{s:table,i|s:id}|n:Delete}]:commands,s|n:issuer}", "[i|s]", AccessLevel::Write},
 	};
 	return meta_methods;
 }
@@ -109,7 +111,7 @@ RpcValue SqlApiNode::callMethod(const StringViewList &shv_path, const std::strin
 		}
 		if(method == METH_TRANSACTION) {
 			auto sql_query = params.asList().valref(0).asString();
-			const auto &sql_params = params.asList().valref(0);
+			const auto &sql_params = params.asList().valref(1);
 			m_sqlApi->transaction(sql_query, sql_params.asList());
 			return RpcValue(nullptr);
 		}
@@ -163,6 +165,9 @@ RpcValue SqlApiNode::callMethod(const StringViewList &shv_path, const std::strin
 			auto id = rpcValueToRecId(map.valref("id"));
 			auto res = m_sqlApi->drop(table, id);
 			return res;
+		}
+		if(method == METH_TRANSACTION_BATCH) {
+			return m_sqlApi->transactionBatch(params.asMap().valref("commands"));
 		}
 	}
 	return Super::callMethod(shv_path, method, params, user_id);

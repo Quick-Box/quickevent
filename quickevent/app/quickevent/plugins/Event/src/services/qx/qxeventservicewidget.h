@@ -32,8 +32,10 @@ private:
 	bool saveSettings();
 	void startStopService();
 	void updateServiceStatus();
+	void setEventDbModeSelectorVisible(bool is_visible);
+	void requestEventDbModeChange(int index);
 	void setConnectionType();
-	QString brokerUrl() const;
+
 	struct DbTransfer;
 	std::shared_ptr<DbTransfer> createDbTransfer(const char *node_name);
 	void setDbTransferRunning(bool is_running, bool postpone_recchng_signals);
@@ -46,10 +48,13 @@ private:
 	void pullEventDb();
 	void pullEventDbChunk(const std::shared_ptr<DbTransfer> &download);
 	void verifyPulledEventDb(const std::shared_ptr<DbTransfer> &download);
+	void processPulledEventDb(const std::shared_ptr<DbTransfer> &download);
 	void savePulledEventDb(const std::shared_ptr<DbTransfer> &download);
+	void importPulledEventDb(const std::shared_ptr<DbTransfer> &download);
 private:
 	Ui::QxEventServiceWidget *ui;
 	bool m_dbTransferRunning = false;
+	bool m_dbModeChangeRunning = false;
 };
 
 }

@@ -91,6 +91,7 @@ runs:
         -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
         -DUSE_QT6=${{ inputs.use_qt6 }} \
         -DCOMMIT_SHA=${{ env.COMMIT_SHA }} \
+        -DQX_QE_PASSWORD="${QX_QE_PASSWORD}" \
         ${{ env.cmake_extra_args }} \
         ${{ inputs.additional_cmake_args }}
       shell: bash
