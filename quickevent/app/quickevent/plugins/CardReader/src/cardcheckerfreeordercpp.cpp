@@ -48,12 +48,7 @@ quickevent::core::si::CheckedCard CardCheckerFreeOrderCpp::checkCard(const quick
 	int start00sec = stageStartSec(stage_id);
 	checked_card.setStageStartTimeMs(start00sec * 1000);
 	if(read_card.checkTime() != 0xEEEE) {
-		// temporaryly shift start for 10 min to enable negative chceckTime for runners starting in 00 and 01
-		static constexpr int MIN_10_MSEC = 10 * 60 * 1000;
-		auto shifted_start00 = (start00sec * 1000) - MIN_10_MSEC;
-		auto shifted_interval = msecIntervalAM(shifted_start00, read_card.checkTime() * 1000);
-		checked_card.setCheckTimeMs(shifted_interval - MIN_10_MSEC);
-		//checked_card.setCheckTimeMs(msecIntervalAM(start00sec * 1000, read_card.checkTime() * 1000));
+		checked_card.setCheckTimeMs(msecIntervalFromStart00(start00sec * 1000, read_card.checkTime() * 1000));
 	}
 	if(read_card.startTime() == 0xEEEE) {        //take start record from start list
 		if(run_id > 0) {
@@ -61,12 +56,14 @@ quickevent::core::si::CheckedCard CardCheckerFreeOrderCpp::checkCard(const quick
 		}
 	}
 	else {
-		checked_card.setStartTimeMs(msecIntervalAM(start00sec * 1000, read_card.startTime() * 1000));
+		checked_card.setStartTimeMs(msecIntervalFromStart00(start00sec * 1000, read_card.startTime() * 1000));
 	}
 
 	bool is_finish_missing = read_card.finishTime() == 0xEEEE;
 	if(!is_finish_missing) {
-		checked_card.setFinishTimeMs(msecIntervalAM(start00sec * 1000, read_card.finishTime() * 1000));
+		// finish is always after start, start can be before start00
+		int start_ms = checked_card.startTimeMs();
+		checked_card.setFinishTimeMs(start_ms + msecIntervalAM(start00sec * 1000 + start_ms, read_card.finishTime() * 1000));
 		if(read_card.finishTimeMs()) {
 			// add msec part of finish time
 			checked_card.setFinishTimeMs(checked_card.finishTimeMs() + read_card.finishTimeMs());

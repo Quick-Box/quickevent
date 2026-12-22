@@ -72,6 +72,186 @@ QJsonDocument load_offline_json(const QString &fn)
 	}
 	return ret;
 }
+
+// shared parts of the ORIS sync changes dialog (individuals and relays)
+struct SyncChangesView
+{
+	QToolBar *toolBar = nullptr;
+	QLineEdit *filter = nullptr;
+	QTreeWidget *tree = nullptr;
+};
+
+SyncChangesView createSyncChangesView(qf::gui::dialogs::Dialog &dlg, const QStringList &header_labels, const QString &html)
+{
+	qf::gui::framework::MainWindow *fwk = qf::gui::framework::MainWindow::frameWork();
+	auto *bt_export = new QPushButton(OrisImporter::tr("Export"));
+	QObject::connect(bt_export, &QPushButton::clicked, fwk, [fwk, html]() {
+		QString fn = qf::gui::dialogs::FileDialog::getSaveFileName(fwk, OrisImporter::tr("Export as ..."), "changes.html", OrisImporter::tr("HTML files *.html (*.html)"));
+		if(fn.isEmpty())
+			return;
+		if(!fn.endsWith(".html", Qt::CaseInsensitive))
+			fn = fn + ".html";
+		QFile f(fn);
+		if(!f.open(QFile::WriteOnly)) {
+			qf::gui::dialogs::MessageBox::showError(fwk, OrisImporter::tr("Cannot open file '%1' for writing.").arg(f.fileName()));
+			return;
+		}
+		f.write(html.toUtf8());
+	});
+	dlg.buttonBox()->addButton(bt_export, QDialogButtonBox::ActionRole);
+
+	SyncChangesView view;
+	auto *central_widget = new QWidget();
+	auto *layout = new QVBoxLayout(central_widget);
+	view.toolBar = new QToolBar();
+	view.tree = new QTreeWidget();
+	layout->addWidget(view.toolBar);
+	layout->addWidget(new QLabel(OrisImporter::tr("Highlighted cells show changes in format: value in QuickEvent -> value from ORIS")));
+	layout->addWidget(view.tree);
+	dlg.setCentralWidget(central_widget);
+	dlg.setWindowTitle(OrisImporter::tr("Changes between ORIS and QuickEvent"));
+	dlg.resize(1200, 700);
+
+	QAction *act_resize = view.toolBar->addAction(qf::gui::Style::icon("zoom_fitwidth"), OrisImporter::tr("Resize columns to contents"));
+	QTreeWidget *tree = view.tree;
+	QObject::connect(act_resize, &QAction::triggered, &dlg, [tree]() {
+		tree->header()->resizeSections(QHeaderView::ResizeToContents);
+	});
+	auto *lbl_filter = new QLabel();
+	lbl_filter->setPixmap(qf::gui::Style::instance()->pixmap("find"));
+	view.toolBar->addWidget(lbl_filter);
+	view.filter = new QLineEdit();
+	view.filter->setClearButtonEnabled(true);
+	view.filter->setMaximumWidth(view.filter->fontMetrics().horizontalAdvance('X') * 25);
+	view.toolBar->addWidget(view.filter);
+	view.toolBar->addSeparator();
+	view.tree->setHeaderLabels(header_labels);
+	return view;
+}
+
+QTreeWidgetItem *addSyncGroup(QTreeWidget *tree)
+{
+	auto *item = new QTreeWidgetItem(tree);
+	item->setFlags(item->flags() | Qt::ItemIsUserCheckable | Qt::ItemIsAutoTristate);
+	item->setCheckState(0, Qt::Checked);
+	item->setFirstColumnSpanned(true);
+	return item;
+}
+
+void setSyncCell(QTreeWidgetItem *item, int col, const QString &orig, const QString &value, bool is_dirty)
+{
+	item->setText(col, is_dirty? orig + " -> " + value: value);
+	item->setBackground(col, is_dirty? QBrush(QColor("khaki")): QBrush());
+	item->setForeground(col, is_dirty? QBrush(Qt::black): QBrush());
+}
+
+// sets group captions with count of visible items, empty groups are hidden
+void updateSyncGroups(const QList<std::pair<QTreeWidgetItem*, QString>> &groups)
+{
+	for(const auto &[group, caption] : groups) {
+		int visible_count = 0;
+		for(int i = 0; i < group->childCount(); ++i) {
+			if(!group->child(i)->isHidden()) {
+				visible_count++;
+			}
+		}
+		group->setText(0, QStringLiteral("%1 (%2)").arg(caption).arg(visible_count));
+		group->setHidden(visible_count == 0);
+	}
+}
+
+// item matches when filter is found in it or in any of its child items
+bool syncItemMatches(const QTreeWidgetItem *item, const QString &filter)
+{
+	if(filter.isEmpty()) {
+		return true;
+	}
+	for(int col = 0; col < item->columnCount(); ++col) {
+		if(item->text(col).contains(filter, Qt::CaseInsensitive)) {
+			return true;
+		}
+	}
+	for(int i = 0; i < item->childCount(); ++i) {
+		if(syncItemMatches(item->child(i), filter)) {
+			return true;
+		}
+	}
+	return false;
+}
+
+struct LegValues
+{
+	QString lastName;
+	QString firstName;
+	QString registration;
+	int siId = 0;
+
+	bool operator==(const LegValues &) const = default;
+	bool isEmpty() const { return lastName.isEmpty() && firstName.isEmpty() && registration.isEmpty(); }
+	bool isSamePerson(const LegValues &o) const
+	{
+		if(!registration.isEmpty()) {
+			return registration == o.registration;
+		}
+		return o.registration.isEmpty() && lastName == o.lastName && firstName == o.firstName;
+	}
+};
+
+struct LegChange
+{
+	int runId = 0; // 0 = leg does not exist in QE
+	int origCompetitorId = 0;
+	LegValues orig; // from QE
+	LegValues oris; // from ORIS, empty when leg is not in ORIS
+
+	LegValues value(bool keep_si) const
+	{
+		LegValues ret = oris;
+		if(keep_si && runId > 0 && oris.isSamePerson(orig)) {
+			ret.siId = orig.siId;
+		}
+		return ret;
+	}
+	bool isDirty(bool keep_si) const { return value(keep_si) != orig; }
+};
+
+enum class RelayChangeMode { Insert, Edit, Delete };
+
+struct RelayChange
+{
+	RelayChangeMode mode = RelayChangeMode::Insert;
+	int relayId = 0; // 0 = new relay
+	int importId = 0;
+	int origImportId = 0; // differs from importId when relay imported other way (e.g. IOF XML) is paired by name, it is not shown as change
+	int classId = 0;
+	int origClassId = 0;
+	QString club;
+	QString origClub;
+	QString name;
+	QString origName;
+	QString origNote;
+	QMap<int, LegChange> legs; // leg number -> leg
+
+	bool hasChanges(bool keep_si) const
+	{
+		if(mode != RelayChangeMode::Edit) {
+			return true;
+		}
+		return classId != origClassId || club != origClub || name != origName
+				|| std::any_of(legs.cbegin(), legs.cend(), [keep_si](const LegChange &leg) { return leg.isDirty(keep_si); });
+	}
+};
+
+// columns: Class, Club, Relay, Leg, Last name, First name, Reg, SI, Import ID
+QStringList relayColumns(const QMap<int, QString> &classes_map, int class_id, const QString &club, const QString &name, int import_id)
+{
+	return {classes_map.value(class_id), club, name, {}, {}, {}, {}, {}, QString::number(import_id)};
+}
+
+QStringList legColumns(int leg, const LegValues &v)
+{
+	return {{}, {}, {}, QString::number(leg), v.lastName, v.firstName, v.registration, v.siId > 0? QString::number(v.siId): QString(), {}};
+}
 }
 
 OrisImporter::OrisImporter(QObject *parent)
@@ -196,150 +376,351 @@ void OrisImporter::syncRelaysEntries(int event_id, std::function<void ()> succes
 		saveJsonBackup(json_fn, jsd);
 		qf::gui::framework::MainWindow *fwk = qf::gui::framework::MainWindow::frameWork();
 		try {
-			qfLogScope("syncRelaysEntries");
-			qf::core::sql::Transaction transaction;
 			qf::core::sql::Query q;
-
-			QSet<int> classes_set; // classes.Id
-			q.execThrow("SELECT id FROM classes ORDER BY id");
+			QMap<int, QString> classes_map; // classes.id->classes.name
+			q.execThrow("SELECT id, name FROM classes");
 			while(q.next()) {
-				classes_set.insert(q.value(0).toInt());
+				classes_map[q.value(0).toInt()] = q.value(1).toString();
 			}
 
-			// prepare lists of old imported data for entries sync
-			q.execThrow("UPDATE competitors SET importId=1 WHERE importId IS NOT NULL");
-			q.execThrow("UPDATE runs SET importId=1 WHERE importId IS NOT NULL");
-
-			QMap<int, int> imported_relays; // importId->id
-			q.execThrow("SELECT id, importId FROM relays WHERE importId IS NOT NULL ORDER BY importId");
+			// imported relays with their legs, relays.id->relay
+			QMap<int, RelayChange> imported_relays;
+			QHash<int, int> import_relay_ids; // relays.importId->relays.id
+			QSet<int> manual_run_ids; // legs added in QE, not imported from ORIS
+			q.execThrow("SELECT relays.id, relays.importId, relays.classId, relays.club, relays.name, relays.note,"
+						" runs.id, runs.leg, runs.competitorId, runs.siId, runs.importId,"
+						" competitors.lastName, competitors.firstName, competitors.registration"
+						" FROM relays"
+						" LEFT JOIN runs ON runs.relayId=relays.id"
+						" LEFT JOIN competitors ON competitors.id=runs.competitorId"
+						" WHERE relays.importId IS NOT NULL"
+						" ORDER BY relays.id, runs.leg");
 			while(q.next()) {
-				imported_relays[q.value(1).toInt()] = q.value(0).toInt();
+				int relay_id = q.value(0).toInt();
+				RelayChange &relay = imported_relays[relay_id];
+				if(relay.relayId == 0) {
+					// relay not found in ORIS is deleted, it shows values from QE
+					relay.mode = RelayChangeMode::Delete;
+					relay.relayId = relay_id;
+					relay.origImportId = relay.importId = q.value(1).toInt();
+					import_relay_ids[relay.importId] = relay_id;
+					relay.origClassId = relay.classId = q.value(2).toInt();
+					relay.origClub = relay.club = q.value(3).toString();
+					relay.origName = relay.name = q.value(4).toString();
+					relay.origNote = q.value(5).toString();
+				}
+				int run_id = q.value(6).toInt();
+				if(run_id > 0) {
+					LegChange &leg = relay.legs[q.value(7).toInt()];
+					leg.runId = run_id;
+					leg.origCompetitorId = q.value(8).toInt();
+					leg.orig = {q.value(11).toString(), q.value(12).toString(), q.value(13).toString(), q.value(9).toInt()};
+					if(q.value(10).isNull()) {
+						manual_run_ids << run_id;
+					}
+				}
 			}
 
-			QJsonObject data = jsd.object().value(QStringLiteral("Data")).toObject();
-			int items_processed = 0;
-			int items_count = data.size();
-
-			for (const auto& key : data.keys()) {
-				auto relay_o = data.value(key);
-				auto class_id = relay_o["ClassID"].toString().toInt();
-				if(!classes_set.contains(class_id)) {
+			QJsonDocument jsd2 = load_offline_json(json_fn);
+			if(jsd2.isNull()) {
+				jsd2 = jsd;
+			}
+			QJsonObject data = jsd2.object().value(QStringLiteral("Data")).toObject();
+			QSet<int> oris_import_ids;
+			for(auto it = data.constBegin(); it != data.constEnd(); ++it) {
+				oris_import_ids << it.value().toObject().value(QStringLiteral("ID")).toString().toInt();
+			}
+			QList<RelayChange> changes;
+			for(auto it = data.constBegin(); it != data.constEnd(); ++it) {
+				QJsonObject relay_o = it.value().toObject();
+				int import_id = relay_o.value(QStringLiteral("ID")).toString().toInt();
+				int class_id = relay_o.value(QStringLiteral("ClassID")).toString().toInt();
+				if(!classes_map.contains(class_id)) {
 					qfWarning() << "class id:" << class_id << "not found in the class definitions";
 					class_id = 0;
 				}
-				auto name = relay_o["Name"].toString();
-				fwk->showProgress("Importing: " + name, items_processed, items_count);
 				// now unused, prepare for future - to replace club_abbr with club_id
 				// auto club_import_id = relay_o["ClubID"].toString().toInt();
-				auto relay_name = name.mid(3).trimmed();
-				auto club_abbr = name.first(3).trimmed();
-
-				auto import_id = relay_o["ID"].toString().toInt();
-				auto relay_id = imported_relays.value(import_id);
-				if(relay_id > 0) {
-					// update relay
-					q.execThrow("UPDATE relays SET club='" + club_abbr + "', "
-								+ "name='" + relay_name + "' "
-								+ "WHERE id=" + QString::number(relay_id));
-					imported_relays.remove(import_id);
+				QString name = relay_o.value(QStringLiteral("Name")).toString();
+				QString club = name.left(3).trimmed();
+				QString relay_name = name.mid(3).trimmed();
+				int relay_id = import_relay_ids.value(import_id);
+				if(relay_id == 0) {
+					// relay imported other way (e.g. IOF XML) has no ORIS ID, pair it by class, club and name like XmlImporter does
+					auto found = std::find_if(imported_relays.cbegin(), imported_relays.cend(), [&](const RelayChange &r) {
+						return !oris_import_ids.contains(r.origImportId) && r.origClassId == class_id && r.origClub == club && r.origName == relay_name;
+					});
+					if(found != imported_relays.cend()) {
+						relay_id = found->relayId;
+					}
 				}
-				else {
-					// insert new relay
-					q.execThrow("INSERT INTO relays (classId, club, name, importId) VALUES ("
-								+ QString::number(class_id) + ", "
-								+ "'" + club_abbr + "', "
-								+ "'" + relay_name + "', "
-								+ QString::number(import_id)
-								+ ")");
-					relay_id = q.lastInsertId().toInt();
-				}
-
-				// legs
-				auto legs = relay_o["Legs"].toObject();
-				for (const auto& leg : legs.keys()) {
-					auto leg_o = legs.value(leg);
-					auto leg_number = leg_o["Number"].toString().toInt();
-
-					QString reg = leg_o["RegNo"].toString();
-					QString name = leg_o["Name"].toString();
-					QString last_name = name.section(' ', 0, 0);
-					QString first_name = name.section(' ', 1);
-					int si = leg_o["SI"].toString().toInt();
-
-					if(reg.isEmpty() && name.isEmpty())
+				RelayChange relay = imported_relays.take(relay_id);
+				relay.mode = relay.relayId > 0? RelayChangeMode::Edit: RelayChangeMode::Insert;
+				relay.importId = import_id;
+				relay.classId = class_id;
+				relay.club = club;
+				relay.name = relay_name;
+				QJsonObject legs_o = relay_o.value(QStringLiteral("Legs")).toObject();
+				for(auto leg_it = legs_o.constBegin(); leg_it != legs_o.constEnd(); ++leg_it) {
+					QJsonObject leg_o = leg_it.value().toObject();
+					QString reg = leg_o.value(QStringLiteral("RegNo")).toString();
+					QString leg_name = leg_o.value(QStringLiteral("Name")).toString();
+					if(reg.isEmpty() && leg_name.isEmpty()) {
 						continue;
+					}
+					LegChange &leg = relay.legs[leg_o.value(QStringLiteral("Number")).toString().toInt()];
+					leg.oris = {leg_name.section(' ', 0, 0), leg_name.section(' ', 1), reg, leg_o.value(QStringLiteral("SI")).toString().toInt()};
+				}
+				// legs added manually in QE, which are not in ORIS, are left untouched
+				for(auto leg_it = relay.legs.begin(); leg_it != relay.legs.end();) {
+					if(leg_it->oris.isEmpty() && manual_run_ids.contains(leg_it->runId)) {
+						leg_it = relay.legs.erase(leg_it);
+					}
+					else {
+						++leg_it;
+					}
+				}
+				changes << relay;
+			}
+			for(const auto &relay : std::as_const(imported_relays)) {
+				changes << relay;
+			}
 
-					qfInfo() << '\t' << leg_number << last_name << first_name << reg << si;
+			// relay row and its leg rows, each as pair (columns in QE, columns from ORIS)
+			auto relay_rows = [&classes_map](const RelayChange &relay, bool keep_si) {
+				QList<std::pair<QStringList, QStringList>> rows;
+				rows.append({relayColumns(classes_map, relay.origClassId, relay.origClub, relay.origName, relay.importId),
+							 relayColumns(classes_map, relay.classId, relay.club, relay.name, relay.importId)});
+				for(const auto &[leg_no, leg] : relay.legs.asKeyValueRange()) {
+					rows.append({legColumns(leg_no, leg.orig), legColumns(leg_no, relay.mode == RelayChangeMode::Delete? leg.orig: leg.value(keep_si))});
+				}
+				return rows;
+			};
+			const QStringList header_labels {
+				tr("Class"),
+				tr("Club"),
+				tr("Relay"),
+				tr("Leg"),
+				tr("Last name"),
+				tr("First name"),
+				tr("Reg"),
+				tr("SI"),
+				tr("Import ID"),
+			};
 
-					int competitor_id = 0;
-					{
-						q.execThrow("SELECT id FROM competitors WHERE"
-									" firstName='" + first_name + "'"
-									" AND lastName='" + last_name + "'"
-									" AND registration='" + reg + "'");
+			QList<QVariantList> html_rows(3); // indexed by RelayChangeMode
+			static const QVariantMap khaki_attrs{{QStringLiteral("bgcolor"), QStringLiteral("khaki")}};
+			for(const auto &relay : changes) {
+				if(!relay.hasChanges(false)) {
+					continue;
+				}
+				for(const auto &[orig, value] : relay_rows(relay, false)) {
+					QVariantList html_tr{QStringLiteral("tr")};
+					for(int col = 0; col < header_labels.size(); ++col) {
+						QVariantList td{QStringLiteral("td")};
+						if(relay.mode == RelayChangeMode::Edit && orig[col] != value[col]) {
+							td << khaki_attrs << orig[col] + " -> " + value[col];
+						}
+						else {
+							td << value[col];
+						}
+						html_tr.insert(html_tr.length(), td);
+					}
+					QVariantList &rows = html_rows[static_cast<int>(relay.mode)];
+					rows.insert(rows.length(), html_tr);
+				}
+			}
+			QVariantList html_body{QStringLiteral("body")};
+			html_body.insert(html_body.length(), qf::core::utils::HtmlUtils::createHtmlTable(tr("New relays"), header_labels, html_rows[0]));
+			html_body.insert(html_body.length(), qf::core::utils::HtmlUtils::createHtmlTable(tr("Edited relays"), header_labels, html_rows[1]));
+			html_body.insert(html_body.length(), qf::core::utils::HtmlUtils::createHtmlTable(tr("Deleted relays"), header_labels, html_rows[2]));
+			qf::core::utils::HtmlUtils::FromHtmlListOptions opts;
+			opts.setDocumentTitle(tr("Oris import report"));
+			const QString html = qf::core::utils::HtmlUtils::fromHtmlList(html_body, opts);
+
+			qf::gui::dialogs::Dialog dlg(QDialogButtonBox::Save | QDialogButtonBox::Cancel, fwk);
+			const SyncChangesView view = createSyncChangesView(dlg, header_labels, html);
+			auto *cbx_keep_si = new QCheckBox(tr("Keep SI card from QuickEvent"));
+			cbx_keep_si->setChecked(true);
+			auto *cbx_deleted_not_running = new QCheckBox(tr("Set deleted entries as not running"));
+			cbx_deleted_not_running->setToolTip(tr("Deleted relays are kept in QuickEvent, set as not running and marked in the note."));
+			view.toolBar->addWidget(cbx_keep_si);
+			view.toolBar->addWidget(cbx_deleted_not_running);
+			QTreeWidget *tree = view.tree;
+			const QList<std::pair<QTreeWidgetItem*, QString>> groups {
+				{addSyncGroup(tree), tr("New relays")},
+				{addSyncGroup(tree), tr("Edited relays")},
+				{addSyncGroup(tree), tr("Deleted relays")},
+			};
+			// whole relay is saved or skipped, legs are shown as child rows without check box
+			QList<QTreeWidgetItem*> relay_items; // same index as changes
+			for(const auto &relay : changes) {
+				auto *item = new QTreeWidgetItem(groups[static_cast<int>(relay.mode)].first);
+				item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
+				item->setCheckState(0, Qt::Checked);
+				for(int i = 0; i < relay.legs.size(); ++i) {
+					new QTreeWidgetItem(item);
+				}
+				relay_items << item;
+			}
+			auto update_items = [&]() {
+				const bool keep_si = cbx_keep_si->isChecked();
+				const QString filter = view.filter->text().trimmed();
+				for(int i = 0; i < changes.size(); ++i) {
+					const RelayChange &relay = changes[i];
+					QTreeWidgetItem *item = relay_items[i];
+					const auto rows = relay_rows(relay, keep_si);
+					for(int row = 0; row < rows.size(); ++row) {
+						QTreeWidgetItem *row_item = (row == 0)? item: item->child(row - 1);
+						const auto &[orig, value] = rows[row];
+						for(int col = 0; col < header_labels.size(); ++col) {
+							setSyncCell(row_item, col, orig[col], value[col], relay.mode == RelayChangeMode::Edit && orig[col] != value[col]);
+						}
+					}
+					item->setHidden(!relay.hasChanges(keep_si) || !syncItemMatches(item, filter));
+				}
+				updateSyncGroups(groups);
+			};
+			connect(cbx_keep_si, &QCheckBox::toggled, &dlg, update_items);
+			connect(view.filter, &QLineEdit::textChanged, &dlg, update_items);
+			update_items();
+			tree->expandAll();
+			tree->header()->resizeSections(QHeaderView::ResizeToContents);
+
+			if(dlg.exec()) {
+				qfLogScope("syncRelaysEntries");
+				qf::core::sql::Transaction transaction;
+				const bool keep_si = cbx_keep_si->isChecked();
+				QSet<int> touched_competitor_ids; // deleted when they have no run after sync
+				for(int i = 0; i < changes.size(); ++i) {
+					const RelayChange &relay = changes[i];
+					if(relay_items[i]->checkState(0) != Qt::Checked || !relay.hasChanges(keep_si)) {
+						continue;
+					}
+					if(relay.mode == RelayChangeMode::Delete) {
+						if(cbx_deleted_not_running->isChecked()) {
+							// keep relay, unlink from ORIS so that next sync does not offer it again
+							const QString deleted_note = tr("Unregistered in ORIS");
+							q.prepare("UPDATE relays SET isRunning=:isRunning, note=:note, importId=NULL WHERE id=:relayId", qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":isRunning"), false);
+							q.bindValue(QStringLiteral(":note"), relay.origNote.isEmpty()? deleted_note: relay.origNote + ' ' + deleted_note);
+							q.bindValue(QStringLiteral(":relayId"), relay.relayId);
+							q.exec(qf::core::Exception::Throw);
+						}
+						else {
+							q.prepare("SELECT competitorId FROM runs WHERE relayId=:relayId", qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":relayId"), relay.relayId);
+							q.exec(qf::core::Exception::Throw);
+							while(q.next()) {
+								touched_competitor_ids << q.value(0).toInt();
+							}
+							q.prepare("DELETE FROM runs WHERE relayId=:relayId", qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":relayId"), relay.relayId);
+							q.exec(qf::core::Exception::Throw);
+							q.prepare("DELETE FROM relays WHERE id=:relayId", qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":relayId"), relay.relayId);
+							q.exec(qf::core::Exception::Throw);
+						}
+						continue;
+					}
+					int relay_id = relay.relayId;
+					if(relay.mode == RelayChangeMode::Insert) {
+						q.prepare("INSERT INTO relays (classId, club, name, importId) VALUES (:classId, :club, :name, :importId)", qf::core::Exception::Throw);
+					}
+					else {
+						q.prepare("UPDATE relays SET classId=:classId, club=:club, name=:name, importId=:importId WHERE id=:relayId", qf::core::Exception::Throw);
+						q.bindValue(QStringLiteral(":relayId"), relay_id);
+					}
+					q.bindValue(QStringLiteral(":classId"), relay.classId > 0? QVariant(relay.classId): QVariant(QMetaType(QMetaType::Type::Int)));
+					q.bindValue(QStringLiteral(":club"), relay.club);
+					q.bindValue(QStringLiteral(":name"), relay.name);
+					q.bindValue(QStringLiteral(":importId"), relay.importId);
+					q.exec(qf::core::Exception::Throw);
+					if(relay.mode == RelayChangeMode::Insert) {
+						relay_id = q.lastInsertId().toInt();
+					}
+					for(const auto &[leg_no, leg] : relay.legs.asKeyValueRange()) {
+						if(!leg.isDirty(keep_si)) {
+							continue;
+						}
+						const LegValues v = leg.value(keep_si);
+						if(leg.origCompetitorId > 0) {
+							touched_competitor_ids << leg.origCompetitorId;
+						}
+						if(v.isEmpty()) {
+							// leg is not in ORIS anymore
+							q.prepare("DELETE FROM runs WHERE id=:runId", qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":runId"), leg.runId);
+							q.exec(qf::core::Exception::Throw);
+							continue;
+						}
+						int competitor_id = 0;
+						q.prepare("SELECT id FROM competitors WHERE firstName=:firstName AND lastName=:lastName AND registration=:registration", qf::core::Exception::Throw);
+						q.bindValue(QStringLiteral(":firstName"), v.firstName);
+						q.bindValue(QStringLiteral(":lastName"), v.lastName);
+						q.bindValue(QStringLiteral(":registration"), v.registration);
+						q.exec(qf::core::Exception::Throw);
 						if(q.next()) {
 							competitor_id = q.value(0).toInt();
 						}
-						if(competitor_id == 0 && !reg.isEmpty()) {
-							q.execThrow("SELECT id FROM competitors WHERE"
-										" registration='" + reg + "'");
-							if(q.next())
+						if(competitor_id == 0 && !v.registration.isEmpty()) {
+							q.prepare("SELECT id FROM competitors WHERE registration=:registration", qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":registration"), v.registration);
+							q.exec(qf::core::Exception::Throw);
+							if(q.next()) {
 								competitor_id = q.value(0).toInt();
+							}
 						}
+						// SI card kept in QE is not overwritten
+						bool set_si = competitor_id == 0 || leg.runId == 0 || competitor_id != leg.origCompetitorId || v.siId != leg.orig.siId;
+						// importId=2 marks competitors imported by relays sync, kept for compatibility with existing events
 						if(competitor_id == 0) {
-							q.execThrow("INSERT INTO competitors (registration) VALUES ('" + reg + "')");
-							competitor_id = q.lastInsertId().toInt();
-						}
-						Q_ASSERT(competitor_id > 0);
-						q.execThrow("UPDATE competitors SET"
-									" firstName='" + first_name + "',"
-									" lastName='" + last_name + "',"
-									" registration='" + reg + "',"
-									" siid=" + QString::number(si) + ","
-									" importId=2"
-									" WHERE id=" + QString::number(competitor_id)
-									);
-					}
-					int run_id = 0;
-					{
-						q.execThrow("SELECT id FROM runs WHERE"
-									" relayId=" + QString::number(relay_id) + ""
-									" AND leg=" + QString::number(leg_number));
-						if(q.next()) {
-							run_id = q.value(0).toInt();
+							q.prepare("INSERT INTO competitors (firstName, lastName, registration, siId, importId) VALUES (:firstName, :lastName, :registration, :siId, 2)", qf::core::Exception::Throw);
 						}
 						else {
-							q.execThrow("INSERT INTO runs (relayId) VALUES (" + QString::number(relay_id) + ")");
-							run_id = q.lastInsertId().toInt();
+							q.prepare(QStringLiteral("UPDATE competitors SET firstName=:firstName, lastName=:lastName, registration=:registration, importId=2")
+									  + (set_si? QStringLiteral(", siId=:siId"): QString())
+									  + QStringLiteral(" WHERE id=:competitorId"), qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":competitorId"), competitor_id);
 						}
-						q.execThrow("UPDATE runs SET"
-									" competitorId=" + QString::number(competitor_id) + ","
-									" stageId=1,"
-									" relayId=" + QString::number(relay_id) + ","
-									" leg=" + QString::number(leg_number) + ","
-									" siid=" + QString::number(si) + ","
-									" importId=2"
-									" WHERE id=" + QString::number(run_id)
-									);
+						q.bindValue(QStringLiteral(":firstName"), v.firstName);
+						q.bindValue(QStringLiteral(":lastName"), v.lastName);
+						q.bindValue(QStringLiteral(":registration"), v.registration);
+						if(set_si) {
+							q.bindValue(QStringLiteral(":siId"), v.siId);
+						}
+						q.exec(qf::core::Exception::Throw);
+						if(competitor_id == 0) {
+							competitor_id = q.lastInsertId().toInt();
+						}
+						if(leg.runId > 0) {
+							q.prepare("UPDATE runs SET competitorId=:competitorId, siId=:siId, importId=2 WHERE id=:runId", qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":runId"), leg.runId);
+						}
+						else {
+							q.prepare("INSERT INTO runs (competitorId, stageId, relayId, leg, siId, importId) VALUES (:competitorId, 1, :relayId, :leg, :siId, 2)", qf::core::Exception::Throw);
+							q.bindValue(QStringLiteral(":relayId"), relay_id);
+							q.bindValue(QStringLiteral(":leg"), leg_no);
+						}
+						q.bindValue(QStringLiteral(":competitorId"), competitor_id);
+						q.bindValue(QStringLiteral(":siId"), v.siId);
+						q.exec(qf::core::Exception::Throw);
 					}
+					getPlugin<RelaysPlugin>()->assignFirstLegStartTime(relay_id);
 				}
-				getPlugin<RelaysPlugin>()->assignFirstLegStartTime(relay_id);
-				items_processed++;
+				// remove imported competitors which were removed from all relays by this sync
+				for(int competitor_id : std::as_const(touched_competitor_ids)) {
+					q.execThrow("DELETE FROM competitors WHERE id=" + QString::number(competitor_id)
+								+ " AND importId IS NOT NULL"
+								+ " AND NOT EXISTS (SELECT 1 FROM runs WHERE competitorId=" + QString::number(competitor_id) + ")");
+				}
+				transaction.commit();
 			}
-
-
-			// cleanup, remove unused old data
-			for(const auto &[import_id, id] : imported_relays.asKeyValueRange()) {
-				q.execThrow(QString("DELETE FROM relays WHERE id=%1").arg(id));
-			}
-			q.execThrow("DELETE FROM runs WHERE importId=1");
-			q.execThrow("DELETE FROM competitors WHERE importId=1");
-
-
-			transaction.commit();
-			qf::gui::dialogs::MessageBox::showInfo(fwk, tr("Import finished successfully."));
-			if(success_callback)
+			getPlugin<EventPlugin>()->emitReloadDataRequest();
+			getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_COMPETITOR_COUNTS_CHANGED);
+			if(success_callback) {
 				success_callback();
+			}
 		}
 		catch (qf::core::Exception &e) {
 			qf::gui::dialogs::MessageBox::showException(fwk, e);
@@ -740,55 +1121,7 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 			}
 #endif
 			qf::gui::dialogs::Dialog dlg(QDialogButtonBox::Save | QDialogButtonBox::Cancel, fwk);
-			qf::gui::DialogButtonBox *bbx = dlg.buttonBox();
-			auto *bt_export = new QPushButton(tr("Export"));
-			connect(bt_export, &QPushButton::clicked, fwk, [fwk, html]() {
-				QString fn = qf::gui::dialogs::FileDialog::getSaveFileName(fwk, tr("Export as ..."), "changes.html", tr("HTML files *.html (*.html)"));
-				if(fn.isEmpty())
-					return;
-				if(!fn.endsWith(".html", Qt::CaseInsensitive))
-					fn = fn + ".html";
-				QFile f(fn);
-				if(!f.open(QFile::WriteOnly)) {
-					qf::gui::dialogs::MessageBox::showError(fwk, tr("Cannot open file '%1' for writing.").arg(f.fileName()));
-					return;
-				}
-				f.write(html.toUtf8());
-			});
-			bbx->addButton(bt_export, QDialogButtonBox::ActionRole);
-
-			auto *central_widget = new QWidget();
-			auto *layout = new QVBoxLayout(central_widget);
-			auto *cbx_keep_note = new QCheckBox(tr("Keep note from QuickEvent"));
-			auto *cbx_keep_si = new QCheckBox(tr("Keep SI card from QuickEvent"));
-			auto *cbx_deleted_not_running = new QCheckBox(tr("Set deleted entries as not running"));
-			cbx_deleted_not_running->setToolTip(tr("Deleted entries are kept in QuickEvent, set as not running in all stages and marked in the note."));
-			auto *tool_bar = new QToolBar();
-			auto *tree = new QTreeWidget();
-			layout->addWidget(tool_bar);
-			layout->addWidget(new QLabel(tr("Highlighted cells show changes in format: value in QuickEvent -> value from ORIS")));
-			layout->addWidget(tree);
-			dlg.setCentralWidget(central_widget);
-			dlg.setWindowTitle(tr("Changes between ORIS and QuickEvent"));
-			dlg.resize(1200, 700);
-
-			QAction *act_resize = tool_bar->addAction(qf::gui::Style::icon("zoom_fitwidth"), tr("Resize columns to contents"));
-			connect(act_resize, &QAction::triggered, &dlg, [tree]() {
-				tree->header()->resizeSections(QHeaderView::ResizeToContents);
-			});
-			auto *lbl_filter = new QLabel();
-			lbl_filter->setPixmap(qf::gui::Style::instance()->pixmap("find"));
-			tool_bar->addWidget(lbl_filter);
-			auto *ed_filter = new QLineEdit();
-			ed_filter->setClearButtonEnabled(true);
-			ed_filter->setMaximumWidth(ed_filter->fontMetrics().horizontalAdvance('X') * 25);
-			tool_bar->addWidget(ed_filter);
-			tool_bar->addSeparator();
-			tool_bar->addWidget(cbx_keep_note);
-			tool_bar->addWidget(cbx_keep_si);
-			tool_bar->addWidget(cbx_deleted_not_running);
-
-			tree->setHeaderLabels({
+			const SyncChangesView view = createSyncChangesView(dlg, {
 				tr("Class ID"),
 				tr("Class"),
 				tr("Last name"),
@@ -800,18 +1133,19 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 				tr("Runs"),
 				tr("Note"),
 				tr("Import ID"),
-			});
-			auto add_group = [tree]() {
-				auto *item = new QTreeWidgetItem(tree);
-				item->setFlags(item->flags() | Qt::ItemIsUserCheckable | Qt::ItemIsAutoTristate);
-				item->setCheckState(0, Qt::Checked);
-				item->setFirstColumnSpanned(true);
-				return item;
-			};
+			}, html);
+			auto *cbx_keep_note = new QCheckBox(tr("Keep note from QuickEvent"));
+			auto *cbx_keep_si = new QCheckBox(tr("Keep SI card from QuickEvent"));
+			auto *cbx_deleted_not_running = new QCheckBox(tr("Set deleted entries as not running"));
+			cbx_deleted_not_running->setToolTip(tr("Deleted entries are kept in QuickEvent, set as not running in all stages and marked in the note."));
+			view.toolBar->addWidget(cbx_keep_note);
+			view.toolBar->addWidget(cbx_keep_si);
+			view.toolBar->addWidget(cbx_deleted_not_running);
+			QTreeWidget *tree = view.tree;
 			const QList<std::pair<QTreeWidgetItem*, QString>> groups {
-				{add_group(), tr("New entries")},
-				{add_group(), tr("Edited entries")},
-				{add_group(), tr("Deleted entries")},
+				{addSyncGroup(tree), tr("New entries")},
+				{addSyncGroup(tree), tr("Edited entries")},
+				{addSyncGroup(tree), tr("Deleted entries")},
 			};
 			QHash<Competitors::CompetitorDocument*, QTreeWidgetItem*> doc_items;
 			for(auto *doc : doc_lst) {
@@ -843,29 +1177,16 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 				});
 			};
 			auto update_items = [&]() {
-				const QString filter = ed_filter->text().trimmed();
+				const QString filter = view.filter->text().trimmed();
 				for(const auto &[doc, item] : doc_items.asKeyValueRange()) {
 					bool is_edit = doc->mode() == Competitors::CompetitorDocument::ModeEdit;
-					bool matches = filter.isEmpty();
 					for(int col = 0; col < fields.size(); ++col) {
 						bool is_dirty = is_edit && is_field_dirty(doc, fields[col]);
-						item->setText(col, is_dirty? orig_field_string(doc, fields[col]) + " -> " + field_string(doc, fields[col]): field_string(doc, fields[col]));
-						item->setBackground(col, is_dirty? QBrush(QColor("khaki")): QBrush());
-						item->setForeground(col, is_dirty? QBrush(Qt::black): QBrush());
-						matches = matches || item->text(col).contains(filter, Qt::CaseInsensitive);
+						setSyncCell(item, col, is_dirty? orig_field_string(doc, fields[col]): QString(), field_string(doc, fields[col]), is_dirty);
 					}
-					item->setHidden(!matches || !has_changes(doc));
+					item->setHidden(!syncItemMatches(item, filter) || !has_changes(doc));
 				}
-				for(const auto &[group, caption] : groups) {
-					int visible_count = 0;
-					for(int i = 0; i < group->childCount(); ++i) {
-						if(!group->child(i)->isHidden()) {
-							visible_count++;
-						}
-					}
-					group->setText(0, QStringLiteral("%1 (%2)").arg(caption).arg(visible_count));
-					group->setHidden(visible_count == 0);
-				}
+				updateSyncGroups(groups);
 			};
 			auto apply_keep_options = [&]() {
 				for(auto *doc : doc_lst) {
@@ -894,7 +1215,7 @@ void OrisImporter::syncEventEntries(int event_id, std::function<void ()> success
 			};
 			connect(cbx_keep_note, &QCheckBox::toggled, &dlg, apply_keep_options);
 			connect(cbx_keep_si, &QCheckBox::toggled, &dlg, apply_keep_options);
-			connect(ed_filter, &QLineEdit::textChanged, &dlg, update_items);
+			connect(view.filter, &QLineEdit::textChanged, &dlg, update_items);
 			cbx_keep_note->setChecked(true);
 			cbx_keep_si->setChecked(true);
 			tree->expandAll();

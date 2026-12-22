@@ -19,6 +19,7 @@
 #include <qf/gui/menubar.h>
 #include <qf/gui/toolbar.h>
 #include <qf/gui/style.h>
+#include <qf/gui/tableitemdelegate.h>
 #include <qf/gui/framework/mainwindow.h>
 #include <qf/gui/dialogs/dialog.h>
 #include <qf/gui/dialogs/filedialog.h>
@@ -35,8 +36,11 @@
 
 #include <QDomDocument>
 #include <QComboBox>
+#include <QSpinBox>
 #include <QStyledItemDelegate>
 #include <QTextStream>
+
+#include <limits>
 
 #if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
 static const auto SkipEmptyParts = QString::SkipEmptyParts;
@@ -143,6 +147,20 @@ public:
 private:
 	Items m_items;
 };
+
+// spin box editor which does not allow negative values
+class NonNegativeIntItemDelegate : public qfw::TableItemDelegate
+{
+public:
+	using qfw::TableItemDelegate::TableItemDelegate;
+
+	QWidget *createEditor(QWidget *parent, const QStyleOptionViewItem &, const QModelIndex &) const override
+	{
+		auto *sb = new QSpinBox(parent);
+		sb->setRange(0, std::numeric_limits<int>::max());
+		return sb;
+	}
+};
 }
 
 ClassesWidget::ClassesWidget(QWidget *parent) :
@@ -188,6 +206,8 @@ ClassesWidget::ClassesWidget(QWidget *parent) :
 
 		m_courseItemDelegate = new CourseItemDelegate(this);
 		ui->tblClasses->setItemDelegateForColumn(m->columnIndex("classdefs.courseId"), m_courseItemDelegate);
+
+		ui->tblClasses->setItemDelegateForColumn(m->columnIndex("classdefs.startIntervalMin"), new NonNegativeIntItemDelegate(ui->tblClasses));
 
 		using quickevent::core::ClassDef;
 		ui->tblClasses->setItemDelegateForColumn(m->columnIndex("classdefs.startMode"), new EnumItemDelegate({

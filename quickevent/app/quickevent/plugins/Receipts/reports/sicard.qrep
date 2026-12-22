@@ -19,9 +19,13 @@
 				<Para width="%" textHAlign="AlignHCenter" borderBottom="black2" htmlExportAttributes='{"lpt_textAlign": "center", "lpt_borderBottom": "=", "lpt_textWidth": "%"}'>${'It will not be included in the results.'|tr}</Para>
 			</Frame>
 			<Frame hinset="1" width="%" borderBottom="black1" htmlExportAttributes='{"lpt_borderBottom": "-"}'>
+				<Frame width="%" layout="LayoutHorizontal" visible="{{data|key:clearTime|if:true:false}}">
+					<Para width="15" htmlExportAttributes='{"lpt_textWidth": "7", "lpt_textAlign": "left"}'>Clear:</Para>
+					<Para textHAlign="AlignRight" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{mul(data|key:clearTime, 1000)|siTime}}</Para>
+				</Frame>
 				<Frame width="%" layout="LayoutHorizontal">
 					<Para width="15" htmlExportAttributes='{"lpt_textWidth": "7", "lpt_textAlign": "left"}'>Check:</Para>
-					<Para textHAlign="AlignRight" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{mul(checkTime, 1000)|siTime}}</Para>
+					<Para textHAlign="AlignRight" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{mul(select(eq(checkTime, data|key:clearTime), 61166, checkTime), 1000)|siTime}}</Para>
 					<Para hinset="1" width="15" textHAlign="AlignRight" htmlExportAttributes='{"lpt_textWidth": "%", "lpt_textAlign": "right"}'>SI:</Para>
 					<Para width="%" textHAlign="AlignRight" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{cardNumber}}</Para>
 				</Frame>
@@ -30,6 +34,12 @@
 					<Para width="%" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{mul(startTime, 1000)|siTime}}</Para>
 					<Para hinset="1" width="15" textHAlign="AlignRight" htmlExportAttributes='{"lpt_textWidth": "%", "lpt_textAlign": "right"}'>Finish:</Para>
 					<Para width="%" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{add(mul(finishTime, 1000), finishTimeMs)|siTime}}</Para>
+				</Frame>
+				<Frame width="%" layout="LayoutHorizontal" visible="{{data|key:finishReserveTime|if:true:false}}">
+					<Para width="15" htmlExportAttributes='{"lpt_textWidth": "7", "lpt_textAlign": "left"}'>${'Start R:'|tr}</Para>
+					<Para width="%" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{mul(data|key:startReserveTime, 1000)|siTime}}</Para>
+					<Para hinset="1" width="15" textHAlign="AlignRight" htmlExportAttributes='{"lpt_textWidth": "%", "lpt_textAlign": "right"}'>${'Finish R:'|tr}</Para>
+					<Para width="%" htmlExportAttributes='{"lpt_textWidth": "9", "lpt_textAlign": "right"}'>{{mul(data|key:finishReserveTime, 1000)|siTime}}</Para>
 				</Frame>
 			</Frame>
 			<Detail width="%" layout="LayoutHorizontal" expandChildFrames="true"

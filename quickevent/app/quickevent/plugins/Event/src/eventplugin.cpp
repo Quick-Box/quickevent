@@ -321,7 +321,7 @@ int EventPlugin::msecToStageStartAM(int si_am_time_sec, int msec, int stage_id) 
 	if(stage_id == 0)
 		stage_id = currentStageId();
 	int stage_start_msec = stageStartDateTime(stage_id).time().msecsSinceStartOfDay();
-	int time_msec = quickevent::core::og::TimeMs::msecIntervalAM(stage_start_msec, (si_am_time_sec * 1000) + msec);
+	int time_msec = quickevent::core::og::TimeMs::msecIntervalFromStart00(stage_start_msec, (si_am_time_sec * 1000) + msec);
 	return time_msec;
 }
 
@@ -1258,8 +1258,9 @@ QString copy_sql_table(const QString &table_name, const QSqlRecord &dest_rec, qf
 	const bool is_config_table = table_name == QLatin1String("config");
 	// config.ckey was renamed to config.id in 3.10.0
 	const auto src_config_key = src_rec.contains(QStringLiteral("ckey"))? QStringLiteral("ckey"): QStringLiteral("id");
+	const bool is_qxchanges_table = table_name == QLatin1String("qxchanges");
 	// qxchanges.data_id (always runs.id) was replaced by foreign_table + foreign_id
-	const bool is_import_qxchanges_data_id = table_name == QLatin1String("qxchanges")
+	const bool is_import_qxchanges_data_id = is_qxchanges_table
 			&& src_rec.contains("data_id") && !src_rec.contains("foreign_id")
 			&& dest_rec.contains("foreign_id") && dest_rec.contains("foreign_table");
 	if(is_import_qxchanges_data_id) {
@@ -1276,7 +1277,7 @@ QString copy_sql_table(const QString &table_name, const QSqlRecord &dest_rec, qf
 		return ret;
 	}
 	// resolve source column indexes and conversions once, not for every row
-	enum class ColKind { Plain, IsRunningFromOffRace, IsRunningNotNull, ForeignTableFromDataId };
+	enum class ColKind { Plain, IsRunningFromOffRace, IsRunningNotNull, ForeignTableFromDataId, CreatedNotNull };
 	struct ColPlan { ColKind kind; int srcIx; QMetaType type; };
 	QList<ColPlan> plan;
 	plan.reserve(rec.count());
@@ -1304,6 +1305,11 @@ QString copy_sql_table(const QString &table_name, const QSqlRecord &dest_rec, qf
 			p.kind = ColKind::ForeignTableFromDataId;
 			p.srcIx = from_q.fieldIndex(QStringLiteral("data_id"));
 		}
+		else if(is_qxchanges_table && fld_name == QLatin1String("created")) {
+			// qxchanges.created cannot be NULL since db ver 3.6.0
+			p.kind = ColKind::CreatedNotNull;
+			p.srcIx = from_q.fieldIndex(fld_name);
+		}
 		else {
 			p.srcIx = from_q.fieldIndex(fld_name);
 		}
@@ -1326,6 +1332,7 @@ QString copy_sql_table(const QString &table_name, const QSqlRecord &dest_rec, qf
 		plan << p;
 	}
 	const int config_key_ix = is_config_table? from_q.fieldIndex(src_config_key): -1;
+	const auto copy_time = QDateTime::currentDateTimeUtc();
 	bool has_id_int = false;
 	while(from_q.next()) {
 		// db.version is inserted by create script already
@@ -1347,6 +1354,13 @@ QString copy_sql_table(const QString &table_name, const QSqlRecord &dest_rec, qf
 				break;
 			case ColKind::ForeignTableFromDataId:
 				v = v.isNull()? QVariant(QMetaType(QMetaType::QString)): QVariant(QStringLiteral("runs"));
+				break;
+			case ColKind::CreatedNotNull:
+				v.convert(p.type);
+				if(!v.toDateTime().isValid()) {
+					// creation time is not known, use the same value as the column default
+					v = copy_time;
+				}
 				break;
 			}
 			to_q.bindValue(i, v);
@@ -1742,6 +1756,86 @@ void EventPlugin::importEvent_qbe()
 			openEvent(event_name);
 		}
 	}
+}
+
+bool EventPlugin::replaceOpenEventData(const QString &src_file)
+{
+	qfLogFuncFrame() << src_file;
+	qff::MainWindow *fwk = qff::MainWindow::frameWork();
+	const QString event_name = eventDbName();
+	if(event_name.isEmpty()) {
+		qfd::MessageBox::showError(fwk, tr("No event is open."));
+		return false;
+	}
+	const bool is_single_file = connectionType() == ConnectionType::SingleFile;
+	// lower case suffix keeps the PostgreSQL schema name valid
+	const QString tmp_event_name = event_name + QStringLiteral("_import_tmp");
+	if((is_single_file? existingFileEventNames(): existingSqlEventNames()).contains(tmp_event_name)) {
+		// leftover of a previously interrupted replacement
+		deleteEvent(tmp_event_name);
+	}
+	if(!importEventFromFile(src_file, tmp_event_name)) {
+		return false;
+	}
+	closeEvent();
+	QString err_str;
+	if(is_single_file) {
+		// the open connection keeps the event file locked on Windows
+		{
+			QString conn_name;
+			{
+				qfs::Connection conn(QSqlDatabase::database());
+				conn_name = conn.connectionName();
+				conn.close();
+			}
+			QSqlDatabase::removeDatabase(conn_name);
+			QSqlDatabase::addDatabase("QSQLITE");
+		}
+		const QString event_fn = eventNameToFileName(event_name);
+		const QString tmp_fn = eventNameToFileName(tmp_event_name);
+		// backup without .qbe extension is not listed as an event
+		const QString backup_fn = event_fn + QStringLiteral(".bak");
+		QFile::remove(backup_fn);
+		if(!QFile::rename(event_fn, backup_fn)) {
+			err_str = tr("Cannot rename event file %1 to %2").arg(event_fn, backup_fn);
+		}
+		else if(!QFile::rename(tmp_fn, event_fn)) {
+			err_str = tr("Cannot rename event file %1 to %2").arg(tmp_fn, event_fn);
+			if(!QFile::rename(backup_fn, event_fn)) {
+				qfError() << "Cannot restore event file" << event_fn << "from" << backup_fn;
+			}
+		}
+		else if(!QFile::remove(backup_fn)) {
+			qfWarning() << "Cannot remove event file backup:" << backup_fn;
+		}
+		if(!err_str.isEmpty()) {
+			QFile::remove(tmp_fn);
+		}
+	}
+	else {
+		qfs::Connection conn(QSqlDatabase::database());
+		qfs::Query q(conn);
+		{
+			// DDL is transactional in PostgreSQL, the open event is kept if the rename fails
+			qfs::Transaction transaction(conn);
+			if(q.exec(QStringLiteral("DROP SCHEMA \"%1\" CASCADE").arg(event_name))
+					&& q.exec(QStringLiteral("ALTER SCHEMA \"%1\" RENAME TO \"%2\"").arg(tmp_event_name, event_name))) {
+				transaction.commit();
+			}
+			else {
+				err_str = tr("Cannot replace event schema '%1': %2").arg(event_name, q.lastErrorText());
+				transaction.rollback();
+			}
+		}
+		if(!err_str.isEmpty() && !q.exec(QStringLiteral("DROP SCHEMA \"%1\" CASCADE").arg(tmp_event_name))) {
+			qfError() << "Cannot drop schema" << tmp_event_name << ":" << q.lastErrorText();
+		}
+	}
+	if(!err_str.isEmpty()) {
+		qfd::MessageBox::showError(fwk, err_str);
+	}
+	const bool opened = openEvent(event_name);
+	return opened && err_str.isEmpty();
 }
 
 void EventPlugin::onServiceDockVisibleChanged(bool on)
