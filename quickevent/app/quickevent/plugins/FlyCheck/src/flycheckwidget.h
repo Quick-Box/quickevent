@@ -1,9 +1,12 @@
 #pragma once
 
+#include "flychecks.h"
+
 #include <QDateTime>
 #include <QFrame>
 
 class PartWidget;
+class QComboBox;
 class QLabel;
 
 namespace qf::gui { class TableView; }
@@ -19,7 +22,7 @@ class FlyCheckWidget : public QFrame
 public:
 	explicit FlyCheckWidget(QWidget *parent = nullptr);
 
-	void settleDownInPartWidget(::PartWidget *part_widget);
+	void settleDownInPartWidget(::PartWidget *part_widget) const;
 private:
 	void clear();
 	void setSummary(const QString &errors, const QString &warnings);
@@ -32,7 +35,10 @@ private:
 	qf::gui::TableView *m_tableView = nullptr;
 	QLabel *m_lblSummary = nullptr;
 	QLabel *m_lblLastCheck = nullptr;
+	QLabel *m_lblRunHint = nullptr;
+	QComboBox *m_cbxSeverity = nullptr;
 	QDateTime m_lastCheck;
+	QList<Finding> m_findings;
 };
 
 }

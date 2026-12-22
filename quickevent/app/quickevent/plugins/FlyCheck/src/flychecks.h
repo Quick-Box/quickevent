@@ -25,6 +25,7 @@ enum class CheckType {
 	CheckMissing,
 	FastFirstControl,
 	StartPunchOutsideBlock,
+	ReserveTimeMismatch,
 };
 
 struct Finding

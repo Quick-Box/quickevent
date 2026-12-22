@@ -7031,6 +7031,16 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
         <translation>&amp;Spustit kontrolu</translation>
     </message>
     <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="147"/>
+        <source>Click the Run check button to run the checks.</source>
+        <translation>Kontrolu spustíš tlačítkem Spustit kontrolu.</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="182"/>
+        <source>Show:</source>
+        <translation>Zobrazit:</translation>
+    </message>
+    <message>
         <location filename="plugins/FlyCheck/src/flycheckwidget.cpp" line="153"/>
         <source>What is checked?</source>
         <translation>Co se kontroluje?</translation>
@@ -7272,6 +7282,31 @@ zdroj - ORIS-&gt;Závod-&gt;Informace-&gt;Bezpečnostní klíč závodu</transla
         <location filename="plugins/FlyCheck/src/flychecks.cpp" line="391"/>
         <source>Start punch outside block</source>
         <translation>Start mimo blok</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="142"/>
+        <source>%1 %2, reserve %3</source>
+        <translation>%1 %2, rezerva %3</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="144"/>
+        <source>Start</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="145"/>
+        <source>Finish</source>
+        <translation>Cíl</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="444"/>
+        <source>Reserve start/finish</source>
+        <translation>Rezervní start/cíl</translation>
+    </message>
+    <message>
+        <location filename="plugins/FlyCheck/src/flychecks.cpp" line="461"/>
+        <source>Start or finish punched more times, the first punch in the reserve record (SIAC, SI10, SI11) differs from the last one</source>
+        <translation>Start nebo cíl ražen víckrát, první ražení v rezervním záznamu (SIAC, SI10, SI11) se liší od posledního</translation>
     </message>
     <message>
         <location filename="plugins/FlyCheck/src/flychecks.cpp" line="403"/>

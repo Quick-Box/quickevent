@@ -15,6 +15,7 @@
 #include <qf/gui/tableviewtoolbar.h>
 
 #include <QApplication>
+#include <QComboBox>
 #include <QHBoxLayout>
 #include <QDateTime>
 #include <QLabel>
@@ -25,6 +26,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 
+#include <algorithm>
 #include <functional>
 
 using qf::gui::framework::getPlugin;
@@ -80,24 +82,10 @@ FlyCheckWidget::FlyCheckWidget(QWidget *parent)
 			fields << qf::core::utils::Table::Field(QString::fromLatin1(name), QMetaType::QString);
 		}
 		qf::core::utils::Table table(fields);
-		auto *event_plugin = getPlugin<EventPlugin>();
-		if (!event_plugin->isEventOpen()) {
-			setSummary({}, {});
-			return table;
-		}
-		const bool is_relays = event_plugin->eventConfig().isRelays();
-		m_model->setColumn(ColName, m_model->columnDefinition(ColName).setCaption(is_relays ? tr("Competitor / relay") : tr("Competitor")));
-		QList<Finding> findings;
-		try {
-			findings = FlyChecks::run(event_plugin->currentStageId(), is_relays);
-		}
-		catch (const qf::core::Exception &e) {
-			qf::gui::dialogs::MessageBox::showException(this, e);
-		}
-		int error_cnt = 0;
-		for (const auto &f : findings) {
-			if (f.severity == Severity::Error) {
-				error_cnt++;
+		const int severity_threshold = m_cbxSeverity->currentData().toInt();
+		for (const auto &f : m_findings) {
+			if (static_cast<int>(f.severity) > severity_threshold) {
+				continue;
 			}
 			auto &row = table.appendRow();
 			row.setValue("severityId", static_cast<int>(f.severity));
@@ -112,7 +100,6 @@ FlyCheckWidget::FlyCheckWidget(QWidget *parent)
 			row.setValue("message", f.message);
 			row.clearEditFlags();
 		}
-		setSummary(QString::number(error_cnt), QString::number(findings.size() - error_cnt));
 		return table;
 	};
 
@@ -128,6 +115,14 @@ FlyCheckWidget::FlyCheckWidget(QWidget *parent)
 	m_tableView->setContextMenuPolicy(Qt::CustomContextMenu);
 	connect(m_tableView, &qf::gui::TableView::customContextMenuRequested, this, &FlyCheckWidget::onCustomContextMenuRequest);
 
+	// severity threshold, like in the Application log
+	m_cbxSeverity = new QComboBox();
+	for (const auto severity : {Severity::Error, Severity::Warning}) {
+		m_cbxSeverity->addItem(FlyChecks::severityName(severity), static_cast<int>(severity));
+	}
+	m_cbxSeverity->setCurrentIndex(m_cbxSeverity->count() - 1);
+	connect(m_cbxSeverity, &QComboBox::currentIndexChanged, this, [this]() { m_tableView->reload(true); });
+
 	auto *tool_bar = new qf::gui::TableViewToolBar();
 	tool_bar->setTableView(m_tableView);
 	// Run check reloads the table and resizes the columns, only the filter is needed
@@ -138,11 +133,35 @@ FlyCheckWidget::FlyCheckWidget(QWidget *parent)
 	}
 	auto *bt_run = new QPushButton(tr("&Run check"));
 	connect(bt_run, &QPushButton::clicked, this, [this]() {
+		m_findings.clear();
+		auto *event_plugin = getPlugin<EventPlugin>();
+		if (event_plugin->isEventOpen()) {
+			const bool is_relays = event_plugin->eventConfig().isRelays();
+			m_model->setColumn(ColName, m_model->columnDefinition(ColName).setCaption(is_relays ? tr("Competitor / relay") : tr("Competitor")));
+			try {
+				m_findings = FlyChecks::run(event_plugin->currentStageId(), is_relays);
+			}
+			catch (const qf::core::Exception &e) {
+				qf::gui::dialogs::MessageBox::showException(this, e);
+			}
+			const auto error_cnt = std::count_if(m_findings.cbegin(), m_findings.cend(), [](const Finding &f) { return f.severity == Severity::Error; });
+			setSummary(QString::number(error_cnt), QString::number(m_findings.size() - error_cnt));
+		}
+		else {
+			setSummary({}, {});
+		}
 		m_tableView->reload();
 		m_tableView->resizeColumnsToContents();
 		m_lastCheck = QDateTime::currentDateTime();
 		updateLastCheckLabel();
 	});
+	// hint in the empty table until the first check is run
+	m_lblRunHint = new QLabel(tr("Click the Run check button to run the checks."));
+	m_lblRunHint->setAlignment(Qt::AlignCenter);
+	m_lblRunHint->setEnabled(false);
+	m_lblRunHint->setAttribute(Qt::WA_TransparentForMouseEvents);
+	auto *lyt_hint = new QVBoxLayout(m_tableView->viewport());
+	lyt_hint->addWidget(m_lblRunHint);
 	m_lblLastCheck = new QLabel();
 	updateLastCheckLabel();
 	auto *last_check_timer = new QTimer(this);
@@ -162,6 +181,8 @@ FlyCheckWidget::FlyCheckWidget(QWidget *parent)
 
 	auto *lyt_tools = new QHBoxLayout();
 	lyt_tools->addWidget(tool_bar);
+	lyt_tools->addWidget(new QLabel(tr("Show:")));
+	lyt_tools->addWidget(m_cbxSeverity);
 	lyt_tools->addWidget(bt_run);
 	lyt_tools->addWidget(m_lblLastCheck);
 	lyt_tools->addStretch();
@@ -172,7 +193,7 @@ FlyCheckWidget::FlyCheckWidget(QWidget *parent)
 	layout->addWidget(m_tableView, 1);
 }
 
-void FlyCheckWidget::settleDownInPartWidget(::PartWidget *part_widget)
+void FlyCheckWidget::settleDownInPartWidget(::PartWidget *part_widget) const
 {
 	connect(part_widget, &::PartWidget::resetPartRequest, this, &FlyCheckWidget::clear);
 	connect(getPlugin<EventPlugin>(), &EventPlugin::currentStageIdChanged, this, &FlyCheckWidget::clear);
@@ -180,6 +201,7 @@ void FlyCheckWidget::settleDownInPartWidget(::PartWidget *part_widget)
 
 void FlyCheckWidget::clear()
 {
+	m_findings.clear();
 	m_model->clearRows();
 	setSummary({}, {});
 	m_lastCheck = {};
@@ -188,6 +210,7 @@ void FlyCheckWidget::clear()
 
 void FlyCheckWidget::updateLastCheckLabel()
 {
+	m_lblRunHint->setVisible(!m_lastCheck.isValid());
 	if (!m_lastCheck.isValid()) {
 		m_lblLastCheck->setText(tr("Not checked yet"));
 		m_lblLastCheck->setToolTip({});

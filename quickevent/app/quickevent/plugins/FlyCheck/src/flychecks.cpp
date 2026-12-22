@@ -7,6 +7,7 @@
 
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QJsonObject>
 #include <QMap>
 #include <QSet>
 
@@ -116,6 +117,34 @@ QStringList runIdsWithDifferentReadouts(int stage_id)
 	for (auto it = run_readouts.cbegin(); it != run_readouts.cend(); ++it) {
 		if (it.value().size() > 1) {
 			ret << QString::number(it.key());
+		}
+	}
+	return ret;
+}
+
+/// SIAC, SI10 and SI11 keep the first start/finish punch in reserve records, main records hold the last one
+/// run id -> message for runs with a different reserve and main start or finish
+QMap<int, QString> runsWithReserveTimeMismatch(int stage_id)
+{
+	const int no_punch = NO_START_PUNCH.toInt();
+	qf::core::sql::Query q;
+	q.execThrow("SELECT runId, startTime, finishTime, data FROM cards WHERE runId > 0 AND stageId=" + QString::number(stage_id));
+	QMap<int, QString> ret;
+	while (q.next()) {
+		const auto data = QJsonDocument::fromJson(q.value(3).toString().toUtf8()).object();
+		QStringList msgs;
+		auto punch_str = [no_punch](int sec) { return sec == no_punch ? QStringLiteral("----") : timeStr(sec * 1000); };
+		auto compare = [&](const QString &key, const QVariant &main_time, const QString &label) {
+			const auto reserve = data.value(key);
+			if (reserve.isUndefined() || reserve.toInt() == main_time.toInt()) {
+				return;
+			}
+			msgs << FlyChecks::tr("%1 %2, reserve %3").arg(label, punch_str(main_time.toInt()), punch_str(reserve.toInt()));
+		};
+		compare(QStringLiteral("startReserveTime"), q.value(1), FlyChecks::tr("Start"));
+		compare(QStringLiteral("finishReserveTime"), q.value(2), FlyChecks::tr("Finish"));
+		if (!msgs.isEmpty()) {
+			ret[q.value(0).toInt()] = msgs.join(QStringLiteral("; "));
 		}
 	}
 	return ret;
@@ -343,6 +372,15 @@ QList<Finding> FlyChecks::run(int stage_id, bool is_relays)
 				[](const auto &q) { return tr("Card read out %1 times with different data").arg(q.value(4).toInt()); });
 	}
 	addFinishedNotReadOut(findings, stage_id);
+	if (const auto mismatches = runsWithReserveTimeMismatch(stage_id); !mismatches.isEmpty()) {
+		QStringList run_ids;
+		for (auto it = mismatches.cbegin(); it != mismatches.cend(); ++it) {
+			run_ids << QString::number(it.key());
+		}
+		addRunnerFindings(findings, Severity::Warning, CheckType::ReserveTimeMismatch, stage_id,
+				"runs.id IN (" + run_ids.join(',') + ")",
+				"runs.id", [&mismatches](const auto &q) { return mismatches.value(q.value(4).toInt()); });
+	}
 	if (is_relays) {
 		addRelayFindings(findings, stage_id);
 	}
@@ -403,6 +441,7 @@ QString FlyChecks::checkName(CheckType type)
 	case CheckType::CheckMissing: return tr("Missing check");
 	case CheckType::FastFirstControl: return tr("Fast first control");
 	case CheckType::StartPunchOutsideBlock: return tr("Start punch outside block");
+	case CheckType::ReserveTimeMismatch: return tr("Reserve start/finish");
 	}
 	return {};
 }
@@ -419,6 +458,7 @@ QList<FlyChecks::CheckInfo> FlyChecks::checkInfos()
 		{CheckType::LentCardNotReturned, Severity::Warning, Scope::All, tr("Lent card (lent flag or Lent cards table) read out, but not marked as returned")},
 		{CheckType::MultipleReadouts, Severity::Warning, Scope::All, tr("Card read out more times with different check, start, finish or punches")},
 		{CheckType::FinishedNotReadOut, Severity::Warning, Scope::All, tr("Finish punch received online (ROC, radio), but the card was not read out")},
+		{CheckType::ReserveTimeMismatch, Severity::Warning, Scope::All, tr("Start or finish punched more times, the first punch in the reserve record (SIAC, SI10, SI11) differs from the last one")},
 		{CheckType::BadCheck, Severity::Error, Scope::All, tr("Run marked as bad check, check is missing or older than allowed (Event > Edit event > Card check). Cards with one field for clear and check show the clear time.")},
 		{CheckType::CheckMissing, Severity::Warning, Scope::All, tr("Card read out without check and without start punch")},
 		{CheckType::FastFirstControl, Severity::Warning, Scope::All, tr("Split to the first control shorter than half of the course median (at least 5 runners), possible early start")},
