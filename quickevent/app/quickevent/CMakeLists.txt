@@ -113,6 +113,7 @@ add_executable(quickevent
 	plugins/Event/src/services/qx/qxeventservicewidget.cpp plugins/Event/src/services/qx/qxeventservicewidget.h plugins/Event/src/services/qx/qxeventservicewidget.ui
 	plugins/Event/src/services/qx/qxlateentrieswidget.h plugins/Event/src/services/qx/qxlateentrieswidget.cpp plugins/Event/src/services/qx/qxlateentrieswidget.ui
 	plugins/Event/src/services/qx/lateentrydialog.h plugins/Event/src/services/qx/lateentrydialog.cpp plugins/Event/src/services/qx/lateentrydialog.ui
+	plugins/Event/src/services/qx/qxchangesfeed.h plugins/Event/src/services/qx/qxchangesfeed.cpp
 	plugins/Event/src/services/qx/runchange.h plugins/Event/src/services/qx/runchange.cpp
 	plugins/Event/src/services/punchingtest/punchingtestconfig.h plugins/Event/src/services/punchingtest/punchingtestconfig.cpp
 	plugins/Event/src/services/punchingtest/punchingtestservice.h plugins/Event/src/services/punchingtest/punchingtestservice.cpp
@@ -191,11 +192,16 @@ add_executable(quickevent
 	plugins/Speaker/src/speakerwidget.cpp
 	plugins/Speaker/src/speakerwidget.ui
 
+	plugins/FlyCheck/src/flycheckplugin.cpp
+	plugins/FlyCheck/src/flychecks.cpp
+	plugins/FlyCheck/src/flycheckwidget.cpp
+
 	plugins/shared/shared.qrc
 	plugins/Receipts/Receipts.qrc
 	plugins/Event/Event.qrc
 	plugins/Competitors/Competitors.qrc
 	plugins/Speaker/Speaker.qrc
+	plugins/FlyCheck/FlyCheck.qrc
 	plugins/Classes/Classes.qrc
 	plugins/Relays/Relays.qrc
 	plugins/Runs/Runs.qrc
@@ -291,6 +297,12 @@ target_sources(quickevent PRIVATE "${REPORT_TR_SOURCE}")
 
 target_include_directories(quickevent PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(quickevent PUBLIC libquickeventcore libquickeventgui libqfgui libsiut libshviotqt)
+
+# Password of the 'qe' user on a local qxeventd broker; injected by CI from a GitHub secret, never commit it
+set(QX_QE_PASSWORD "" CACHE STRING "Password of the qe user for the local qxeventd broker")
+if(QX_QE_PASSWORD)
+	target_compile_definitions(quickevent PRIVATE QX_QE_PASSWORD="${QX_QE_PASSWORD}")
+endif()
 
 # Extract version from appversion.h
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/src/appversion.h" APP_VERSION_H)

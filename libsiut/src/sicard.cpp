@@ -41,6 +41,13 @@ SICard SICard::fromVariantMap(const QVariantMap &m)
 		card.punches << SIPunch::fromVariantMap(v.toMap());
 	if (m.contains(QStringLiteral("batteryStatus")))
 		card.batteryStatus = SiCardBatteryStatus::fromVariantMap(m.value(QStringLiteral("batteryStatus")).toMap());
+	if (m.contains(QStringLiteral("startReserveTime")))
+		card.startReserveTime = m.value(QStringLiteral("startReserveTime")).toInt();
+	if (m.contains(QStringLiteral("finishReserveTime")))
+		card.finishReserveTime = m.value(QStringLiteral("finishReserveTime")).toInt();
+	if (m.contains(QStringLiteral("clearTime"))) {
+		card.clearTime = m.value(QStringLiteral("clearTime")).toInt();
+	}
 	return card;
 }
 
@@ -59,6 +66,13 @@ QVariantMap SICard::toVariantMap() const
 	m[QStringLiteral("punches")] = punchList;
 	if (batteryStatus.has_value())
 		m[QStringLiteral("batteryStatus")] = batteryStatus->toVariantMap();
+	if (startReserveTime.has_value())
+		m[QStringLiteral("startReserveTime")] = *startReserveTime;
+	if (finishReserveTime.has_value())
+		m[QStringLiteral("finishReserveTime")] = *finishReserveTime;
+	if (clearTime.has_value()) {
+		m[QStringLiteral("clearTime")] = *clearTime;
+	}
 	return m;
 }
 
@@ -78,9 +92,16 @@ QString SICard::toString() const
 	QStringList sl;
 	sl << tr("stationNumber: %1").arg(stationNumber);
 	sl << tr("cardNumber: %1").arg(cardNumber);
+	if (clearTime.has_value()) {
+		sl << tr("clear: %1").arg(time_str(*clearTime));
+	}
 	sl << tr("check: %1").arg(time_str(checkTime));
 	sl << tr("start: %1").arg(time_str(startTime));
 	sl << tr("finish: %1").arg(time_str(finishTime));
+	if (startReserveTime.has_value())
+		sl << tr("start reserve: %1").arg(time_str(*startReserveTime));
+	if (finishReserveTime.has_value())
+		sl << tr("finish reserve: %1").arg(time_str(*finishReserveTime));
 	if (batteryStatus.has_value())
 		sl << tr("batteryStatus: %1").arg(qf::core::Utils::qvariantToJson(batteryStatus->toVariantMap()));
 	for (int n = 0; n < punchCount(); ++n) {

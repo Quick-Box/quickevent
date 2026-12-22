@@ -37,6 +37,8 @@ jobs:
         run: echo "COMMIT_SHA=${GITHUB_SHA}" >> $GITHUB_ENV
 
       - name: Configure CMake
+        env:
+          QX_QE_PASSWORD: ${{ secrets.QX_QE_PASSWORD }}
         run: |
           cmake \
           -S '${{github.workspace}}' \
@@ -45,6 +47,7 @@ jobs:
           -DBUILD_TESTING=OFF \
           -DUSE_QT6=ON \
           -DCOMMIT_SHA=${{ env.COMMIT_SHA }} \
+          -DQX_QE_PASSWORD="${QX_QE_PASSWORD}" \
           -DCMAKE_INSTALL_PREFIX='${{ github.workspace }}/install'
 
       - name: Build

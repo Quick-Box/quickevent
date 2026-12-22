@@ -18,6 +18,7 @@ inline constexpr QKeyCombination ModuleRuns = Qt::Key_F3;
 inline constexpr QKeyCombination ModuleCardReader = Qt::Key_F4;
 inline constexpr QKeyCombination ModuleRelays = Qt::Key_F6;
 inline constexpr QKeyCombination ModuleSpeaker = Qt::Key_F7;
+inline constexpr QKeyCombination ModuleFlyCheck = Qt::Key_F8;
 
 inline constexpr QKeyCombination Services = Qt::CTRL | Qt::SHIFT | Qt::Key_S;
 inline constexpr QKeyCombination Registrations = Qt::CTRL | Qt::SHIFT | Qt::Key_R;

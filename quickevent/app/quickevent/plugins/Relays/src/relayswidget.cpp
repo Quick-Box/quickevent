@@ -533,7 +533,7 @@ void RelaysWidget::print_results_nlegs()
 	quickevent::gui::ReportOptionsDialog::Options opts = dlg.options();
 	//qfDebug() << opts;
 	qfDebug() << "opts.resultNumPlaces:" << opts.resultNumPlaces();
-	auto td = getPlugin<RelaysPlugin>()->nLegsResultsTable(dlg.sqlWhereExpression(), opts.legsCount(), opts.resultNumPlaces(), opts.isResultExcludeDisq());
+	auto td = getPlugin<RelaysPlugin>()->nLegsResultsTable(dlg.sqlWhereExpression(), opts.legsCount(), opts.resultNumPlaces(), opts.isResultExcludeDisq(), quickevent::gui::ReportOptionsDialog::sqlRegionWhereExpression(opts.regionFilter()));
 	qf::gui::reports::ReportViewWidget::showReport(this,
 												  getPlugin<RelaysPlugin>()->findReportFile("results.qrep")
 												  , td.toVariant()
@@ -560,7 +560,7 @@ void RelaysWidget::print_results_overal()
 	quickevent::gui::ReportOptionsDialog::Options opts = dlg.options();
 	//qfDebug() << opts;
 	qfDebug() << "opts.resultNumPlaces:" << opts.resultNumPlaces();
-	auto td = getPlugin<RelaysPlugin>()->nLegsResultsTable(dlg.sqlWhereExpression(), 999, opts.resultNumPlaces(), opts.isResultExcludeDisq());
+	auto td = getPlugin<RelaysPlugin>()->nLegsResultsTable(dlg.sqlWhereExpression(), 999, opts.resultNumPlaces(), opts.isResultExcludeDisq(), quickevent::gui::ReportOptionsDialog::sqlRegionWhereExpression(opts.regionFilter()));
 	qf::gui::reports::ReportViewWidget::showReport(this,
 												  getPlugin<RelaysPlugin>()->findReportFile("results.qrep")
 												  , td.toVariant()
@@ -587,7 +587,7 @@ void RelaysWidget::print_results_overal_condensed()
 	quickevent::gui::ReportOptionsDialog::Options opts = dlg.options();
 	//qfDebug() << opts;
 	qfDebug() << "opts.resultNumPlaces:" << opts.resultNumPlaces();
-	auto td = getPlugin<RelaysPlugin>()->nLegsResultsTable(dlg.sqlWhereExpression(), 999, opts.resultNumPlaces(), opts.isResultExcludeDisq());
+	auto td = getPlugin<RelaysPlugin>()->nLegsResultsTable(dlg.sqlWhereExpression(), 999, opts.resultNumPlaces(), opts.isResultExcludeDisq(), quickevent::gui::ReportOptionsDialog::sqlRegionWhereExpression(opts.regionFilter()));
 	qf::gui::reports::ReportViewWidget::showReport(this,
 												  getPlugin<RelaysPlugin>()->findReportFile("results_condensed.qrep")
 														  , td.toVariant()
@@ -615,7 +615,7 @@ void RelaysWidget::print_results_awards()
 		return;
 
 	int num_places = s_opts.value("numPlaces", 3).toInt();
-	auto td = getPlugin<RelaysPlugin>()->nLegsResultsTable(s_opts.value("classFilter").toString(), 999, num_places, true);
+	auto td = getPlugin<RelaysPlugin>()->nLegsResultsTable(s_opts.value("classFilter").toString(), 999, num_places, true, s_opts.value("regionFilter").toString());
 
 	if(rep_path.endsWith(QStringLiteral(".typ"))) {
 		auto [typ, images] = AwardDesigner::loadTypstTemplate(qf::gui::framework::Plugin::reportFileCache()->localReportFile(rep_path));

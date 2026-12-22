@@ -488,6 +488,8 @@ void SiTaskReadCard6::onSiMessageReceived(const SIMessageData &msg)
 				m_card.checkTime  = check_time;
 				m_card.startTime  = start_time;
 				m_card.finishTime = finish_time;
+				// SI6 has separate clear and check records, clearTime is for display only
+				m_card.clearTime = clear_time;
 
 				if(!m_withAutosend) {
 					sendCommand((int)SIMessageData::Command::GetSICard6, QByteArray(1, 0x06));
@@ -690,8 +692,8 @@ void SiTaskReadCard8::onSiMessageReceived(const SIMessageData &msg)
 							auto ba = QByteArray::fromHex("7E05050505");
 							sendCommand((int)SIMessageData::Command::SiacMeasureBattery, ba);
 						} else {
-							// Card 10, 11
-							sendCommand((int)SIMessageData::Command::GetSICard8, QByteArray(1, 0x04));
+							// Card 10, 11 have no battery, block 3 is read for clear and start/finish reserve records
+							sendCommand((int)SIMessageData::Command::GetSICard8, QByteArray(1, 0x03));
 						}
 					}
 				}
@@ -755,30 +757,41 @@ void SiTaskReadCard8::onSiMessageReceived(const SIMessageData &msg)
 			}
 			else if(m_cardSerie == Siac) {
 				if(block_number == 3) {
-					// read battery data
-					SiCardBatteryStatus battery_status;
-					int yy = (uint8_t)data[base + (0xf*4) + 0];
-					int mm = (uint8_t)data[base + (0xf*4) + 1];
-					int dd = (uint8_t)data[base + (0xf*4) + 2];
-					QDate date(yy + 2000, mm, dd);
-					battery_status.replaceDate = date.toString(Qt::ISODate);
-					logCardRead().nospace() << "SIAC batery date: " << battery_status.replaceDate;
-					auto hw_ver_1 = (uint8_t)data[base + (0x10*4) + 0];
-					auto hw_ver_0 = (uint8_t)data[base + (0x10*4) + 1];
-					auto sw_ver_1 = (uint8_t)data[base + (0x10*4) + 2];
-					auto sw_ver_0 = (uint8_t)data[base + (0x10*4) + 3];
-					logCardRead().nospace() << "HW ver: " << hw_ver_1 << '.' << hw_ver_0;
-					logCardRead().nospace() << "SW ver: " << sw_ver_1 << '.' << sw_ver_0;
-					auto mvbat = (uint8_t)data[base + (0x11*4) + 3];
-					auto rbat = (uint8_t)data[base + (0x15*4) + 0];
-					auto lbat = (uint8_t)data[base + (0x15*4) + 1];
-					battery_status.isLow            = (lbat != 0xAA);
-					battery_status.voltage          = 1.9 + 0.09 * mvbat;
-					battery_status.referenceVoltage = 1.9 + 0.09 * rbat;
-					logCardRead().nospace() << "MVBAT: " << " 0x" << QString::number(mvbat, 16);
-					logCardRead().nospace() << "RBAT : " << " 0x" << QString::number(rbat, 16);
-					logCardRead().nospace() << "LBAT : " << " 0x" << QString::number(lbat, 16) << " " << (lbat == 0xAA? "OK": "LOW");
-					m_card.batteryStatus = battery_status;
+					if (cardNumberToType(m_card.cardNumber) == CardTypeByNumber::Siac) {
+						// read battery data
+						SiCardBatteryStatus battery_status;
+						int yy = (uint8_t)data[base + (0xf*4) + 0];
+						int mm = (uint8_t)data[base + (0xf*4) + 1];
+						int dd = (uint8_t)data[base + (0xf*4) + 2];
+						QDate date(yy + 2000, mm, dd);
+						battery_status.replaceDate = date.toString(Qt::ISODate);
+						logCardRead().nospace() << "SIAC batery date: " << battery_status.replaceDate;
+						auto hw_ver_1 = (uint8_t)data[base + (0x10*4) + 0];
+						auto hw_ver_0 = (uint8_t)data[base + (0x10*4) + 1];
+						auto sw_ver_1 = (uint8_t)data[base + (0x10*4) + 2];
+						auto sw_ver_0 = (uint8_t)data[base + (0x10*4) + 3];
+						logCardRead().nospace() << "HW ver: " << hw_ver_1 << '.' << hw_ver_0;
+						logCardRead().nospace() << "SW ver: " << sw_ver_1 << '.' << sw_ver_0;
+						auto mvbat = (uint8_t)data[base + (0x11*4) + 3];
+						auto rbat = (uint8_t)data[base + (0x15*4) + 0];
+						auto lbat = (uint8_t)data[base + (0x15*4) + 1];
+						battery_status.isLow            = (lbat != 0xAA);
+						battery_status.voltage          = 1.9 + 0.09 * mvbat;
+						battery_status.referenceVoltage = 1.9 + 0.09 * rbat;
+						logCardRead().nospace() << "MVBAT: " << " 0x" << QString::number(mvbat, 16);
+						logCardRead().nospace() << "RBAT : " << " 0x" << QString::number(rbat, 16);
+						logCardRead().nospace() << "LBAT : " << " 0x" << QString::number(lbat, 16) << " " << (lbat == 0xAA? "OK": "LOW");
+						m_card.batteryStatus = battery_status;
+					}
+					// reserve records keep the first start/finish punch, same 4B format as main records
+					m_card.startReserveTime  = SIPunch(data, base + 0x58).time;
+					m_card.finishReserveTime = SIPunch(data, base + 0x5C).time;
+					logCardRead() << "Start reserve:" << *m_card.startReserveTime << "finish reserve:" << *m_card.finishReserveTime;
+					// block 0 0x08 is shared by clear and check (last punch wins), block 3 0x38 keeps the clear punch only.
+					// SI Config+ shows 0x38 as "Clear reserve" and 0x08 as "Check" only when it differs from 0x38.
+					// checkTime is kept as clear-or-check like for other cards, clearTime is for display only.
+					m_card.clearTime = SIPunch(data, base + 0x38).time;
+					logCardRead() << "Clear:" << *m_card.clearTime;
 
 					sendCommand((int)SIMessageData::Command::GetSICard8, QByteArray(1, (char)(block_number + 1)));
 				}

@@ -458,6 +458,7 @@ void CardReaderWidget::settleDownInPartWidget(::PartWidget *part_widget)
 {
 	connect(part_widget, &::PartWidget::resetPartRequest, this, &CardReaderWidget::reset);
 	connect(part_widget, &::PartWidget::reloadPartRequest, this, &CardReaderWidget::reload);
+	connect(getPlugin<CardReaderPlugin>(), &CardReaderPlugin::showCardsRequest, ui->tblCardsTB, &qf::gui::TableViewToolBar::setFilterString);
 	{
 		qfw::Action *a_station = part_widget->menuBar()->actionForPath("station", true);
 		a_station->setText(tr("&Station"));
@@ -940,6 +941,13 @@ void CardReaderWidget::processSICard(const siut::SICard &card, const QString &re
 	}
 	if (card.batteryStatus.has_value())
 		data["batteryStatus"] = card.batteryStatus->toVariantMap();
+	if (card.startReserveTime.has_value())
+		data["startReserveTime"] = *card.startReserveTime;
+	if (card.finishReserveTime.has_value())
+		data["finishReserveTime"] = *card.finishReserveTime;
+	if (card.clearTime.has_value()) {
+		data["clearTime"] = *card.clearTime;
+	}
 	read_card.setData(data);
 	read_card.setRunIdAssignError(err_msg);
 	processReadCardInTransaction(read_card);

@@ -239,7 +239,8 @@ QList<PunchingTestService::Candidate> PunchingTestService::queryCandidates(int s
 		}
 		// Relay first legs have a mass start in waves, their start time is always known,
 		// 0 means the stage start.
-		if (cand.start_time_ms <= 0 && !is_relays) {
+		// Drawn start time can be 0 or negative (official start before start00).
+		if (!is_relays && (cand.is_free_start || q.value(QStringLiteral("startTimeMs")).isNull())) {
 			// Runner has no drawn start — place randomly within the past 60 minutes
 			cand.start_time_ms = static_cast<int>(rng.bounded(60U * 60U * 1000U));
 		}

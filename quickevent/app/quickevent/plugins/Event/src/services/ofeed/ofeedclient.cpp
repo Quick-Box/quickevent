@@ -2388,7 +2388,7 @@ void OFeedClient::storeChange(const QJsonObject &change, int runs_id)
 		{"source", "OFeed"},
 		{"user_id", competitor_id},
 		{"stage_id", current_stage},
-		{"change_id", change_id},
+		{"source_id", change_id},
 		{"created", created},
 		{"status", "Accepted"},
 		{"status_message", firstname + " " + lastname + ": " + previous_value + " -> " + new_value},
@@ -2769,8 +2769,23 @@ void OFeedClient::onRunChanged(int run_id, const QVariantMap &run_fields, const 
 	// OFeed knows such start time already, so it is not sent with the result. Classes without
 	// drawn start times are handled after the result is sent, see below.
 	bool is_result = run_fields.contains(QStringLiteral("finishtimems")) || run_fields.contains(QStringLiteral("timems"));
-	int start_time_ms = has_field("starttimems")? field_value("starttimems").toInt(): 0;
-	if (start_time_ms > 0 && !is_result) {
+	// start time can be 0 or negative (official start before start00), the class start mode
+	// decides if the start time comes from the start list or from the start punch
+	bool has_start_time = !field_value("starttimems").isNull();
+	int start_time_ms = field_value("starttimems").toInt();
+	bool is_free_start = false;
+	if (has_start_time) {
+		qf::core::sql::Query dq;
+		dq.exec("SELECT " + getPlugin<EventPlugin>()->freeStartSqlCondition() + " AS isFreeStart "
+				"FROM runs "
+				"INNER JOIN competitors ON competitors.id = runs.competitorId "
+				"LEFT JOIN relays ON relays.id = runs.relayId "
+				"INNER JOIN classdefs ON (classdefs.classId = competitors.classId OR classdefs.classId = relays.classId) "
+				"AND classdefs.stageId = runs.stageId "
+				"WHERE runs.id=" QF_IARG(run_id), qf::core::Exception::Throw);
+		is_free_start = dq.next() && dq.value("isFreeStart").toBool();
+	}
+	if (has_start_time && !is_free_start && !is_result) {
 		json_payload << R"("startTime":")" << datetime_to_string(stage_start_date_time.addMSecs(start_time_ms)).toStdString() << R"(",)";
 		has_fields = true;
 	}
@@ -2856,23 +2871,13 @@ void OFeedClient::onRunChanged(int run_id, const QVariantMap &run_fields, const 
 	// punching the start unit). OFeed knows such start time from the punch only and it is
 	// needed to compute the result, it is sent in a separate request, so that a rejected start
 	// slot cannot drop the result sent above.
-	if (start_time_ms > 0 && is_result) {
-		qf::core::sql::Query dq;
-		dq.exec("SELECT " + getPlugin<EventPlugin>()->freeStartSqlCondition() + " AS isFreeStart "
-				"FROM runs "
-				"INNER JOIN competitors ON competitors.id = runs.competitorId "
-				"LEFT JOIN relays ON relays.id = runs.relayId "
-				"INNER JOIN classdefs ON (classdefs.classId = competitors.classId OR classdefs.classId = relays.classId) "
-				"AND classdefs.stageId = runs.stageId "
-				"WHERE runs.id=" QF_IARG(run_id), qf::core::Exception::Throw);
-		if (dq.next() && dq.value("isFreeStart").toBool()) {
-			std::stringstream spayload;
-			spayload << R"({"origin":"IT","useExternalId":true,)"
-					 << R"("startTime":")" << datetime_to_string(stage_start_date_time.addMSecs(start_time_ms)).toStdString() << R"(")"
-					 << "}";
-			qfDebug() << serviceName().toStdString() + " [onRunChanged/startTime] run_id:" << run_id;
-			sendCompetitorUpdate(QString::fromStdString(spayload.str()), run_id);
-		}
+	if (has_start_time && is_free_start && is_result) {
+		std::stringstream spayload;
+		spayload << R"({"origin":"IT","useExternalId":true,)"
+				 << R"("startTime":")" << datetime_to_string(stage_start_date_time.addMSecs(start_time_ms)).toStdString() << R"(")"
+				 << "}";
+		qfDebug() << serviceName().toStdString() + " [onRunChanged/startTime] run_id:" << run_id;
+		sendCompetitorUpdate(QString::fromStdString(spayload.str()), run_id);
 	}
 
 	// Competitor fields

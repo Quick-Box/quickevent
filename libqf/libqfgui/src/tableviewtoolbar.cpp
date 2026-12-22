@@ -66,6 +66,11 @@ void TableViewToolBar::setTableView(TableView *table_view)
 	}
 }
 
+void TableViewToolBar::setFilterString(const QString &s)
+{
+	m_filterCombo->setEditText(s);
+}
+
 void TableViewToolBar::emitFilterStringChanged()
 {
 	auto s = m_filterCombo->currentText();

@@ -32,6 +32,8 @@ public:
 	Q_INVOKABLE int fixTimeWrapAM(int time1_msec, int time2_msec);
 	/// while time2 < time1 add 12 hours to time2 and return difference
 	Q_INVOKABLE int msecIntervalAM(int time1_msec, int time2_msec);
+	/// interval from start00 to time, times up to 1 hour before start00 are returned as negative
+	int msecIntervalFromStart00(int start00_msec, int time_msec);
 	Q_INVOKABLE int toAMms(int time_msec);
 	Q_INVOKABLE int toAM(int time_sec);
 	Q_INVOKABLE int stageIdForRun(int run_id);

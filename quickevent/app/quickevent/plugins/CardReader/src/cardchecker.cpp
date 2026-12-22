@@ -38,6 +38,11 @@ int CardChecker::msecIntervalAM(int time1_msec, int time2_msec)
 	return quickevent::core::og::TimeMs::msecIntervalAM(time1_msec, time2_msec);
 }
 
+int CardChecker::msecIntervalFromStart00(int start00_msec, int time_msec)
+{
+	return quickevent::core::og::TimeMs::msecIntervalFromStart00(start00_msec, time_msec);
+}
+
 int CardChecker::toAMms(int time_msec)
 {
 	return fixTimeWrapAM(0, time_msec);

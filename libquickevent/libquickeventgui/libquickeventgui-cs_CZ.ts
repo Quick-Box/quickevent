@@ -4,6 +4,26 @@
 <context>
     <name>quickevent::gui::ReportOptionsDialog</name>
     <message>
+        <location filename="src/reportoptionsdialog.ui" line="0"/>
+        <source>Print region</source>
+        <translation>Tisknout oblast</translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.ui" line="0"/>
+        <source>Region</source>
+        <translation>Oblast</translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="0"/>
+        <source>All regions</source>
+        <translation>Všechny oblasti</translation>
+    </message>
+    <message>
+        <location filename="src/reportoptionsdialog.cpp" line="0"/>
+        <source>Regions are loaded by ORIS clubs import.</source>
+        <translation>Oblasti se načtou importem klubů z ORISu.</translation>
+    </message>
+    <message>
         <location filename="src/reportoptionsdialog.ui" line="14"/>
         <source>Print Report Options</source>
         <translation>Nastavení tisku</translation>
