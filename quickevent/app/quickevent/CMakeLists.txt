@@ -192,11 +192,16 @@ add_executable(quickevent
 	plugins/Speaker/src/speakerwidget.cpp
 	plugins/Speaker/src/speakerwidget.ui
 
+	plugins/FlyCheck/src/flycheckplugin.cpp
+	plugins/FlyCheck/src/flychecks.cpp
+	plugins/FlyCheck/src/flycheckwidget.cpp
+
 	plugins/shared/shared.qrc
 	plugins/Receipts/Receipts.qrc
 	plugins/Event/Event.qrc
 	plugins/Competitors/Competitors.qrc
 	plugins/Speaker/Speaker.qrc
+	plugins/FlyCheck/FlyCheck.qrc
 	plugins/Classes/Classes.qrc
 	plugins/Relays/Relays.qrc
 	plugins/Runs/Runs.qrc

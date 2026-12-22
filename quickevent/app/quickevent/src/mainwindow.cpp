@@ -11,6 +11,7 @@
 #include <plugins/Receipts/src/receiptsplugin.h>
 #include <plugins/Relays/src/relaysplugin.h>
 #include <plugins/Speaker/src/speakerplugin.h>
+#include <plugins/FlyCheck/src/flycheckplugin.h>
 
 #include <qf/gui/framework/stackedcentralwidget.h>
 #include <qf/gui/framework/partswitch.h>
@@ -95,6 +96,10 @@ void MainWindow::loadPlugins()
 	}
 	{
 		auto *plugin = new Speaker::SpeakerPlugin(this);
+		registerPlugin(plugin);
+	}
+	{
+		auto *plugin = new FlyCheck::FlyCheckPlugin(this);
 		registerPlugin(plugin);
 	}
 	Super::loadPlugins();
