@@ -55,6 +55,8 @@ ReportOptionsDialog::ReportOptionsDialog(int max_stage_count, QWidget *parent)
 	ui->cbxStartMode->addItem(tr("Free start"), ClassDef::startModeToString(ClassDef::StartMode::FreeStart));
 	ui->lblStartMode->setVisible(false);
 	ui->cbxStartMode->setVisible(false);
+	setStartListPrintRegionVisible(false);
+	fillRegionComboBox(ui->cbxRegion);
 
 	setCurrentStageId(0);
 	connect(ui->btSaveAsDefault, &QPushButton::clicked, this, [this]() {
@@ -207,6 +209,27 @@ QString ReportOptionsDialog::sqlWhereExpression(const ReportOptionsDialog::Optio
 	}
 	return conditions.isEmpty()? "": "(" + conditions.join(") AND (") + ")";
 }
+
+QString ReportOptionsDialog::sqlRegionWhereExpression(const QString &region)
+{
+	if (region.isEmpty()) {
+		return {};
+	}
+	return QStringLiteral("clubs.region='%1'").arg(QString(region).replace('\'', QLatin1String("''")));
+}
+
+void ReportOptionsDialog::fillRegionComboBox(QComboBox *combo_box)
+{
+	combo_box->clear();
+	combo_box->addItem(tr("All regions"), QString());
+	combo_box->setToolTip(tr("Regions are loaded by ORIS clubs import."));
+	qf::core::sql::Query q;
+	q.exec(QStringLiteral("SELECT DISTINCT region FROM clubs WHERE region IS NOT NULL AND region<>'' ORDER BY region"), qf::core::Exception::Throw);
+	while (q.next()) {
+		const auto region = q.value(0).toString();
+		combo_box->addItem(region, region);
+	}
+}
 /*
 void ReportOptionsDialog::showEvent(QShowEvent *event)
 {
@@ -230,6 +253,11 @@ void ReportOptionsDialog::setStartListPrintVacantsVisible(bool b)
 		ui->cbxStartOpts_PrintVacants->setCurrentIndex(0);
 	ui->cbxStartOpts_PrintVacants->setVisible(b);
 	ui->lblPrintVacants->setVisible(b);
+}
+
+void ReportOptionsDialog::setStartListPrintRegionVisible(bool b)
+{
+	ui->chkStartOpts_PrintRegion->setVisible(b);
 }
 
 void ReportOptionsDialog::setOptions(const ReportOptionsDialog::Options &options)
@@ -257,6 +285,8 @@ void ReportOptionsDialog::setOptions(const ReportOptionsDialog::Options &options
 	ui->cbxStartMode->setCurrentIndex(std::max(ui->cbxStartMode->findData(options.startMode()), 0));
 	ui->cbxStartOpts_PrintVacants->setCurrentIndex(options.startListPrintVacantsOption());
 	ui->chkStartOpts_PrintStartNumbers->setChecked(options.isStartListPrintStartNumbers());
+	ui->chkStartOpts_PrintRegion->setChecked(options.isStartListPrintRegion());
+	ui->cbxRegion->setCurrentIndex(std::max(ui->cbxRegion->findData(options.regionFilter()), 0));
 	ui->edStartersOptionsLineSpacing->setValue(options.startersOptionsLineSpacing());
 	ui->edNumPlaces->setValue(options.resultNumPlaces());
 	ui->chkExcludeDisq->setChecked(options.isResultExcludeDisq());
@@ -295,6 +325,8 @@ ReportOptionsDialog::Options ReportOptionsDialog::options() const
 	opts.setClassFilterType((int)filter_type);
 	opts.setStartListPrintVacantsOption((int)startListPrintVacantsOption());
 	opts.setStartListPrintStartNumbers(isStartListPrintStartNumbers());
+	opts.setStartListPrintRegion(ui->chkStartOpts_PrintRegion->isChecked());
+	opts.setRegionFilter(ui->cbxRegion->currentData().toString());
 	opts.setStartersOptionsLineSpacing(ui->edStartersOptionsLineSpacing->value());
 	opts[QStringLiteral("isBreakAfterEachClass")] = isBreakAfterEachClass();
 	opts[QStringLiteral("isColumnBreak")] = isColumnBreak();

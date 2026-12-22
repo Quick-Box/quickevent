@@ -79,6 +79,16 @@ using quickevent::core::og::quantizeTimeMsec;
 using quickevent::core::ClassDef;
 using quickevent::core::SharedPosition;
 const auto vacant_name_sentinel = QStringLiteral("---");
+
+// competitor filter (region) can leave class without competitors, such class is not printed
+void remove_classes_without_competitors(qfu::TreeTable &tt)
+{
+	for (int i = tt.rowCount() - 1; i >= 0; --i) {
+		if (tt.row(i).table().rowCount() == 0) {
+			tt.removeRow(i);
+		}
+	}
+}
 }
 RunsPlugin::RunsPlugin(QObject *parent)
 	: Super("Runs", parent)
@@ -663,7 +673,8 @@ qf::core::utils::Table RunsPlugin::nstagesClassResultsTable(
 		int places,
 		bool exclude_disq,
 		int max_points,
-		int best_results_count
+		int best_results_count,
+		const QString &competitor_filter
 )
 {
 	qfs::QueryBuilder qb;
@@ -672,7 +683,8 @@ qf::core::utils::Table RunsPlugin::nstagesClassResultsTable(
 			.select("COALESCE(competitors.lastName, '') || ' ' || COALESCE(competitors.firstName, '') AS competitorName")
 			.from("competitors")
 			.join("LEFT JOIN clubs ON substr(competitors.registration, 1, 3) = clubs.abbr")
-			.where("competitors.classId=" QF_IARG(class_id));
+			.where("competitors.classId=" QF_IARG(class_id))
+			.where(competitor_filter);
 	for (int stage_id = 1; stage_id <= stages_count; ++stage_id) {
 		//qb.select("0 AS runId" QF_IARG(stage_id));
 		qb.select(QF_IARG(UNREAL_TIME_MSEC) " AS timeMs" QF_IARG(stage_id));
@@ -698,8 +710,10 @@ qf::core::utils::Table RunsPlugin::nstagesClassResultsTable(
 		qfs::QueryBuilder qb;
 		qb.select2("runs", "competitorId, timeMs, notCompeting, disqualified")
 				.from("competitors")
+				.join("LEFT JOIN clubs ON substr(competitors.registration, 1, 3) = clubs.abbr")
 				.joinRestricted("competitors.id", "runs.competitorId", "runs.stageId=" QF_IARG(stage_id) " AND runs.isRunning AND runs.finishTimeMs>0 AND (runs.timeMs>0 OR runs.disqualified)", "JOIN")
 				.where("competitors.classId=" QF_IARG(class_id))
+				.where(competitor_filter)
 				.orderBy("runs.notCompeting, runs.disqualified, runs.timeMs");
 		qfs::Query q;
 		q.exec(qb.toString());
@@ -831,7 +845,7 @@ qf::core::utils::Table RunsPlugin::nstagesClassResultsTable(
 	return t;
 }
 
-qf::core::utils::TreeTable RunsPlugin::nstagesResultsTable(const QString &class_filter, int stages_count, int places, bool exclude_disq)
+qf::core::utils::TreeTable RunsPlugin::nstagesResultsTable(const QString &class_filter, int stages_count, int places, bool exclude_disq, const QString &competitor_filter)
 {
 	qfLogFuncFrame();
 	//qf::core::utils::Table::FieldList cols;
@@ -853,10 +867,13 @@ qf::core::utils::TreeTable RunsPlugin::nstagesResultsTable(const QString &class_
 		//qfInfo() << "Processing class:" << tt_row.value("name").toString();
 		qf::core::utils::TreeTableRow tt_row = tt.row(i);
 		int class_id = tt_row.value(QStringLiteral("id")).toInt();
-		qf::core::utils::Table t = nstagesClassResultsTable(stages_count, class_id, places, exclude_disq);
+		qf::core::utils::Table t = nstagesClassResultsTable(stages_count, class_id, places, exclude_disq, 0, 0, competitor_filter);
 		qf::core::utils::TreeTable tt2 = t.toTreeTable();
 		tt_row.appendTable(tt2);
 		tt.setRow(i, tt_row);
+	}
+	if (!competitor_filter.isEmpty()) {
+		remove_classes_without_competitors(tt);
 	}
 	tt.setValue("stagesCount", stages_count);
 	return tt;
@@ -874,7 +891,8 @@ qf::core::utils::TreeTable RunsPlugin::nstagesPointResultsTable(
 		int max_points,
 		int places,
 		bool exclude_disq,
-		int best_results_count
+		int best_results_count,
+		const QString &competitor_filter
 )
 {
 	qfLogFuncFrame();
@@ -893,10 +911,13 @@ qf::core::utils::TreeTable RunsPlugin::nstagesPointResultsTable(
 	for (int i = 0; i < tt.rowCount(); i++) {
 		qfu::TreeTableRow tt_row = tt.row(i);
 		int class_id = tt_row.value(QStringLiteral("id")).toInt();
-		qfu::Table t = nstagesClassResultsTable(stages_count, class_id, places, exclude_disq, max_points, best_results_count);
+		qfu::Table t = nstagesClassResultsTable(stages_count, class_id, places, exclude_disq, max_points, best_results_count, competitor_filter);
 		qfu::TreeTable tt2 = t.toTreeTable();
 		tt_row.appendTable(tt2);
 		tt.setRow(i, tt_row);
+	}
+	if (!competitor_filter.isEmpty()) {
+		remove_classes_without_competitors(tt);
 	}
 	tt.setValue("stagesCount", stages_count);
 	tt.setValue("bestResultsCount", best_results_count);
@@ -909,13 +930,13 @@ QVariant RunsPlugin::currentStageResultsTableData(const QString &class_filter, i
 	return stageResultsTableData(stage_id, class_filter, max_competitors_in_class, exclude_disq);
 }
 
-qf::core::utils::TreeTable RunsPlugin::currentStageResultsTable(const QString &class_filter, int max_competitors_in_class, bool exclude_disq, int max_points)
+qf::core::utils::TreeTable RunsPlugin::currentStageResultsTable(const QString &class_filter, int max_competitors_in_class, bool exclude_disq, int max_points, const QString &competitor_filter)
 {
 	int stage_id = selectedStageId();
-	return stageResultsTable(stage_id, class_filter, max_competitors_in_class, exclude_disq, false, max_points);
+	return stageResultsTable(stage_id, class_filter, max_competitors_in_class, exclude_disq, false, max_points, true, competitor_filter);
 }
 
-qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QString &class_filter, int max_competitors_in_class, bool exclude_disq, bool add_laps, int max_points, bool apply_result_list_mode)
+qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QString &class_filter, int max_competitors_in_class, bool exclude_disq, bool add_laps, int max_points, bool apply_result_list_mode, const QString &competitor_filter)
 {
 	qfLogFuncFrame();
 	qf::gui::model::SqlTableModel model;
@@ -971,6 +992,7 @@ qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QSt
 							+ (exclude_disq? " AND NOT runs.disqualified": "")
 							, "JOIN")
 			.where("competitors.classId={{class_id}}")
+			.where(competitor_filter)
 			.orderBy("runs.notCompeting, runs.disqualified, runs.timeMs");
 		qfDebug() << qb.toString();
 		model.setQueryBuilder(qb, true);
@@ -1082,6 +1104,9 @@ qf::core::utils::TreeTable RunsPlugin::stageResultsTable(int stage_id, const QSt
 			tt2.setValue("className", class_name);
 		}
 		tt.appendTable(i, tt2);
+	}
+	if (!competitor_filter.isEmpty()) {
+		remove_classes_without_competitors(tt);
 	}
 	return tt;
 }
@@ -1857,7 +1882,7 @@ qf::core::utils::TreeTable RunsPlugin::startListClassesTable(int stage_id, const
 	qb2.select2("competitors", "id, lastName, firstName, registration, iofId, startNumber, country, club")
 		.select("COALESCE(competitors.lastName, '') || ' ' || COALESCE(competitors.firstName, '') AS competitorName")
 		.select2("runs", "id, siId, startTimeMs")
-		.select2("clubs","name, abbr, importId")
+		.select2("clubs","name, abbr, importId, region")
 		.from("competitors")
 		.join("LEFT JOIN clubs ON substr(competitors.registration, 1, 3) = clubs.abbr")
 		.joinRestricted("competitors.id", "runs.competitorId", "runs.stageId={{stage_id}} AND runs.isRunning", "INNER JOIN")
@@ -2179,7 +2204,9 @@ qf::core::utils::TreeTable RunsPlugin::startListClassesNStagesTable(const int st
 		qfs::QueryBuilder qb2;
 		qb2.select2("competitors", "registration, lastName, firstName, siId, startNumber")
 			.select("COALESCE(competitors.lastName, '') || ' ' || COALESCE(competitors.firstName, '') AS competitorName")
+			.select2("clubs", "region")
 			.from("competitors")
+			.join("LEFT JOIN clubs ON substr(competitors.registration, 1, 3) = clubs.abbr")
 			.where("competitors.classId={{class_id}}")
 			.orderBy("competitors.lastName, competitors.registration");
 		for(int stage_id = 1; stage_id <= stages_count; stage_id++) {
@@ -2285,6 +2312,7 @@ void RunsPlugin::report_startListClasses()
 	dlg.setStartModeVisible(true);
 	dlg.setPageLayoutVisible(true);
 	dlg.setStartTimeFormatVisible(true);
+	dlg.setStartListPrintRegionVisible(true);
 	if(dlg.exec()) {
 		int stage_id = selectedStageId();
 		auto tt = startListClassesTable(stage_id, addStartModeCondition(dlg.sqlWhereExpression(stage_id), dlg.options().startMode()), dlg.startListPrintVacantsOption(), dlg.startTimeFormat());
@@ -2383,6 +2411,7 @@ void RunsPlugin::report_startListClassesNStages()
 	dlg.setClassFilterVisible(true);
 	dlg.setColumnCountEnable(false);
 	dlg.setStartTimeFormatVisible(true);
+	dlg.setStartListPrintRegionVisible(true);
 	if(dlg.exec()) {
 		int stage_id = selectedStageId();
 		auto tt = startListClassesNStagesTable(dlg.stagesCount(), dlg.sqlWhereExpression(), dlg.startTimeFormat());
@@ -2453,7 +2482,7 @@ void RunsPlugin::report_resultsClasses()
 	if(dlg.exec()) {
 		int stage_id = selectedStageId();
 		auto sql_where = dlg.sqlWhereExpression();
-		auto tt = currentStageResultsTable(sql_where, dlg.resultNumPlaces(), dlg.options().isResultExcludeDisq());
+		auto tt = currentStageResultsTable(sql_where, dlg.resultNumPlaces(), dlg.options().isResultExcludeDisq(), 0, quickevent::gui::ReportOptionsDialog::sqlRegionWhereExpression(dlg.options().regionFilter()));
 		auto opts = dlg.optionsMap();
 		QVariantMap props;
 		props["options"] = opts;
@@ -2481,7 +2510,7 @@ void RunsPlugin::report_resultsForSpeaker()
 	//dlg.setPageLayoutVisible(false);
 	if(dlg.exec()) {
 		int stage_id = selectedStageId();
-		auto tt = currentStageResultsTable(dlg.sqlWhereExpression(), dlg.resultNumPlaces(), dlg.options().isResultExcludeDisq());
+		auto tt = currentStageResultsTable(dlg.sqlWhereExpression(), dlg.resultNumPlaces(), dlg.options().isResultExcludeDisq(), 0, quickevent::gui::ReportOptionsDialog::sqlRegionWhereExpression(dlg.options().regionFilter()));
 		auto opts = dlg.optionsMap();
 		QVariantMap props;
 		props["options"] = opts;
@@ -2515,7 +2544,7 @@ void RunsPlugin::report_resultsAwards()
 	if(const QString opts_filter = opts.value("classFilter").toString(); !opts_filter.isEmpty()) {
 		class_filter = '(' + opts_filter + ") AND " + class_filter;
 	}
-	auto tt = stageResultsTable(opts.value("stageId").toInt(), class_filter, opts.value("numPlaces").toInt(), /*exclude_disq=*/true);
+	auto tt = stageResultsTable(opts.value("stageId").toInt(), class_filter, opts.value("numPlaces").toInt(), /*exclude_disq=*/true, false, 0, true, opts.value("regionFilter").toString());
 	tt.setValue("event", getPlugin<EventPlugin>()->eventConfig().toVariantMap());
 	tt.setValue("stageStart", getPlugin<EventPlugin>()->stageStartDateTime(opts.value("stageId").toInt()));
 
@@ -2545,7 +2574,7 @@ void RunsPlugin::report_resultsNStages()
 	if(!dlg.exec())
 		return;
 	auto opts = dlg.options();
-	auto tt = nstagesResultsTable(dlg.sqlWhereExpression(), dlg.stagesCount(), opts.resultNumPlaces(), opts.isResultExcludeDisq());
+	auto tt = nstagesResultsTable(dlg.sqlWhereExpression(), dlg.stagesCount(), opts.resultNumPlaces(), opts.isResultExcludeDisq(), quickevent::gui::ReportOptionsDialog::sqlRegionWhereExpression(opts.regionFilter()));
 	QVariantMap props;
 	props["stagesCount"] = dlg.stagesCount();
 	props["options"] = opts;
@@ -2571,7 +2600,7 @@ void RunsPlugin::report_resultsNStagesSpeaker()
 	if(!dlg.exec())
 		return;
 	auto opts = dlg.options();
-	auto tt = nstagesResultsTable(dlg.sqlWhereExpression(), dlg.stagesCount(), opts.resultNumPlaces(), opts.isResultExcludeDisq());
+	auto tt = nstagesResultsTable(dlg.sqlWhereExpression(), dlg.stagesCount(), opts.resultNumPlaces(), opts.isResultExcludeDisq(), quickevent::gui::ReportOptionsDialog::sqlRegionWhereExpression(opts.regionFilter()));
 	QVariantMap props;
 	props["stagesCount"] = dlg.stagesCount();
 	props["options"] = opts;
@@ -2595,7 +2624,7 @@ void RunsPlugin::report_nStagesAwards()
 	if(rep_path.isEmpty())
 		return;
 
-	auto tt = nstagesResultsTable(opts.value("classFilter").toString(), opts.value("stageId").toInt(), opts.value("numPlaces").toInt(), /*exclude_disq=*/true);
+	auto tt = nstagesResultsTable(opts.value("classFilter").toString(), opts.value("stageId").toInt(), opts.value("numPlaces").toInt(), /*exclude_disq=*/true, opts.value("regionFilter").toString());
 	tt.setValue("event", getPlugin<EventPlugin>()->eventConfig().toVariantMap());
 	tt.setValue("stageStart", getPlugin<EventPlugin>()->stageStartDateTime(opts.value("stageId").toInt()));
 
@@ -2630,7 +2659,7 @@ void RunsPlugin::report_resultsPointsNStagesCondensed()
 	int max_points = ec.pointResultsMaxPoints > 0 ? ec.pointResultsMaxPoints : 1000;
 	int best_results_count = ec.pointResultsBestResultsCount;
 	auto opts = dlg.options();
-	auto tt = nstagesPointResultsTable(dlg.sqlWhereExpression(), dlg.stagesCount(), max_points, opts.resultNumPlaces(), opts.isResultExcludeDisq(), best_results_count);
+	auto tt = nstagesPointResultsTable(dlg.sqlWhereExpression(), dlg.stagesCount(), max_points, opts.resultNumPlaces(), opts.isResultExcludeDisq(), best_results_count, quickevent::gui::ReportOptionsDialog::sqlRegionWhereExpression(opts.regionFilter()));
 	QVariantMap props;
 	props["stagesCount"] = stages_count;
 	props["options"] = opts;
@@ -2660,7 +2689,7 @@ void RunsPlugin::report_resultsPointsNStages()
 	int max_points = ec.pointResultsMaxPoints > 0 ? ec.pointResultsMaxPoints : 1000;
 	int best_results_count = ec.pointResultsBestResultsCount;
 	auto opts = dlg.options();
-	auto tt = nstagesPointResultsTable(dlg.sqlWhereExpression(), dlg.stagesCount(), max_points, opts.resultNumPlaces(), opts.isResultExcludeDisq(), best_results_count);
+	auto tt = nstagesPointResultsTable(dlg.sqlWhereExpression(), dlg.stagesCount(), max_points, opts.resultNumPlaces(), opts.isResultExcludeDisq(), best_results_count, quickevent::gui::ReportOptionsDialog::sqlRegionWhereExpression(opts.regionFilter()));
 	QVariantMap props;
 	props["stagesCount"] = dlg.stagesCount();
 	props["options"] = opts;

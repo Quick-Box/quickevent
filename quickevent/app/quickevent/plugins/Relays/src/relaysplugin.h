@@ -46,8 +46,8 @@ public:
 
 	Q_SIGNAL void nativeInstalled();
 
-	qf::core::utils::TreeTable nLegsResultsTable(const QString &where_option, int leg_count, int places, bool exclude_not_finish);
-	qf::core::utils::TreeTable nLegsClassResultsTable(int class_id, int leg_count, int places, bool exclude_not_finish);
+	qf::core::utils::TreeTable nLegsResultsTable(const QString &where_option, int leg_count, int places, bool exclude_not_finish, const QString &relay_filter = QString());
+	qf::core::utils::TreeTable nLegsClassResultsTable(int class_id, int leg_count, int places, bool exclude_not_finish, const QString &relay_filter = QString());
 	QString startListIofXml30();
 	/// @param delta when set, only teams changed since the last committed export are exported (status="Delta"),
 	/// empty string is returned when nothing changed
