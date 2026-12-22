@@ -64,6 +64,8 @@ public:
 	/// while time2 < time1 add 12 hours to time2 and return it
 	static int fixTimeWrapAM(int time1_msec, int time2_msec);
 	static int msecIntervalAM(int from_time_msec, int to_time_msec);
+	/// interval from start00 to time, times up to 1 hour before start00 are returned as negative
+	static int msecIntervalFromStart00(int start00_msec, int time_msec);
 
 	static void registerQVariantFunctions();
 

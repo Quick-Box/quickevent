@@ -2100,7 +2100,13 @@ qf::core::utils::TreeTable RunsPlugin::startListStartersTable(int stage_id, cons
 			competitor_info["competitorName"] = tt2_row.value("competitorName");
 
 			QVariant startTimeMsVar = val("runs.startTimeMs", "startTimeMs");
-			competitor_info["startTimeMin"] = startTimeMsVar.toInt() / 1000 / 60;
+			// round down, start before start00 is negative and -0:30 must not fall into minute 0
+			int start_time_ms = startTimeMsVar.toInt();
+			int start_time_min = start_time_ms / 60000;
+			if (start_time_ms % 60000 < 0) {
+				start_time_min--;
+			}
+			competitor_info["startTimeMin"] = start_time_min;
 			competitor_info["runs.siId"] = val("runs.siId", "siId");
 			competitor_info["startTimeMs"] = startTimeMsVar;
 			competitor_info["classes.name"] = class_name;

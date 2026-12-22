@@ -113,17 +113,18 @@ TimeMs TimeMs::fromString(const QString &time_str)
 	if(time_str.isEmpty())
 		return TimeMs();
 
-	static const QRegularExpression re(R"(^(\d+)(?:[.:\-,](\d+)(?:\/(\d+))?)?$)");
+	static const QRegularExpression re(R"(^(-?)(\d+)(?:[.:\-,](\d+)(?:\/(\d+))?)?$)");
 	auto m = re.match(time_str.trimmed());
 	if(!m.hasMatch()) {
 		qfWarning() << "Invalid OGTime string" << time_str;
 		return TimeMs();
 	}
-	int min  = m.captured(1).toInt();
-	int sec  = m.captured(2).toInt();
-	int msec = m.captured(3).toInt();
+	int min  = m.captured(2).toInt();
+	int sec  = m.captured(3).toInt();
+	int msec = m.captured(4).toInt();
+	int ret = msec + ((sec + (min * 60)) * 1000);
 
-	return TimeMs(msec + ((sec + (min * 60)) * 1000));
+	return TimeMs(m.captured(1).isEmpty()? ret: -ret);
 }
 
 int TimeMs::fixTimeWrapAM(int time1_msec, int time2_msec)
@@ -139,6 +140,13 @@ int TimeMs::fixTimeWrapAM(int time1_msec, int time2_msec)
 int TimeMs::msecIntervalAM(int from_time_msec, int to_time_msec)
 {
 	return fixTimeWrapAM(from_time_msec, to_time_msec) - from_time_msec;
+}
+
+int TimeMs::msecIntervalFromStart00(int start00_msec, int time_msec)
+{
+	// shift start00 back to enable negative times for check and official start before start00 (forerunners, etc.)
+	static constexpr int MAX_BEFORE_START00_MSEC = 60 * 60 * 1000;
+	return msecIntervalAM(start00_msec - MAX_BEFORE_START00_MSEC, time_msec) - MAX_BEFORE_START00_MSEC;
 }
 
 void TimeMs::registerQVariantFunctions()
