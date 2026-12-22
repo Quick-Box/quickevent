@@ -215,8 +215,7 @@ CREATE TABLE clubs (
 	id integer PRIMARY KEY,
 	name character varying,
 	abbr character varying,
-	importId integer,
-	region character varying
+	importId integer
 );
 CREATE INDEX clubs_ix0 ON clubs (abbr);
 ;

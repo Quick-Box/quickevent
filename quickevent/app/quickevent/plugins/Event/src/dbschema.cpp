@@ -97,7 +97,7 @@ bool migrate_31000(const Connection &conn)
 	return true;
 }
 
-bool migrate_31100(const Connection &conn)
+bool migrate_31300(const Connection &conn)
 {
 	if (!has_column(conn, "clubs", "region")) {
 		qfInfo() << "Adding region column to clubs";
@@ -116,7 +116,7 @@ constexpr int MIN_MIGRATABLE_VERSION = 30900;
 // migration stack, append new migrations to the end
 constexpr Migration MIGRATIONS[] = {
 	{.version=31000, .apply=migrate_31000},
-	{.version=31100, .apply=migrate_31100},
+	{.version=31300, .apply=migrate_31300},
 };
 
 constexpr bool migrations_are_ascending()
