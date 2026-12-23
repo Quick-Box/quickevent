@@ -25,7 +25,7 @@ public:
 		int dbVersion = 0;
 	};
 
-	enum class RowAction { Open, Convert, Delete };
+	enum class RowAction { Open, Convert, Delete, Import };
 
 	OpenEventDialog(const QList<EventInfo> &events, int appDbVersion, const QStringList &existing_names, QWidget *parent = nullptr);
 	~OpenEventDialog() override;

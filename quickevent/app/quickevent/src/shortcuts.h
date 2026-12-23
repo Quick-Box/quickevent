@@ -9,6 +9,9 @@
 namespace Shortcuts {
 
 inline constexpr QKeySequence::StandardKey Documentation = QKeySequence::HelpContents;
+inline constexpr QKeySequence::StandardKey OpenEvent = QKeySequence::Open;
+inline constexpr QKeySequence::StandardKey CreateEvent = QKeySequence::New;
+inline constexpr QKeyCombination EditEvent = Qt::CTRL | Qt::Key_E;
 
 inline constexpr QKeyCombination ModuleClasses = Qt::Key_F2;
 inline constexpr QKeyCombination ModuleRuns = Qt::Key_F3;

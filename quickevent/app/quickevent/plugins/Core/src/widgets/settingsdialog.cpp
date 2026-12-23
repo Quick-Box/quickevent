@@ -131,6 +131,16 @@ void SettingsDialog::addPage(SettingsPage *page)
 		btn->click();
 	}
 }
+
+void SettingsDialog::setCurrentPage(SettingsPage *page)
+{
+	for(int i = 0; i < ui->stackedWidget->count(); ++i) {
+		if(this->page(i) == page) {
+			m_buttonGroup->button(i)->click();
+			return;
+		}
+	}
+}
 /*
 ReportsSettingsPage *SettingsDialog::reportsSettingsPage() const
 {

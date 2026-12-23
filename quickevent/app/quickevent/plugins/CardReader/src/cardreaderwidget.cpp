@@ -2,6 +2,7 @@
 #include "shortcuts.h"
 #include "ui_cardreaderwidget.h"
 #include "cardreadersettings.h"
+#include "cardreadersettingspage.h"
 
 #include "cardreaderplugin.h"
 #include "testcardreader.h"
@@ -248,6 +249,12 @@ CardReaderWidget::CardReaderWidget(QWidget *parent)
 	});
 
 	ui->btBtReader->setIcon(qf::gui::Style::icon("bluetooth"));
+	ui->btReaderSettings->setIcon(qf::gui::Style::icon("settings"));
+	connect(ui->btReaderSettings, &QPushButton::clicked, this, []() {
+		auto *dlg = getPlugin<CorePlugin>()->settingsDialog();
+		dlg->setCurrentPage(dlg->findChild<CardReader::CardReaderSettingsPage*>());
+		dlg->exec();
+	});
 
 	ui->lblConnectionInfo->setText(tr("Not connected"));
 	updateButtonsEnabled();

@@ -25,6 +25,7 @@ public:
 	~SettingsDialog();
 
 	void addPage(SettingsPage *page);
+	void setCurrentPage(SettingsPage *page);
 protected:
 	void showEvent(QShowEvent *event) override;
 private slots:
