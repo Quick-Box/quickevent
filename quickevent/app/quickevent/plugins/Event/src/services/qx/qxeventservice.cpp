@@ -186,7 +186,7 @@ void QxEventService::onBrokerConnectedChanged(bool is_connected)
 {
 	if(is_connected) {
 		// the event is identified by the API token in the request meta-data
-		auto *rpc_call = createEventApiRpcCall(eventctlShvPath(), "openEventApiKey", {});
+		auto *rpc_call = createEventApiRpcCall(eventctlShvPath(), "openEventApiToken", {});
 		connect(rpc_call, &shv::iotqt::rpc::RpcCall::maybeResult, this, [this](const ::shv::chainpack::RpcValue &result, const shv::chainpack::RpcError &error) {
 			if (error.isValid()) {
 				resetEventState();
