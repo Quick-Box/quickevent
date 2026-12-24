@@ -360,20 +360,20 @@ ClassItem::ClashType ClassItem::clashWith(ClassItem *other) const
 	qfLogFuncFrame() << data().className() << "vs" << other->data().className();
 	auto dt = data();
 	auto odt = other->data();
-	int t1 = dt.startTimeMin();
-	int t2 = t1 + durationMin();
-	int ot1 = odt.startTimeMin();
-	int ot2 = ot1 + other->durationMin();
-	if(ot1 < t2 && ot2 > t1) {
+	int start1 = dt.startTimeMin();
+	int end1 = start1 + durationMin();
+	int start2 = odt.startTimeMin();
+	int end2 = start2 + other->durationMin();
+	if(start2 < end1 && end2 > start1) {
 		// overlap
 		if(dt.courseId() == odt.courseId()) {
 			qfDebug() << "\t ret: CourseOverlap";
 			return ClashType::CourseOverlap;
 		}
 		if(dt.firstCode() == odt.firstCode()) {
-			const int interval = dt.startIntervalMin();
-			const int otherInterval = odt.startIntervalMin();
-			if(haveCommonStart({t1, t2, interval}, {ot1, ot2, otherInterval})) {
+			int interval1 = dt.startIntervalMin();
+			int interval2 = odt.startIntervalMin();
+			if(haveCommonStart({start1, end1, interval1}, {start2, end2, interval2})) {
 				qfDebug() << "\t ret: 2RunnersOverlap";
 				return ClashType::RunnersOverlap;
 			}
