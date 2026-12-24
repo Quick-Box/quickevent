@@ -283,11 +283,6 @@ int CardReaderPlugin::processSICard(const siut::SICard &card, const QString &rea
 	}
 	read_card.setData(data);
 	read_card.setRunIdAssignError(err_msg);
-	return processReadCardInTransaction(read_card);
-}
-
-int CardReaderPlugin::processReadCardInTransaction(const quickevent::core::si::ReadCard &read_card)
-{
 	try {
 		qf::core::sql::Transaction transaction;
 		int card_id = processReadCard(read_card);
@@ -295,7 +290,7 @@ int CardReaderPlugin::processReadCardInTransaction(const quickevent::core::si::R
 		return card_id;
 	}
 	catch (qf::core::Exception &e) {
-		qfError() << "ERROR processReadCardInTransaction:" << e.message();
+		qfError() << "Process card:" << card.cardNumber << "error:" << e.message();
 	}
 	return 0;
 }
