@@ -370,10 +370,13 @@ ClassItem::ClashType ClassItem::clashWith(ClassItem *other) const
 			qfDebug() << "\t ret: CourseOverlap";
 			return ClashType::CourseOverlap;
 		}
-		if(dt.firstCode() == odt.firstCode()
-				&& haveCommonStart({t1, t2, dt.startIntervalMin()}, {ot1, ot2, odt.startIntervalMin()})) {
-			qfDebug() << "\t ret: 2RunnersOverlap";
-			return ClashType::RunnersOverlap;
+		if(dt.firstCode() == odt.firstCode()) {
+			const int interval = dt.startIntervalMin();
+			const int otherInterval = odt.startIntervalMin();
+			if(haveCommonStart({t1, t2, interval}, {ot1, ot2, otherInterval})) {
+				qfDebug() << "\t ret: 2RunnersOverlap";
+				return ClashType::RunnersOverlap;
+			}
 		}
 	}
 	qfDebug() << "\t ret: NONE";
