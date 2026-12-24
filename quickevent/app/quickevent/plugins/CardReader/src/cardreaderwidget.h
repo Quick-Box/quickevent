@@ -95,11 +95,8 @@ private:
 	siut::BtSiDeviceDriver *btDriver();
 	void onBtConnectionChanged(bool connected);
 
-	void processSICard(const siut::SICard &card, const QString &reader_message = QString());
 	void processSIPunch(const siut::SIPunch &rec);
 
-	bool processReadCardInTransaction(const quickevent::core::si::ReadCard &read_card);
-	void processReadCard(const quickevent::core::si::ReadCard &read_card);
 
 	void updateTableView(int card_id);
 	void updateStatistics();

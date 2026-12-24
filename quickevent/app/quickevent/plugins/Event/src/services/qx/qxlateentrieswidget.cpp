@@ -143,11 +143,8 @@ QxLateEntriesWidget::QxLateEntriesWidget(QWidget *parent) :
 	{
 		auto *lst = ui->lstType;
 		lst->addItem("All");
-		lst->addItem("RunUpdateRequest");
-		lst->addItem("RunUpdated");
-		lst->addItem("OcChange");
-		lst->addItem("RadioPunch");
-		lst->addItem("CardReadout");
+		lst->addItem(DATA_TYPE_LATE_ENTRY);
+		lst->addItem(DATA_TYPE_READ_CARD);
 		lst->setCurrentIndex(0);
 		connect(lst, &QComboBox::currentIndexChanged, this, &QxLateEntriesWidget::reload);
 	}

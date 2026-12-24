@@ -4,6 +4,7 @@
 #include "cardcheckerfreeordercpp.h"
 #include "cardreaderwidget.h"
 #include "cardreadersettingspage.h"
+#include "cardreadersettings.h"
 #include "services/racomclient.h"
 #include "services/qropunch.h"
 #include "services/roc/rocclient.h"
@@ -18,6 +19,8 @@
 #include <quickevent/core/si/punchrecord.h>
 #include <quickevent/core/si/checkedcard.h>
 #include <quickevent/core/si/readcard.h>
+
+#include <siut/sicard.h>
 
 #include <qf/gui/framework/mainwindow.h>
 
@@ -233,6 +236,82 @@ void CardReaderPlugin::showCards(const QString &filter)
 {
 	qff::MainWindow::frameWork()->setActivePart(featureId());
 	emit showCardsRequest(filter);
+}
+
+int CardReaderPlugin::processSICard(const siut::SICard &card, const QString &reader_message)
+{
+	if(card.cardNumber == 0) {
+		qfWarning() << "SIID == 0 was read!";
+		return 0;
+	}
+	qfDebug() << card.toString();
+	qfInfo() << "card:" << card.cardNumber;
+
+	if(CardReaderSettings().readerModeEnum() == CardReaderSettings::ReaderMode::EditOnPunch) {
+		getPlugin<RunsPlugin>()->editCompetitorOnPunch(card.cardNumber);
+		return 0;
+	}
+
+	QString err_msg;
+	int run_id = findRunId(card.cardNumber, card.finishTime, &err_msg);
+
+	if(run_id == 0) {
+		emit operatorAlertRequest(OperatorAlert::WakeUp);
+		qfError() << err_msg;
+	}
+	else {
+		bool card_lent = isCardLent(card.cardNumber, card.finishTime, run_id);
+		if(card_lent)
+			emit operatorAlertRequest(OperatorAlert::Notify);
+	}
+	quickevent::core::si::ReadCard read_card(card.toVariantMap());
+	read_card.setRunId(run_id);
+	auto data = read_card.data();
+	if (!reader_message.isEmpty()) {
+		err_msg = err_msg.isEmpty()? reader_message
+									: reader_message + QStringLiteral("; ") + err_msg;
+		data["generatedTestDataNote"] = reader_message;
+	}
+	if (card.batteryStatus.has_value())
+		data["batteryStatus"] = card.batteryStatus->toVariantMap();
+	if (card.startReserveTime.has_value())
+		data["startReserveTime"] = *card.startReserveTime;
+	if (card.finishReserveTime.has_value())
+		data["finishReserveTime"] = *card.finishReserveTime;
+	if (card.clearTime.has_value()) {
+		data["clearTime"] = *card.clearTime;
+	}
+	read_card.setData(data);
+	read_card.setRunIdAssignError(err_msg);
+	return processReadCardInTransaction(read_card);
+}
+
+int CardReaderPlugin::processReadCardInTransaction(const quickevent::core::si::ReadCard &read_card)
+{
+	try {
+		qf::core::sql::Transaction transaction;
+		int card_id = processReadCard(read_card);
+		transaction.commit();
+		return card_id;
+	}
+	catch (qf::core::Exception &e) {
+		qfError() << "ERROR processReadCardInTransaction:" << e.message();
+	}
+	return 0;
+}
+
+int CardReaderPlugin::processReadCard(const quickevent::core::si::ReadCard &read_card)
+{
+	int card_id = saveCardToSql(read_card);
+	if(card_id && read_card.runId()) {
+		assignCardToRun(card_id, read_card.runId());
+	}
+	if(card_id) {
+		/// receipts printer needs this
+		/// emitDbEvent is using queued invocation
+		getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_CARD_READ, card_id, true);
+	}
+	return card_id;
 }
 
 int CardReaderPlugin::saveCardToSql(const quickevent::core::si::ReadCard &read_card)

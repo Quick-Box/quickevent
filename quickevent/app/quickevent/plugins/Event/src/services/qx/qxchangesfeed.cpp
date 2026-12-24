@@ -7,7 +7,6 @@
 #include <plugins/CardReader/src/cardreaderplugin.h>
 
 #include <siut/sicard.h>
-#include <siut/sitask.h>
 
 #include <qf/core/exception.h>
 #include <qf/core/log.h>
@@ -36,7 +35,6 @@ constexpr auto METH_EVENT_RECORD = "eventRecord";
 constexpr int READ_COUNT = 1000;
 
 constexpr auto QXCHANGES = "qxchanges";
-constexpr auto DATA_TYPE_READ_CARD = "ReadCard";
 // must match qxeventd qefeed::MAX_DAY_TIME_MS
 constexpr qint64 MAX_DAY_TIME_MS = 24 * 60 * 60 * 1000;
 
@@ -317,14 +315,50 @@ siut::SICard QxChangesFeed::readCardFromRpcValue(const RpcValue &data)
 
 QString QxChangesFeed::applyReadCard(const RpcValue &record)
 {
-	auto id = record.asMap().value("id").toInt64();
-	auto card = readCardFromRpcValue(record.asMap().value("data"));
+	const auto &m = record.asMap();
+	auto id = static_cast<qint64>(m.value("id").toInt64());
+	const auto &data = m.valref("data");
+	auto card = readCardFromRpcValue(data);
 	// optional sender given to eventctl:pushReadCard, it is not a part of the card data
-	auto sender = QString::fromStdString(record.asMap().value("sender").to<std::string>());
+	auto sender = QString::fromStdString(m.value("sender").to<std::string>());
 
-	qfInfo() << "QxChanges feed record ID:" << id << "importing read card:" << card.cardNumber << "sender:" << sender;
+	auto applied = qxSql()->query("SELECT id FROM qxchanges WHERE source = :source AND source_id = :source_id",
+			{{"source", SOURCE}, {"source_id", id}});
+	if (!applied.rows.isEmpty()) {
+		qfWarning() << "QxChanges feed record ID:" << id << "is imported already as qxchanges ID:" << applied.rows.first().value(0).toInt();
+		return {};
+	}
+
+	qfMessage() << "QxChanges feed record ID:" << id << "importing read card:" << card.cardNumber << "sender:" << sender;
 	// processed by the card reader like a card read by a station, the run is assigned, receipt printed, etc.
-	getPlugin<CardReader::CardReaderPlugin>()->emitSiTaskFinished(static_cast<int>(siut::SiTask::Type::CardRead), card.toVariantMap());
+	int card_id = getPlugin<CardReader::CardReaderPlugin>()->processSICard(card);
+
+	// log of the external data processed by QE, the card is processed even if the log cannot be written
+	QVariantMap rec {
+		{"stage_id", getPlugin<EventPlugin>()->currentStageId()},
+		{"data_type", DATA_TYPE_READ_CARD},
+		{"data", QString::fromUtf8(QJsonDocument(QJsonObject::fromVariantMap({
+				{DATA_TYPE_READ_CARD, shv::coreqt::rpc::rpcValueToQVariant(data)},
+		})).toJson(QJsonDocument::Compact))},
+		{"user_id", sender},
+		{"status", card_id > 0? "Accepted": "Rejected"},
+		{"source", SOURCE},
+		{"source_id", id},
+	};
+	if (card_id > 0) {
+		rec["foreign_table"] = "cards";
+		rec["foreign_id"] = card_id;
+	}
+	if (auto created = shv::coreqt::rpc::rpcValueToQVariant(m.value("created")).toDateTime(); created.isValid()) {
+		rec["created"] = created;
+	}
+	try {
+		auto qxchange_id = qxSql()->createRecord(QXCHANGES, rec, this);
+		qfInfo() << "QxChanges feed record ID:" << id << "card ID:" << card_id << "logged as qxchanges ID:" << qxchange_id.toString();
+	}
+	catch (const std::exception &e) {
+		qfError() << "QxChanges feed record ID:" << id << "cannot log read card:" << e.what();
+	}
 	return {};
 }
 
