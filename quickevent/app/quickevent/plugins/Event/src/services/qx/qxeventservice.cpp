@@ -185,12 +185,8 @@ QString QxEventService::eventApiShvPath() const
 void QxEventService::onBrokerConnectedChanged(bool is_connected)
 {
 	if(is_connected) {
-		auto ss = qxSettings();
-		auto api_token = ss.apiToken().toStdString();
-		auto *rpc_call = shv::iotqt::rpc::RpcCall::create(m_rpcConnection)
-				->setShvPath(eventctlShvPath())
-				->setMethod("openEventApiKey")
-				->setParams(RpcValue::Map { {"api_token", RpcValue(api_token)} });
+		// the event is identified by the API token in the request meta-data
+		auto *rpc_call = createEventApiRpcCall(eventctlShvPath(), "openEventApiToken", {});
 		connect(rpc_call, &shv::iotqt::rpc::RpcCall::maybeResult, this, [this](const ::shv::chainpack::RpcValue &result, const shv::chainpack::RpcError &error) {
 			if (error.isValid()) {
 				resetEventState();

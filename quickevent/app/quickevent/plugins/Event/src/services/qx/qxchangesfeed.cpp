@@ -319,8 +319,10 @@ QString QxChangesFeed::applyReadCard(const RpcValue &record)
 {
 	auto id = record.asMap().value("id").toInt64();
 	auto card = readCardFromRpcValue(record.asMap().value("data"));
+	// optional sender given to eventctl:pushReadCard, it is not a part of the card data
+	auto sender = QString::fromStdString(record.asMap().value("sender").to<std::string>());
 
-	qfInfo() << "QxChanges feed record ID:" << id << "importing read card:" << card.cardNumber;
+	qfInfo() << "QxChanges feed record ID:" << id << "importing read card:" << card.cardNumber << "sender:" << sender;
 	// processed by the card reader like a card read by a station, the run is assigned, receipt printed, etc.
 	getPlugin<CardReader::CardReaderPlugin>()->emitSiTaskFinished(static_cast<int>(siut::SiTask::Type::CardRead), card.toVariantMap());
 	return {};
