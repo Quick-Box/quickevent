@@ -7,7 +7,7 @@
 
 namespace quickevent { namespace core { namespace si { class PunchRecord; class ReadCard; class CheckedCard; }}}
 
-namespace siut { class SIMessageData; }
+namespace siut { class SIMessageData; struct SICard; }
 
 namespace CardReader {
 
@@ -43,6 +43,17 @@ public:
 
 	void emitSiTaskFinished(int task_type, QVariant result, QString reader_message = QString()) { emit siTaskFinished(task_type, result, reader_message); }
 	Q_SIGNAL void siTaskFinished(int task_type, QVariant result, QString reader_message = QString());
+	/// Processes the card read by a station or received from another source in a transaction: the run is found,
+	/// the card is saved to the cards table and assigned to the run, receipt is printed by DBEVENT_CARD_READ.
+	/// Returns cards.id of the saved card, 0 if the card was not saved.
+	int processSICard(const siut::SICard &card, const QString &reader_message = QString());
+	/// Saves the card and assigns it to the run, the caller owns the transaction.
+	/// Returns cards.id, 0 if the card was not saved, throws on SQL error.
+	int processReadCard(const quickevent::core::si::ReadCard &read_card);
+
+	enum class OperatorAlert { Notify, WakeUp };
+	/// operator should be alerted, e.g. run of the read card was not found
+	Q_SIGNAL void operatorAlertRequest(OperatorAlert alert);
 
 	/// switch to the card reader and filter the readouts
 	void showCards(const QString &filter);

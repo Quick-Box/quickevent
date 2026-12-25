@@ -271,6 +271,12 @@ CardReaderWidget::CardReaderWidget(QWidget *parent)
 #endif
 
 	connect(getPlugin<CardReaderPlugin>(), &CardReader::CardReaderPlugin::siTaskFinished, this, &CardReaderWidget::onSiTaskFinished);
+	connect(getPlugin<CardReaderPlugin>(), &CardReader::CardReaderPlugin::operatorAlertRequest, this, [this](CardReaderPlugin::OperatorAlert alert) {
+		switch (alert) {
+		case CardReaderPlugin::OperatorAlert::Notify: operatorAudioNotify(); break;
+		case CardReaderPlugin::OperatorAlert::WakeUp: operatorAudioWakeUp(); break;
+		}
+	});
 	{
 		ui->tblCardsTB->setTableView(ui->tblCards);
 
@@ -874,7 +880,7 @@ void CardReaderWidget::onSiTaskFinished(int task_type, QVariant result, QString 
 		if(card.cardNumber == 0)
 			qfError() << "Empty card received";
 		else
-			processSICard(card, reader_message);
+			getPlugin<CardReaderPlugin>()->processSICard(card, reader_message);
 	}
 	else if(tt == siut::SiTask::Type::Punch) {
 		siut::SIPunch punch = siut::SIPunch::fromVariantMap(result.toMap());
@@ -902,81 +908,6 @@ void CardReaderWidget::logDriverRawData(const QByteArray& data)
 	if(settings.isShowRawComData()) {
 		QString msg = siut::SIMessageData::dumpData(data, 16);
 		appendLog(NecroLog::Level::Info, tr("DriverRawData: %1").arg(msg));
-	}
-}
-
-void CardReaderWidget::processSICard(const siut::SICard &card, const QString &reader_message)
-{
-	if(card.cardNumber == 0) {
-		qfWarning() << "SIID == 0 was read!";
-		return;
-	}
-	appendLog(NecroLog::Level::Debug, card.toString());
-	appendLog(NecroLog::Level::Info, tr("card: %1").arg(card.cardNumber));
-
-	if(currentReaderMode() == CardReaderSettings::ReaderMode::EditOnPunch) {
-		getPlugin<RunsPlugin>()->editCompetitorOnPunch(card.cardNumber);
-		return;
-	}
-
-	QString err_msg;
-	int run_id = getPlugin<CardReaderPlugin>()->findRunId(card.cardNumber, card.finishTime, &err_msg);
-
-	if(run_id == 0) {
-		operatorAudioWakeUp();
-		appendLog(NecroLog::Level::Error, err_msg);
-	}
-	else {
-		bool card_lent = getPlugin<CardReaderPlugin>()->isCardLent(card.cardNumber, card.finishTime, run_id);
-		if(card_lent)
-			operatorAudioNotify();
-	}
-	quickevent::core::si::ReadCard read_card(card.toVariantMap());
-	read_card.setRunId(run_id);
-	auto data = read_card.data();
-	if (!reader_message.isEmpty()) {
-		err_msg = err_msg.isEmpty()? reader_message
-									: reader_message + QStringLiteral("; ") + err_msg;
-		data["generatedTestDataNote"] = reader_message;
-	}
-	if (card.batteryStatus.has_value())
-		data["batteryStatus"] = card.batteryStatus->toVariantMap();
-	if (card.startReserveTime.has_value())
-		data["startReserveTime"] = *card.startReserveTime;
-	if (card.finishReserveTime.has_value())
-		data["finishReserveTime"] = *card.finishReserveTime;
-	if (card.clearTime.has_value()) {
-		data["clearTime"] = *card.clearTime;
-	}
-	read_card.setData(data);
-	read_card.setRunIdAssignError(err_msg);
-	processReadCardInTransaction(read_card);
-}
-
-bool CardReaderWidget::processReadCardInTransaction(const quickevent::core::si::ReadCard &read_card)
-{
-	try {
-		qf::core::sql::Transaction transaction;
-		processReadCard(read_card);
-		transaction.commit();
-		return true;
-	}
-	catch (qf::core::Exception &e) {
-		qfError() << "ERROR processReadCardSafe:" << e.message();
-	}
-	return false;
-}
-
-void CardReaderWidget::processReadCard(const quickevent::core::si::ReadCard &read_card)
-{
-	int card_id = getPlugin<CardReaderPlugin>()->saveCardToSql(read_card);
-	if(card_id && read_card.runId()) {
-		getPlugin<CardReaderPlugin>()->assignCardToRun(card_id, read_card.runId());
-	}
-	if(card_id) {
-		/// receipts printer needs this
-		/// emitDbEvent is using queued invocation
-		getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_CARD_READ, card_id, true);
 	}
 }
 
@@ -1263,7 +1194,7 @@ void CardReaderWidget::importCards_lapsOnlyCsv()
 			read_card.setFinishTime(quickevent::core::si::ReadPunch(punches.takeLast().toMap()).time());
 			read_card.setPunches(punches);
 			qfDebug() << read_card.toString();
-			processReadCard(read_card);
+			getPlugin<CardReaderPlugin>()->processReadCard(read_card);
 		}
 		transaction.commit();
 	}
@@ -1447,7 +1378,7 @@ void CardReaderWidget::importCards_SIReaderBackupMemoryCsv()
 			read_card.setFinishTime(quickevent::core::si::ReadPunch(punches.takeLast().toMap()).time());
 			read_card.setPunches(punches);
 			qfDebug() << read_card.toString();
-			processReadCard(read_card);
+			getPlugin<CardReaderPlugin>()->processReadCard(read_card);
 		}
 		transaction.commit();
 	}

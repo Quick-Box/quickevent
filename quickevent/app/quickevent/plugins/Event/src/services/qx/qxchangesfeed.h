@@ -46,8 +46,10 @@ struct LateEntryUpdate
 //   Inserted and changed qxchanges rows are marked with source=SOURCE and source_id=<feed record ID>,
 //   records already applied are skipped when the feed is read again after a failed trim.
 // - ReadCard: card readout pushed by eventctl:pushReadCard (e.g. by a mobile SI reader), it is added to the cards
-//   table by the card reader as if it was read by a station. The cards table does not track the source,
-//   a card read again after a failed trim is imported again, like a card read twice by a station.
+//   table by the card reader as if it was read by a station. Every processed card is logged to qxchanges
+//   with source=SOURCE, source_id=<feed record ID>, user_id=<sender> and data={"ReadCard": <card data>},
+//   status is Accepted with foreign_table='cards' and foreign_id=<cards.id> if the card was saved, Rejected otherwise.
+//   Records already logged are skipped when the feed is read again after a failed trim.
 // Applied and refused records are trimmed from the feed, records of an unknown data_type are refused.
 // Trimmed records are not deleted by qxeventd, they are marked as trimmed and are not read anymore.
 class QxChangesFeed : public QObject
