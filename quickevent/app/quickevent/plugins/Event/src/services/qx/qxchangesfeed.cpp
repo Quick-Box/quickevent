@@ -8,7 +8,6 @@
 
 #include <siut/sicard.h>
 #include <siut/sipunch.h>
-#include <siut/sitask.h>
 
 #include <qf/core/exception.h>
 #include <qf/core/log.h>
@@ -404,7 +403,8 @@ QString QxChangesFeed::applyLivePunch(const RpcValue &record)
 	qfMessage() << "QxChanges feed record ID:" << id << "importing live punch, card:" << punch.cardNumber << "code:" << punch.code
 				<< "sender:" << QString::fromStdString(m.value("sender").to<std::string>());
 	// processed by the card reader like a radio punch, the same as punches of SiLteModemService
-	getPlugin<CardReader::CardReaderPlugin>()->emitSiTaskFinished(static_cast<int>(siut::SiTask::Type::Punch), punch.toVariantMap());
+	int punch_id = getPlugin<CardReader::CardReaderPlugin>()->processSIPunch(punch);
+	qfInfo() << "QxChanges feed record ID:" << id << "punch ID:" << punch_id;
 	return {};
 }
 

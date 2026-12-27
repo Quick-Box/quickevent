@@ -6,7 +6,6 @@
 #include <plugins/Event/src/eventplugin.h>
 
 #include <siut/sipunch.h>
-#include <siut/sitask.h>
 
 #include <qf/gui/framework/mainwindow.h>
 #include <qf/core/log.h>
@@ -197,7 +196,7 @@ int SiLteModemService::processPunches(const QByteArray &data)
 		punch.time = local_time.msecsSinceStartOfDay() / 1000;
 		punch.msec = local_time.msec();
 		// start, finish, check and clear punches are resolved by the card reader according to the station type
-		getPlugin<CardReaderPlugin>()->emitSiTaskFinished(static_cast<int>(siut::SiTask::Type::Punch), punch.toVariantMap());
+		getPlugin<CardReaderPlugin>()->processSIPunch(punch);
 		m_receivedCount++;
 	}
 	saveLastPunchId();
