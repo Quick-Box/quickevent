@@ -15,6 +15,9 @@ class SiLteModemSettings : public Event::services::ServiceSettings
 	// modem serial numbers separated by comma, for example 9000184,9000185
 	QF_VARIANTMAP_FIELD(QString, m, setM, odems)
 	QF_VARIANTMAP_FIELD2(int, p, setP, ollIntervalSec, 10)
+	// ID of the last punch downloaded from Center, punch IDs are increasing over all modems,
+	// it must be reset when the modems are changed, older punches of the new modem would not be downloaded
+	QF_VARIANTMAP_FIELD2(qint64, l, setL, astPunchId, 0)
 public:
 	SiLteModemSettings(const QVariantMap &o = QVariantMap()) : Super(o) {}
 
@@ -44,6 +47,8 @@ private:
 	void poll();
 	// returns number of punches in the response
 	int processPunches(const QByteArray &data);
+	// saves last punch ID without settingsChanged(), it would restart the service
+	void saveLastPunchId();
 private:
 	QTimer *m_pollTimer = nullptr;
 	QNetworkAccessManager *m_networkManager = nullptr;

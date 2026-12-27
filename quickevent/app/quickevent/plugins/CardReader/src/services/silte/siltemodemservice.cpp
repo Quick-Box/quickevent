@@ -70,10 +70,6 @@ SiLteModemService::SiLteModemService(QObject *parent)
 			run();
 		}
 	}, Qt::QueuedConnection);
-	connect(getPlugin<EventPlugin>(), &EventPlugin::currentStageIdChanged, this, [this] {
-		// download punches of the new stage date from the beginning
-		m_lastId = 0;
-	});
 }
 
 QString SiLteModemService::serviceName()
@@ -98,7 +94,8 @@ qf::gui::framework::DialogWidget *SiLteModemService::createDetailWidget()
 
 void SiLteModemService::run()
 {
-	m_lastId = 0;
+	// continue after punches downloaded already, also after restart of QE
+	m_lastId = settings().lastPunchId();
 	m_receivedCount = 0;
 	m_pollTimer->start(std::max(1, settings().pollIntervalSec()) * 1000);
 	Super::run();
@@ -130,16 +127,11 @@ void SiLteModemService::poll()
 	QUrl url(QString::fromUtf8(CENTER_API_URL));
 	QUrlQuery query;
 	query.addQueryItem(QStringLiteral("modem"), modems.join(','));
+	// all punches of the modems not downloaded yet, including punches of other days
 	query.addQueryItem(QStringLiteral("afterId"), QString::number(m_lastId));
-	// do not download punches of other days, Center punch time is local time encoded as UTC msecs since epoch
-	auto *event_plugin = getPlugin<EventPlugin>();
-	const QDate stage_date = event_plugin->stageStartDateTime(event_plugin->currentStageId()).date();
-	if (stage_date.isValid()) {
-		const qint64 after = QDateTime(stage_date, QTime(0, 0), QTimeZone::UTC).toMSecsSinceEpoch();
-		query.addQueryItem(QStringLiteral("after"), QString::number(after));
-	}
 	url.setQuery(query);
 
+	qfInfo() << "SiLteModemService::poll:" << url.toString();
 	QNetworkRequest request(url);
 	request.setRawHeader("Accept", "application/json");
 	m_reply = m_networkManager->get(request);
@@ -160,6 +152,17 @@ void SiLteModemService::poll()
 			QTimer::singleShot(0, this, &SiLteModemService::poll);
 		}
 	});
+}
+
+void SiLteModemService::saveLastPunchId()
+{
+	if (settings().lastPunchId() == m_lastId) {
+		return;
+	}
+	SiLteModemSettings ss = settings();
+	ss.setLastPunchId(m_lastId);
+	m_settings = ss;
+	saveSettings();
 }
 
 int SiLteModemService::processPunches(const QByteArray &data)
@@ -197,11 +200,12 @@ int SiLteModemService::processPunches(const QByteArray &data)
 		getPlugin<CardReaderPlugin>()->emitSiTaskFinished(static_cast<int>(siut::SiTask::Type::Punch), punch.toVariantMap());
 		m_receivedCount++;
 	}
-	if (!punches.isEmpty()) {
+	saveLastPunchId();
+	if (m_receivedCount > 0) {
 		setStatusMessage(tr("Received %n punch(es), last ID %1", nullptr, m_receivedCount).arg(m_lastId));
 	}
-	else if (m_receivedCount == 0) {
-		setStatusMessage(tr("Connected, no punches yet"));
+	else {
+		setStatusMessage(tr("Connected, no new punches, last ID %1").arg(m_lastId));
 	}
 	return static_cast<int>(punches.size());
 }

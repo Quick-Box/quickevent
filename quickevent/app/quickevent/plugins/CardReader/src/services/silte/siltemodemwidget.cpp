@@ -61,9 +61,14 @@ void SiLteModemWidget::saveSettings()
 {
 	SiLteModemService *svc = service();
 	if (svc) {
-		SiLteModemSettings ss = svc->settings();
+		const SiLteModemSettings old_ss = svc->settings();
+		SiLteModemSettings ss = old_ss;
 		ss.setModems(ui->edModems->text().trimmed());
 		ss.setPollIntervalSec(ui->edPollInterval->value());
+		if (ss.modemList() != old_ss.modemList()) {
+			// download all punches of the changed modems
+			ss.setLastPunchId(0);
+		}
 		svc->setSettings(ss);
 	}
 }
