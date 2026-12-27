@@ -326,16 +326,33 @@ QList<ClassItem *> ClassItem::findClashes(const QSet<ClashType> &clash_types)
 }
 
 namespace {
-int gcd(int a, int b)
+struct StartRange
 {
-	while (a != b) {
-		if (a > b)
-			a = a - b;
+	int start;
+	int end;
+	int interval;
+};
+
+constexpr bool haveCommonStart(StartRange a, StartRange b)
+{
+	if(a.interval <= 0 || b.interval <= 0)
+		return false;
+
+	// A common minute must occur before both classes run out of start slots.
+	while(a.start < a.end && b.start < b.end) {
+		if(a.start == b.start)
+			return true;
+		if(a.start < b.start)
+			a.start += a.interval;
 		else
-			b = b - a;
+			b.start += b.interval;
 	}
-	return a;
+	return false;
 }
+
+static_assert(!haveCommonStart({0, 9, 3}, {5, 9, 2}));
+static_assert(haveCommonStart({0, 9, 3}, {4, 8, 2}));
+static_assert(!haveCommonStart({5, 5, 2}, {0, 9, 1}));
 }
 
 ClassItem::ClashType ClassItem::clashWith(ClassItem *other) const
@@ -343,25 +360,22 @@ ClassItem::ClashType ClassItem::clashWith(ClassItem *other) const
 	qfLogFuncFrame() << data().className() << "vs" << other->data().className();
 	auto dt = data();
 	auto odt = other->data();
-	int t1 = dt.startTimeMin();
-	int t2 = t1 + durationMin();
-	int ot1 = odt.startTimeMin();
-	int ot2 = ot1 + other->durationMin();
-	if(ot1 < t2 && ot2 > t1) {
+	int start1 = dt.startTimeMin();
+	int end1 = start1 + durationMin();
+	int start2 = odt.startTimeMin();
+	int end2 = start2 + other->durationMin();
+	if(start2 < end1 && end2 > start1) {
 		// overlap
 		if(dt.courseId() == odt.courseId()) {
 			qfDebug() << "\t ret: CourseOverlap";
 			return ClashType::CourseOverlap;
 		}
 		if(dt.firstCode() == odt.firstCode()) {
-			int si = dt.startIntervalMin();
-			int osi = odt.startIntervalMin();
-			if(si > 0 && osi > 0) {
-				int si_gcd = gcd(si, osi);
-				if((t1 % si_gcd) == (ot1 % si_gcd)) {
-					qfDebug() << "\t ret: 2RunnersOverlap";
-					return ClashType::RunnersOverlap;
-				}
+			int interval1 = dt.startIntervalMin();
+			int interval2 = odt.startIntervalMin();
+			if(haveCommonStart({start1, end1, interval1}, {start2, end2, interval2})) {
+				qfDebug() << "\t ret: 2RunnersOverlap";
+				return ClashType::RunnersOverlap;
 			}
 		}
 	}
