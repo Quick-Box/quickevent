@@ -18,6 +18,8 @@ add_executable(quickevent
 	plugins/CardReader/src/services/qropunchwidget.cpp plugins/CardReader/src/services/qropunchwidget.h plugins/CardReader/src/services/qropunchwidget.ui
 	plugins/CardReader/src/services/roc/rocclient.cpp plugins/CardReader/src/services/roc/rocclient.h
 	plugins/CardReader/src/services/roc/rocclientwidget.cpp plugins/CardReader/src/services/roc/rocclientwidget.h plugins/CardReader/src/services/roc/rocclientwidget.ui
+	plugins/CardReader/src/services/silte/siltemodemservice.cpp plugins/CardReader/src/services/silte/siltemodemservice.h
+	plugins/CardReader/src/services/silte/siltemodemwidget.cpp plugins/CardReader/src/services/silte/siltemodemwidget.h plugins/CardReader/src/services/silte/siltemodemwidget.ui
 	plugins/CardReader/src/testcardreader.h plugins/CardReader/src/testcardreader.cpp
 
 	plugins/Classes/src/classdefdocument.cpp

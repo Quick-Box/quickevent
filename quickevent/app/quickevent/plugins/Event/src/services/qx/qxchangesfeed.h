@@ -11,7 +11,7 @@
 #include <optional>
 
 namespace shv::chainpack { class RpcValue; }
-namespace siut { struct SICard; }
+namespace siut { struct SICard; struct SIPunch; }
 
 namespace Event::services::qx {
 
@@ -50,6 +50,9 @@ struct LateEntryUpdate
 //   with source=SOURCE, source_id=<feed record ID>, user_id=<sender> and data={"ReadCard": <card data>},
 //   status is Accepted with foreign_table='cards' and foreign_id=<cards.id> if the card was saved, Rejected otherwise.
 //   Records already logged are skipped when the feed is read again after a failed trim.
+// - LivePunch: punch of a station in autosend mode pushed by eventctl:pushLivePunch (e.g. by a mobile SI reader
+//   connected to a radio control), it is processed by the card reader like a punch of an SI LTE modem or other
+//   radio punch source. Punches applied again after a failed trim are skipped by the punch duplicity check.
 // Applied and refused records are trimmed from the feed, records of an unknown data_type are refused.
 // Trimmed records are not deleted by qxeventd, they are marked as trimmed and are not read anymore.
 class QxChangesFeed : public QObject
@@ -94,6 +97,10 @@ private:
 	QString applyReadCard(const shv::chainpack::RpcValue &record);
 	// throws qf::core::Exception if the qxeventd ReadCard data is not valid
 	static siut::SICard readCardFromRpcValue(const shv::chainpack::RpcValue &data);
+	// returns error message if the punch was not imported, throws on invalid record
+	QString applyLivePunch(const shv::chainpack::RpcValue &record);
+	// throws qf::core::Exception if the qxeventd LivePunch data is not valid
+	static siut::SIPunch livePunchFromRpcValue(const shv::chainpack::RpcValue &data);
 private:
 	QxEventService *m_service;
 	bool m_isActive = false;
