@@ -2,7 +2,10 @@
 
 #include <quickevent/core/og/timems.h>
 
+#include <siut/sipunch.h>
+
 #include <QDate>
+#include <QList>
 #include <QMap>
 #include <QString>
 #include <QTime>
@@ -38,6 +41,12 @@ struct EventConfig
 
 	bool isRelays() const;
 
+	// codes separated by comma or space, invalid items are ignored
+	static QList<int> parseStationCodes(const QString &codes);
+	static QString stationCodesToString(const QList<int> &codes);
+	// station type of the code, Unknown if the code is not in any of the station codes lists
+	siut::SIPunch::StationType stationType(int code) const;
+
 	static EventConfig fromVariantMap(const QVariantMap &values);
 	QVariantMap toVariantMap() const;
 
@@ -65,6 +74,19 @@ struct EventConfig
 	int finishGateToleranceMs = 2000;
 
 	TimeMeasurementPrecision timeMeasurementPrecision = TimeMeasurementPrecision::Second;
+
+	// codes of radio start, finish and check stations, saved as one JSON value {"start": [...], "finish": [...], "check": [...]}
+	struct StationCodes
+	{
+		QList<int> start;
+		QList<int> finish;
+		QList<int> check;
+
+		static StationCodes fromVariant(const QVariant &v);
+		QVariantMap toVariantMap() const;
+		bool operator==(const StationCodes &) const = default;
+	};
+	StationCodes stationCodes;
 
 	int currentStageId = 1;
 };

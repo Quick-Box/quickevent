@@ -11,6 +11,9 @@ namespace siut {
 struct SIUT_DECL_EXPORT SIPunch
 {
 	enum DayOfWeek {Sunday = 0, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday};
+	// mode of the station which made the punch, it is not a part of the SI punch record,
+	// Unknown if the punch source cannot tell it
+	enum class StationType {Unknown = 0, Control, Start, Finish, Check, Clear};
 
 	int cardNumber = 0;
 	int code = 0;
@@ -19,6 +22,7 @@ struct SIUT_DECL_EXPORT SIPunch
 	bool pmFlag = false;
 	int dayOfWeek = 0;
 	int weekCnt = 0;
+	StationType stationType = StationType::Unknown;
 
 	SIPunch() = default;
 	SIPunch(int code, int time);

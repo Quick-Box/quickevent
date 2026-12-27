@@ -7,7 +7,7 @@
 
 namespace quickevent { namespace core { namespace si { class PunchRecord; class ReadCard; class CheckedCard; }}}
 
-namespace siut { class SIMessageData; struct SICard; }
+namespace siut { class SIMessageData; struct SICard; struct SIPunch; }
 
 namespace CardReader {
 
@@ -50,6 +50,10 @@ public:
 	/// Saves the card and assigns it to the run, the caller owns the transaction.
 	/// Returns cards.id, 0 if the card was not saved, throws on SQL error.
 	int processReadCard(const quickevent::core::si::ReadCard &read_card);
+	/// Sets runs.checkTimeMs of the current stage run of the check station radio punch if the run has no check time yet,
+	/// 0 is no check time as well, it is written by a card readout without the check punch.
+	/// Returns runs.id of the updated run, 0 if no run was updated.
+	int processCheckPunch(const siut::SIPunch &punch);
 
 	enum class OperatorAlert { Notify, WakeUp };
 	/// operator should be alerted, e.g. run of the read card was not found

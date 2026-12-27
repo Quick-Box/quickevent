@@ -47,16 +47,19 @@ void ServiceWidget::setStatus(Service::Status st)
 	static QIcon ico_play = qf::gui::Style::icon("media-play");
 	static QIcon ico_stop = qf::gui::Style::icon("media-stop");
 	ui->btPlay->setIcon(m_isRunning? ico_stop: ico_play);
+}
+
+void ServiceWidget::updateStatusLight(Service::Status st, NecroLogLevel message_level)
+{
 	switch (st) {
-	case Service::Status::Running:
-		ui->lblStatus->setPixmap(QPixmap(":/qf/gui/images/light-green"));
+	case Service::Status::Running: {
+		const bool has_problem = message_level == NecroLogLevel::Error || message_level == NecroLogLevel::Warning;
+		ui->lblStatus->setPixmap(QPixmap(has_problem? ":/qf/gui/images/light-yellow": ":/qf/gui/images/light-green"));
 		break;
+	}
 	case Service::Status::Stopped:
 		ui->lblStatus->setPixmap(QPixmap(":/qf/gui/images/light-red"));
 		break;
-	//case Service::Status::Failed:
-	//	ui->lblStatus->setPixmap(QPixmap(":/qf/gui/images/light-red"));
-	//	break;
 	case Service::Status::Unknown:
 		ui->lblStatus->setPixmap(QPixmap(":/qf/gui/images/light-blind"));
 		break;
@@ -69,8 +72,14 @@ void ServiceWidget::setService(Service *service)
 	ui->lblServiceName->setText(service->serviceDisplayName());
 	setStatus(service->status());
 	connect(service, &Service::statusChanged, this, &ServiceWidget::setStatus);
-	setMessage(service->statusMessage());
+	setMessage(service->statusMessage(), service->statusMessageLevel());
 	connect(service, &Service::statusMessageChanged, this, &ServiceWidget::setMessage);
+	auto update_status_light = [this, service]() {
+		updateStatusLight(service->status(), service->statusMessageLevel());
+	};
+	update_status_light();
+	connect(service, &Service::statusChanged, this, update_status_light);
+	connect(service, &Service::statusMessageChanged, this, update_status_light);
 	connect(this, &ServiceWidget::setRunningRequest, service, &Service::setRunning);
 	setDescription(service->serviceDescription());
 }
@@ -80,9 +89,21 @@ QString ServiceWidget::serviceId() const
 	return m_serviceId;
 }
 
-void ServiceWidget::setMessage(const QString &m)
+void ServiceWidget::setMessage(const QString &m, NecroLogLevel level)
 {
 	ui->lblServiceMessage->setText(m);
+	switch (level) {
+	case NecroLogLevel::Fatal:
+	case NecroLogLevel::Error:
+		ui->lblServiceMessage->setStyleSheet(QStringLiteral("color: #d32f2f;"));
+		break;
+	case NecroLogLevel::Warning:
+		ui->lblServiceMessage->setStyleSheet(QStringLiteral("color: #e68a00;"));
+		break;
+	default:
+		ui->lblServiceMessage->setStyleSheet({});
+		break;
+	}
 }
 
 void ServiceWidget::setDescription(const QString &d)

@@ -241,6 +241,32 @@ void CardReaderPlugin::showCards(const QString &filter)
 	emit showCardsRequest(filter);
 }
 
+int CardReaderPlugin::processCheckPunch(const siut::SIPunch &punch)
+{
+	const int run_id = findRunId(punch.cardNumber, siut::SICard::INVALID_SI_TIME);
+	if (run_id == 0) {
+		qfWarning() << "Check punch, cannot find run for SI:" << punch.cardNumber;
+		return 0;
+	}
+	qf::core::sql::Query q;
+	q.exec("SELECT checkTimeMs FROM runs WHERE id=" QF_IARG(run_id), qf::core::Exception::Throw);
+	if (q.next() && q.value(0).toInt() != 0) {
+		// check time from the card readout or an earlier check punch
+		return 0;
+	}
+	const int check_time_ms = getPlugin<EventPlugin>()->msecToStageStartAM(punch.time, punch.msec);
+	try {
+		auto *app = qf::gui::framework::Application::instance();
+		app->qxSql()->updateRecord("runs", run_id, {{"checkTimeMs", check_time_ms}}, this);
+		qfInfo() << "Check punch, SI:" << punch.cardNumber << "run ID:" << run_id << "check time:" << check_time_ms << "msec";
+		return run_id;
+	}
+	catch (const std::exception &e) {
+		qfError() << "Check punch, SI:" << punch.cardNumber << "cannot update run ID:" << run_id << e.what();
+	}
+	return 0;
+}
+
 int CardReaderPlugin::processSICard(const siut::SICard &card, const QString &reader_message)
 {
 	if(card.cardNumber == 0) {

@@ -884,10 +884,13 @@ void CardReaderWidget::onSiTaskFinished(int task_type, QVariant result, QString 
 	}
 	else if(tt == siut::SiTask::Type::Punch) {
 		siut::SIPunch punch = siut::SIPunch::fromVariantMap(result.toMap());
-		if(punch.code == 0)
-			qfError() << "Empty punch received";
-		else
+		using StationType = siut::SIPunch::StationType;
+		// code is not used for punches of start, finish, check and clear station type
+		if(punch.code == 0 && (punch.stationType == StationType::Unknown || punch.stationType == StationType::Control)) {
+			qfWarning() << "Invalid punch received";
+		} else {
 			processSIPunch(punch);
+		}
 	}
 }
 
@@ -911,8 +914,38 @@ void CardReaderWidget::logDriverRawData(const QByteArray& data)
 	}
 }
 
-void CardReaderWidget::processSIPunch(const siut::SIPunch &rec)
+void CardReaderWidget::processSIPunch(const siut::SIPunch &si_punch)
 {
+	siut::SIPunch rec = si_punch;
+	using StationType = siut::SIPunch::StationType;
+	auto station_type = rec.stationType;
+	if (station_type == StationType::Unknown || station_type == StationType::Control) {
+		// SI radio punch does not tell the station mode, start, finish and check stations are configured by code,
+		// station in control mode can be used as radio start or finish as well
+		if (auto t = getPlugin<EventPlugin>()->eventConfig().stationType(rec.code); t != StationType::Unknown) {
+			station_type = t;
+		}
+	}
+	switch (station_type) {
+	case StationType::Unknown:
+	case StationType::Control:
+		break;
+	case StationType::Start:
+		rec.code = quickevent::core::CodeDef::startNumberToCode(1);
+		break;
+	case StationType::Finish:
+		// same code as finish written on card readout, both are merged by the punch duplicity check
+		rec.code = quickevent::core::CodeDef::FINISH_PUNCH_CODE;
+		break;
+	case StationType::Check:
+		// check station punch is not a control punch, it sets the run check time
+		if (int run_id = getPlugin<CardReaderPlugin>()->processCheckPunch(rec); run_id > 0) {
+			appendLog(NecroLog::Level::Debug, tr("Check punch: %1 run ID: %2").arg(rec.cardNumber).arg(run_id));
+		}
+		return;
+	case StationType::Clear:
+		return;
+	}
 	quickevent::core::si::PunchRecord punch(rec.toVariantMap());
 	punch.setsiid(rec.cardNumber);
 	if(currentReaderMode() == CardReaderSettings::ReaderMode::Readout) {

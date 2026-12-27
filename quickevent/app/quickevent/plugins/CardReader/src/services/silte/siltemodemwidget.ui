@@ -72,7 +72,7 @@
    <item>
     <widget class="QLabel" name="lblInfo">
      <property name="text">
-      <string>Punches of the current stage date are downloaded. Start and finish station punches are saved as start S1 and finish, check and clear punches are ignored.</string>
+      <string>Punches of the current stage date are downloaded. Start and finish station punches are saved as start S1 and finish, check station punches set the check time of the run, clear punches are ignored.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

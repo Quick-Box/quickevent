@@ -5,8 +5,6 @@
 
 #include <plugins/Event/src/eventplugin.h>
 
-#include <quickevent/core/codedef.h>
-
 #include <siut/sipunch.h>
 #include <siut/sitask.h>
 
@@ -36,6 +34,18 @@ namespace {
 // Center returns at most 1000 punches per request
 constexpr int MAX_PUNCHES_PER_REQUEST = 1000;
 constexpr auto CENTER_API_URL = "https://center-origin.sportident.com/api/rest/v1/punches";
+
+// SPORTident Center punch type: Unknown, Control, Start, Finish, Check, Clear, more can be added in future
+siut::SIPunch::StationType stationTypeFromCenterType(const QString &type)
+{
+	using StationType = siut::SIPunch::StationType;
+	if (type == QLatin1String("Control")) { return StationType::Control; }
+	if (type == QLatin1String("Start")) { return StationType::Start; }
+	if (type == QLatin1String("Finish")) { return StationType::Finish; }
+	if (type == QLatin1String("Check")) { return StationType::Check; }
+	if (type == QLatin1String("Clear")) { return StationType::Clear; }
+	return StationType::Unknown;
+}
 }
 
 QStringList SiLteModemSettings::modemList() const
@@ -174,17 +184,8 @@ int SiLteModemService::processPunches(const QByteArray &data)
 		siut::SIPunch punch;
 		punch.cardNumber = card;
 		punch.code = o.value(QStringLiteral("code")).toInt();
-		if (type == QLatin1String("Start")) {
-			punch.code = quickevent::core::CodeDef::startNumberToCode(1);
-		}
-		else if (type == QLatin1String("Finish")) {
-			// same code as finish written on card readout, both are merged by the punch duplicity check
-			punch.code = quickevent::core::CodeDef::FINISH_PUNCH_CODE;
-		}
-		else if (type == QLatin1String("Check") || type == QLatin1String("Clear")) {
-			continue;
-		}
-		if (card <= 0 || punch.code <= 0 || time < 0) {
+		punch.stationType = stationTypeFromCenterType(type);
+		if (card <= 0 || time < 0) {
 			qfWarning() << "SI Center: invalid punch:" << QJsonDocument(o).toJson(QJsonDocument::Compact);
 			continue;
 		}
@@ -192,6 +193,7 @@ int SiLteModemService::processPunches(const QByteArray &data)
 		const QTime local_time = QDateTime::fromMSecsSinceEpoch(time, QTimeZone::UTC).time();
 		punch.time = local_time.msecsSinceStartOfDay() / 1000;
 		punch.msec = local_time.msec();
+		// start, finish, check and clear punches are resolved by the card reader according to the station type
 		getPlugin<CardReaderPlugin>()->emitSiTaskFinished(static_cast<int>(siut::SiTask::Type::Punch), punch.toVariantMap());
 		m_receivedCount++;
 	}

@@ -141,6 +141,11 @@ void EventDialogWidget::loadParams(const EventDialogWidget::Params &params)
 
 	ui->edStartGateTolerance->setValue(std::max(params.eventConfig.startGateToleranceMs, 3000));
 	ui->edFinishGateTolerance->setValue(std::max(params.eventConfig.finishGateToleranceMs, 2000));
+
+	const auto &station_codes = params.eventConfig.stationCodes;
+	ui->edStartStationCodes->setText(Event::EventConfig::stationCodesToString(station_codes.start));
+	ui->edFinishStationCodes->setText(Event::EventConfig::stationCodesToString(station_codes.finish));
+	ui->edCheckStationCodes->setText(Event::EventConfig::stationCodesToString(station_codes.check));
 }
 
 EventDialogWidget::Params EventDialogWidget::saveParams()
@@ -179,6 +184,13 @@ EventDialogWidget::Params EventDialogWidget::saveParams()
 
 	params.eventConfig.startGateToleranceMs = ui->edStartGateTolerance->value();
 	params.eventConfig.finishGateToleranceMs = ui->edFinishGateTolerance->value();
+
+	// invalid codes are dropped
+	params.eventConfig.stationCodes = {
+		.start = Event::EventConfig::parseStationCodes(ui->edStartStationCodes->text()),
+		.finish = Event::EventConfig::parseStationCodes(ui->edFinishStationCodes->text()),
+		.check = Event::EventConfig::parseStationCodes(ui->edCheckStationCodes->text()),
+	};
 	return params;
 }
 
