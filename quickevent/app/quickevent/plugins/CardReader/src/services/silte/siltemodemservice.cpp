@@ -25,7 +25,6 @@
 #include <utility>
 
 using qf::gui::framework::getPlugin;
-using Event::EventPlugin;
 
 namespace CardReader::services {
 
