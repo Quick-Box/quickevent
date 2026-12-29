@@ -237,11 +237,6 @@ EventPlugin::EventPlugin(QObject *parent)
 	});
 	connect(this, &Event::EventPlugin::dbEventNotify, this, &Event::EventPlugin::onDbEventNotify, Qt::QueuedConnection);
 	connect(qf::gui::framework::Application::instance()->qxSql(), &qf::core::sql::QxSql::recChng, this, &EventPlugin::onRecChng);
-	// config changes come one per key, reload them at once
-	m_reloadAppDbConfigTimer = new QTimer(this);
-	m_reloadAppDbConfigTimer->setSingleShot(true);
-	m_reloadAppDbConfigTimer->setInterval(0);
-	connect(m_reloadAppDbConfigTimer, &QTimer::timeout, this, &EventPlugin::reloadAppDbConfig);
 }
 
 EventPlugin::~EventPlugin() = default;
@@ -1885,7 +1880,8 @@ void EventPlugin::onRecChng(const qf::core::sql::QxRecChng &recchng, QObject *so
 	// AppDbConfig saves its values with no source, they are in the memory already.
 	// This plugin is the source of changes made by other QuickEvent clients, each client keeps its config, namely the current stage.
 	if (source && source != this && recchng.table.compare(QLatin1String("config"), Qt::CaseInsensitive) == 0) {
-		m_reloadAppDbConfigTimer->start();
+		// queued, the reload can refresh the UI, let the code making the change finish first
+		QMetaObject::invokeMethod(this, &EventPlugin::reloadAppDbConfig, Qt::QueuedConnection);
 	}
 	if (recchng.issuer != qf::gui::framework::Application::uuidString()) {
 		return;

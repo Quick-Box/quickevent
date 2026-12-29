@@ -20,7 +20,6 @@ namespace qf::gui::framework { class DockWidget; }
 namespace qf::gui::model { class SqlTableModel; }
 
 class DbSchema;
-class QTimer;
 
 namespace Event {
 
@@ -181,7 +180,6 @@ private:
 	qf::gui::Action *m_actExportEvent_qbe = nullptr;
 	qf::gui::Action *m_actImportEvent_qbe = nullptr;
 	Event::AppDbConfig m_appDbConfig;
-	QTimer *m_reloadAppDbConfigTimer = nullptr;
 	bool m_sqlServerConnected = false;
 	QMap<int, QString> m_classNameCache;
 
