@@ -253,9 +253,9 @@ int CardReaderPlugin::processSIPunch(const siut::SIPunch &si_punch)
 			qfWarning() << "Invalid punch received, SI:" << rec.cardNumber;
 			return 0;
 		}
-		// SI radio punch does not tell the station mode, start, finish and check stations are configured by code,
+		// SI radio punch does not tell the station mode, start, finish and check stations are configured by code for each stage,
 		// station in control mode can be used as radio start or finish as well
-		if (auto t = getPlugin<EventPlugin>()->eventConfig().stationType(rec.code); t != StationType::Unknown) {
+		if (auto t = getPlugin<EventPlugin>()->stageConfig(currentStageId()).stationCodes.stationType(rec.code); t != StationType::Unknown) {
 			station_type = t;
 		}
 	}

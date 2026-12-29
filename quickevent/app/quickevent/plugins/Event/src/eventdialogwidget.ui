@@ -695,83 +695,52 @@
          <property name="title">
           <string>Station codes</string>
          </property>
-         <layout class="QFormLayout" name="formLayoutRadioStationCodes">
-          <item row="0" column="0" colspan="2">
+         <layout class="QVBoxLayout" name="verticalLayoutRadioStationCodes">
+          <item>
            <widget class="QLabel" name="lblRadioStationCodesInfo">
             <property name="text">
-             <string>Codes of start, finish and check stations sending radio punches. The SI radio punch does not tell the station mode, the punch type is resolved by the code then.</string>
+             <string>Codes of start, finish and check stations sending radio punches in each stage. The SI radio punch does not tell the station mode, the punch type is resolved by the code then.</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
             </property>
            </widget>
           </item>
-          <item row="1" column="0">
-           <widget class="QLabel" name="lblStartStationCodes">
-            <property name="text">
-             <string>Start station codes</string>
+          <item>
+           <widget class="QTableWidget" name="stationCodesTable">
+            <property name="editTriggers">
+             <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
             </property>
-           </widget>
-          </item>
-          <item row="1" column="1">
-           <widget class="QLineEdit" name="edStartStationCodes">
-            <property name="toolTip">
-             <string>Radio punches of these codes are saved as start S1.</string>
+            <property name="selectionMode">
+             <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
             </property>
-            <property name="placeholderText">
-             <string>e.g. 2, 5</string>
+            <property name="columnCount">
+             <number>4</number>
             </property>
-           </widget>
-          </item>
-          <item row="2" column="0">
-           <widget class="QLabel" name="lblFinishStationCodes">
-            <property name="text">
-             <string>Finish station codes</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="1">
-           <widget class="QLineEdit" name="edFinishStationCodes">
-            <property name="toolTip">
-             <string>Radio punches of these codes are saved as finish.</string>
-            </property>
-            <property name="placeholderText">
-             <string>e.g. 2, 5</string>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="0">
-           <widget class="QLabel" name="lblCheckStationCodes">
-            <property name="text">
-             <string>Check station codes</string>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="1">
-           <widget class="QLineEdit" name="edCheckStationCodes">
-            <property name="toolTip">
-             <string>Radio punches of these codes set the run check time, they are not saved as punches.</string>
-            </property>
-            <property name="placeholderText">
-             <string>e.g. 2, 5</string>
-            </property>
+            <column>
+             <property name="text">
+              <string>Stage</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Start</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Finish</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Check</string>
+             </property>
+            </column>
            </widget>
           </item>
          </layout>
         </widget>
-       </item>
-       <item>
-        <spacer name="verticalSpacerRadio">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>40</height>
-          </size>
-         </property>
-        </spacer>
        </item>
       </layout>
      </widget>

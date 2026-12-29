@@ -918,7 +918,7 @@ bool EventPlugin::createEvent(const QString &event_name, const EventConfig &even
 		existing_event_ids = existingSqlEventNames();
 	}
 	QString event_id = event_name;
-	EventDialogWidget::Params new_params {.eventConfig = event_params, .stageStarts = {}};
+	EventDialogWidget::Params new_params {.eventConfig = event_params, .stageStarts = {}, .stationCodes = {}};
 	do {
 		qfd::Dialog dlg(fwk);
 		dlg.setButtons(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
@@ -1003,6 +1003,7 @@ bool EventPlugin::createEvent(const QString &event_name, const EventConfig &even
 		for(int i=0; i<stage_count; i++) {
 			StageConfig stcfg;
 			stcfg.startDateTime = new_params.stageStarts.value(i);
+			stcfg.stationCodes = new_params.stationCodes.value(i);
 			cfg.setStageConfig(i+1, stcfg);
 		}
 		ok = openEvent(event_id);
@@ -1023,6 +1024,7 @@ void EventPlugin::editEvent()
 	params.eventConfig = eventConfig();
 	for(int i=0; i<params.eventConfig.stageCount; i++) {
 		params.stageStarts << stageStartDateTime(i+1);
+		params.stationCodes << stageConfig(i+1).stationCodes;
 	}
 	event_w->loadParams(params);
 	dlg.setCentralWidget(event_w);
@@ -1030,11 +1032,18 @@ void EventPlugin::editEvent()
 		return;
 
 	auto new_params = event_w->saveParams();
+	// current stage is not edited by the dialog
+	new_params.eventConfig.currentStageId = currentStageId();
 	appDbConfig().setEventConfig(new_params.eventConfig);
 	for(int i=0; i<new_params.eventConfig.stageCount; i++) {
 		auto stc = appDbConfig().stageConfig(i+1);
 		stc.startDateTime = new_params.stageStarts.value(i);
+		stc.stationCodes = new_params.stationCodes.value(i);
 		appDbConfig().setStageConfig(i+1, stc);
+	}
+	if(currentStageId() > stageCount()) {
+		// current stage was removed
+		setCurrentStageId(stageCount());
 	}
 
 }
