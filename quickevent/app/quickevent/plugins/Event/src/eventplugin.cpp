@@ -237,6 +237,11 @@ EventPlugin::EventPlugin(QObject *parent)
 	});
 	connect(this, &Event::EventPlugin::dbEventNotify, this, &Event::EventPlugin::onDbEventNotify, Qt::QueuedConnection);
 	connect(qf::gui::framework::Application::instance()->qxSql(), &qf::core::sql::QxSql::recChng, this, &EventPlugin::onRecChng);
+	// config changes come one per key, reload them at once
+	m_reloadAppDbConfigTimer = new QTimer(this);
+	m_reloadAppDbConfigTimer->setSingleShot(true);
+	m_reloadAppDbConfigTimer->setInterval(0);
+	connect(m_reloadAppDbConfigTimer, &QTimer::timeout, this, &EventPlugin::reloadAppDbConfig);
 }
 
 EventPlugin::~EventPlugin() = default;
@@ -1875,12 +1880,37 @@ void EventPlugin::onDbEventNotify(const QString &domain, int connection_id, cons
 	}
 }
 
-void EventPlugin::onRecChng(const qf::core::sql::QxRecChng &recchng)
+void EventPlugin::onRecChng(const qf::core::sql::QxRecChng &recchng, QObject *source)
 {
+	// AppDbConfig saves its values with no source, they are in the memory already.
+	// This plugin is the source of changes made by other QuickEvent clients, each client keeps its config, namely the current stage.
+	if (source && source != this && recchng.table.compare(QLatin1String("config"), Qt::CaseInsensitive) == 0) {
+		m_reloadAppDbConfigTimer->start();
+	}
 	if (recchng.issuer != qf::gui::framework::Application::uuidString()) {
 		return;
 	}
 	emitDbEvent(DBEVENT_QX_RECCHNG, recchng.toVariantMap(), false);
+}
+
+void EventPlugin::reloadAppDbConfig()
+{
+	if (!isEventOpen()) {
+		return;
+	}
+	const auto old_stage_id = currentStageId();
+	try {
+		// loaded in place, references to the stage configs stay valid
+		m_appDbConfig.load();
+	}
+	catch (const qf::core::Exception &e) {
+		qfError() << "Reload event config error:" << e.message();
+		return;
+	}
+	qfInfo() << "Event config reloaded";
+	if (currentStageId() != old_stage_id) {
+		emit currentStageIdChanged(currentStageId());
+	}
 }
 
 void EventPlugin::reloadRegistrationsModel()
