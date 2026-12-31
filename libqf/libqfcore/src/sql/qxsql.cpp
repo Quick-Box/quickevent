@@ -334,9 +334,9 @@ std::optional<Record> QxSql::readRecord(const QString &table, const RecId &id, c
 	return m_sqlApi.readRecord(table, id, fields);
 }
 
-bool QxSql::updateRecord(const QString &table, const RecId &id, const Record &record, QObject *source)
+bool QxSql::updateRecord(const QString &table, const RecId &id, const Record &record, QObject *source, const std::optional<Record> &expected)
 {
-	auto ok = m_sqlApi.updateRecord(table, id, record, m_issuer);
+	auto ok = m_sqlApi.updateRecord(table, id, record, m_issuer, expected);
 	if (ok) {
 		emit recChng(qf::core::sql::QxRecChng{.table = table,
 											  .id = id,

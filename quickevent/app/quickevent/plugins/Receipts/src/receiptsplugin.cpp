@@ -856,7 +856,7 @@ void ReceiptsPlugin::onDbEventNotify(const QString &domain, int connection_id, c
 	if(ReceiptsSettings().isThisReaderOnly() && connection_id != this_connection_id) {
 		return;
 	}
-	printReceiptAndMark(data.toInt(), this_connection_id);
+	printReceiptIfNotPrinted(data.toInt(), this_connection_id);
 }
 
 void ReceiptsPlugin::printReceiptsAndMark(const QList<int> &card_ids)
@@ -869,32 +869,31 @@ void ReceiptsPlugin::printReceiptsAndMark(const QList<int> &card_ids)
 	}
 }
 
+bool ReceiptsPlugin::printCardReceipt(int card_id)
+{
+	qf::core::sql::Query q;
+	q.execThrow("SELECT runId FROM cards WHERE id=" QF_IARG(card_id));
+	if(!q.next()) {
+		return false;
+	}
+	if(q.value(0).toInt() > 0) {
+		return printReceipt(card_id);
+	}
+	switch(ReceiptsSettings().whenRunnerNotFoundPrintEnum()) {
+	case ReceiptsSettings::WhenRunnerNotFoundPrint::ErrorInfo:
+		return printError(card_id, "error.qml");
+	case ReceiptsSettings::WhenRunnerNotFoundPrint::ErrorInfoLong:
+		return printError(card_id, "errorlong.qml");
+	case ReceiptsSettings::WhenRunnerNotFoundPrint::ReceiptWithoutName:
+		break;
+	}
+	return printCard(card_id);
+}
+
 bool ReceiptsPlugin::printReceiptAndMark(int card_id, int connection_id)
 {
 	try {
-		bool ok = false;
-		qf::core::sql::Query q;
-		if(q.execThrow("SELECT runId FROM cards WHERE id=" QF_IARG(card_id))) {
-			if(q.next()) {
-				int run_id = q.value(0).toInt();
-				if(run_id > 0) {
-					ok = printReceipt(card_id);
-				}
-				else {
-					ReceiptsSettings settings;
-					auto runner_not_found = settings.whenRunnerNotFoundPrintEnum();
-					if(runner_not_found == ReceiptsSettings::WhenRunnerNotFoundPrint::ErrorInfo) {
-						ok = printError(card_id, "error.qml");
-					}
-					else if(runner_not_found == ReceiptsSettings::WhenRunnerNotFoundPrint::ErrorInfoLong) {
-						ok = printError(card_id, "errorlong.qml");
-					}
-					else {
-						ok = printCard(card_id);
-					}
-				}
-			}
-		}
+		bool ok = printCardReceipt(card_id);
 		if(ok) {
 			if(connection_id > 0) {
 				qff::Application::instance()->qxSql()->updateRecord("cards", card_id, {{"printerConnectionId", connection_id}}, this);
@@ -909,6 +908,42 @@ bool ReceiptsPlugin::printReceiptAndMark(int card_id, int connection_id)
 		qfError() << e.toString();
 	}
 	return false;
+}
+
+ReceiptsPlugin::PrintResult ReceiptsPlugin::printReceiptIfNotPrinted(int card_id, int connection_id)
+{
+	if(connection_id <= 0) {
+		// the card cannot be marked
+		return printReceiptAndMark(card_id, connection_id)? PrintResult::Printed: PrintResult::Failed;
+	}
+	auto set_printer = [this, card_id](const QVariant &printer, const QVariant &expected) {
+		return qff::Application::instance()->qxSql()->updateRecord("cards", card_id
+				, {{"printerConnectionId", printer}}, this
+				, qf::core::sql::Record{{"printerConnectionId", expected}});
+	};
+	bool marked = false;
+	try {
+		marked = set_printer(connection_id, {});
+		if(!marked) {
+			qfInfo() << "Card:" << card_id << "is printed already";
+			return PrintResult::PrintedBefore;
+		}
+		if(printCardReceipt(card_id)) {
+			return PrintResult::Printed;
+		}
+	}
+	catch(const qf::core::Exception &e) {
+		qfError() << e.toString();
+	}
+	if(marked) {
+		try {
+			set_printer({}, connection_id);
+		}
+		catch(const qf::core::Exception &e) {
+			qfError() << "Card:" << card_id << "is not printed, but it stays marked as printed:" << e.toString();
+		}
+	}
+	return PrintResult::Failed;
 }
 
 void ReceiptsPlugin::printNewCards()
@@ -927,7 +962,7 @@ void ReceiptsPlugin::printNewCards()
 		qf::core::sql::Query q;
 		q.execThrow(qs);
 		while(q.next()) {
-			if(!printReceiptAndMark(q.value(0).toInt(), connection_id)) {
+			if(printReceiptIfNotPrinted(q.value(0).toInt(), connection_id) == PrintResult::Failed) {
 				break;
 			}
 		}
