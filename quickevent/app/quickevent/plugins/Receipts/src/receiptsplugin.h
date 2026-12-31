@@ -49,7 +49,14 @@ public:
 private:
 	void onInstalled() const;
 	void onDbEventNotify(const QString &domain, int connection_id, const QVariant &data);
+	/// prints receipt, or what is set to be printed for a card without a runner
+	bool printCardReceipt(int card_id);
+	/// prints also a card printed already, for printing requested by user
 	bool printReceiptAndMark(int card_id, int connection_id);
+	enum class PrintResult { Printed, PrintedBefore, Failed };
+	/// The card is marked before it is printed, so only one of QuickEvent instances and web browsers prints it.
+	/// The mark is removed when the printing fails.
+	PrintResult printReceiptIfNotPrinted(int card_id, int connection_id);
 
 	QList<QByteArray> createPrinterData(const QDomElement &body, const ReceiptsSettings &receipts_settings);
 

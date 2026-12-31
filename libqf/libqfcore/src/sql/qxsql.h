@@ -128,7 +128,8 @@ public:
 
 	RecId createRecord(const QString &table, const Record &record, QObject *source);
 	std::optional<Record> readRecord(const QString &table, const RecId &id, const std::optional<QStringList> &fields = std::nullopt);
-	bool updateRecord(const QString &table, const RecId &id, const Record &record, QObject *source);
+	/// The record is updated only if it still has the expected values
+	bool updateRecord(const QString &table, const RecId &id, const Record &record, QObject *source, const std::optional<Record> &expected = std::nullopt);
 	bool deleteRecord(const QString &table, const RecId &id, QObject *source);
 	/// recChng() is emitted for each command after the whole batch is committed, see QxSqlApiImpl::transactionBatch()
 	QList<RecId> transactionBatch(const QList<RecSqlCommand> &commands, QObject *source);
