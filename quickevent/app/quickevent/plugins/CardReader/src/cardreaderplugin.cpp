@@ -135,7 +135,6 @@ int CardReaderPlugin::findRunId(int si_id, int si_finish_time, QString *err_msg)
 		int run_finish = q.value("finishTimeMs").toInt();
 		if(si_finish_time == siut::SICard::INVALID_SI_TIME) {
 			/// No finnishTime given, cannot guess between runners with duplicate SI Card
-			/// used for radio punches
 			return run_id;
 		}
 		if(run_start > si_finish_time_msec) {
@@ -163,6 +162,28 @@ int CardReaderPlugin::findRunId(int si_id, int si_finish_time, QString *err_msg)
 	}
 	if(run_id == 0 && err_msg) {
 		*err_msg = tr("Cannot find competitor with SI: %1").arg(si_id);
+	}
+	return run_id;
+}
+
+int CardReaderPlugin::findRunIdForPunch(int si_id)
+{
+	qf::core::sql::Query q;
+	q.exec("SELECT id FROM runs WHERE stageId=" QF_IARG(currentStageId())
+		" AND siId=" QF_IARG(si_id)
+		" AND isRunning"
+		" AND COALESCE(finishTimeMs, 0) <= 0"
+		" AND NOT EXISTS (SELECT 1 FROM cards WHERE cards.runId=runs.id)"
+		, qf::core::Exception::Throw);
+	int run_id = 0;
+	int run_count = 0;
+	while (q.next()) {
+		run_id = q.value(0).toInt();
+		++run_count;
+	}
+	if (run_count != 1) {
+		qfWarning() << "Live punch of SI:" << si_id << "is not assigned, it has" << run_count << "runs without a card read out";
+		return 0;
 	}
 	return run_id;
 }
@@ -315,11 +336,8 @@ int CardReaderPlugin::processSIPunch(const siut::SIPunch &si_punch)
 	quickevent::core::si::PunchRecord punch(rec.toVariantMap());
 	punch.setsiid(rec.cardNumber);
 	if (CardReaderSettings().readerModeEnum() == CardReaderSettings::ReaderMode::Readout) {
-		if (int run_id = findRunId(rec.cardNumber, siut::SICard::INVALID_SI_TIME); run_id > 0) {
+		if (int run_id = findRunIdForPunch(rec.cardNumber); run_id > 0) {
 			punch.setrunid(run_id);
-		}
-		else {
-			qfError() << "Cannot find run for punch record SI:" << rec.cardNumber;
 		}
 	}
 	int punch_id = savePunchRecordToSql(punch);
@@ -332,9 +350,8 @@ int CardReaderPlugin::processSIPunch(const siut::SIPunch &si_punch)
 
 int CardReaderPlugin::processCheckPunch(const siut::SIPunch &punch)
 {
-	const int run_id = findRunId(punch.cardNumber, siut::SICard::INVALID_SI_TIME);
+	const int run_id = findRunIdForPunch(punch.cardNumber);
 	if (run_id == 0) {
-		qfWarning() << "Check punch, cannot find run for SI:" << punch.cardNumber;
 		return 0;
 	}
 	qf::core::sql::Query q;
