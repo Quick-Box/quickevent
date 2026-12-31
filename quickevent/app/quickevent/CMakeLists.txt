@@ -41,7 +41,6 @@ add_executable(quickevent
 	plugins/Classes/src/drawing/startslotheader.cpp
 	plugins/Classes/src/drawing/startslotitem.cpp
 	plugins/Classes/src/editcodeswidget.cpp
-	plugins/Classes/src/stagecodestablemodel.cpp
 	plugins/Classes/src/editcodeswidget.ui
 	plugins/Classes/src/editcoursecodeswidget.cpp
 	plugins/Classes/src/editcoursecodeswidget.ui

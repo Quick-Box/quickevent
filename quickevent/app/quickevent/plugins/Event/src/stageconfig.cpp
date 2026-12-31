@@ -152,14 +152,33 @@ siut::SIPunch::StationType StationCodes::stationType(int code) const
 	return StationType::Unknown;
 }
 
-void StationCodes::setAltCodes(int course_code, const QList<int> &alt_codes)
+std::optional<QMap<int, int>> StationCodes::parseAltCodes(const QString &alt_codes)
 {
-	alt.removeIf([course_code](const auto &it) { return it.value() == course_code; });
-	for (int code : alt_codes) {
-		if (code != course_code) {
-			alt[code] = course_code;
+	static const QRegularExpression rx_equals(QStringLiteral("\\s*=\\s*"));
+	static const QRegularExpression rx_separator(QStringLiteral("[,;\\s]+"));
+	QMap<int, int> ret;
+	QString text = alt_codes;
+	text.replace(rx_equals, QStringLiteral("="));
+	for (const auto &item : text.split(rx_separator, Qt::SkipEmptyParts)) {
+		const QStringList codes = item.split('=');
+		const int station_code = codes.value(0).toInt();
+		const int course_code = codes.value(1).toInt();
+		if (codes.size() != 2 || station_code <= 0 || course_code <= 0 || station_code == course_code
+				|| ret.value(station_code, course_code) != course_code) {
+			return {};
 		}
+		ret[station_code] = course_code;
 	}
+	return ret;
+}
+
+QString StationCodes::altCodesToString(const QMap<int, int> &alt_codes)
+{
+	QStringList ret;
+	for (const auto &[station_code, course_code] : alt_codes.asKeyValueRange()) {
+		ret << QStringLiteral("%1=%2").arg(station_code).arg(course_code);
+	}
+	return ret.join(QStringLiteral(", "));
 }
 
 void StationCodes::setListed(QList<int> &codes, int code, bool is_listed)

@@ -1,19 +1,20 @@
 #include "editcodeswidget.h"
 #include "ui_editcodeswidget.h"
-#include "stagecodestablemodel.h"
 
+#include <qf/gui/model/sqltablemodel.h>
 #include <qf/core/sql/query.h>
 #include <qf/core/exception.h>
 #include <qf/core/log.h>
 
+namespace qfm = qf::gui::model;
 namespace qfs = qf::core::sql;
 
 namespace {
-class CodesTableModel : public StageCodesTableModel
+class CodesTableModel : public qfm::SqlTableModel
 {
 	Q_OBJECT
 private:
-	using Super = StageCodesTableModel;
+	using Super = qfm::SqlTableModel;
 public:
 	CodesTableModel(QObject *parent) : Super(parent) {}
 
@@ -59,7 +60,7 @@ private:
 };
 }
 
-EditCodesWidget::EditCodesWidget(int stage_id, QWidget *parent)
+EditCodesWidget::EditCodesWidget(QWidget *parent)
 	: Super(parent)
 	, ui(new Ui::EditCodesWidget)
 {
@@ -75,15 +76,11 @@ EditCodesWidget::EditCodesWidget(int stage_id, QWidget *parent)
 			return tr("Do you really want to delete %n code(s)? This cannot be undone.", nullptr, row_count);
 		});
 		auto *m = new CodesTableModel(this);
-		m->setStageId(stage_id);
 		//m->setObjectName("classes.classesModel");
 		m->addColumn("id").setReadOnly(true);
 		//m->addColumn("codes.type", tr("Type", "control type")).setToolTip(tr("Control type"));
 		m->addColumn("codes.code", tr("Code"));
-		m->insertColumn(m->columnCount(), StageCodesTableModel::altCodesColumn(tr("Alt")));
 		m->addColumn("codes.note", tr("Note"));
-		m->insertColumn(m->columnCount(), StageCodesTableModel::outOfOrderColumn(tr("Out of order")));
-		m->insertColumn(m->columnCount(), StageCodesTableModel::radioColumn(tr("Radio")));
 		m->addColumn("codes.longitude", tr("Long")).setToolTip(tr("Longitude"));
 		m->addColumn("codes.latitude", tr("Lat")).setToolTip(tr("Latitude"));
 		ui->tableView->setTableModel(m);

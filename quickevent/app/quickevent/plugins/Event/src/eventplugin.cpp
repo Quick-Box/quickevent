@@ -1027,6 +1027,15 @@ void EventPlugin::editEvent()
 		params.stationCodes << stageConfig(i+1).stationCodes;
 	}
 	event_w->loadParams(params);
+	{
+		QSet<int> course_codes;
+		qfs::Query q;
+		q.exec("SELECT DISTINCT code FROM codes");
+		while(q.next()) {
+			course_codes << q.value(0).toInt();
+		}
+		event_w->setKnownCourseCodes(course_codes);
+	}
 	dlg.setCentralWidget(event_w);
 	if(!dlg.exec())
 		return;
@@ -1038,11 +1047,7 @@ void EventPlugin::editEvent()
 	for(int i=0; i<new_params.eventConfig.stageCount; i++) {
 		auto stc = appDbConfig().stageConfig(i+1);
 		stc.startDateTime = new_params.stageStarts.value(i);
-		// other codes are not edited by the dialog
-		const auto station_codes = new_params.stationCodes.value(i);
-		stc.stationCodes.start = station_codes.start;
-		stc.stationCodes.finish = station_codes.finish;
-		stc.stationCodes.check = station_codes.check;
+		stc.stationCodes = new_params.stationCodes.value(i);
 		appDbConfig().setStageConfig(i+1, stc);
 	}
 	if(currentStageId() > stageCount()) {

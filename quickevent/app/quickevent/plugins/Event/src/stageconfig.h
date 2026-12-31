@@ -7,6 +7,7 @@
 #include <QMap>
 #include <QString>
 #include <QVariantMap>
+#include <optional>
 #include <vector>
 
 namespace Event {
@@ -50,8 +51,10 @@ struct StationCodes
 	// course code replaced by the station code, the same code if it is not an alt code
 	int resolveAltCode(int code) const { return alt.value(code, code); }
 	QList<int> altCodes(int course_code) const { return alt.keys(course_code); }
-	// alt code used by another course code already is moved to this one
-	void setAltCodes(int course_code, const QList<int> &alt_codes);
+	// pairs station_code=course_code separated by comma or space, nullopt if the text is not valid
+	// or if a station code is assigned to more course codes
+	static std::optional<QMap<int, int>> parseAltCodes(const QString &alt_codes);
+	static QString altCodesToString(const QMap<int, int> &alt_codes);
 	static void setListed(QList<int> &codes, int code, bool is_listed);
 
 	bool operator==(const StationCodes &) const = default;
