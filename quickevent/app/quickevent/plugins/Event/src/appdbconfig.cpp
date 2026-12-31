@@ -90,7 +90,8 @@ void AppDbConfig::load()
 			QString key = q.value(0).toString();
 			QVariant val = q.value(1);
 			QString type = q.value(2).toString();
-			QVariant v = qf::core::Utils::retypeStringValue(val.toString(), type);
+			// rows inserted by qxeventd have no type, the text is converted by the config loaders then
+			QVariant v = type.isEmpty()? QVariant(val.toString()): qf::core::Utils::retypeStringValue(val.toString(), type);
 			const auto group = key.section('.', 0, 0);
 			if (group == EVENT || group == RADIO_SENDER) {
 				set_group_value(group, key.section('.', 1), v);

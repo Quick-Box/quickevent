@@ -152,7 +152,8 @@ private:
 
 	void onDbEventNotify(const QString &domain, int connection_id, const QVariant &data);
 
-	void onRecChng(const qf::core::sql::QxRecChng &recchng);
+	void onRecChng(const qf::core::sql::QxRecChng &recchng, QObject *source);
+	void reloadAppDbConfig();
 
 	void onRegistrationsDockVisibleChanged(bool on = true);
 
