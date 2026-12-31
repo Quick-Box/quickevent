@@ -28,6 +28,10 @@ public:
 	int currentStageId();
 	int cardIdToSiId(int card_id);
 	int findRunId(int si_id, int si_finish_time, QString *err_msg = nullptr);
+	/// Returns the run of the current stage a live punch belongs to, 0 if there is not just one.
+	/// Runs with the card read out are skipped, no live punch can come after that, the card can be used by another runner then.
+	/// Must match qxeventd find_punch_run().
+	int findRunIdForPunch(int si_id);
 	bool isCardLent(int si_id, int si_finish_time, int run_id);
 	quickevent::core::si::ReadCard readCard(int card_id);
 	std::pair<quickevent::core::si::ReadCard, quickevent::core::si::CheckedCard> checkCard(int card_id, int run_id = 0);
