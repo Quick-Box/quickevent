@@ -42,6 +42,7 @@ SIPunch SIPunch::fromVariantMap(const QVariantMap &m)
 	p.pmFlag     = m.value(QStringLiteral("pmFlag")).toBool();
 	p.dayOfWeek  = m.value(QStringLiteral("dayOfWeek")).toInt();
 	p.weekCnt    = m.value(QStringLiteral("weekCnt")).toInt();
+	p.stationType = static_cast<StationType>(m.value(QStringLiteral("stationType")).toInt());
 	return p;
 }
 
@@ -55,6 +56,7 @@ QVariantMap SIPunch::toVariantMap() const
 	m[QStringLiteral("pmFlag")]     = pmFlag;
 	m[QStringLiteral("dayOfWeek")]  = dayOfWeek;
 	m[QStringLiteral("weekCnt")]    = weekCnt;
+	m[QStringLiteral("stationType")] = static_cast<int>(stationType);
 	return m;
 }
 
@@ -66,7 +68,8 @@ bool SIPunch::operator==(const SIPunch &other) const
 		&& msec      == other.msec
 		&& pmFlag    == other.pmFlag
 		&& dayOfWeek == other.dayOfWeek
-		&& weekCnt   == other.weekCnt;
+		&& weekCnt   == other.weekCnt
+		&& stationType == other.stationType;
 }
 
 unsigned SIPunch::getUnsigned(const QByteArray &ba, int ix, int byte_cnt)

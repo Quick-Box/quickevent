@@ -2,6 +2,7 @@
 #define EVENTDIALOGWIDGET_H
 
 #include "eventconfig.h"
+#include "stageconfig.h"
 
 #include <qdatetime.h>
 #include <qf/gui/framework/dialogwidget.h>
@@ -20,6 +21,7 @@ public:
 	struct Params {
 		Event::EventConfig eventConfig;
 		QList<QDateTime> stageStarts;
+		QList<Event::StationCodes> stationCodes; // one item per stage
 	};
 
 public:
@@ -37,6 +39,7 @@ public:
 	static QString sportName(int sport_id);
 private:
 	void updateStageStartTimeEditors(const EventDialogWidget::Params &params);
+	void updateStationCodesEditors(const EventDialogWidget::Params &params);
 
 	Ui::EventDialogWidget *ui;
 };

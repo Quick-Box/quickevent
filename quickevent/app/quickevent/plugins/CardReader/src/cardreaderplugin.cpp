@@ -8,6 +8,7 @@
 #include "services/racomclient.h"
 #include "services/qropunch.h"
 #include "services/roc/rocclient.h"
+#include "services/silte/siltemodemservice.h"
 
 #include "../../Core/src/coreplugin.h"
 #include "../../Core/src/widgets/settingsdialog.h"
@@ -16,6 +17,7 @@
 #include <plugins/Runs/src/runsplugin.h>
 
 #include <quickevent/core/og/timems.h>
+#include <quickevent/core/codedef.h>
 #include <quickevent/core/si/punchrecord.h>
 #include <quickevent/core/si/checkedcard.h>
 #include <quickevent/core/si/readcard.h>
@@ -74,6 +76,8 @@ void CardReaderPlugin::onInstalled()
 	Event::services::Service::addService(qr_o_punch);
 	auto *roc_client = new services::RocClient(this);
 	Event::services::Service::addService(roc_client);
+	auto *si_lte_modem = new services::SiLteModemService(this);
+	Event::services::Service::addService(si_lte_modem);
 
 	auto core_plugin = getPlugin<Core::CorePlugin>();
 	core_plugin->settingsDialog()->addPage(new CardReaderSettingsPage());
@@ -236,6 +240,85 @@ void CardReaderPlugin::showCards(const QString &filter)
 {
 	qff::MainWindow::frameWork()->setActivePart(featureId());
 	emit showCardsRequest(filter);
+}
+
+int CardReaderPlugin::processSIPunch(const siut::SIPunch &si_punch)
+{
+	using StationType = siut::SIPunch::StationType;
+	siut::SIPunch rec = si_punch;
+	auto station_type = rec.stationType;
+	if (station_type == StationType::Unknown || station_type == StationType::Control) {
+		if (rec.code == 0) {
+			// code is not used for punches of start, finish, check and clear station type only
+			qfWarning() << "Invalid punch received, SI:" << rec.cardNumber;
+			return 0;
+		}
+		// SI radio punch does not tell the station mode, start, finish and check stations are configured by code for each stage,
+		// station in control mode can be used as radio start or finish as well
+		if (auto t = getPlugin<EventPlugin>()->stageConfig(currentStageId()).stationCodes.stationType(rec.code); t != StationType::Unknown) {
+			station_type = t;
+		}
+	}
+	switch (station_type) {
+	case StationType::Unknown:
+	case StationType::Control:
+		break;
+	case StationType::Start:
+		rec.code = quickevent::core::CodeDef::startNumberToCode(1);
+		break;
+	case StationType::Finish:
+		// same code as finish written on card readout, both are merged by the punch duplicity check
+		rec.code = quickevent::core::CodeDef::FINISH_PUNCH_CODE;
+		break;
+	case StationType::Check:
+		// check station punch is not a control punch, it sets the run check time
+		processCheckPunch(rec);
+		return 0;
+	case StationType::Clear:
+		return 0;
+	}
+	quickevent::core::si::PunchRecord punch(rec.toVariantMap());
+	punch.setsiid(rec.cardNumber);
+	if (CardReaderSettings().readerModeEnum() == CardReaderSettings::ReaderMode::Readout) {
+		if (int run_id = findRunId(rec.cardNumber, siut::SICard::INVALID_SI_TIME); run_id > 0) {
+			punch.setrunid(run_id);
+		}
+		else {
+			qfError() << "Cannot find run for punch record SI:" << rec.cardNumber;
+		}
+	}
+	int punch_id = savePunchRecordToSql(punch);
+	if (punch_id > 0) {
+		punch.setid(punch_id);
+		getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_PUNCH_RECEIVED, punch, true);
+	}
+	return punch_id;
+}
+
+int CardReaderPlugin::processCheckPunch(const siut::SIPunch &punch)
+{
+	const int run_id = findRunId(punch.cardNumber, siut::SICard::INVALID_SI_TIME);
+	if (run_id == 0) {
+		qfWarning() << "Check punch, cannot find run for SI:" << punch.cardNumber;
+		return 0;
+	}
+	qf::core::sql::Query q;
+	q.exec("SELECT checkTimeMs FROM runs WHERE id=" QF_IARG(run_id), qf::core::Exception::Throw);
+	if (q.next() && q.value(0).toInt() != 0) {
+		// check time from the card readout or an earlier check punch
+		return 0;
+	}
+	const int check_time_ms = getPlugin<EventPlugin>()->msecToStageStartAM(punch.time, punch.msec);
+	try {
+		auto *app = qf::gui::framework::Application::instance();
+		app->qxSql()->updateRecord("runs", run_id, {{"checkTimeMs", check_time_ms}}, this);
+		qfInfo() << "Check punch, SI:" << punch.cardNumber << "run ID:" << run_id << "check time:" << check_time_ms << "msec";
+		return run_id;
+	}
+	catch (const std::exception &e) {
+		qfError() << "Check punch, SI:" << punch.cardNumber << "cannot update run ID:" << run_id << e.what();
+	}
+	return 0;
 }
 
 int CardReaderPlugin::processSICard(const siut::SICard &card, const QString &reader_message)

@@ -7,6 +7,7 @@
 #include <plugins/CardReader/src/cardreaderplugin.h>
 
 #include <siut/sicard.h>
+#include <siut/sipunch.h>
 
 #include <qf/core/exception.h>
 #include <qf/core/log.h>
@@ -262,6 +263,9 @@ QString QxChangesFeed::applyRecord(const RpcValue &record)
 		if (data_type == DATA_TYPE_READ_CARD) {
 			return applyReadCard(record);
 		}
+		if (data_type == DATA_TYPE_LIVE_PUNCH) {
+			return applyLivePunch(record);
+		}
 		return QStringLiteral("Unsupported data type: %1").arg(QString::fromStdString(data_type));
 	}
 	catch (const std::exception &e) {
@@ -359,6 +363,48 @@ QString QxChangesFeed::applyReadCard(const RpcValue &record)
 	catch (const std::exception &e) {
 		qfError() << "QxChanges feed record ID:" << id << "cannot log read card:" << e.what();
 	}
+	return {};
+}
+
+siut::SIPunch QxChangesFeed::livePunchFromRpcValue(const RpcValue &data)
+{
+	if (!data.isMap()) {
+		QF_EXCEPTION("Live punch map expected, got: " + QString::fromStdString(data.toCpon()));
+	}
+	const auto &m = data.asMap();
+	siut::SIPunch punch;
+	punch.cardNumber = m.value("cardNumber").toInt();
+	if (punch.cardNumber <= 0) {
+		QF_EXCEPTION(QStringLiteral("Live punch has invalid card number: %1").arg(punch.cardNumber));
+	}
+	punch.code = m.value("code").toInt();
+	if (punch.code <= 0) {
+		QF_EXCEPTION(QStringLiteral("Live punch of card %1 has invalid code: %2").arg(punch.cardNumber).arg(punch.code));
+	}
+	// msec since midnight
+	const auto &time = m.value("time");
+	if (!time.isValid() || time.isNull()) {
+		QF_EXCEPTION(QStringLiteral("Live punch of card %1 has no time").arg(punch.cardNumber));
+	}
+	auto msec = time.toInt64();
+	if (msec < 0 || msec >= MAX_DAY_TIME_MS) {
+		QF_EXCEPTION(QStringLiteral("Live punch of card %1 time %2 is not in range 0 - %3 msec").arg(punch.cardNumber).arg(msec).arg(MAX_DAY_TIME_MS));
+	}
+	punch.time = static_cast<int>(msec / 1000);
+	punch.msec = static_cast<int>(msec % 1000);
+	return punch;
+}
+
+QString QxChangesFeed::applyLivePunch(const RpcValue &record)
+{
+	const auto &m = record.asMap();
+	auto id = static_cast<qint64>(m.value("id").toInt64());
+	auto punch = livePunchFromRpcValue(m.valref("data"));
+	qfMessage() << "QxChanges feed record ID:" << id << "importing live punch, card:" << punch.cardNumber << "code:" << punch.code
+				<< "sender:" << QString::fromStdString(m.value("sender").to<std::string>());
+	// processed by the card reader like a radio punch, the same as punches of SiLteModemService
+	int punch_id = getPlugin<CardReader::CardReaderPlugin>()->processSIPunch(punch);
+	qfInfo() << "QxChanges feed record ID:" << id << "punch ID:" << punch_id;
 	return {};
 }
 

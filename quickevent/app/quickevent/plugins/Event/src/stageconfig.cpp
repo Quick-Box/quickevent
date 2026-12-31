@@ -8,6 +8,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
+#include <QRegularExpression>
 
 namespace Event {
 
@@ -76,13 +77,15 @@ const StartSlotConfig& DrawingConfig::startSlotConfig(int index) const
 	return startSlots[index];
 }
 
-static bool isDefaultStartCode(const QString &start_code)
+namespace {
+bool isDefaultStartCode(const QString &start_code)
 {
 	// legacy start_slots belong to Start 1 (code 11); "S1" and "1" kept for backward compatibility
 	return start_code.isEmpty()
 		|| start_code == QString::number(quickevent::core::CodeDef::startNumberToCode(1))
 		|| start_code == QStringLiteral("S1")
 		|| start_code == QStringLiteral("1");
+}
 }
 
 StartSlotConfig DrawingConfig::startSlotConfig(int index, const QString &start_code) const
@@ -111,6 +114,74 @@ void DrawingConfig::setStartSlots(const QString &start_code, const std::vector<S
 	}
 }
 
+QList<int> StationCodes::parseCodes(const QString &codes)
+{
+	QList<int> ret;
+	for (const auto &s : codes.split(QRegularExpression(QStringLiteral("[,;\\s]+")), Qt::SkipEmptyParts)) {
+		bool ok = false;
+		if (int code = s.toInt(&ok); ok && code > 0) {
+			ret << code;
+		}
+	}
+	return ret;
+}
+
+QString StationCodes::codesToString(const QList<int> &codes)
+{
+	QStringList ret;
+	for (int code : codes) {
+		ret << QString::number(code);
+	}
+	return ret.join(QStringLiteral(", "));
+}
+
+siut::SIPunch::StationType StationCodes::stationType(int code) const
+{
+	using StationType = siut::SIPunch::StationType;
+	if (start.contains(code)) {
+		return StationType::Start;
+	}
+	if (finish.contains(code)) {
+		return StationType::Finish;
+	}
+	if (check.contains(code)) {
+		return StationType::Check;
+	}
+	return StationType::Unknown;
+}
+
+StationCodes StationCodes::fromVariant(const QVariant &v)
+{
+	// config table value of QVariantMap type is loaded as JSON string
+	const QVariantMap m = v.typeId() == QMetaType::QString
+			? qf::core::Utils::jsonToQVariant(v.toString()).toMap()
+			: v.toMap();
+	const auto codes = [&m](const char *key) {
+		QList<int> ret;
+		for (const auto &c : m.value(QString::fromLatin1(key)).toList()) {
+			if (int code = c.toInt(); code > 0) {
+				ret << code;
+			}
+		}
+		return ret;
+	};
+	return {.start = codes("start"), .finish = codes("finish"), .check = codes("check")};
+}
+
+QVariantMap StationCodes::toVariantMap() const
+{
+	QVariantMap ret;
+	const auto insert = [&ret](const char *key, const QList<int> &codes) {
+		if (!codes.isEmpty()) {
+			ret.insert(QString::fromLatin1(key), QVariantList(codes.cbegin(), codes.cend()));
+		}
+	};
+	insert("start", start);
+	insert("finish", finish);
+	insert("check", check);
+	return ret;
+}
+
 StageConfig StageConfig::fromVariantMap(const QVariantMap& map)
 {
 	StageConfig config;
@@ -123,6 +194,7 @@ StageConfig StageConfig::fromVariantMap(const QVariantMap& map)
 	else if (v.userType() == QMetaType::QString) {
 		config.drawingConfig = DrawingConfig::fromString(v.toString());
 	}
+	config.stationCodes = StationCodes::fromVariant(map.value("stationCodes"));
 	return config;
 }
 
@@ -132,6 +204,7 @@ QVariantMap StageConfig::toVariantMap() const
 	map["startDateTime"] = startDateTime;
 	map["useAllMaps"] = useAllMaps;
 	map["drawingConfig"] = drawingConfig.toVariantMap();
+	map["stationCodes"] = stationCodes.toVariantMap();
 	return map;
 }
 

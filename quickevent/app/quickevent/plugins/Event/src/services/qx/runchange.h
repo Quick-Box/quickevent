@@ -11,6 +11,7 @@ namespace Event::services::qx {
 
 constexpr auto DATA_TYPE_LATE_ENTRY = "LateEntry";
 constexpr auto DATA_TYPE_READ_CARD = "ReadCard";
+constexpr auto DATA_TYPE_LIVE_PUNCH = "LivePunch";
 
 struct Update { int runId = 0; };
 struct NewEntry { int classId = 0; };

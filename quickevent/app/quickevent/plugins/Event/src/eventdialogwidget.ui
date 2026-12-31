@@ -685,6 +685,65 @@
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="tabRadio">
+      <attribute name="title">
+       <string>Radio</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayoutRadio">
+       <item>
+        <widget class="QGroupBox" name="gbRadioStationCodes">
+         <property name="title">
+          <string>Station codes</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayoutRadioStationCodes">
+          <item>
+           <widget class="QLabel" name="lblRadioStationCodesInfo">
+            <property name="text">
+             <string>Codes of start, finish and check stations sending radio punches in each stage. The SI radio punch does not tell the station mode, the punch type is resolved by the code then.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="stationCodesTable">
+            <property name="editTriggers">
+             <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+            </property>
+            <property name="selectionMode">
+             <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
+            </property>
+            <property name="columnCount">
+             <number>4</number>
+            </property>
+            <column>
+             <property name="text">
+              <string>Stage</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Start</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Finish</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Check</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
     </widget>
    </item>
   </layout>

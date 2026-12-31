@@ -7,7 +7,7 @@
 
 namespace quickevent { namespace core { namespace si { class PunchRecord; class ReadCard; class CheckedCard; }}}
 
-namespace siut { class SIMessageData; struct SICard; }
+namespace siut { class SIMessageData; struct SICard; struct SIPunch; }
 
 namespace CardReader {
 
@@ -50,6 +50,16 @@ public:
 	/// Saves the card and assigns it to the run, the caller owns the transaction.
 	/// Returns cards.id, 0 if the card was not saved, throws on SQL error.
 	int processReadCard(const quickevent::core::si::ReadCard &read_card);
+	/// Processes the punch of a station in autosend mode received by a station or from another source, like radio,
+	/// SPORTident Center or qxeventd. Start, finish, check and clear punches are resolved by SIPunch::stationType
+	/// or by station codes in the event config if the station type is not known.
+	/// The run is assigned in Readout mode, DBEVENT_PUNCH_RECEIVED is emitted for the saved punch.
+	/// Returns punches.id of the saved punch, 0 if the punch was not saved (duplicate, check or clear punch, error).
+	int processSIPunch(const siut::SIPunch &si_punch);
+	/// Sets runs.checkTimeMs of the current stage run of the check station radio punch if the run has no check time yet,
+	/// 0 is no check time as well, it is written by a card readout without the check punch.
+	/// Returns runs.id of the updated run, 0 if no run was updated.
+	int processCheckPunch(const siut::SIPunch &punch);
 
 	enum class OperatorAlert { Notify, WakeUp };
 	/// operator should be alerted, e.g. run of the read card was not found

@@ -1,7 +1,5 @@
 #include "eventconfig.h"
 
-#include <qf/core/utils.h>
-
 namespace Event {
 
 std::optional<EventConfig::Discipline> EventConfig::disciplineFromInt(int i)

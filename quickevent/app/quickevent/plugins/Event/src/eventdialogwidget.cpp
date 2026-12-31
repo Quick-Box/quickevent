@@ -5,8 +5,13 @@
 
 #include <QDateTimeEdit>
 #include <QHeaderView>
+#include <QLineEdit>
 #include <QSignalBlocker>
 #include <QTableWidget>
+
+namespace {
+enum StationCodesColumn {StationCodesStage = 0, StationCodesStart, StationCodesFinish, StationCodesCheck};
+}
 
 EventDialogWidget::EventDialogWidget(QWidget *parent) :
 	Super(parent),
@@ -20,9 +25,16 @@ EventDialogWidget::EventDialogWidget(QWidget *parent) :
 	ui->stageStartTimesTable->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
 	ui->stageStartTimesTable->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
 	ui->stageStartTimesTable->verticalHeader()->hide();
+
+	ui->stationCodesTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+	ui->stationCodesTable->horizontalHeader()->setSectionResizeMode(StationCodesStage, QHeaderView::ResizeToContents);
+	ui->stationCodesTable->verticalHeader()->hide();
+
 	connect(ui->ed_stageCount, QOverload<int>::of(&QSpinBox::valueChanged), this, [this](int stage_count) {
 		ui->pointResultsBestResultsCount->setMaximum(stage_count - 1);
-		updateStageStartTimeEditors(saveParams());
+		const auto params = saveParams();
+		updateStageStartTimeEditors(params);
+		updateStationCodesEditors(params);
 	});
 	ui->pointResultsBestResultsCount->setMaximum(ui->ed_stageCount->value() - 1);
 
@@ -100,6 +112,29 @@ void EventDialogWidget::updateStageStartTimeEditors(const EventDialogWidget::Par
 	table->setFixedHeight(height);
 }
 
+void EventDialogWidget::updateStationCodesEditors(const EventDialogWidget::Params &params)
+{
+	QTableWidget *table = ui->stationCodesTable;
+	table->setRowCount(params.eventConfig.stageCount);
+	for(int row = 0; row < params.eventConfig.stageCount; ++row) {
+		auto *stage_item = new QTableWidgetItem(QStringLiteral("E%1").arg(row + 1));
+		stage_item->setTextAlignment(Qt::AlignCenter);
+		table->setItem(row, StationCodesStage, stage_item);
+
+		const auto set_editor = [table, row](int column, const QList<int> &codes, const QString &tool_tip) {
+			auto *editor = new QLineEdit(Event::StationCodes::codesToString(codes));
+			editor->setPlaceholderText(tr("e.g. 2, 5"));
+			editor->setToolTip(tool_tip);
+			table->setCellWidget(row, column, editor);
+		};
+		const auto station_codes = params.stationCodes.value(row);
+		set_editor(StationCodesStart, station_codes.start, tr("Radio punches of these codes are saved as start S1."));
+		set_editor(StationCodesFinish, station_codes.finish, tr("Radio punches of these codes are saved as finish."));
+		set_editor(StationCodesCheck, station_codes.check, tr("Radio punches of these codes set the run check time, they are not saved as punches."));
+	}
+	table->resizeRowsToContents();
+}
+
 void EventDialogWidget::loadParams(const EventDialogWidget::Params &params)
 {
 	ui->ed_name->setText(params.eventConfig.name);
@@ -113,6 +148,7 @@ void EventDialogWidget::loadParams(const EventDialogWidget::Params &params)
 	}
 	ui->pointResultsBestResultsCount->setMaximum(ui->ed_stageCount->value() - 1);
 	updateStageStartTimeEditors(params);
+	updateStationCodesEditors(params);
 
 	ui->ed_description->setText(params.eventConfig.description);
 	ui->ed_place->setText(params.eventConfig.place);
@@ -179,6 +215,19 @@ EventDialogWidget::Params EventDialogWidget::saveParams()
 
 	params.eventConfig.startGateToleranceMs = ui->edStartGateTolerance->value();
 	params.eventConfig.finishGateToleranceMs = ui->edFinishGateTolerance->value();
+
+	const auto station_codes = [this](int row, int column) {
+		auto *editor = qobject_cast<QLineEdit *>(ui->stationCodesTable->cellWidget(row, column));
+		// invalid codes are dropped
+		return editor ? Event::StationCodes::parseCodes(editor->text()) : QList<int>();
+	};
+	for(int row = 0; row < ui->stationCodesTable->rowCount(); ++row) {
+		params.stationCodes << Event::StationCodes {
+			.start = station_codes(row, StationCodesStart),
+			.finish = station_codes(row, StationCodesFinish),
+			.check = station_codes(row, StationCodesCheck),
+		};
+	}
 	return params;
 }
 

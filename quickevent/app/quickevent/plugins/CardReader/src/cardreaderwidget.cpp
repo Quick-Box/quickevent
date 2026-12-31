@@ -883,11 +883,7 @@ void CardReaderWidget::onSiTaskFinished(int task_type, QVariant result, QString 
 			getPlugin<CardReaderPlugin>()->processSICard(card, reader_message);
 	}
 	else if(tt == siut::SiTask::Type::Punch) {
-		siut::SIPunch punch = siut::SIPunch::fromVariantMap(result.toMap());
-		if(punch.code == 0)
-			qfError() << "Empty punch received";
-		else
-			processSIPunch(punch);
+		processSIPunch(siut::SIPunch::fromVariantMap(result.toMap()));
 	}
 }
 
@@ -913,21 +909,8 @@ void CardReaderWidget::logDriverRawData(const QByteArray& data)
 
 void CardReaderWidget::processSIPunch(const siut::SIPunch &rec)
 {
-	quickevent::core::si::PunchRecord punch(rec.toVariantMap());
-	punch.setsiid(rec.cardNumber);
-	if(currentReaderMode() == CardReaderSettings::ReaderMode::Readout) {
-		int run_id = getPlugin<CardReaderPlugin>()->findRunId(rec.cardNumber, siut::SICard::INVALID_SI_TIME);
-		if(run_id == 0) {
-			appendLog(NecroLog::Level::Error, tr("Cannot find run for punch record SI: %1").arg(rec.cardNumber));
-		} else {
-			punch.setrunid(run_id);
-		}
-	}
-	int punch_id = getPlugin<CardReaderPlugin>()->savePunchRecordToSql(punch);
-	if(punch_id > 0) {
+	if (int punch_id = getPlugin<CardReaderPlugin>()->processSIPunch(rec); punch_id > 0) {
 		appendLog(NecroLog::Level::Debug, tr("Saved punch: %1 %2").arg(rec.cardNumber).arg(rec.code));
-		punch.setid(punch_id);
-		getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_PUNCH_RECEIVED, punch, true);
 	}
 }
 
