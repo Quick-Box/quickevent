@@ -4,7 +4,7 @@
 #include "../../Runs/src/runsplugin.h"
 
 #include <quickevent/core/og/timems.h>
-#include <quickevent/core/codedef.h>
+#include <quickevent/core/coursedef.h>
 #include <quickevent/core/si/punchrecord.h>
 
 #include <qf/gui/framework/mainwindow.h>

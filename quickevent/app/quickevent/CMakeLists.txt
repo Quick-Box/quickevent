@@ -46,7 +46,6 @@ add_executable(quickevent
 	plugins/Classes/src/editcoursecodeswidget.ui
 	plugins/Classes/src/editcourseswidget.cpp
 	plugins/Classes/src/editcourseswidget.ui
-	plugins/Classes/src/importcoursedef.cpp
 	plugins/Classes/src/courseitemdelegate.h plugins/Classes/src/courseitemdelegate.cpp
 
 	plugins/Competitors/src/competitordocument.cpp

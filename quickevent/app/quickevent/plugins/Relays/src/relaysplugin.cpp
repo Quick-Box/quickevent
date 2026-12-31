@@ -971,11 +971,10 @@ QString RelaysPlugin::resultsIofXml30(quickevent::core::exporters::IofResultsDel
 							.orderBy("position") ;
 					//qfInfo() << qb.toString();
 					auto q = qf::core::sql::Query::fromExec(qb.toString());
-					quickevent::core::CourseDef csd = getPlugin<RunsPlugin>()->courseForCourseId(course_id);
-					QVariantList codes = csd.codes();
+					const auto csd = getPlugin<RunsPlugin>()->courseForCourseId(course_id);
 					int sql_pos = -1;
-					for (int ix = 0; ix < codes.count(); ++ix) {
-						quickevent::core::CodeDef cd(codes[ix].toMap());
+					for (int ix = 0; ix < csd.codes.count(); ++ix) {
+						const auto &cd = csd.codes.at(ix);
 						int pos = ix + 1;
 						if(sql_pos < 0) {
 							if(q.next()) {
@@ -988,7 +987,7 @@ QString RelaysPlugin::resultsIofXml30(quickevent::core::exporters::IofResultsDel
 							time = q.value(1).toInt();
 						}
 						QVariantList split{QStringLiteral("SplitTime")};
-						append_list(split, QVariantList{"ControlCode", cd.code()});
+						append_list(split, QVariantList{"ControlCode", cd.code});
 						if(time == 0)
 							split.insert(1, QVariantMap{ {QStringLiteral("status"), QStringLiteral("Missing")} });
 						else

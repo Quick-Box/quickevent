@@ -299,29 +299,20 @@ quickevent::core::CourseDef RunsPlugin::courseCodesForRunId(int run_id)
 	qfLogFuncFrame() << "run id:" << run_id;
 	if(run_id <= 0) {
 		qfError() << "Run ID == 0";
-		return QVariantMap();
+		return {};
 	}
 	int course_id = courseForRun(run_id);
-	quickevent::core::CourseDef ret = courseForCourseId(course_id);
+	auto ret = courseForCourseId(course_id);
 	{
 		// alt codes and out of order controls are set for each stage
 		qfs::Query q;
 		q.exec("SELECT stageId FROM runs WHERE id=" QF_IARG(run_id), qf::core::Exception::Throw);
 		const int stage_id = q.next()? q.value(0).toInt(): 0;
 		const auto &station_codes = getPlugin<EventPlugin>()->stageConfig(stage_id).stationCodes;
-		QVariantList codes = ret.codes();
-		for (auto &v : codes) {
-			QVariantMap code_def = v.toMap();
-			const int code = quickevent::core::CodeDef(code_def).code();
-			QVariantList alt_codes;
-			for (int alt_code : station_codes.altCodes(code)) {
-				alt_codes << alt_code;
-			}
-			code_def[QStringLiteral("altcodes")] = alt_codes;
-			code_def[QStringLiteral("outoforder")] = station_codes.outOfOrder.contains(code);
-			v = code_def;
+		for (auto &cd : ret.codes) {
+			cd.altCodes = station_codes.altCodes(cd.code);
+			cd.outOfOrder = station_codes.outOfOrder.contains(cd.code);
 		}
-		ret.setCodes(codes);
 	}
 	return ret;
 }
@@ -346,10 +337,10 @@ quickevent::core::CourseDef RunsPlugin::courseForCourseId(int course_id)
 			qfError() << "Course ID:" << course_id << "does not exist";
 			return ret;
 		}
-		ret = q.values();
+		ret = quickevent::core::CourseDef::fromVariantMap(q.values());
 	}
 	quickevent::core::CodeDef start_code;
-	QVariantList codes;
+	QList<quickevent::core::CodeDef> codes;
 	quickevent::core::CodeDef finish_code;
 	{
 		qfs::QueryBuilder qb;
@@ -363,7 +354,7 @@ quickevent::core::CourseDef RunsPlugin::courseForCourseId(int course_id)
 		//qfWarning() << qb.toString();
 		q.exec(qb.toString(), qf::core::Exception::Throw);
 		while (q.next()) {
-			quickevent::core::CodeDef cd(q.values());
+			auto cd = quickevent::core::CodeDef::fromVariantMap(q.values());
 			quickevent::core::CodeDef::Type control_type = cd.type();
 			if(control_type == quickevent::core::CodeDef::Type::Start) {
 				start_code = cd;
@@ -377,33 +368,32 @@ quickevent::core::CourseDef RunsPlugin::courseForCourseId(int course_id)
 		}
 	}
 
-	if (finish_code.code() < quickevent::core::CodeDef::FINISH_PUNCH_CODE)
-		finish_code.setCode(quickevent::core::CodeDef::FINISH_PUNCH_CODE);
+	if (finish_code.code < quickevent::core::CodeDef::FINISH_PUNCH_CODE)
+		finish_code.code = quickevent::core::CodeDef::FINISH_PUNCH_CODE;
 
 	/*if(including_distance)*/
 	{
 		//int course_len = 0;
 		quickevent::core::CodeDef prev_cd = start_code;
 		for (int i = 0; i < codes.count(); ++i) {
-			quickevent::core::CodeDef cd(codes[i].toMap());
-			int d = latlng_distance(prev_cd.latitude(), prev_cd.longitude(), cd.latitude(), cd.longitude());
+			auto &cd = codes[i];
+			int d = latlng_distance(prev_cd.latitude, prev_cd.longitude, cd.latitude, cd.longitude);
 			//course_len += d;
-			cd.setDistance(d);
-			codes[i] = cd;
+			cd.distance = d;
 			qfDebug() << "pos:" << (i+1) << prev_cd.toString() << "-->" << cd.toString() << "distance:" << d;
 			prev_cd = cd;
 		}
 		{
-			int d = latlng_distance(prev_cd.latitude(), prev_cd.longitude(), finish_code.latitude(), finish_code.longitude());
+			int d = latlng_distance(prev_cd.latitude, prev_cd.longitude, finish_code.latitude, finish_code.longitude);
 			//course_len += d;
 			qfDebug() << "finish distance:" << d;
-			finish_code.setDistance(d);
+			finish_code.distance = d;
 		}
 		//qfDebug() << "course len:" << course_len;
 	}
-	ret.setCodes(codes);
-	ret.setStartCode(start_code);
-	ret.setFinishCode(finish_code);
+	ret.codes = codes;
+	ret.startCode = start_code;
+	ret.finishCode = finish_code;
 	return ret;
 }
 
@@ -1136,14 +1126,13 @@ qf::core::utils::TreeTable RunsPlugin::addLapsToStageResultsTable(int course_id,
 {
 	qf::core::utils::TreeTable tt = class_results;
 	int col_stp_time0_ix = tt.columnCount();
-	quickevent::core::CourseDef course = courseForCourseId(course_id);
-	tt.setValue("course", course);
-	QVariantList course_codes = course.codes();
-	quickevent::core::CodeDef finish_code = course.finishCode();
-	course_codes << finish_code;
+	const auto course = courseForCourseId(course_id);
+	tt.setValue("course", course.toVariantMap());
+	auto course_codes = course.codes;
+	course_codes << course.finishCode;
 	for (int i = 0; i < course_codes.count(); ++i) {
-		quickevent::core::CodeDef cd(course_codes[i].toMap());
-		tt.appendColumn(QStringLiteral("stpTime_%1").arg(i), QMetaType(QMetaType::Int), QStringLiteral("%1 (%2)").arg(i+1).arg(cd.code()));
+		const auto &cd = course_codes.at(i);
+		tt.appendColumn(QStringLiteral("stpTime_%1").arg(i), QMetaType(QMetaType::Int), QStringLiteral("%1 (%2)").arg(i+1).arg(cd.code));
 		tt.appendColumn(QStringLiteral("stpPos_%1").arg(i), QMetaType(QMetaType::Int));
 		tt.appendColumn(QStringLiteral("lapTime_%1").arg(i), QMetaType(QMetaType::Int));
 		tt.appendColumn(QStringLiteral("lapPos_%1").arg(i), QMetaType(QMetaType::Int));
@@ -1182,8 +1171,7 @@ qf::core::utils::TreeTable RunsPlugin::addLapsToStageResultsTable(int course_id,
 			}
 			if(pos < course_codes.count()) {
 				// check code except of the finish one
-				quickevent::core::CodeDef cd(course_codes.value(pos - 1).toMap());
-				if(cd.isEmpty() || cd.code() != code) {
+				if(course_codes.at(pos - 1).code != code) {
 					qfWarning() << "Invalid code:" << code << "for pos:" << pos;
 					continue;
 				}
@@ -1379,9 +1367,8 @@ QString RunsPlugin::resultsIofXml30Stage(int stage_id, quickevent::core::exporte
 		if (tt2.rowCount() == 0 && (is_iof_race || is_delta))
 			continue; // not save empty class results
 		int course_id = tt1_row.value(QStringLiteral("courses.id")).toInt();
-		quickevent::core::CourseDef course_def = courseForCourseId(course_id);
-		QVariantList codes = course_def.codes();
-		//codes << course_def.finishCode(); IOFXML does not require finish lap time, can be coputed from finish time
+		const auto course_def = courseForCourseId(course_id);
+		//codes << course_def.finishCode; IOFXML does not require finish lap time, can be coputed from finish time
 		int stpTime_0_ix = tt2.columnIndex(QStringLiteral("stpTime_0"));
 		int first_time = 0;
 		for(int j=0; j<tt2.rowCount(); j++) {
@@ -1477,12 +1464,11 @@ QString RunsPlugin::resultsIofXml30Stage(int stage_id, quickevent::core::exporte
 			if (!run_status.isDidNotStart())
 			{
 				int ix = stpTime_0_ix;
-				for(const QVariant &v : codes) {
-					quickevent::core::CodeDef cd(v.toMap());
+				for(const auto &cd : course_def.codes) {
 					int stp_time = tt2_row.value(ix).toInt();
 					QVariantList split_time{
 						QStringLiteral("SplitTime"),
-						QVariantList{QStringLiteral("ControlCode"), cd.code() },
+						QVariantList{QStringLiteral("ControlCode"), cd.code },
 					};
 					if(stp_time == 0)
 						split_time.insert(1, QVariantMap{ {QStringLiteral("status"), QStringLiteral("Missing")} });
@@ -3205,9 +3191,9 @@ void RunsPlugin::exportResultsHtmlStageWithLaps(const QString &laps_file_name, c
 {
 	qfInfo() << "exporting:" << laps_file_name;
 	using TimeMs = quickevent::core::og::TimeMs;
-	quickevent::core::CourseDef course{tt.value("course").toMap()};
-	QVariantList course_codes = course.codes();
-	course_codes << course.finishCode();
+	const auto course = quickevent::core::CourseDef::fromVariantMap(tt.value("course").toMap());
+	auto course_codes = course.codes;
+	course_codes << course.finishCode;
 	QVariantList body{QStringLiteral("body")};
 	QString h1_str = "{{documentTitle}}";
 	const QVariantMap event = getPlugin<EventPlugin>()->eventConfig().toVariantMap();
@@ -3241,10 +3227,10 @@ void RunsPlugin::exportResultsHtmlStageWithLaps(const QString &laps_file_name, c
 					QVariantList{"th", QVariantMap{{QStringLiteral("class"), "brb bbb"}}, "\u00A0"},
 				};
 		int i = 1;
-		for(const auto &v : course_codes) {
+		for(const auto &cd : std::as_const(course_codes)) {
 			append_list(trr, QVariantList{"th",
 										  QVariantMap{{QStringLiteral("class"), "br bbb"}, {"colspan", "2"}},
-										  (i++ < course_codes.size())? QVariant(quickevent::core::CodeDef{v.toMap()}.code()): QVariant("\u00A0")});
+										  (i++ < course_codes.size())? QVariant(cd.code): QVariant("\u00A0")});
 		}
 		append_list(table, trr);
 	}

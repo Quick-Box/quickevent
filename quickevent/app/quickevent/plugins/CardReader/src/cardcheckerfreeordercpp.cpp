@@ -30,16 +30,14 @@ quickevent::core::si::CheckedCard CardCheckerFreeOrderCpp::checkCard(const quick
 		course = courseCodesForRunId(run_id);
 
 	quickevent::core::si::CheckedCard checked_card;
-	if(course.isEmpty())
+	if(!course.isValid())
 		return checked_card;
 
-	checked_card.setCourseId(course.id());
+	checked_card.setCourseId(course.id);
 	checked_card.setRunId(run_id);
 	int stage_id = stageIdForRun(run_id);
 
 	QList<quickevent::core::si::CheckedPunch> checked_punches;
-	QVariantList course_codes = course.value(QStringLiteral("codes")).toList();
-	QVariantMap finish_code = course.value(QStringLiteral("finishCode")).toMap();
 	QList<quickevent::core::si::ReadPunch> read_punches = read_card.punchList();
 
 	//........... normalize times .....................
@@ -86,12 +84,11 @@ quickevent::core::si::CheckedCard CardCheckerFreeOrderCpp::checkCard(const quick
 	//prepare list and map of course controls
 	QMap<int, quickevent::core::si::CheckedPunch> map_of_control_codes;
 	QMap<int, int> alt_codes; // station code -> course code
-	for(const auto &cp : course_codes) {
-		const QVariantMap course_code = cp.toMap();
-		quickevent::core::si::CheckedPunch checked_punch = quickevent::core::si::CheckedPunch::fromCodeDef(course_code);
+	for(const auto &course_code : std::as_const(course.codes)) {
+		auto checked_punch = quickevent::core::si::CheckedPunch::fromCodeDef(course_code);
 		map_of_control_codes.insert(checked_punch.code(), checked_punch);
-		for(const auto &alt_code : course_code.value(QStringLiteral("altcodes")).toList())
-			alt_codes.insert(alt_code.toInt(), checked_punch.code());
+		for(int alt_code : course_code.altCodes)
+			alt_codes.insert(alt_code, checked_punch.code());
 	}
 
 	int k;
@@ -128,9 +125,7 @@ quickevent::core::si::CheckedCard CardCheckerFreeOrderCpp::checkCard(const quick
 	checked_card.setMisPunch(!map_of_control_codes.isEmpty());
 	checked_card.setNotFinish(is_finish_missing);
 
-	quickevent::core::si::CheckedPunch finish_punch;
-	if(!finish_code.isEmpty())
-		finish_punch = quickevent::core::si::CheckedPunch::fromCodeDef(finish_code);
+	auto finish_punch = quickevent::core::si::CheckedPunch::fromCodeDef(course.finishCode);
 	// no finish split time when finish is not punched, interval to the not set finish time is nonsense
 	if(!is_finish_missing) {
 		finish_punch.setStpTimeMs(msecIntervalAM(checked_card.startTimeMs(), checked_card.finishTimeMs()));

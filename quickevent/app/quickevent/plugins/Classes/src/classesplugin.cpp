@@ -116,20 +116,14 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 		QMap<int, quickevent::core::CodeDef> code_defs;
 		if(codes.empty()) {
 			for(const ImportCourseDef &icd : courses) {
-				for(const auto &vc : icd.codes()) {
-					quickevent::core::CodeDef cd(vc.toString());
-					int key = cd.code();
-					qfDebug() << "Creating code def from:" << vc.toString() << "code:" << key << "def:" << cd.toString();
-					if(key == 0)
-						qfWarning() << "Invalid code definition:" << vc;
-					else
-						code_defs[key] = cd;
+				for(int code : icd.codes) {
+					code_defs[code] = quickevent::core::CodeDef{.code = code};
 				}
 			}
 		}
 		else {
 			for(const quickevent::core::CodeDef &cd : codes) {
-				int key = cd.code();
+				int key = cd.code;
 				code_defs[key] = cd;
 			}
 		}
@@ -142,7 +136,7 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 			if(q.next() && q.value(0).toInt() == 0) {
 				QSet<QString> class_names;
 				for(const ImportCourseDef &cd : courses) {
-					for(const auto &class_name : cd.classes())
+					for(const auto &class_name : cd.classes)
 						class_names << class_name;
 				}
 				ClassDocument doc;
@@ -164,20 +158,20 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 		for(const ImportCourseDef &cd : courses) {
 			int course_id = 0;
 			{
-				qfInfo() << "inserting course" << cd.name() << "stage:" << stage_id << "classes:" << cd.classes().join(',');
+				qfInfo() << "inserting course" << cd.name << "stage:" << stage_id << "classes:" << cd.classes.join(',');
 				QString qs = "INSERT INTO courses (name, length, climb, note) VALUES (:name, :length, :climb, :note)";
 				q.prepare(qs, qf::core::Exception::Throw);
-				q.bindValue(":name", cd.name());
-				q.bindValue(":length", cd.lenght());
-				q.bindValue(":climb", cd.climb());
-				q.bindValue(":note", QString("E%1 ").arg(stage_id) + cd.classes().join(','));
+				q.bindValue(":name", cd.name);
+				q.bindValue(":length", cd.length);
+				q.bindValue(":climb", cd.climb);
+				q.bindValue(":note", QString("E%1 ").arg(stage_id) + cd.classes.join(','));
 				q.exec(qf::core::Exception::Throw);
 				course_id = q.lastInsertId().toInt();
 			}
 			if(!is_relays) {
 				QString qs = "UPDATE classdefs SET courseId=:courseId WHERE classId=:classId AND stageId=:stageId";
 				q.prepare(qs, qf::core::Exception::Throw);
-				for(const auto &class_name : cd.classes()) {
+				for(const auto &class_name : cd.classes) {
 					int class_id = class_ids.value(class_name);
 					if(class_id > 0) {
 						qfInfo() << "\t" << "updating classdefs for" << class_name << "stage:" << stage_id;
@@ -191,20 +185,12 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 					}
 				}
 			}
-			course_ids[cd.name()] = course_id;
-			for(const auto &v : cd.codes()) {
-				auto code = v.toInt();
+			course_ids[cd.name] = course_id;
+			for(int code : cd.codes) {
 				if(code <= 0)
-					QF_EXCEPTION("Invalid code: " + v.toString());
-				if(codes.isEmpty()) {
-					/// guess code definition from courses
-					quickevent::core::CodeDef cd;
-					cd.setCode(code);
-				}
-				else {
-					if(!code_defs.contains(code)) {
-						QF_EXCEPTION("Defined controls should contain code: " + QString::number(code));
-					}
+					QF_EXCEPTION("Invalid code: " + QString::number(code));
+				if(!codes.isEmpty() && !code_defs.contains(code)) {
+					QF_EXCEPTION("Defined controls should contain code: " + QString::number(code));
 				}
 				course_codes[course_id] << code;
 			}
@@ -218,21 +204,21 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 			};
 			QMap<QString, RelNoLegs> relnolegs;
 			for(const ImportCourseDef &cd : courses) {
-				if(cd.classes().count() == 1) {
-					QString name = cd.name();
+				if(cd.classes.count() == 1) {
+					QString name = cd.name;
 					int num = name.section('.', 0, 0).toInt();
 					int leg = name.section('.', 1, 1).toInt();
 					if(num > 0 && leg > 0) {
-						RelNoLegs &rnl = relnolegs[cd.classes().value(0)];
+						RelNoLegs &rnl = relnolegs[cd.classes.value(0)];
 						rnl.relayNo = qMin(rnl.relayNo, num);
 						rnl.legCnt = qMax(rnl.legCnt, leg);
 					}
 					else {
-						qfWarning() << "Cannot deduce relay number and leg for course:" << cd.name() << "classes:" << cd.classes().join(',');
+						qfWarning() << "Cannot deduce relay number and leg for course:" << cd.name << "classes:" << cd.classes.join(',');
 					}
 				}
 				else {
-					qfWarning() << "Cannot deduce class name for course:" << cd.name() << "classes:" << cd.classes().join(',');
+					qfWarning() << "Cannot deduce class name for course:" << cd.name << "classes:" << cd.classes.join(',');
 				}
 			}
 			QString qs = "UPDATE classdefs SET relayStartNumber=:relayStartNumber, relayLegCount=:relayLegCount WHERE classId=:classId AND stageId=:stageId";
@@ -269,10 +255,10 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 				qfDebug() << "inserting code" << cd.toString();
 				//q.bindValue(":type", cd.type().isEmpty()? QString(""): cd.type()); /// save empty not null string
 				//q.bindValue(":type", cd.type());
-				q.bindValue(":code", cd.code());
+				q.bindValue(":code", cd.code);
 				q.bindValue(":note", QString("E%1").arg(stage_id));
-				q.bindValue(":latitude", cd.latitude());
-				q.bindValue(":longitude", cd.longitude());
+				q.bindValue(":latitude", cd.latitude);
+				q.bindValue(":longitude", cd.longitude);
 				q.exec(qf::core::Exception::Throw);
 				//QString key = cd.type() + QString::number(cd.code());
 				code_to_id[it.key()] = q.lastInsertId().toInt();
@@ -287,7 +273,6 @@ void ClassesPlugin::createCourses(int stage_id, const QList<ImportCourseDef> &co
 				int pos = 0;
 				for(int code : it.value()) {
 					int code_id = code_to_id.value(code);
-					quickevent::core::CodeDef cd = code_defs.value(code);
 					if(code_id > 0) {
 						qfDebug() << "courseId" << it.key() << "-> code:" << code << "codeId:" << code_id;
 						/// keep start control position == 0 to have first control on position == 1

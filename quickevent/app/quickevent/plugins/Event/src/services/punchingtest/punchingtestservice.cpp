@@ -254,8 +254,8 @@ PunchingTestService::RunPlan PunchingTestService::planRun(const Candidate &cand)
 	auto *event_plugin = getPlugin<EventPlugin>();
 	auto &rng = *QRandomGenerator::global();
 	auto *runs_plugin = getPlugin<Runs::RunsPlugin>();
-	quickevent::core::CourseDef course = runs_plugin->courseCodesForRunId(cand.run_id);
-	QVariantList codes = course.codes();
+	const auto course = runs_plugin->courseCodesForRunId(cand.run_id);
+	const auto &codes = course.codes;
 
 	RunPlan plan;
 	plan.start_ms = event_plugin->stageStartMsec(event_plugin->currentStageId()) + cand.start_time_ms;
@@ -263,21 +263,21 @@ PunchingTestService::RunPlan PunchingTestService::planRun(const Candidate &cand)
 	int running_ms = (20 * 60 + static_cast<int>(rng.bounded(10U * 60U))) * 1000;
 	plan.finish_ms = plan.start_ms + running_ms;
 
-	quickevent::core::CodeDef start_cd = course.startCode();
-	quickevent::core::CodeDef finish_cd = course.finishCode();
+	const auto &start_cd = course.startCode;
+	const auto &finish_cd = course.finishCode;
 	int n_controls = codes.size();
 
 	// Build per-leg distances: [start→ctrl0, ctrl0→ctrl1, …, ctrl[n-1]→finish]
 	// Fall back to unit weights when GPS coordinates are absent.
-	double prev_lat = start_cd.latitude(), prev_lon = start_cd.longitude();
+	double prev_lat = start_cd.latitude, prev_lon = start_cd.longitude;
 	bool has_coords = (prev_lat != 0.0 || prev_lon != 0.0);
 
 	QVector<double> leg_dist;
 	leg_dist.reserve(n_controls + 1);
 	for (int k = 0; k < n_controls; ++k) {
-		quickevent::core::CodeDef cd(codes[k].toMap());
+		const auto &cd = codes.at(k);
 		if (has_coords) {
-			double clat = cd.latitude(), clon = cd.longitude();
+			double clat = cd.latitude, clon = cd.longitude;
 			leg_dist << Runs::RunsPlugin::latlng_distance(prev_lat, prev_lon, clat, clon);
 			prev_lat = clat;
 			prev_lon = clon;
@@ -286,7 +286,7 @@ PunchingTestService::RunPlan PunchingTestService::planRun(const Candidate &cand)
 		}
 	}
 	if (has_coords)
-		leg_dist << Runs::RunsPlugin::latlng_distance(prev_lat, prev_lon, finish_cd.latitude(), finish_cd.longitude());
+		leg_dist << Runs::RunsPlugin::latlng_distance(prev_lat, prev_lon, finish_cd.latitude, finish_cd.longitude);
 	else
 		leg_dist << 1.0;
 
@@ -305,9 +305,9 @@ PunchingTestService::RunPlan PunchingTestService::planRun(const Candidate &cand)
 		cumulative_w += weights[k];
 		if (rng.bounded(static_cast<quint32>(settings().mispunchRate())) == 0)
 			continue;
-		quickevent::core::CodeDef cd(codes[k].toMap());
+		const auto &cd = codes.at(k);
 		double t = cumulative_w / total_weight;
-		plan.punches << PlannedPunch{cd.code(), plan.start_ms + static_cast<int>(t * running_ms)};
+		plan.punches << PlannedPunch{cd.code, plan.start_ms + static_cast<int>(t * running_ms)};
 	}
 	return plan;
 }

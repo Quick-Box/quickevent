@@ -563,31 +563,29 @@ void ClassesWidget::import_ocad_txt()
 					continue;
 				}
 				if(defined_courses_map.contains(course_name)) {
-					ImportCourseDef cd = defined_courses_map.value(course_name);
-					QStringList classes = cd.classes() << class_names;
-					defined_courses_map[course_name].setClasses(classes);
+					defined_courses_map[course_name].classes << class_names;
 					continue;
 				}
-				ImportCourseDef &cd = defined_courses_map[course_name];
-				cd.setName(course_name);
-				cd.setClasses(class_names);
+				auto &cd = defined_courses_map[course_name];
+				cd.name = course_name;
+				cd.classes = class_names;
 				{
 					QString s = sections.value(ColLenght);
 					s.replace(',', '.');
-					cd.setLenght((int)(s.toDouble() * 1000));
+					cd.length = (int)(s.toDouble() * 1000);
 				}
 				{
 					QString s = sections.value(ColClimb);
-					cd.setClimb(s.toInt());
+					cd.climb = s.toInt();
 				}
 				{
 					QString s = sections.value(ColCodes);
-					QVariantList codes;
+					QList<int> codes;
 					QStringList sl = s.split('-');
 					for (int i = 1; i < sl.count()-1; i++) {
 						codes << quickevent::core::CodeDef::codeFromString(sl[i]);
 					}
-					cd.setCodes(codes);
+					cd.codes = codes;
 				}
 			}
 			importCourses(defined_courses_map.values(), QList<quickevent::core::CodeDef>());
@@ -652,32 +650,30 @@ void ClassesWidget::import_ocad_v8()
 					}
 				}
 				if(defined_courses_map.contains(course_name)) {
-					ImportCourseDef cd = defined_courses_map.value(course_name);
-					QStringList classes = cd.classes() << class_names;
-					defined_courses_map[course_name].setClasses(classes);
+					defined_courses_map[course_name].classes << class_names;
 					continue;
 				}
-				ImportCourseDef &cd = defined_courses_map[course_name];
-				cd.setName(course_name);
-				cd.setClasses(class_names);
+				auto &cd = defined_courses_map[course_name];
+				cd.name = course_name;
+				cd.classes = class_names;
 				{
 					QString s = line.section(';', 3, 3).trimmed();
 					s.replace('.', QString()).replace(',', QString());
-					cd.setLenght(s.toInt());
+					cd.length = s.toInt();
 				}
 				{
 					QString s = line.section(';', 4, 4).trimmed();
 					s.replace('.', QString()).replace(',', QString());
-					cd.setClimb(s.toInt());
+					cd.climb = s.toInt();
 				}
 				{
 					qfc::String s = line.section(';', 6);
-					QVariantList codes;
+					QList<int> codes;
 					QStringList sl = s.splitAndTrim(';');
 					for (int i = 0; i < sl.count()-2; i+=2) {
 						codes << quickevent::core::CodeDef::codeFromString(sl[i+1]);
 					}
-					cd.setCodes(codes);
+					cd.codes = codes;
 				}
 			}
 			importCourses(defined_courses_map.values(), QList<quickevent::core::CodeDef>());
@@ -741,7 +737,7 @@ void ClassesWidget::import_ocad_iofxml_2()
 					QF_EXCEPTION(QString("Xml file format error: bad element '%1'").arg("Course"));
 				ImportCourseDef coursedef;
 				QString course_name = normalize_course_name(element_text(el_course, QStringLiteral("CourseName")));
-				coursedef.setName(course_name);
+				coursedef.name = course_name;
 
 				QStringList class_names;
 				QDomNodeList xml_classes = el_course.elementsByTagName(QStringLiteral("ClassShortName"));
@@ -751,15 +747,15 @@ void ClassesWidget::import_ocad_iofxml_2()
 				}
 				if(class_names.isEmpty())
 					class_names << course_name;
-				coursedef.setClasses(class_names);
+				coursedef.classes = class_names;
 
 				QDomElement el_course_variantion = el_course.firstChildElement(QStringLiteral("CourseVariation"));
 				if(el_course_variantion.isNull())
 					QF_EXCEPTION(QString("Xml file format error: missing element '%1'").arg("CourseVariation"));
-				coursedef.setLenght(element_text(el_course_variantion, QStringLiteral("CourseLength")).trimmed().toInt());
-				coursedef.setClimb(element_text(el_course_variantion, QStringLiteral("CourseClimb")).trimmed().toInt());
+				coursedef.length = element_text(el_course_variantion, QStringLiteral("CourseLength")).trimmed().toInt();
+				coursedef.climb = element_text(el_course_variantion, QStringLiteral("CourseClimb")).trimmed().toInt();
 
-				QMap<int, QVariant> codes;
+				QMap<int, int> codes;
 				QDomNodeList xml_controls = el_course.elementsByTagName(QStringLiteral("CourseControl"));
 				for (int j = 0; j < xml_controls.count(); ++j) {
 					QDomElement el_control = xml_controls.at(j).toElement();
@@ -769,7 +765,7 @@ void ClassesWidget::import_ocad_iofxml_2()
 					auto code_str = element_text(el_control, QStringLiteral("ControlCode")).trimmed();
 					codes[no] = quickevent::core::CodeDef::codeFromString(code_str);
 				}
-				coursedef.setCodes(codes.values());
+				coursedef.codes = codes.values();
 				defined_courses_list << coursedef;
 			}
 			importCourses(defined_courses_list, QList<quickevent::core::CodeDef>());
@@ -810,10 +806,10 @@ void ClassesWidget::import_ocad_iofxml_3()
 				for (QDomElement el_code = el_course_data.firstChildElement(CONTROL); !el_code.isNull(); el_code = el_code.nextSiblingElement(CONTROL)) {
 					quickevent::core::CodeDef codedef;
 					QString code_str = element_text(el_code, QStringLiteral("Id")).trimmed();
-					codedef.setCode(code_str);
+					codedef.code = quickevent::core::CodeDef::codeFromString(code_str);
 					QDomElement el_pos = el_code.firstChildElement(QStringLiteral("Position"));
-					codedef.setLongitude(el_pos.attribute(QStringLiteral("lng")).trimmed().toDouble());
-					codedef.setLatitude(el_pos.attribute(QStringLiteral("lat")).trimmed().toDouble());
+					codedef.longitude = el_pos.attribute(QStringLiteral("lng")).trimmed().toDouble();
+					codedef.latitude = el_pos.attribute(QStringLiteral("lat")).trimmed().toDouble();
 					qfDebug() << "adding code:" << codedef.toString();
 					defined_codes << codedef;
 				}
@@ -828,12 +824,12 @@ void ClassesWidget::import_ocad_iofxml_3()
 					QString course_name = normalize_course_name(element_text(el_course, QStringLiteral("Name")));
 					if(course_name.isEmpty())
 						QF_EXCEPTION(QString("Xml file format error: empty course name in '%1'").arg(dump_element(el_course)));
-					ImportCourseDef &coursedef = defined_courses[course_name];
-					coursedef.setName(course_name);
-					coursedef.setLenght(element_text(el_course, QStringLiteral("Length")).trimmed().toInt());
-					coursedef.setClimb(element_text(el_course, QStringLiteral("Climb")).trimmed().toInt());
+					auto &coursedef = defined_courses[course_name];
+					coursedef.name = course_name;
+					coursedef.length = element_text(el_course, QStringLiteral("Length")).trimmed().toInt();
+					coursedef.climb = element_text(el_course, QStringLiteral("Climb")).trimmed().toInt();
 
-					QVariantList codes;
+					QList<int> codes;
 					QDomNodeList xml_controls = el_course.elementsByTagName(QStringLiteral("CourseControl"));
 					for (int j = 0; j < xml_controls.count(); ++j) {
 						QDomElement el_control = xml_controls.at(j).toElement();
@@ -843,7 +839,7 @@ void ClassesWidget::import_ocad_iofxml_3()
 						qfDebug() << code_str;
 						codes << quickevent::core::CodeDef::codeFromString(code_str);
 					}
-					coursedef.setCodes(codes);
+					coursedef.codes = codes;
 				}
 			}
 			{
@@ -854,8 +850,8 @@ void ClassesWidget::import_ocad_iofxml_3()
 					QString class_name = element_text(class_assignment, QStringLiteral("ClassName"));
 					if(class_name.isEmpty())
 						QF_EXCEPTION(QString("Xml file format error: empty class name in '%1'").arg(dump_element(class_assignment)));
-					ImportCourseDef &coursedef = defined_courses[course_name];
-					coursedef.addClass(class_name);
+					auto &coursedef = defined_courses[course_name];
+					coursedef.classes << class_name;
 				}
 			}
 			if (getPlugin<EventPlugin>()->eventConfig().isRelays()) {
@@ -872,11 +868,11 @@ void ClassesWidget::import_ocad_iofxml_3()
 						QString class_name = element_text(class_assignment, QStringLiteral("CourseFamily"));
 						if(course_name.isEmpty())
 							QF_EXCEPTION(QString("Xml file format error: empty course name in '%1'").arg(dump_element(class_assignment)));
-						ImportCourseDef &coursedef = defined_courses[course_name];
-						if (!coursedef.classes().contains(class_name))
-							coursedef.addClass(class_name);
+						auto &coursedef = defined_courses[course_name];
+						if (!coursedef.classes.contains(class_name))
+							coursedef.classes << class_name;
 						auto new_name = QString("%1.%2").arg(bib).arg(leg);
-						coursedef.setName(new_name);
+						coursedef.name = new_name;
 						relay_courses[new_name] = coursedef;
 					}
 				}
@@ -888,9 +884,9 @@ void ClassesWidget::import_ocad_iofxml_3()
 				QMutableMapIterator<QString, ImportCourseDef> it(defined_courses);
 				while(it.hasNext()) {
 					it.next();
-					ImportCourseDef &cd = it.value();
-					if(cd.classes().isEmpty())
-						cd.setClasses(QStringList() << cd.name());
+					auto &cd = it.value();
+					if(cd.classes.isEmpty())
+						cd.classes = QStringList() << cd.name;
 				}
 			}
 			{
@@ -900,12 +896,12 @@ void ClassesWidget::import_ocad_iofxml_3()
 				QMutableMapIterator<QString, ImportCourseDef> it(defined_courses);
 				while(it.hasNext()) {
 					it.next();
-					ImportCourseDef &cd = it.value();
-					QStringList class_names = cd.classes();
+					auto &cd = it.value();
+					QStringList class_names = cd.classes;
 					QStringList split_class_names;
 					for(const QString &class_name : class_names) {
 						QString normalized_class_name = normalize_course_name(class_name);
-						//qfInfo() << cd.name() << ":" << class_name << normalized_class_name;
+						//qfInfo() << cd.name << ":" << class_name << normalized_class_name;
 						if(class_name != normalized_class_name || class_name.contains('+')) {
 							if(!split_class_names_prompted) {
 								split_class_names_enabled = qf::gui::dialogs::MessageBox::askYesNo(this, tr("Class name '%1' seems to be combined, separate it to more classes?").arg(class_name));
@@ -919,7 +915,7 @@ void ClassesWidget::import_ocad_iofxml_3()
 						}
 					}
 					if(split_class_names_enabled)
-						cd.setClasses(split_class_names);
+						cd.classes = split_class_names;
 				}
 			}
 			importCourses(defined_courses.values(), defined_codes);

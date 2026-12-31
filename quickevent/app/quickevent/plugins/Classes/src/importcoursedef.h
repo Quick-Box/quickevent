@@ -1,19 +1,14 @@
 #pragma once
 
-#include <qf/core/utils.h>
+#include <QList>
+#include <QString>
+#include <QStringList>
 
-struct ImportCourseDef : public QVariantMap
+struct ImportCourseDef
 {
-	QF_VARIANTMAP_FIELD(QString, n, setN, ame)
-	QF_VARIANTMAP_FIELD(int, l, setL, enght)
-	QF_VARIANTMAP_FIELD(int, c, setC, limb)
-	QF_VARIANTMAP_FIELD(QStringList, c, setC, lasses)
-	QF_VARIANTMAP_FIELD(QVariantList, c, setC, odes)
-public:
-	ImportCourseDef() : QVariantMap() {}
-	ImportCourseDef(const QVariantMap &m) : QVariantMap(m) {}
-
-	void addClass(const QString &class_name);
-	QString toString() const;
+	QString name;
+	int length = 0;
+	int climb = 0;
+	QStringList classes = {};
+	QList<int> codes = {}; // including start and finish if they are imported
 };
-

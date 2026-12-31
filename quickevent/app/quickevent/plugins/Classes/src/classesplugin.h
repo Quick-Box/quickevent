@@ -16,7 +16,7 @@ namespace framework { class PartWidget; }
 }
 }
 
-namespace quickevent { namespace core { class CodeDef; }}
+namespace quickevent { namespace core { struct CodeDef; }}
 
 //class ImportCourseDef;
 
