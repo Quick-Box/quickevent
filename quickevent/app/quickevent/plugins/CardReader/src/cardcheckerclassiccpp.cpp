@@ -30,10 +30,10 @@ quickevent::core::si::CheckedCard CardCheckerClassicCpp::checkCard(const quickev
 		course = courseCodesForRunId(run_id);
 
 	quickevent::core::si::CheckedCard checked_card;
-	if(course.isEmpty())
+	if(!course.isValid())
 		return checked_card;
 
-	checked_card.setCourseId(course.id());
+	checked_card.setCourseId(course.id);
 	checked_card.setRunId(run_id);
 	checked_card.setData(read_card.data());
 	//Log.info("course:", JSON.stringify(read_card, null, 2));
@@ -42,8 +42,6 @@ quickevent::core::si::CheckedCard CardCheckerClassicCpp::checkCard(const quickev
 	bool error_mis_punch = false;
 
 	QList<quickevent::core::si::CheckedPunch> checked_punches;
-	QVariantList course_codes = course.value(QStringLiteral("codes")).toList();
-	QVariantMap finish_code = course.value(QStringLiteral("finishCode")).toMap();
 	QList<quickevent::core::si::ReadPunch> read_punches = read_card.punchList();
 
 	//........... normalize times .....................
@@ -103,18 +101,16 @@ quickevent::core::si::CheckedCard CardCheckerClassicCpp::checkCard(const quickev
 
 	QVariantList missing_codes;
 	int read_punch_check_ix = 0;
-	for(int j=0; j<course_codes.length(); j++) {
-		quickevent::core::CodeDef course_code(course_codes[j].toMap());
-		quickevent::core::si::CheckedPunch checked_punch = quickevent::core::si::CheckedPunch::fromCodeDef(course_code);
-		//checked_punch.setCode(course_code.value(QStringLiteral("code")).toInt());
-		int code = course_code.value(QStringLiteral("code")).toInt();
-		const QVariantList alt_codes = course_code.value(QStringLiteral("altcodes")).toList();
+	for(int j=0; j<course.codes.length(); j++) {
+		const auto &course_code = course.codes.at(j);
+		auto checked_punch = quickevent::core::si::CheckedPunch::fromCodeDef(course_code);
+		const int code = course_code.code;
 		int k;
 		for(k=read_punch_check_ix; k<read_punches.length(); k++) { //scan card
 			const quickevent::core::si::ReadPunch &read_punch = read_punches[k];
-			qfDebug() << j << k << "looking for:" << checked_punch.code() << "on card:" << read_punch.code() << "vs. code:" << code << "alt count:" << alt_codes.count();
+			qfDebug() << j << k << "looking for:" << checked_punch.code() << "on card:" << read_punch.code() << "vs. code:" << code << "alt count:" << course_code.altCodes.count();
 			//console.info("code:", JSON.stringify(course_code, null, 2));
-			if(read_punch.code() == code || alt_codes.contains(read_punch.code())) {
+			if(read_punch.code() == code || course_code.altCodes.contains(read_punch.code())) {
 				int read_punch_time_ms = read_punch.time() * 1000;
 				if(read_punch.msec()) {
 					read_punch_time_ms += read_punch.msec();
@@ -127,8 +123,7 @@ quickevent::core::si::CheckedCard CardCheckerClassicCpp::checkCard(const quickev
 		if(k == read_punches.length()) {
 			// code not found
 			qfDebug() << j << "NOT FOUND";
-			bool code_ooo = course_code.value(QStringLiteral("outoforder")).toBool();
-			if(!code_ooo) {// for postgres, Query.values() should return lower case keys
+			if(!course_code.outOfOrder) {
 				error_mis_punch = true;
 				missing_codes.insert(missing_codes.size(), QVariantList{ j+1, code });
 			}
@@ -143,9 +138,7 @@ quickevent::core::si::CheckedCard CardCheckerClassicCpp::checkCard(const quickev
 	checked_card.setNotFinish(is_finish_missing);
 	checked_card.setMissingCodes(missing_codes);
 
-	quickevent::core::si::CheckedPunch finish_punch;
-	if(!finish_code.isEmpty())
-		finish_punch = quickevent::core::si::CheckedPunch::fromCodeDef(finish_code);
+	auto finish_punch = quickevent::core::si::CheckedPunch::fromCodeDef(course.finishCode);
 	// no finish split time when finish is not punched, interval to the not set finish time is nonsense
 	if(!is_finish_missing) {
 		finish_punch.setStpTimeMs(msecIntervalAM(checked_card.startTimeMs(), checked_card.finishTimeMs()));

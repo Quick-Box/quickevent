@@ -15,7 +15,7 @@ namespace Ui {
 namespace qf::gui { class ForeignKeyComboBox; }
 namespace qf::gui::model { class SqlTableModel; }
 
-namespace quickevent { namespace core { class CodeDef; }}
+namespace quickevent { namespace core { struct CodeDef; }}
 
 class CourseItemDelegate;
 struct ImportCourseDef;

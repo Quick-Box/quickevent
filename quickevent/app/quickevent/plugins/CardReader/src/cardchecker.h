@@ -10,7 +10,7 @@
 
 #include <optional>
 
-namespace quickevent { namespace core { namespace si { class ReadCard; } class CourseDef;}}
+namespace quickevent { namespace core { namespace si { class ReadCard; } struct CourseDef;}}
 
 namespace CardReader {
 

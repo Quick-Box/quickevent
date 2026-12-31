@@ -4,24 +4,27 @@
 #include "quickeventcoreglobal.h"
 #include "codedef.h"
 
-#include <qf/core/utils.h>
+#include <QList>
+#include <QString>
+#include <QVariantMap>
 
 namespace quickevent {
 namespace core {
 
-class QUICKEVENTCORE_DECL_EXPORT CourseDef : public QVariantMap
+struct QUICKEVENTCORE_DECL_EXPORT CourseDef
 {
-	QF_VARIANTMAP_FIELD(int, i, setI, d)
-	QF_VARIANTMAP_FIELD(QString, n, setN, ame)
-	QF_VARIANTMAP_FIELD(int, l, setL, enght)
-	QF_VARIANTMAP_FIELD(int, c, setC, limb)
-	QF_VARIANTMAP_FIELD(CodeDef, f, setF, inishCode)
-	QF_VARIANTMAP_FIELD(CodeDef, s, setS, tartCode)
-	QF_VARIANTMAP_FIELD(QVariantList, c, setC, odes)
+	int id = 0;
+	QString name;
+	int length = 0;
+	int climb = 0;
+	CodeDef startCode;
+	QList<CodeDef> codes = {}; // controls only, without start and finish
+	CodeDef finishCode;
 
-public:
-	CourseDef() : QVariantMap() {}
-	CourseDef(const QVariantMap &m) : QVariantMap(m) {}
+	bool isValid() const { return id > 0; }
+
+	static CourseDef fromVariantMap(const QVariantMap &map);
+	QVariantMap toVariantMap() const;
 };
 
 } // namespace core

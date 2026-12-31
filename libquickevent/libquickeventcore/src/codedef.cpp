@@ -5,15 +5,6 @@
 
 namespace quickevent::core {
 	
-const int CodeDef::START_PUNCH_CODE = 10;
-const int CodeDef::FINISH_PUNCH_CODE = 900;
-
-const int CodeDef::PUNCH_CODE_MIN = 30;
-const int CodeDef::PUNCH_CODE_MAX = CodeDef::FINISH_PUNCH_CODE - 1;
-
-//const QString CodeDef::CONTROL_TYPE_START = "S";
-//const QString CodeDef::CONTROL_TYPE_FINISH = "F";
-
 const char *CodeDef::typeToString(CodeDef::Type t)
 {
 	switch (t) {
@@ -25,26 +16,36 @@ const char *CodeDef::typeToString(CodeDef::Type t)
 	return "Invalid";
 }
 
-CodeDef::CodeDef(const QVariantMap &m)
-	: QVariantMap(m)
+CodeDef CodeDef::fromVariantMap(const QVariantMap &map)
 {
-	//if(type() == CONTROL_TYPE_FINISH)
-	//	setCode(FINISH_PUNCH_CODE);
+	CodeDef ret {
+		.code = map.value(QStringLiteral("code")).toInt(),
+		.latitude = map.value(QStringLiteral("latitude")).toDouble(),
+		.longitude = map.value(QStringLiteral("longitude")).toDouble(),
+		.distance = map.value(QStringLiteral("distance")).toInt(),
+		.altCodes = {},
+		.outOfOrder = map.value(QStringLiteral("outOfOrder")).toBool(),
+	};
+	for (const auto &v : map.value(QStringLiteral("altCodes")).toList()) {
+		ret.altCodes << v.toInt();
+	}
+	return ret;
 }
 
-CodeDef::Type CodeDef::type() const
+QVariantMap CodeDef::toVariantMap() const
 {
-	return codeToType(code());
-}
-
-int CodeDef::code() const
-{
-	return this->value(QStringLiteral("code")).toInt();
-}
-
-void CodeDef::setCode(int c)
-{
-	(*this)[QStringLiteral("code")] = c;
+	QVariantList alt_codes;
+	for (int alt_code : altCodes) {
+		alt_codes << alt_code;
+	}
+	return {
+		{QStringLiteral("code"), code},
+		{QStringLiteral("latitude"), latitude},
+		{QStringLiteral("longitude"), longitude},
+		{QStringLiteral("distance"), distance},
+		{QStringLiteral("altCodes"), alt_codes},
+		{QStringLiteral("outOfOrder"), outOfOrder},
+	};
 }
 
 int CodeDef::codeFromString(const QString &code_str)
@@ -129,9 +130,9 @@ std::optional<int> CodeDef::codeToFinishNumber(int code)
 QString CodeDef::toString() const
 {
 	QString ret;
-	ret += "code: " + QString::number(code()) + " type: " + typeToString(type());
-	ret += " latitude: " + QString("%1").arg(latitude(), 0, 'f', 8);
-	ret += " longitude: " + QString("%1").arg(longitude(), 0, 'f', 8);
+	ret += "code: " + QString::number(code) + " type: " + typeToString(type());
+	ret += " latitude: " + QString("%1").arg(latitude, 0, 'f', 8);
+	ret += " longitude: " + QString("%1").arg(longitude, 0, 'f', 8);
 	return ret;
 }
 

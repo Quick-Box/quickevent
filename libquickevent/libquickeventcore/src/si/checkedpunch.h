@@ -9,7 +9,7 @@
 namespace quickevent {
 namespace core {
 
-class CodeDef;
+struct CodeDef;
 
 namespace si {
 

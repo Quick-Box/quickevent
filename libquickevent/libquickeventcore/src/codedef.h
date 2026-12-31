@@ -4,41 +4,36 @@
 
 #include <qf/core/utils.h>
 
-#include <QChar>
+#include <QList>
+#include <QString>
+#include <QVariantMap>
 
 #include <optional>
 
 namespace quickevent {
 namespace core {
 	
-class QUICKEVENTCORE_DECL_EXPORT CodeDef : public QVariantMap
+struct QUICKEVENTCORE_DECL_EXPORT CodeDef
 {
-public:
 	enum class Type {Invalid, Start, Finish, Control};
+
+	static constexpr int START_PUNCH_CODE = 10;
+	static constexpr int FINISH_PUNCH_CODE = 900;
+	static constexpr int PUNCH_CODE_MIN = 30;
+	static constexpr int PUNCH_CODE_MAX = FINISH_PUNCH_CODE - 1;
+
+	int code = 0;
+	double latitude = 0;
+	double longitude = 0;
+	int distance = 0; // from the previous control in meters
+	QList<int> altCodes = {}; // station codes accepted instead of the code
+	bool outOfOrder = false; // missing punch is not an error
+
+	static CodeDef fromVariantMap(const QVariantMap &map);
+	QVariantMap toVariantMap() const;
+
+	Type type() const { return codeToType(code); }
 	static const char* typeToString(Type t);
-	//static const QString CONTROL_TYPE_START;
-	//static const QString CONTROL_TYPE_FINISH;
-
-	//QF_VARIANTMAP_FIELD(int, c, setC, ode)
-	//QF_VARIANTMAP_FIELD(QString, t, setT, ype)
-	QF_VARIANTMAP_FIELD(double, l, setL, atitude)
-	QF_VARIANTMAP_FIELD(double, l, setL, ongitude)
-	QF_VARIANTMAP_FIELD(int, d, setD, istance)
-
-public:
-	static const int PUNCH_CODE_MIN;
-	static const int PUNCH_CODE_MAX;
-	static const int START_PUNCH_CODE;
-	static const int FINISH_PUNCH_CODE;
-public:
-	CodeDef() : QVariantMap() {}
-	CodeDef(const QVariantMap &m);
-	CodeDef(const QString &code_str) { setCode(codeFromString(code_str)); }
-
-	Type type() const;
-	int code() const;
-	void setCode(int c);
-	void setCode(const QString &code_str) { setCode(codeFromString(code_str)); }
 
 	static int codeFromString(const QString &code_str);
 	static QString codeToString(int code);
@@ -51,5 +46,3 @@ public:
 };
 
 }}
-
-Q_DECLARE_METATYPE(quickevent::core::CodeDef)
