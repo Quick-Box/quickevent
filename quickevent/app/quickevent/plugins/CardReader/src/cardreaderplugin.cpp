@@ -421,7 +421,8 @@ int CardReaderPlugin::saveCardToSql(const quickevent::core::si::ReadCard &read_c
 			{"startTime", read_card.startTime()},
 			{"finishTime", read_card.finishTime()},
 			{"punches", '[' + punches.join(", ") + ']'},
-			{"runId", read_card.runId()},
+			// runId is set by assignCardToRun(), after the run is updated
+			// this is needed to correctly implement corrert line updates of cards tab in qxeventweb
 			{"stageId", currentStageId()},
 			{"readerConnectionId", qf::core::sql::Connection::defaultConnection().connectionId()},
 			{"runIdAssignError", read_card.runIdAssignError()},
@@ -653,8 +654,9 @@ bool CardReaderPlugin::reloadTimesFromCard(int card_id, int run_id)
 void CardReaderPlugin::assignCardToRun(int card_id, int run_id)
 {
 	updateCardToRunAssignmentInPunches(currentStageId(), card_id, run_id);
-	saveCardAssignedRunnerIdSql(card_id, run_id);
 	processCardToRunAssignment(card_id, run_id);
+	// published as the last one, so the run result is complete when recchng of the card is received by QX clients
+	saveCardAssignedRunnerIdSql(card_id, run_id);
 }
 
 void CardReaderPlugin::setStartTime(int relay_id, int leg, int start_time) {
