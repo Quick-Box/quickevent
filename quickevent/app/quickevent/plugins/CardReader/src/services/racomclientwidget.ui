@@ -96,23 +96,13 @@
         </property>
        </widget>
       </item>
-      <item row="1" column="0">
-       <widget class="QLabel" name="label_7">
+      <item row="1" column="0" colspan="2">
+       <widget class="QLabel" name="lblStationCodesInfo">
         <property name="text">
-         <string>Finish code (in file)</string>
+         <string>Codes of start, finish and check stations are set for each stage in the Edit event dialog, tab Station codes.</string>
         </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QSpinBox" name="edReadSplitFinishCode">
-        <property name="minimum">
-         <number>0</number>
-        </property>
-        <property name="maximum">
-         <number>999</number>
-        </property>
-        <property name="value">
-         <number>2</number>
+        <property name="wordWrap">
+         <bool>true</bool>
         </property>
        </widget>
       </item>
@@ -169,7 +159,6 @@
   <tabstop>gbReadSplitsFile</tabstop>
   <tabstop>edReadSplitsFile</tabstop>
   <tabstop>btChooseSplitsFile</tabstop>
-  <tabstop>edReadSplitFinishCode</tabstop>
   <tabstop>edReadSplitInterval</tabstop>
  </tabstops>
  <resources/>

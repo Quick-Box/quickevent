@@ -24,7 +24,8 @@ class RacomClientSettings : public Event::services::ServiceSettings
 	QF_VARIANTMAP_FIELD(bool, is, set, ReadSplitFile)
 	QF_VARIANTMAP_FIELD(QString, s, setS, plitFileName)
 	QF_VARIANTMAP_FIELD2(int, s, setS, plitFileInterval,5)
-	QF_VARIANTMAP_FIELD2(int, s, setS, plitFileFinishCode,2)
+	// finish code is set in the stage config, the code set here by older versions was moved there
+	QF_VARIANTMAP_FIELD2(bool, is, set, StationCodesMoved, false)
 
 public:
 	RacomClientSettings(const QVariantMap &o = QVariantMap()) : Super(o) {}
@@ -50,14 +51,13 @@ class RacomReadSplitFile : public QObject
 
 	using Super = QObject;
 public:
-	RacomReadSplitFile(QString fileName, int interval, int finishCode, QObject *parent);
+	RacomReadSplitFile(QString fileName, int interval, QObject *parent);
 	~RacomReadSplitFile();
 	void readAndProcessFile();
 	void run();
 private:
 	QString m_fileName;
 	int m_interval = 5;
-	int m_finishCode = 2;
 	int m_lastRowCount = 0;
 	QTimer *m_readTimer = nullptr;
 };
@@ -82,6 +82,7 @@ private:
 	qf::gui::framework::DialogWidget *createDetailWidget() override;
 	QUdpSocket *rawDataUdpSocket();
 	void init();
+	void moveStationCodes();
 private:
 	QUdpSocket *m_rawSIDataUdpSocket = nullptr;
 	QTcpServer *m_sirxdDataServer = nullptr;

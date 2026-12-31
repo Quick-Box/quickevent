@@ -124,8 +124,24 @@ qf::gui::framework::DialogWidget *RocClient::createDetailWidget()
 	return new RocClientWidget();
 }
 
+void RocClient::moveStationCodes()
+{
+	RocClientSettings ss = settings();
+	if (ss.isStationCodesMoved() || !getPlugin<EventPlugin>()->isEventOpen()) {
+		return;
+	}
+	// used if the start code was not set, it is set for new events too
+	constexpr int ORESULTS_DEFAULT_START_CODE = 29;
+	CardReaderPlugin::moveServiceStationCode(serviceName(), m_settings.value(QStringLiteral("startCode"), ORESULTS_DEFAULT_START_CODE).toInt(), false);
+	CardReaderPlugin::moveServiceStationCode(serviceName(), m_settings.value(QStringLiteral("finishCode")).toInt(), true);
+	ss.setStationCodesMoved(true);
+	m_settings = ss;
+	saveSettings();
+}
+
 void RocClient::run()
 {
+	moveStationCodes();
 	m_lastId = 0;
 	m_pollTimer->start(std::max(1, settings().pollIntervalSec()) * 1000);
 	Super::run();
@@ -255,7 +271,6 @@ void RocClient::resolveOResultsEventId()
 
 void RocClient::processRocData(const QByteArray &data)
 {
-	const RocClientSettings ss = settings();
 	int count = 0;
 	const QStringList lines = QString::fromUtf8(data).split('\n', Qt::SkipEmptyParts);
 	for (const QString &line : lines) {
@@ -267,13 +282,7 @@ void RocClient::processRocData(const QByteArray &data)
 			continue;
 		}
 		m_lastId = std::max(m_lastId, rec->id);
-		siut::SIPunch &punch = rec->punch;
-		if (ss.startCode() > 0 && punch.code == ss.startCode()) {
-			punch.stationType = siut::SIPunch::StationType::Start;
-		}
-		else if (ss.finishCode() > 0 && punch.code == ss.finishCode()) {
-			punch.stationType = siut::SIPunch::StationType::Finish;
-		}
+		const siut::SIPunch &punch = rec->punch;
 		if (m_replaceCodes) {
 			// one card cannot punch two controls in the same second, so the same card and time with another code
 			// is this punch saved with an old code mapping

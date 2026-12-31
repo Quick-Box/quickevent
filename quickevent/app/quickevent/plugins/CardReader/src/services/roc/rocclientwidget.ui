@@ -97,37 +97,13 @@
         </property>
        </widget>
       </item>
-      <item row="1" column="0">
-       <widget class="QLabel" name="lblStartCode">
+      <item row="1" column="0" colspan="2">
+       <widget class="QLabel" name="lblStationCodesInfo">
         <property name="text">
-         <string>Start station code</string>
+         <string>Codes of start, finish and check stations are set for each stage in the Edit event dialog, tab Station codes.</string>
         </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QSpinBox" name="edStartCode">
-        <property name="toolTip">
-         <string>Code of the radio start station, saved as start S1. 0 = no mapping.</string>
-        </property>
-        <property name="maximum">
-         <number>999</number>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="0">
-       <widget class="QLabel" name="lblFinishCode">
-        <property name="text">
-         <string>Finish station code</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <widget class="QSpinBox" name="edFinishCode">
-        <property name="toolTip">
-         <string>Code of the radio finish station, saved as finish. 0 = no mapping.</string>
-        </property>
-        <property name="maximum">
-         <number>999</number>
+        <property name="wordWrap">
+         <bool>true</bool>
         </property>
        </widget>
       </item>

@@ -275,6 +275,28 @@ siut::SIPunch CardReaderPlugin::resolveSIPunch(const siut::SIPunch &si_punch, in
 	return punch;
 }
 
+void CardReaderPlugin::moveServiceStationCode(const QString &service_name, int code, bool is_finish)
+{
+	using StationType = siut::SIPunch::StationType;
+	if (code <= 0) {
+		return;
+	}
+	auto *event_plugin = getPlugin<EventPlugin>();
+	for (int stage_id = 1; stage_id <= event_plugin->stageCount(); ++stage_id) {
+		auto stage_config = event_plugin->stageConfig(stage_id);
+		auto &station_codes = stage_config.stationCodes;
+		if (const auto type = station_codes.stationType(code); type != StationType::Unknown) {
+			if (type != (is_finish? StationType::Finish: StationType::Start)) {
+				qfWarning() << service_name << "station code" << code << "has another station type in stage" << stage_id << ", it is not changed";
+			}
+			continue;
+		}
+		Event::StationCodes::setListed(is_finish? station_codes.finish: station_codes.start, code, true);
+		event_plugin->appDbConfig().setStageConfig(stage_id, stage_config);
+		qfInfo() << service_name << (is_finish? "finish": "start") << "station code" << code << "moved to station codes of stage" << stage_id;
+	}
+}
+
 int CardReaderPlugin::processSIPunch(const siut::SIPunch &si_punch)
 {
 	using StationType = siut::SIPunch::StationType;

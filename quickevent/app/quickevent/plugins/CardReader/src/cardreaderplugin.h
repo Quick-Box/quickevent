@@ -44,6 +44,9 @@ public:
 	/// and with the code saved to the punches table: S1 for start, finish code for finish, alt code is replaced
 	/// by the control code. Code is 0 for check and clear punches, they are not saved.
 	static siut::SIPunch resolveSIPunch(const siut::SIPunch &si_punch, int stage_id);
+	/// Moves the start or finish station code set in a service by older versions to station codes of all stages,
+	/// stages where the code is used already are not changed.
+	static void moveServiceStationCode(const QString &service_name, int code, bool is_finish);
 
 	void emitSiTaskFinished(int task_type, QVariant result, QString reader_message = QString()) { emit siTaskFinished(task_type, result, reader_message); }
 	Q_SIGNAL void siTaskFinished(int task_type, QVariant result, QString reader_message = QString());

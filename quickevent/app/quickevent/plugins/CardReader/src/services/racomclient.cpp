@@ -129,11 +129,10 @@ void RacomClientSirxdConnection::onReadyRead()
 	}
 }
 
-RacomReadSplitFile::RacomReadSplitFile(QString fileName, int interval, int finishCode, QObject *parent)
+RacomReadSplitFile::RacomReadSplitFile(QString fileName, int interval, QObject *parent)
 	: Super(parent)
 	, m_fileName(fileName)
 	, m_interval(interval)
-	, m_finishCode(finishCode)
 {
 	m_readTimer = new QTimer(this);
 	connect(m_readTimer, &QTimer::timeout, this, &RacomReadSplitFile::readAndProcessFile);
@@ -176,8 +175,6 @@ void RacomReadSplitFile::readAndProcessFile()
 			siut::SIPunch punch;
 			punch.cardNumber = QStringView(text[i]).left(8).toInt();
 			punch.code = QStringView(text[i]).mid(9,4).toInt();
-			if (punch.code == m_finishCode)
-				punch.stationType = siut::SIPunch::StationType::Finish;
 
 			QTime t = QTime::fromString(text[i].right(10),"hh:mm:ss.z");
 			int secs = QTime(0,0).secsTo(t);
@@ -281,6 +278,20 @@ QUdpSocket *RacomClient::rawDataUdpSocket()
 	return m_rawSIDataUdpSocket;
 }
 
+void RacomClient::moveStationCodes()
+{
+	RacomClientSettings ss = settings();
+	if (ss.isStationCodesMoved() || !getPlugin<EventPlugin>()->isEventOpen()) {
+		return;
+	}
+	// used if the finish code was not set, it is set for new events too
+	constexpr int DEFAULT_FINISH_CODE = 2;
+	CardReaderPlugin::moveServiceStationCode(serviceName(), m_settings.value(QStringLiteral("splitFileFinishCode"), DEFAULT_FINISH_CODE).toInt(), true);
+	ss.setStationCodesMoved(true);
+	m_settings = ss;
+	saveSettings();
+}
+
 void RacomClient::init()
 {
 	QF_SAFE_DELETE(m_rawSIDataUdpSocket)
@@ -325,7 +336,8 @@ void RacomClient::init()
 	}
 
 	if (ss.isReadSplitFile()) {
-		m_racomSplitFile = new RacomReadSplitFile(ss.splitFileName(), ss.splitFileInterval(),ss.splitFileFinishCode(),this);
+		moveStationCodes();
+		m_racomSplitFile = new RacomReadSplitFile(ss.splitFileName(), ss.splitFileInterval(), this);
 	}
 }
 

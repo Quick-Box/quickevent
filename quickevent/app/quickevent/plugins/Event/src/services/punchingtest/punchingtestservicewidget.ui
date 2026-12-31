@@ -344,7 +344,7 @@
       <item row="2" column="1">
        <widget class="QSpinBox" name="edRadioStartCode">
         <property name="toolTip">
-         <string>ROC code of the start unit, punched in the free start classes only. Set the same start code in the ROC client service.</string>
+         <string>ROC code of the start unit, punched in the free start classes only. Set the same start code in the Edit event dialog, tab Station codes.</string>
         </property>
         <property name="alignment">
          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
