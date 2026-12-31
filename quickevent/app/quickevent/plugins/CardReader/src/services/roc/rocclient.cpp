@@ -124,8 +124,24 @@ qf::gui::framework::DialogWidget *RocClient::createDetailWidget()
 	return new RocClientWidget();
 }
 
+void RocClient::moveStationCodes()
+{
+	RocClientSettings ss = settings();
+	if (ss.isStationCodesMoved() || !getPlugin<EventPlugin>()->isEventOpen()) {
+		return;
+	}
+	// used if the start code was not set, it is set for new events too
+	constexpr int ORESULTS_DEFAULT_START_CODE = 29;
+	CardReaderPlugin::moveServiceStationCode(serviceName(), m_settings.value(QStringLiteral("startCode"), ORESULTS_DEFAULT_START_CODE).toInt(), false);
+	CardReaderPlugin::moveServiceStationCode(serviceName(), m_settings.value(QStringLiteral("finishCode")).toInt(), true);
+	ss.setStationCodesMoved(true);
+	m_settings = ss;
+	saveSettings();
+}
+
 void RocClient::run()
 {
+	moveStationCodes();
 	m_lastId = 0;
 	m_pollTimer->start(std::max(1, settings().pollIntervalSec()) * 1000);
 	Super::run();
@@ -255,7 +271,6 @@ void RocClient::resolveOResultsEventId()
 
 void RocClient::processRocData(const QByteArray &data)
 {
-	const RocClientSettings ss = settings();
 	int count = 0;
 	const QStringList lines = QString::fromUtf8(data).split('\n', Qt::SkipEmptyParts);
 	for (const QString &line : lines) {
@@ -267,14 +282,7 @@ void RocClient::processRocData(const QByteArray &data)
 			continue;
 		}
 		m_lastId = std::max(m_lastId, rec->id);
-		siut::SIPunch &punch = rec->punch;
-		if (ss.startCode() > 0 && punch.code == ss.startCode()) {
-			punch.code = quickevent::core::CodeDef::startNumberToCode(1);
-		}
-		else if (ss.finishCode() > 0 && punch.code == ss.finishCode()) {
-			// same code as finish written on card readout, both are merged by the punch duplicity check
-			punch.code = quickevent::core::CodeDef::FINISH_PUNCH_CODE;
-		}
+		const siut::SIPunch &punch = rec->punch;
 		if (m_replaceCodes) {
 			// one card cannot punch two controls in the same second, so the same card and time with another code
 			// is this punch saved with an old code mapping
@@ -283,8 +291,8 @@ void RocClient::processRocData(const QByteArray &data)
 			auto *event_plugin = getPlugin<EventPlugin>();
 			const int stage_id = event_plugin->currentStageId();
 			const int time_ms = event_plugin->msecToStageStartAM(punch.time, punch.msec);
-			// punches are saved with alt code resolved
-			const int saved_code = CardReaderPlugin::resolveAltCode(punch.code, stage_id);
+			// 0 for check and clear punches, they are not saved, so any old punch is deleted
+			const int saved_code = CardReaderPlugin::resolveSIPunch(punch, stage_id).code;
 			qf::core::sql::Query q;
 			q.exec("DELETE FROM punches WHERE stageId=" QF_IARG(stage_id)
 				" AND siId=" QF_IARG(punch.cardNumber)

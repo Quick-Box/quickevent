@@ -24,10 +24,8 @@ class RocClientSettings : public Event::services::ServiceSettings
 	QF_VARIANTMAP_FIELD(QString, u, setU, rl)
 	QF_VARIANTMAP_FIELD2(int, u, setU, nitId, 0)
 	QF_VARIANTMAP_FIELD2(int, p, setP, ollIntervalSec, 10)
-	// ROC station codes mapped to QE start / finish codes, 0 = no mapping
-	// OResults default start code
-	QF_VARIANTMAP_FIELD2(int, s, setS, tartCode, 29)
-	QF_VARIANTMAP_FIELD2(int, f, setF, inishCode, 0)
+	// start and finish codes are set in the stage config, codes set here by older versions were moved there
+	QF_VARIANTMAP_FIELD2(bool, is, set, StationCodesMoved, false)
 
 public:
 	RocClientSettings(const QVariantMap &o = QVariantMap()) : Super(o) {}
@@ -58,6 +56,7 @@ public:
 	static QUrl punchingTestUrl();
 private:
 	qf::gui::framework::DialogWidget *createDetailWidget() override;
+	void moveStationCodes();
 	void poll();
 	void resolveOResultsEventId();
 	void processRocData(const QByteArray &data);

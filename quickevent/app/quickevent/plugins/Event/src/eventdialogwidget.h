@@ -5,6 +5,7 @@
 #include "stageconfig.h"
 
 #include <qdatetime.h>
+#include <QSet>
 #include <qf/gui/framework/dialogwidget.h>
 
 namespace Ui {
@@ -34,6 +35,9 @@ public:
 
 	void loadParams(const EventDialogWidget::Params &params);
 	EventDialogWidget::Params saveParams();
+	/// codes used by the course codes check, nothing is checked if they are empty
+	void setKnownCourseCodes(const QSet<int> &codes) { m_knownCourseCodes = codes; }
+	bool acceptDialogDone(int result) override;
 
 	static QString disciplineName(int disc_id);
 	static QString sportName(int sport_id);
@@ -41,7 +45,11 @@ private:
 	void updateStageStartTimeEditors(const EventDialogWidget::Params &params);
 	void updateStationCodesEditors(const EventDialogWidget::Params &params);
 
+	bool checkStationCodes();
+
 	Ui::EventDialogWidget *ui;
+	QSet<int> m_knownCourseCodes;
+	QList<Event::StationCodes> m_loadedStationCodes;
 };
 
 #endif // EVENTDIALOGWIDGET_H

@@ -772,6 +772,7 @@ QJsonObject OFeedClient::coursesImportData() const
 {
 	using quickevent::core::CodeDef;
 	const int stage_id = getPlugin<EventPlugin>()->currentStageId();
+	const QList<int> radio_codes = getPlugin<EventPlugin>()->stageConfig(stage_id).stationCodes.radio;
 	QJsonArray controls;
 	QSet<QString> control_codes;
 	auto add_control = [&controls, &control_codes](const QString &code, CodeDef::Type type, bool radio, const QVariant &lat, const QVariant &lon) {
@@ -825,7 +826,7 @@ QJsonObject OFeedClient::coursesImportData() const
 		bool has_start = false;
 		bool has_finish = false;
 		qf::core::sql::Query q2;
-		q2.exec("SELECT codes.code, codes.radio, codes.latitude, codes.longitude FROM coursecodes"
+		q2.exec("SELECT codes.code, codes.latitude, codes.longitude FROM coursecodes"
 			" JOIN codes ON codes.id=coursecodes.codeId"
 			" WHERE coursecodes.courseId=" QF_IARG(course_id)
 			" ORDER BY coursecodes.position", qf::core::Exception::Throw);
@@ -839,7 +840,7 @@ QJsonObject OFeedClient::coursesImportData() const
 			has_start = has_start || type == CodeDef::Type::Start;
 			has_finish = type == CodeDef::Type::Finish;
 			const QString code_str = CodeDef::codeToString(code);
-			add_control(code_str, type, q2.value(1).toBool(), q2.value(2), q2.value(3));
+			add_control(code_str, type, radio_codes.contains(code), q2.value(1), q2.value(2));
 			steps.append(QJsonObject{{"code", code_str}});
 		}
 		if (!has_start) {

@@ -302,7 +302,28 @@ quickevent::core::CourseDef RunsPlugin::courseCodesForRunId(int run_id)
 		return QVariantMap();
 	}
 	int course_id = courseForRun(run_id);
-	return courseForCourseId(course_id);
+	quickevent::core::CourseDef ret = courseForCourseId(course_id);
+	{
+		// alt codes and out of order controls are set for each stage
+		qfs::Query q;
+		q.exec("SELECT stageId FROM runs WHERE id=" QF_IARG(run_id), qf::core::Exception::Throw);
+		const int stage_id = q.next()? q.value(0).toInt(): 0;
+		const auto &station_codes = getPlugin<EventPlugin>()->stageConfig(stage_id).stationCodes;
+		QVariantList codes = ret.codes();
+		for (auto &v : codes) {
+			QVariantMap code_def = v.toMap();
+			const int code = quickevent::core::CodeDef(code_def).code();
+			QVariantList alt_codes;
+			for (int alt_code : station_codes.altCodes(code)) {
+				alt_codes << alt_code;
+			}
+			code_def[QStringLiteral("altcodes")] = alt_codes;
+			code_def[QStringLiteral("outoforder")] = station_codes.outOfOrder.contains(code);
+			v = code_def;
+		}
+		ret.setCodes(codes);
+	}
+	return ret;
 }
 
 quickevent::core::CourseDef RunsPlugin::courseForCourseId(int course_id)

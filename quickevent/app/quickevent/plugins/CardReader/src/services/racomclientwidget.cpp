@@ -28,7 +28,6 @@ RacomClientWidget::RacomClientWidget(QWidget *parent)
 		ui->gbReadSplitsFile->setChecked(ss.isReadSplitFile());
 		ui->edReadSplitsFile->setText(ss.splitFileName());
 		ui->edReadSplitInterval->setValue(ss.splitFileInterval());
-		ui->edReadSplitFinishCode->setValue(ss.splitFileFinishCode());
 	}
 
 	connect(ui->btChooseSplitsFile, &QPushButton::clicked, this, &RacomClientWidget::onBtChooseTxtSplitsFileClicked);
@@ -74,7 +73,6 @@ void RacomClientWidget::saveSettings()
 		ss.setSirxdDataListenPort(ui->edSirxdDataListenPort->value());
 		ss.setReadSplitFile(ui->gbReadSplitsFile->isChecked());
 		ss.setSplitFileName(ui->edReadSplitsFile->text());
-		ss.setSplitFileFinishCode(ui->edReadSplitFinishCode->value());
 		ss.setSplitFileInterval(ui->edReadSplitInterval->value());
 		svc->setSettings(ss);
 	}

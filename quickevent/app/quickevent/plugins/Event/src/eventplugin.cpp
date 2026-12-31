@@ -1027,6 +1027,15 @@ void EventPlugin::editEvent()
 		params.stationCodes << stageConfig(i+1).stationCodes;
 	}
 	event_w->loadParams(params);
+	{
+		QSet<int> course_codes;
+		qfs::Query q;
+		q.exec("SELECT DISTINCT code FROM codes");
+		while(q.next()) {
+			course_codes << q.value(0).toInt();
+		}
+		event_w->setKnownCourseCodes(course_codes);
+	}
 	dlg.setCentralWidget(event_w);
 	if(!dlg.exec())
 		return;

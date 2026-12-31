@@ -69,9 +69,6 @@ public:
 		col_position,
 		col_control_type,
 		col_code,
-		col_altCode,
-		col_outOfOrder,
-		col_radio,
 		col_longitude,
 		col_latitude,
 		col_COUNT
@@ -83,9 +80,6 @@ public:
 		setColumn(col_position, ColumnDefinition("coursecodes.position", tr("Pos")).setReadOnly(true));
 		setColumn(col_control_type, ColumnDefinition("control_type", tr("Type", "control type")).setToolTip(tr("Control type")).setReadOnly(true));
 		setColumn(col_code, ColumnDefinition("codes.code", tr("Code")).setReadOnly(true));
-		setColumn(col_altCode, ColumnDefinition("codes.altCode", tr("Alt")).setToolTip(tr("Code alternative")));
-		setColumn(col_outOfOrder, ColumnDefinition("codes.outOfOrder", tr("O")).setToolTip(tr("Out of order")));
-		setColumn(col_radio, ColumnDefinition("codes.radio", tr("R")).setToolTip(tr("Radio")));
 		setColumn(col_longitude, ColumnDefinition("codes.longitude", tr("Long")).setToolTip(tr("Longitude")));
 		setColumn(col_latitude, ColumnDefinition("codes.latitude", tr("Lat")).setToolTip(tr("Latitude")));
 	}

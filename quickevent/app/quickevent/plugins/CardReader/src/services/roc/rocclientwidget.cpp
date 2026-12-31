@@ -3,7 +3,6 @@
 #include "rocclient.h"
 
 #include <plugins/Event/src/services/oresultsclient.h>
-#include <plugins/Event/src/services/punchingtest/punchingtestservice.h>
 
 #include <qf/core/assert.h>
 
@@ -29,19 +28,9 @@ RocClientWidget::RocClientWidget(QWidget *parent)
 		ui->edUrl->setText(ss.url());
 		ui->edUnitId->setValue(ss.unitId());
 		ui->edPollInterval->setValue(ss.pollIntervalSec());
-		ui->edStartCode->setValue(ss.startCode());
-		ui->edFinishCode->setValue(ss.finishCode());
 	}
 
 	connect(ui->cbxSource, &QComboBox::currentIndexChanged, this, [this]() {
-		if (ui->cbxSource->currentData().toInt() == static_cast<int>(RocSource::PunchingTest)) {
-			// the same start code as the Punching Test sends, it sends no finish
-			auto *punching_test = RocClient::punchingTestService();
-			if (punching_test) {
-				ui->edStartCode->setValue(punching_test->settings().radioStartCode());
-			}
-			ui->edFinishCode->setValue(0);
-		}
 		updateSourceControls();
 	});
 	updateSourceControls();
@@ -108,8 +97,6 @@ RocClientSettings RocClientWidget::settingsFromUi(RocClientSettings ss) const
 	ss.setUrl(ui->edUrl->text().trimmed());
 	ss.setUnitId(ui->edUnitId->value());
 	ss.setPollIntervalSec(ui->edPollInterval->value());
-	ss.setStartCode(ui->edStartCode->value());
-	ss.setFinishCode(ui->edFinishCode->value());
 	return ss;
 }
 

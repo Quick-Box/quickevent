@@ -1,16 +1,22 @@
 #include "dbschema.h"
 #include "eventplugin.h"
 #include "plugins/Event/src/appdbconfig.h"
+#include "plugins/Event/src/stageconfig.h"
 
 #include <optional>
 #include <qf/core/assert.h>
 #include <qf/core/log.h>
 #include <qf/core/sql/connection.h>
 #include <qf/core/sql/transaction.h>
+#include <qf/core/utils.h>
+
+#include <quickevent/core/codedef.h>
 
 #include <QDateTime>
 #include <QFile>
+#include <QMap>
 #include <QRegularExpression>
+#include <QSet>
 #include <QSqlError>
 #include <QSqlField>
 #include <QSqlQuery>
@@ -147,6 +153,140 @@ bool migrate_31300(const Connection &conn)
 	return true;
 }
 
+bool migrate_31400(const Connection &conn)
+{
+	// codes.altCode, codes.outOfOrder and codes.radio are valid for single stage, but the codes record can be shared
+	// by courses of more stages, move them to config stage.<id>.stationCodes of each stage where the code is used
+	using quickevent::core::CodeDef;
+	struct CodeFlags
+	{
+		int code = 0;
+		int altCode = 0;
+		bool outOfOrder = false;
+		bool radio = false;
+	};
+	QMap<int, QList<CodeFlags>> stage_codes;
+	QList<CodeFlags> unassigned_codes; // relay courses are found by name, they are not assigned to any stage
+
+	QSqlQuery q(conn);
+	const auto exec = [&q](const QString &sql) {
+		if (!q.exec(sql)) {
+			qfError() << "Migration SQL error:" << q.lastError().text() << "command:" << sql;
+			return false;
+		}
+		return true;
+	};
+	const auto read_flags = [&q]() {
+		return CodeFlags {
+			.code = q.value(1).toInt(),
+			.altCode = q.value(2).toInt(),
+			.outOfOrder = q.value(3).toBool(),
+			.radio = q.value(4).toBool(),
+		};
+	};
+	if (!exec("SELECT classdefs.stageId, codes.code, codes.altCode, codes.outOfOrder, codes.radio FROM codes"
+			" JOIN coursecodes ON coursecodes.codeId=codes.id"
+			" JOIN classdefs ON classdefs.courseId=coursecodes.courseId"
+			" UNION "
+			"SELECT runs.stageId, codes.code, codes.altCode, codes.outOfOrder, codes.radio FROM codes"
+			" JOIN coursecodes ON coursecodes.codeId=codes.id"
+			" JOIN runs ON runs.courseId=coursecodes.courseId")) {
+		return false;
+	}
+	while (q.next()) {
+		stage_codes[q.value(0).toInt()] << read_flags();
+	}
+	if (!exec("SELECT 0, codes.code, codes.altCode, codes.outOfOrder, codes.radio FROM codes"
+			" WHERE NOT EXISTS (SELECT 1 FROM coursecodes"
+				" JOIN classdefs ON classdefs.courseId=coursecodes.courseId WHERE coursecodes.codeId=codes.id)"
+			" AND NOT EXISTS (SELECT 1 FROM coursecodes"
+				" JOIN runs ON runs.courseId=coursecodes.courseId WHERE coursecodes.codeId=codes.id)"
+			" ORDER BY codes.id")) {
+		return false;
+	}
+	while (q.next()) {
+		unassigned_codes << read_flags();
+	}
+	if (!exec("SELECT cvalue FROM config WHERE id='event.stageCount'")) {
+		return false;
+	}
+	const int stage_count = q.next()? q.value(0).toInt(): 1;
+
+	for (int stage_id = 1; stage_id <= stage_count; ++stage_id) {
+		QList<CodeFlags> codes = stage_codes.value(stage_id);
+		QSet<int> assigned;
+		for (const auto &c : codes) {
+			assigned << c.code;
+		}
+		for (const auto &c : unassigned_codes) {
+			if (!assigned.contains(c.code)) {
+				codes << c;
+			}
+		}
+		const auto config_id = QStringLiteral("stage.%1.stationCodes").arg(stage_id);
+		if (!exec(QStringLiteral("SELECT cvalue FROM config WHERE id='%1'").arg(config_id))) {
+			return false;
+		}
+		const bool config_exists = q.next();
+		auto station_codes = config_exists? Event::StationCodes::fromVariant(q.value(0).toString()): Event::StationCodes();
+		const auto orig_station_codes = station_codes;
+		QSet<int> ambiguous_alt_codes;
+		for (const auto &c : codes) {
+			if (c.code <= 0) {
+				continue;
+			}
+			if (c.radio) {
+				Event::StationCodes::setListed(station_codes.radio, c.code, true);
+			}
+			if (c.outOfOrder) {
+				Event::StationCodes::setListed(station_codes.outOfOrder, c.code, true);
+			}
+			if (c.altCode <= 0 || c.altCode == c.code) {
+				continue;
+			}
+			if (c.code == CodeDef::startNumberToCode(1)) {
+				Event::StationCodes::setListed(station_codes.start, c.altCode, true);
+			}
+			else if (CodeDef::codeToType(c.code) == CodeDef::Type::Finish) {
+				Event::StationCodes::setListed(station_codes.finish, c.altCode, true);
+			}
+			else if (int code = station_codes.alt.value(c.altCode, c.code); code != c.code) {
+				qfWarning() << "Stage" << stage_id << "alt code" << c.altCode << "is used by codes" << code << "and" << c.code << ", it is not migrated";
+				ambiguous_alt_codes << c.altCode;
+			}
+			else {
+				station_codes.alt[c.altCode] = c.code;
+			}
+		}
+		for (int alt_code : ambiguous_alt_codes) {
+			station_codes.alt.remove(alt_code);
+		}
+		if (station_codes == orig_station_codes) {
+			continue;
+		}
+		qfInfo() << "Moving alt codes, out of order and radio flags to config" << config_id;
+		q.prepare(config_exists
+				? QStringLiteral("UPDATE config SET cvalue=:cvalue, ctype=:ctype WHERE id=:id")
+				: QStringLiteral("INSERT INTO config (id, cvalue, ctype) VALUES (:id, :cvalue, :ctype)"));
+		q.bindValue(":id", config_id);
+		q.bindValue(":cvalue", qf::core::Utils::qvariantToJson(station_codes.toVariantMap()));
+		q.bindValue(":ctype", QStringLiteral("QVariantMap"));
+		if (!q.exec()) {
+			qfError() << "Migration SQL error:" << q.lastError().text() << "cannot save config" << config_id;
+			return false;
+		}
+	}
+	// SQLite cannot alter table while a query is active
+	q.finish();
+	return exec_sql(conn,
+			QStringList {
+			"ALTER TABLE codes DROP COLUMN altCode",
+			"ALTER TABLE codes DROP COLUMN outOfOrder",
+			"ALTER TABLE codes DROP COLUMN radio",
+			},
+			std::nullopt);
+}
+
 // oldest event data version the migrations below can start from
 constexpr int MIN_MIGRATABLE_VERSION = 30900;
 
@@ -156,6 +296,7 @@ constexpr Migration MIGRATIONS[] = {
 	{.version=31100, .apply=migrate_31100},
 	{.version=31200, .apply=migrate_31200},
 	{.version=31300, .apply=migrate_31300},
+	{.version=31400, .apply=migrate_31400},
 };
 
 constexpr bool migrations_are_ascending()

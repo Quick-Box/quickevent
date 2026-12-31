@@ -10,6 +10,8 @@
 #include <QJsonParseError>
 #include <QRegularExpression>
 
+#include <algorithm>
+
 namespace Event {
 
 StartSlotConfig StartSlotConfig::fromVariantMap(const QVariantMap& map)
@@ -150,6 +152,44 @@ siut::SIPunch::StationType StationCodes::stationType(int code) const
 	return StationType::Unknown;
 }
 
+std::optional<QMap<int, int>> StationCodes::parseAltCodes(const QString &alt_codes)
+{
+	static const QRegularExpression rx_equals(QStringLiteral("\\s*=\\s*"));
+	static const QRegularExpression rx_separator(QStringLiteral("[,;\\s]+"));
+	QMap<int, int> ret;
+	QString text = alt_codes;
+	text.replace(rx_equals, QStringLiteral("="));
+	for (const auto &item : text.split(rx_separator, Qt::SkipEmptyParts)) {
+		const QStringList codes = item.split('=');
+		const int station_code = codes.value(0).toInt();
+		const int course_code = codes.value(1).toInt();
+		if (codes.size() != 2 || station_code <= 0 || course_code <= 0 || station_code == course_code
+				|| ret.value(station_code, course_code) != course_code) {
+			return {};
+		}
+		ret[station_code] = course_code;
+	}
+	return ret;
+}
+
+QString StationCodes::altCodesToString(const QMap<int, int> &alt_codes)
+{
+	QStringList ret;
+	for (const auto &[station_code, course_code] : alt_codes.asKeyValueRange()) {
+		ret << QStringLiteral("%1=%2").arg(station_code).arg(course_code);
+	}
+	return ret.join(QStringLiteral(", "));
+}
+
+void StationCodes::setListed(QList<int> &codes, int code, bool is_listed)
+{
+	codes.removeAll(code);
+	if (is_listed) {
+		codes << code;
+		std::sort(codes.begin(), codes.end());
+	}
+}
+
 StationCodes StationCodes::fromVariant(const QVariant &v)
 {
 	// config table value of QVariantMap type is loaded as JSON string
@@ -165,7 +205,20 @@ StationCodes StationCodes::fromVariant(const QVariant &v)
 		}
 		return ret;
 	};
-	return {.start = codes("start"), .finish = codes("finish"), .check = codes("check")};
+	StationCodes ret {
+		.start = codes("start"),
+		.finish = codes("finish"),
+		.check = codes("check"),
+		.radio = codes("radio"),
+		.outOfOrder = codes("outOfOrder"),
+		.alt = {},
+	};
+	for (const auto &[station_code, course_code] : m.value(QStringLiteral("alt")).toMap().asKeyValueRange()) {
+		if (station_code.toInt() > 0 && course_code.toInt() > 0) {
+			ret.alt[station_code.toInt()] = course_code.toInt();
+		}
+	}
+	return ret;
 }
 
 QVariantMap StationCodes::toVariantMap() const
@@ -179,6 +232,15 @@ QVariantMap StationCodes::toVariantMap() const
 	insert("start", start);
 	insert("finish", finish);
 	insert("check", check);
+	insert("radio", radio);
+	insert("outOfOrder", outOfOrder);
+	if (!alt.isEmpty()) {
+		QVariantMap m;
+		for (const auto &[station_code, course_code] : alt.asKeyValueRange()) {
+			m[QString::number(station_code)] = course_code;
+		}
+		ret[QStringLiteral("alt")] = m;
+	}
 	return ret;
 }
 

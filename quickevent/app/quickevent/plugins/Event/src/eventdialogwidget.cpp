@@ -2,6 +2,7 @@
 #include "ui_eventdialogwidget.h"
 
 #include <qf/core/collator.h>
+#include <qf/gui/dialogs/messagebox.h>
 
 #include <QDateTimeEdit>
 #include <QHeaderView>
@@ -9,8 +10,10 @@
 #include <QSignalBlocker>
 #include <QTableWidget>
 
+#include <algorithm>
+
 namespace {
-enum StationCodesColumn {StationCodesStage = 0, StationCodesStart, StationCodesFinish, StationCodesCheck};
+enum StationCodesColumn {StationCodesStage = 0, StationCodesStart, StationCodesFinish, StationCodesCheck, StationCodesRadio, StationCodesOutOfOrder, StationCodesAlt};
 }
 
 EventDialogWidget::EventDialogWidget(QWidget *parent) :
@@ -121,16 +124,23 @@ void EventDialogWidget::updateStationCodesEditors(const EventDialogWidget::Param
 		stage_item->setTextAlignment(Qt::AlignCenter);
 		table->setItem(row, StationCodesStage, stage_item);
 
-		const auto set_editor = [table, row](int column, const QList<int> &codes, const QString &tool_tip) {
-			auto *editor = new QLineEdit(Event::StationCodes::codesToString(codes));
-			editor->setPlaceholderText(tr("e.g. 2, 5"));
+		const auto set_text_editor = [table, row](int column, const QString &text, const QString &placeholder, const QString &tool_tip) {
+			auto *editor = new QLineEdit(text);
+			editor->setPlaceholderText(placeholder);
 			editor->setToolTip(tool_tip);
 			table->setCellWidget(row, column, editor);
+		};
+		const auto set_editor = [set_text_editor](int column, const QList<int> &codes, const QString &tool_tip) {
+			set_text_editor(column, Event::StationCodes::codesToString(codes), tr("e.g. 2, 5"), tool_tip);
 		};
 		const auto station_codes = params.stationCodes.value(row);
 		set_editor(StationCodesStart, station_codes.start, tr("Radio punches of these codes are saved as start S1."));
 		set_editor(StationCodesFinish, station_codes.finish, tr("Radio punches of these codes are saved as finish."));
 		set_editor(StationCodesCheck, station_codes.check, tr("Radio punches of these codes set the run check time, they are not saved as punches."));
+		set_editor(StationCodesRadio, station_codes.radio, tr("Course controls with radio, they are used by online results and speaker."));
+		set_editor(StationCodesOutOfOrder, station_codes.outOfOrder, tr("Course controls out of order, missing punch is not an error."));
+		set_text_editor(StationCodesAlt, Event::StationCodes::altCodesToString(station_codes.alt), tr("e.g. 131=31")
+				, tr("Stations replacing course controls. 131=31 means that punch of station 131 is accepted as control 31."));
 	}
 	table->resizeRowsToContents();
 }
@@ -149,6 +159,7 @@ void EventDialogWidget::loadParams(const EventDialogWidget::Params &params)
 	ui->pointResultsBestResultsCount->setMaximum(ui->ed_stageCount->value() - 1);
 	updateStageStartTimeEditors(params);
 	updateStationCodesEditors(params);
+	m_loadedStationCodes = params.stationCodes;
 
 	ui->ed_description->setText(params.eventConfig.description);
 	ui->ed_place->setText(params.eventConfig.place);
@@ -222,13 +233,76 @@ EventDialogWidget::Params EventDialogWidget::saveParams()
 		return editor ? Event::StationCodes::parseCodes(editor->text()) : QList<int>();
 	};
 	for(int row = 0; row < ui->stationCodesTable->rowCount(); ++row) {
+		auto *alt_editor = qobject_cast<QLineEdit *>(ui->stationCodesTable->cellWidget(row, StationCodesAlt));
 		params.stationCodes << Event::StationCodes {
 			.start = station_codes(row, StationCodesStart),
 			.finish = station_codes(row, StationCodesFinish),
 			.check = station_codes(row, StationCodesCheck),
+			.radio = station_codes(row, StationCodesRadio),
+			.outOfOrder = station_codes(row, StationCodesOutOfOrder),
+			.alt = alt_editor ? Event::StationCodes::parseAltCodes(alt_editor->text()).value_or(QMap<int, int>()) : QMap<int, int>(),
 		};
 	}
 	return params;
+}
+
+bool EventDialogWidget::acceptDialogDone(int result)
+{
+	if (result == QDialog::Accepted && !checkStationCodes()) {
+		return false;
+	}
+	return Super::acceptDialogDone(result);
+}
+
+bool EventDialogWidget::checkStationCodes()
+{
+	static const QRegularExpression rx_codes(QStringLiteral("^[0-9,;\\s]*$"));
+	const QTableWidget *table = ui->stationCodesTable;
+	for (int row = 0; row < table->rowCount(); ++row) {
+		for (int column = StationCodesStart; column <= StationCodesAlt; ++column) {
+			auto *editor = qobject_cast<QLineEdit *>(table->cellWidget(row, column));
+			if (!editor) {
+				continue;
+			}
+			const bool is_valid = column == StationCodesAlt
+					? Event::StationCodes::parseAltCodes(editor->text()).has_value()
+					: rx_codes.match(editor->text()).hasMatch();
+			if (!is_valid) {
+				ui->tabWidget->setCurrentWidget(ui->tabRadio);
+				editor->setFocus();
+				qf::gui::dialogs::MessageBox::showError(this, tr("Invalid station codes in stage E%1, column %2: %3")
+						.arg(row + 1).arg(table->horizontalHeaderItem(column)->text(), editor->text()));
+				return false;
+			}
+		}
+	}
+	if (m_knownCourseCodes.isEmpty()) {
+		return true;
+	}
+	QStringList unknown_codes;
+	const auto station_codes = saveParams().stationCodes;
+	for (int i = 0; i < station_codes.size(); ++i) {
+		const auto &codes = station_codes[i];
+		if (codes == m_loadedStationCodes.value(i)) {
+			continue;
+		}
+		QSet<int> unknown;
+		for (int code : codes.radio + codes.outOfOrder + codes.alt.values()) {
+			if (!m_knownCourseCodes.contains(code)) {
+				unknown << code;
+			}
+		}
+		if (!unknown.isEmpty()) {
+			QList<int> sorted = unknown.values();
+			std::sort(sorted.begin(), sorted.end());
+			unknown_codes << QStringLiteral("E%1: %2").arg(i + 1).arg(Event::StationCodes::codesToString(sorted));
+		}
+	}
+	if (unknown_codes.isEmpty()) {
+		return true;
+	}
+	return qf::gui::dialogs::MessageBox::askYesNo(this, tr("These radio, out of order or alt control codes do not exist in this event:\n%1\n\nSave them anyway?")
+			.arg(unknown_codes.join('\n')), false);
 }
 
 QString EventDialogWidget::disciplineName(int disc_id)

@@ -34,7 +34,6 @@
 #include <qf/core/sql/qxsql.h>
 #include <qf/core/sql/connection.h>
 #include <qf/core/sql/transaction.h>
-#include <qf/core/sql/querybuilder.h>
 
 #include <QMetaObject>
 #include <QSqlRecord>
@@ -43,7 +42,6 @@
 #include <qf/core/utils/timescope.h>
 
 namespace qff = qf::gui::framework;
-namespace qfs = qf::core::sql;
 using ::PartWidget;
 using qff::getPlugin;
 using Event::EventPlugin;
@@ -242,39 +240,76 @@ void CardReaderPlugin::showCards(const QString &filter)
 	emit showCardsRequest(filter);
 }
 
-int CardReaderPlugin::processSIPunch(const siut::SIPunch &si_punch)
+siut::SIPunch CardReaderPlugin::resolveSIPunch(const siut::SIPunch &si_punch, int stage_id)
 {
 	using StationType = siut::SIPunch::StationType;
-	siut::SIPunch rec = si_punch;
-	auto station_type = rec.stationType;
-	if (station_type == StationType::Unknown || station_type == StationType::Control) {
-		if (rec.code == 0) {
-			// code is not used for punches of start, finish, check and clear station type only
-			qfWarning() << "Invalid punch received, SI:" << rec.cardNumber;
-			return 0;
-		}
+	const auto &station_codes = getPlugin<EventPlugin>()->stageConfig(stage_id).stationCodes;
+	siut::SIPunch punch = si_punch;
+	if (punch.stationType == StationType::Unknown || punch.stationType == StationType::Control) {
 		// SI radio punch does not tell the station mode, start, finish and check stations are configured by code for each stage,
 		// station in control mode can be used as radio start or finish as well
-		if (auto t = getPlugin<EventPlugin>()->stageConfig(currentStageId()).stationCodes.stationType(rec.code); t != StationType::Unknown) {
-			station_type = t;
+		if (auto t = station_codes.stationType(punch.code); t != StationType::Unknown) {
+			punch.stationType = t;
 		}
 	}
-	switch (station_type) {
+	switch (punch.stationType) {
 	case StationType::Unknown:
 	case StationType::Control:
+		punch.code = station_codes.resolveAltCode(punch.code);
 		break;
 	case StationType::Start:
-		rec.code = quickevent::core::CodeDef::startNumberToCode(1);
+		punch.code = quickevent::core::CodeDef::startNumberToCode(1);
 		break;
 	case StationType::Finish:
 		// same code as finish written on card readout, both are merged by the punch duplicity check
-		rec.code = quickevent::core::CodeDef::FINISH_PUNCH_CODE;
+		punch.code = quickevent::core::CodeDef::FINISH_PUNCH_CODE;
 		break;
 	case StationType::Check:
+	case StationType::Clear:
+		// not saved as punches
+		punch.code = 0;
+		break;
+	}
+	return punch;
+}
+
+void CardReaderPlugin::moveServiceStationCode(const QString &service_name, int code, bool is_finish)
+{
+	using StationType = siut::SIPunch::StationType;
+	if (code <= 0) {
+		return;
+	}
+	auto *event_plugin = getPlugin<EventPlugin>();
+	for (int stage_id = 1; stage_id <= event_plugin->stageCount(); ++stage_id) {
+		auto stage_config = event_plugin->stageConfig(stage_id);
+		auto &station_codes = stage_config.stationCodes;
+		if (const auto type = station_codes.stationType(code); type != StationType::Unknown) {
+			if (type != (is_finish? StationType::Finish: StationType::Start)) {
+				qfWarning() << service_name << "station code" << code << "has another station type in stage" << stage_id << ", it is not changed";
+			}
+			continue;
+		}
+		Event::StationCodes::setListed(is_finish? station_codes.finish: station_codes.start, code, true);
+		event_plugin->appDbConfig().setStageConfig(stage_id, stage_config);
+		qfInfo() << service_name << (is_finish? "finish": "start") << "station code" << code << "moved to station codes of stage" << stage_id;
+	}
+}
+
+int CardReaderPlugin::processSIPunch(const siut::SIPunch &si_punch)
+{
+	using StationType = siut::SIPunch::StationType;
+	if (si_punch.code == 0 && (si_punch.stationType == StationType::Unknown || si_punch.stationType == StationType::Control)) {
+		// code is not used for punches of start, finish, check and clear station type only
+		qfWarning() << "Invalid punch received, SI:" << si_punch.cardNumber;
+		return 0;
+	}
+	const siut::SIPunch rec = resolveSIPunch(si_punch, currentStageId());
+	if (rec.stationType == StationType::Check) {
 		// check station punch is not a control punch, it sets the run check time
 		processCheckPunch(rec);
 		return 0;
-	case StationType::Clear:
+	}
+	if (rec.stationType == StationType::Clear) {
 		return 0;
 	}
 	quickevent::core::si::PunchRecord punch(rec.toVariantMap());
@@ -457,13 +492,11 @@ int CardReaderPlugin::savePunchRecordToSql(const quickevent::core::si::PunchReco
 		}
 	}
 
-	int code = resolveAltCode(punch.code(), punch.stageid());
-
 	// Check if punch isn't duplicate of existing saved punch
 	// The reason is, we don't want have duplicity in punches table. Because of Speaker module, which uses this table.
 	// If we don't check for duplicity on inserting in db, we need to check it on every shown in module Speaker.
 	// I think it is better to resolve duplicity on write, and not on every read.
-	if (q.exec("SELECT * FROM punches WHERE siId=" QF_IARG(punch.siid()) " AND code=" QF_IARG(code)
+	if (q.exec("SELECT * FROM punches WHERE siId=" QF_IARG(punch.siid()) " AND code=" QF_IARG(punch.code())
 			   " AND timeMs=" QF_IARG(punch.timems()) " AND stageId=" QF_IARG(punch.stageid()))) {
 		if(q.next()) {
 			return 0;
@@ -473,7 +506,7 @@ int CardReaderPlugin::savePunchRecordToSql(const quickevent::core::si::PunchReco
 		auto *app = qf::gui::framework::Application::instance();
 		QVariantMap rec {
 			{"siId", punch.siid()},
-			{"code", code},
+			{"code", punch.code()},
 			{"time", punch.time()},
 			{"msec", punch.msec()},
 			{"runId", punch.runid()},
@@ -776,29 +809,6 @@ bool CardReaderPlugin::processCardToRunAssignment(int card_id, int run_id)
 		getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_CARD_PROCESSED_AND_ASSIGNED, checked_card, true);
 	}
 	return true;
-}
-
-int CardReaderPlugin::resolveAltCode(int maybe_alt_code, int stage_id)
-{
-	int resolved_code = 0;
-	qfs::QueryBuilder qb;
-	qb.select2("codes", "code")
-			.from("codes")
-			.joinRestricted("codes.id", "coursecodes.codeId", "codes.altCode=" QF_IARG(maybe_alt_code), qfs::QueryBuilder::INNER_JOIN)
-			.joinRestricted("coursecodes.courseId", "classdefs.courseId", "classdefs.stageId=" QF_IARG(stage_id), qfs::QueryBuilder::INNER_JOIN);
-	qfDebug() << qb.toString();
-	qfs::Query q;
-	q.exec(qb, qf::core::Exception::Throw);
-	while (q.next()) {
-		if(resolved_code) {
-			qfError() << "duplicate alt code" << maybe_alt_code << "in stage:" << stage_id;
-			return maybe_alt_code;
-		}
-		resolved_code = q.value(0).toInt();
-	}
-	if(resolved_code > 0)
-		qfDebug() << "alt code:" << maybe_alt_code << "resolved to:" << resolved_code;
-	return (resolved_code > 0)? resolved_code: maybe_alt_code;
 }
 
 }

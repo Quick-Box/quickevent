@@ -85,9 +85,13 @@ quickevent::core::si::CheckedCard CardCheckerFreeOrderCpp::checkCard(const quick
 
 	//prepare list and map of course controls
 	QMap<int, quickevent::core::si::CheckedPunch> map_of_control_codes;
+	QMap<int, int> alt_codes; // station code -> course code
 	for(const auto &cp : course_codes) {
-		quickevent::core::si::CheckedPunch checked_punch = quickevent::core::si::CheckedPunch::fromCodeDef(cp.toMap());
+		const QVariantMap course_code = cp.toMap();
+		quickevent::core::si::CheckedPunch checked_punch = quickevent::core::si::CheckedPunch::fromCodeDef(course_code);
 		map_of_control_codes.insert(checked_punch.code(), checked_punch);
+		for(const auto &alt_code : course_code.value(QStringLiteral("altcodes")).toList())
+			alt_codes.insert(alt_code.toInt(), checked_punch.code());
 	}
 
 	int k;
@@ -96,20 +100,20 @@ quickevent::core::si::CheckedCard CardCheckerFreeOrderCpp::checkCard(const quick
 
 		qfDebug() << k << "looking for:" << read_punch.code() << " from list of codes";
 
-		//TODO add possiblity to check alternative code
-		if (map_of_control_codes.contains(read_punch.code())) {
+		const int code = map_of_control_codes.contains(read_punch.code())? read_punch.code(): alt_codes.value(read_punch.code(), read_punch.code());
+		if (map_of_control_codes.contains(code)) {
 		//found control code in list
 
 			int read_punch_time_ms = read_punch.time() * 1000;
 			if(read_punch.msec())
 				read_punch_time_ms += read_punch.msec();
 
-			quickevent::core::si::CheckedPunch checked_punch = map_of_control_codes.value(read_punch.code());
+			quickevent::core::si::CheckedPunch checked_punch = map_of_control_codes.value(code);
 			checked_punch.setStpTimeMs(msecIntervalAM(checked_card.stageStartTimeMs() + checked_card.startTimeMs(), read_punch_time_ms));
 			qfDebug() << read_punch.code() << "OK";
 
 			//remove from list of course controls
-			map_of_control_codes.remove(read_punch.code());
+			map_of_control_codes.remove(code);
 
 			checked_punches << checked_punch;
 
