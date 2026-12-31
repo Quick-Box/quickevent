@@ -245,18 +245,19 @@ void CardReaderPlugin::showCards(const QString &filter)
 siut::SIPunch CardReaderPlugin::resolveSIPunch(const siut::SIPunch &si_punch, int stage_id)
 {
 	using StationType = siut::SIPunch::StationType;
+	const auto &station_codes = getPlugin<EventPlugin>()->stageConfig(stage_id).stationCodes;
 	siut::SIPunch punch = si_punch;
 	if (punch.stationType == StationType::Unknown || punch.stationType == StationType::Control) {
 		// SI radio punch does not tell the station mode, start, finish and check stations are configured by code for each stage,
 		// station in control mode can be used as radio start or finish as well
-		if (auto t = getPlugin<EventPlugin>()->stageConfig(stage_id).stationCodes.stationType(punch.code); t != StationType::Unknown) {
+		if (auto t = station_codes.stationType(punch.code); t != StationType::Unknown) {
 			punch.stationType = t;
 		}
 	}
 	switch (punch.stationType) {
 	case StationType::Unknown:
 	case StationType::Control:
-		punch.code = resolveAltCode(punch.code, stage_id);
+		punch.code = station_codes.resolveAltCode(punch.code);
 		break;
 	case StationType::Start:
 		punch.code = quickevent::core::CodeDef::startNumberToCode(1);
@@ -788,30 +789,6 @@ bool CardReaderPlugin::processCardToRunAssignment(int card_id, int run_id)
 		getPlugin<EventPlugin>()->emitDbEvent(Event::EventPlugin::DBEVENT_CARD_PROCESSED_AND_ASSIGNED, checked_card, true);
 	}
 	return true;
-}
-
-int CardReaderPlugin::resolveAltCode(int maybe_alt_code, int stage_id)
-{
-	int resolved_code = 0;
-	qfs::QueryBuilder qb;
-	// the same control can be used by more courses and classes
-	qb.select("DISTINCT codes.code")
-			.from("codes")
-			.joinRestricted("codes.id", "coursecodes.codeId", "codes.altCode=" QF_IARG(maybe_alt_code), qfs::QueryBuilder::INNER_JOIN)
-			.joinRestricted("coursecodes.courseId", "classdefs.courseId", "classdefs.stageId=" QF_IARG(stage_id), qfs::QueryBuilder::INNER_JOIN);
-	qfDebug() << qb.toString();
-	qfs::Query q;
-	q.exec(qb, qf::core::Exception::Throw);
-	while (q.next()) {
-		if(resolved_code) {
-			qfError() << "duplicate alt code" << maybe_alt_code << "in stage:" << stage_id;
-			return maybe_alt_code;
-		}
-		resolved_code = q.value(0).toInt();
-	}
-	if(resolved_code > 0)
-		qfDebug() << "alt code:" << maybe_alt_code << "resolved to:" << resolved_code;
-	return (resolved_code > 0)? resolved_code: maybe_alt_code;
 }
 
 }

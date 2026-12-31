@@ -96,6 +96,7 @@ void EmmaClient::exportRadioCodesRacomTxt()
 
 	int current_stage = getPlugin<EventPlugin>()->currentStageId();
 	bool is_relays = getPlugin<EventPlugin>()->eventConfig().isRelays();
+	const QList<int> radio_codes = getPlugin<EventPlugin>()->stageConfig(current_stage).stationCodes.radio;
 
 	if (is_relays) {
 		qfs::QueryBuilder qb_classes;
@@ -117,7 +118,6 @@ void EmmaClient::exportRadioCodesRacomTxt()
 						.where("coursecodes.codeId=codes.id")
 						.where("coursecodes.courseId=courses.id")
 						.where("courses.name=" + QString("'%1.%2'").arg(relayStartNumber).arg(leg))
-						.where("codes.radio")
 						.orderBy("coursecodes.position");
 //				qfInfo() << qb_codes.toString();
 
@@ -129,7 +129,9 @@ void EmmaClient::exportRadioCodesRacomTxt()
 				q2.execThrow(qb_codes.toString());
 				while(q2.next()) {
 					int code = q2.value("codes.code").toInt();
-					codes << code;
+					if (radio_codes.contains(code)) {
+						codes << code;
+					}
 				}
 
 				ts_names << class_name;
@@ -161,7 +163,7 @@ void EmmaClient::exportRadioCodesRacomTxt()
 			qb_codes.select2("codes", "*")
 					//.select2("coursecodes", "position")
 					.from("coursecodes")
-					.joinRestricted("coursecodes.codeId", "codes.id", "codes.radio", qfs::QueryBuilder::INNER_JOIN)
+					.join("coursecodes.codeId", "codes.id", qfs::QueryBuilder::INNER_JOIN)
 					.where("coursecodes.courseId=" + QString::number(course_id))
 					.orderBy("coursecodes.position");
 //			qfInfo() << qb_codes.toString();
@@ -173,7 +175,9 @@ void EmmaClient::exportRadioCodesRacomTxt()
 			q2.execThrow(qb_codes.toString());
 			while(q2.next()) {
 				int code = q2.value("codes.code").toInt();
-				codes << code;
+				if (radio_codes.contains(code)) {
+					codes << code;
+				}
 			}
 
 			ts_names << class_name;

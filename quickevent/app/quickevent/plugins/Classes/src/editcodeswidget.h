@@ -15,7 +15,7 @@ class EditCodesWidget : public qf::gui::framework::DialogWidget
 private:
 	typedef qf::gui::framework::DialogWidget Super;
 public:
-	explicit EditCodesWidget(QWidget *parent = 0);
+	explicit EditCodesWidget(int stage_id, QWidget *parent = nullptr);
 	~EditCodesWidget() Q_DECL_OVERRIDE;
 private:
 	Ui::EditCodesWidget *ui;

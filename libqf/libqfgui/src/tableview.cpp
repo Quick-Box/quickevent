@@ -860,9 +860,8 @@ qf::core::utils::TreeTable TableView::toTreeTable(const QString &table_name, con
 		else {
 			int t;
 			if(raw_values) {
-				qfu::Table::Field fld = table_model->tableField(ix);
-				t = fld.type().id();
-				//qfWarning() << fld.toString();
+				// virtual column has no table field
+				t = table_model->columnDefinition(ix).isVirtual()? table_model->columnType(ix): table_model->tableField(ix).type().id();
 			}
 			else {
 				t = proxy_model->headerData(ix, Qt::Horizontal, gui::model::TableModel::FieldTypeRole).toInt();

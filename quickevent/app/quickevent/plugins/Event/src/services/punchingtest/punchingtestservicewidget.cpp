@@ -41,13 +41,8 @@ PunchingTestServiceWidget::PunchingTestServiceWidget(QWidget *parent)
 		QString radio_codes = ss.radioCodes();
 		if (radio_codes.isEmpty()) {
 			// Suggested from the codes marked as radio
-			QStringList codes;
-			qf::core::sql::Query q;
-			q.exec(QStringLiteral("SELECT code FROM codes WHERE radio ORDER BY code"));
-			while (q.next()) {
-				codes << q.value(0).toString();
-			}
-			radio_codes = codes.join(',');
+			auto *event_plugin = qf::gui::framework::getPlugin<Event::EventPlugin>();
+			radio_codes = Event::StationCodes::codesToString(event_plugin->stageConfig(event_plugin->currentStageId()).stationCodes.radio);
 		}
 		ui->edRadioCodes->setText(radio_codes);
 		ui->edRadioStartCode->setValue(ss.radioStartCode());

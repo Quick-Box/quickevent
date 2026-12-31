@@ -1038,7 +1038,11 @@ void EventPlugin::editEvent()
 	for(int i=0; i<new_params.eventConfig.stageCount; i++) {
 		auto stc = appDbConfig().stageConfig(i+1);
 		stc.startDateTime = new_params.stageStarts.value(i);
-		stc.stationCodes = new_params.stationCodes.value(i);
+		// other codes are not edited by the dialog
+		const auto station_codes = new_params.stationCodes.value(i);
+		stc.stationCodes.start = station_codes.start;
+		stc.stationCodes.finish = station_codes.finish;
+		stc.stationCodes.check = station_codes.check;
 		appDbConfig().setStageConfig(i+1, stc);
 	}
 	if(currentStageId() > stageCount()) {

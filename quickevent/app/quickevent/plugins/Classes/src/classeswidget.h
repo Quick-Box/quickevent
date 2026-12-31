@@ -18,6 +18,7 @@ namespace qf::gui::model { class SqlTableModel; }
 namespace quickevent { namespace core { class CodeDef; }}
 
 class CourseItemDelegate;
+class StageCodesTableModel;
 struct ImportCourseDef;
 
 class ClassesWidget : public QFrame
@@ -53,7 +54,7 @@ private:
 private:
 	Ui::ClassesWidget *ui;
 	qf::gui::model::SqlTableModel *m_classesModel;
-	qf::gui::model::SqlTableModel *m_courseCodesModel;
+	StageCodesTableModel *m_courseCodesModel;
 	QComboBox *m_cbxStage = nullptr;
 	CourseItemDelegate *m_courseItemDelegate = nullptr;
 	QAction *m_actDrawLockAll = nullptr;

@@ -40,7 +40,6 @@ public:
 	void assignCardToRun(int card_id, int run_id);
 	bool processCardToRunAssignment(int card_id, int run_id);
 
-	static int resolveAltCode(int maybe_alt_code, int stage_id);
 	/// Returns the punch with the station type resolved by station codes of the stage, if the punch source does not know it,
 	/// and with the code saved to the punches table: S1 for start, finish code for finish, alt code is replaced
 	/// by the control code. Code is 0 for check and clear punches, they are not saved.

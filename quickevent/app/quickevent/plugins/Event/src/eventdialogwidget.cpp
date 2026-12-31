@@ -226,6 +226,9 @@ EventDialogWidget::Params EventDialogWidget::saveParams()
 			.start = station_codes(row, StationCodesStart),
 			.finish = station_codes(row, StationCodesFinish),
 			.check = station_codes(row, StationCodesCheck),
+			.radio = {},
+			.outOfOrder = {},
+			.alt = {},
 		};
 	}
 	return params;

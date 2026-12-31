@@ -10,6 +10,8 @@
 #include <QJsonParseError>
 #include <QRegularExpression>
 
+#include <algorithm>
+
 namespace Event {
 
 StartSlotConfig StartSlotConfig::fromVariantMap(const QVariantMap& map)
@@ -150,6 +152,25 @@ siut::SIPunch::StationType StationCodes::stationType(int code) const
 	return StationType::Unknown;
 }
 
+void StationCodes::setAltCodes(int course_code, const QList<int> &alt_codes)
+{
+	alt.removeIf([course_code](const auto &it) { return it.value() == course_code; });
+	for (int code : alt_codes) {
+		if (code != course_code) {
+			alt[code] = course_code;
+		}
+	}
+}
+
+void StationCodes::setListed(QList<int> &codes, int code, bool is_listed)
+{
+	codes.removeAll(code);
+	if (is_listed) {
+		codes << code;
+		std::sort(codes.begin(), codes.end());
+	}
+}
+
 StationCodes StationCodes::fromVariant(const QVariant &v)
 {
 	// config table value of QVariantMap type is loaded as JSON string
@@ -165,7 +186,20 @@ StationCodes StationCodes::fromVariant(const QVariant &v)
 		}
 		return ret;
 	};
-	return {.start = codes("start"), .finish = codes("finish"), .check = codes("check")};
+	StationCodes ret {
+		.start = codes("start"),
+		.finish = codes("finish"),
+		.check = codes("check"),
+		.radio = codes("radio"),
+		.outOfOrder = codes("outOfOrder"),
+		.alt = {},
+	};
+	for (const auto &[station_code, course_code] : m.value(QStringLiteral("alt")).toMap().asKeyValueRange()) {
+		if (station_code.toInt() > 0 && course_code.toInt() > 0) {
+			ret.alt[station_code.toInt()] = course_code.toInt();
+		}
+	}
+	return ret;
 }
 
 QVariantMap StationCodes::toVariantMap() const
@@ -179,6 +213,15 @@ QVariantMap StationCodes::toVariantMap() const
 	insert("start", start);
 	insert("finish", finish);
 	insert("check", check);
+	insert("radio", radio);
+	insert("outOfOrder", outOfOrder);
+	if (!alt.isEmpty()) {
+		QVariantMap m;
+		for (const auto &[station_code, course_code] : alt.asKeyValueRange()) {
+			m[QString::number(station_code)] = course_code;
+		}
+		ret[QStringLiteral("alt")] = m;
+	}
 	return ret;
 }
 

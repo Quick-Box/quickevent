@@ -108,13 +108,13 @@ quickevent::core::si::CheckedCard CardCheckerClassicCpp::checkCard(const quickev
 		quickevent::core::si::CheckedPunch checked_punch = quickevent::core::si::CheckedPunch::fromCodeDef(course_code);
 		//checked_punch.setCode(course_code.value(QStringLiteral("code")).toInt());
 		int code = course_code.value(QStringLiteral("code")).toInt();
-		int alt_code = course_code.value(QStringLiteral("altcode")).toInt();
+		const QVariantList alt_codes = course_code.value(QStringLiteral("altcodes")).toList();
 		int k;
 		for(k=read_punch_check_ix; k<read_punches.length(); k++) { //scan card
 			const quickevent::core::si::ReadPunch &read_punch = read_punches[k];
-			qfDebug() << j << k << "looking for:" << checked_punch.code() << "on card:" << read_punch.code() << "vs. code:" << code << "alt:" << alt_code;
+			qfDebug() << j << k << "looking for:" << checked_punch.code() << "on card:" << read_punch.code() << "vs. code:" << code << "alt count:" << alt_codes.count();
 			//console.info("code:", JSON.stringify(course_code, null, 2));
-			if(read_punch.code() == code || read_punch.code() == alt_code) {
+			if(read_punch.code() == code || alt_codes.contains(read_punch.code())) {
 				int read_punch_time_ms = read_punch.time() * 1000;
 				if(read_punch.msec()) {
 					read_punch_time_ms += read_punch.msec();

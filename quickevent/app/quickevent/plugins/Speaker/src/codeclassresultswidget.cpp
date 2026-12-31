@@ -135,21 +135,21 @@ void CodeClassResultsWidget::reset(int class_id, int code, int pin_to_code)
 			ui->lstCode->addItem(tr("Results"), RESULTS_PUNCH_CODE);
 			ui->lstCode->addItem(tr("Finish"), quickevent::core::CodeDef::FINISH_PUNCH_CODE);
 			qf::core::sql::QueryBuilder qb;
-			qb.select2("codes", "code, radio")
+			qb.select2("codes", "code")
 					.from("classdefs")
 					.joinRestricted("classdefs.courseId", "coursecodes.courseId",
 									"classdefs.stageId=" QF_IARG(stage_id)
 									" AND classdefs.classId=" QF_IARG(class_id),
 									qf::core::sql::QueryBuilder::INNER_JOIN)
 					.join("coursecodes.codeId", "codes.id", qf::core::sql::QueryBuilder::INNER_JOIN)
-					//.joinRestricted("coursecodes.codeId", "codes.id", "codes.radio", qf::core::sql::QueryBuilder::INNER_JOIN)
 					.orderBy("coursecodes.position");
 			//qfInfo() << qb.toString();
 			qf::core::sql::Query q;
 			q.exec(qb.toString(), qf::core::Exception::Throw);
+			const QList<int> radio_codes = getPlugin<EventPlugin>()->stageConfig(stage_id).stationCodes.radio;
 			while(q.next()) {
 				QVariant code = q.value(0);
-				bool radio =  q.value(1).toBool();
+				bool radio = radio_codes.contains(code.toInt());
 				QString caption = code.toString();
 				if(radio) {
 					caption += " " + tr("R", "Radio station");

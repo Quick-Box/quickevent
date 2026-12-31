@@ -6,6 +6,7 @@
 #include "importcoursedef.h"
 #include "editcodeswidget.h"
 #include "editcourseswidget.h"
+#include "stagecodestablemodel.h"
 #include "drawing/drawingganttwidget.h"
 
 #include <plugins/Classes/src/courseitemdelegate.h>
@@ -59,11 +60,11 @@ using Classes::ClassesPlugin;
 
 namespace {
 
-class CourseCodesTableModel : public qfm::SqlTableModel
+class CourseCodesTableModel : public StageCodesTableModel
 {
 	Q_OBJECT
 private:
-	using Super = qfm::SqlTableModel;
+	using Super = StageCodesTableModel;
 public:
 	enum Columns {
 		col_position,
@@ -83,9 +84,9 @@ public:
 		setColumn(col_position, ColumnDefinition("coursecodes.position", tr("Pos")).setReadOnly(true));
 		setColumn(col_control_type, ColumnDefinition("control_type", tr("Type", "control type")).setToolTip(tr("Control type")).setReadOnly(true));
 		setColumn(col_code, ColumnDefinition("codes.code", tr("Code")).setReadOnly(true));
-		setColumn(col_altCode, ColumnDefinition("codes.altCode", tr("Alt")).setToolTip(tr("Code alternative")));
-		setColumn(col_outOfOrder, ColumnDefinition("codes.outOfOrder", tr("O")).setToolTip(tr("Out of order")));
-		setColumn(col_radio, ColumnDefinition("codes.radio", tr("R")).setToolTip(tr("Radio")));
+		setColumn(col_altCode, altCodesColumn(tr("Alt")));
+		setColumn(col_outOfOrder, outOfOrderColumn(tr("O")));
+		setColumn(col_radio, radioColumn(tr("R")));
 		setColumn(col_longitude, ColumnDefinition("codes.longitude", tr("Long")).setToolTip(tr("Longitude")));
 		setColumn(col_latitude, ColumnDefinition("codes.latitude", tr("Lat")).setToolTip(tr("Latitude")));
 	}
@@ -244,7 +245,7 @@ ClassesWidget::ClassesWidget(QWidget *parent) :
 		ui->tblCourseCodes->setEditRowsMenuSectionEnabled(false);
 		ui->tblCourseCodes->setDirtyRowsMenuSectionEnabled(false);
 		ui->tblCourseCodesTB->setTableView(ui->tblCourseCodes);
-		qfm::SqlTableModel *m = new CourseCodesTableModel(this);
+		auto *m = new CourseCodesTableModel(this);
 		ui->tblCourseCodes->setTableModel(m);
 		m_courseCodesModel = m;
 	}
@@ -362,8 +363,8 @@ void ClassesWidget::edit_courses()
 void ClassesWidget::edit_codes()
 {
 	qf::gui::dialogs::Dialog dlg(QDialogButtonBox::Close, this);
-	auto *w = new EditCodesWidget();
-	w->setWindowTitle(tr("Edit Codes"));
+	auto *w = new EditCodesWidget(selectedStageId());
+	w->setWindowTitle(tr("Edit Codes - stage %1").arg(selectedStageId()));
 	dlg.setCentralWidget(w);
 	//auto *bt_apply = dlg.buttonBox()->button(QDialogButtonBox::Apply);
 	//connect(bt_apply, &QPushButton::clicked, this, &MainWindow::askUserToRestartAppServer);
@@ -494,6 +495,7 @@ void ClassesWidget::reloadCourseCodes()
 				.join("coursecodes.codeId", "codes.id")
 				.where("coursecodes.courseId=" QF_IARG(current_course_id))
 				.orderBy("coursecodes.position");
+		m_courseCodesModel->setStageId(selectedStageId());
 		m_courseCodesModel->setQueryBuilder(qb, false);
 		m_courseCodesModel->reload();
 	}
