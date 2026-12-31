@@ -782,7 +782,8 @@ int CardReaderPlugin::resolveAltCode(int maybe_alt_code, int stage_id)
 {
 	int resolved_code = 0;
 	qfs::QueryBuilder qb;
-	qb.select2("codes", "code")
+	// the same control can be used by more courses and classes
+	qb.select("DISTINCT codes.code")
 			.from("codes")
 			.joinRestricted("codes.id", "coursecodes.codeId", "codes.altCode=" QF_IARG(maybe_alt_code), qfs::QueryBuilder::INNER_JOIN)
 			.joinRestricted("coursecodes.courseId", "classdefs.courseId", "classdefs.stageId=" QF_IARG(stage_id), qfs::QueryBuilder::INNER_JOIN);
