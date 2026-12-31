@@ -4,7 +4,6 @@
 #include "../cardreaderplugin.h"
 
 #include <quickevent/core/si/checkedcard.h>
-#include <quickevent/core/codedef.h>
 
 //#include <siut/simessagedata.h>
 #include <siut/sidevicedriver.h>
@@ -176,10 +175,9 @@ void RacomReadSplitFile::readAndProcessFile()
 
 			siut::SIPunch punch;
 			punch.cardNumber = QStringView(text[i]).left(8).toInt();
-			int code = QStringView(text[i]).mid(9,4).toInt();
-			if (code == m_finishCode)
-				code = quickevent::core::CodeDef::FINISH_PUNCH_CODE;
-			punch.code = code;
+			punch.code = QStringView(text[i]).mid(9,4).toInt();
+			if (punch.code == m_finishCode)
+				punch.stationType = siut::SIPunch::StationType::Finish;
 
 			QTime t = QTime::fromString(text[i].right(10),"hh:mm:ss.z");
 			int secs = QTime(0,0).secsTo(t);

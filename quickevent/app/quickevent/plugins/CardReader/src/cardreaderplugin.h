@@ -33,6 +33,7 @@ public:
 	std::pair<quickevent::core::si::ReadCard, quickevent::core::si::CheckedCard> checkCard(int card_id, int run_id = 0);
 	quickevent::core::si::CheckedCard checkCard(const quickevent::core::si::ReadCard &read_card);
 	int saveCardToSql(const quickevent::core::si::ReadCard &read_card);
+	/// punch code is saved as it is, see resolveSIPunch()
 	int savePunchRecordToSql(const quickevent::core::si::PunchRecord &punch_record);
 
 	bool reloadTimesFromCard(int card_id, int run_id);
@@ -40,6 +41,10 @@ public:
 	bool processCardToRunAssignment(int card_id, int run_id);
 
 	static int resolveAltCode(int maybe_alt_code, int stage_id);
+	/// Returns the punch with the station type resolved by station codes of the stage, if the punch source does not know it,
+	/// and with the code saved to the punches table: S1 for start, finish code for finish, alt code is replaced
+	/// by the control code. Code is 0 for check and clear punches, they are not saved.
+	static siut::SIPunch resolveSIPunch(const siut::SIPunch &si_punch, int stage_id);
 
 	void emitSiTaskFinished(int task_type, QVariant result, QString reader_message = QString()) { emit siTaskFinished(task_type, result, reader_message); }
 	Q_SIGNAL void siTaskFinished(int task_type, QVariant result, QString reader_message = QString());
@@ -51,8 +56,7 @@ public:
 	/// Returns cards.id, 0 if the card was not saved, throws on SQL error.
 	int processReadCard(const quickevent::core::si::ReadCard &read_card);
 	/// Processes the punch of a station in autosend mode received by a station or from another source, like radio,
-	/// SPORTident Center or qxeventd. Start, finish, check and clear punches are resolved by SIPunch::stationType
-	/// or by station codes in the event config if the station type is not known.
+	/// SPORTident Center or qxeventd. The station type and code are resolved by resolveSIPunch().
 	/// The run is assigned in Readout mode, DBEVENT_PUNCH_RECEIVED is emitted for the saved punch.
 	/// Returns punches.id of the saved punch, 0 if the punch was not saved (duplicate, check or clear punch, error).
 	int processSIPunch(const siut::SIPunch &si_punch);

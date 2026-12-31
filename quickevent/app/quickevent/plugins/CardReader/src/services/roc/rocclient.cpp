@@ -269,11 +269,10 @@ void RocClient::processRocData(const QByteArray &data)
 		m_lastId = std::max(m_lastId, rec->id);
 		siut::SIPunch &punch = rec->punch;
 		if (ss.startCode() > 0 && punch.code == ss.startCode()) {
-			punch.code = quickevent::core::CodeDef::startNumberToCode(1);
+			punch.stationType = siut::SIPunch::StationType::Start;
 		}
 		else if (ss.finishCode() > 0 && punch.code == ss.finishCode()) {
-			// same code as finish written on card readout, both are merged by the punch duplicity check
-			punch.code = quickevent::core::CodeDef::FINISH_PUNCH_CODE;
+			punch.stationType = siut::SIPunch::StationType::Finish;
 		}
 		if (m_replaceCodes) {
 			// one card cannot punch two controls in the same second, so the same card and time with another code
@@ -283,8 +282,8 @@ void RocClient::processRocData(const QByteArray &data)
 			auto *event_plugin = getPlugin<EventPlugin>();
 			const int stage_id = event_plugin->currentStageId();
 			const int time_ms = event_plugin->msecToStageStartAM(punch.time, punch.msec);
-			// punches are saved with alt code resolved
-			const int saved_code = CardReaderPlugin::resolveAltCode(punch.code, stage_id);
+			// 0 for check and clear punches, they are not saved, so any old punch is deleted
+			const int saved_code = CardReaderPlugin::resolveSIPunch(punch, stage_id).code;
 			qf::core::sql::Query q;
 			q.exec("DELETE FROM punches WHERE stageId=" QF_IARG(stage_id)
 				" AND siId=" QF_IARG(punch.cardNumber)
