@@ -34,7 +34,6 @@
 #include <qf/core/sql/qxsql.h>
 #include <qf/core/sql/connection.h>
 #include <qf/core/sql/transaction.h>
-#include <qf/core/sql/querybuilder.h>
 
 #include <QMetaObject>
 #include <QSqlRecord>
@@ -43,7 +42,6 @@
 #include <qf/core/utils/timescope.h>
 
 namespace qff = qf::gui::framework;
-namespace qfs = qf::core::sql;
 using ::PartWidget;
 using qff::getPlugin;
 using Event::EventPlugin;

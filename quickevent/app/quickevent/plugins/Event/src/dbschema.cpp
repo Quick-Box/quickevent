@@ -156,8 +156,7 @@ bool migrate_31300(const Connection &conn)
 bool migrate_31400(const Connection &conn)
 {
 	// codes.altCode, codes.outOfOrder and codes.radio are valid for single stage, but the codes record can be shared
-	// by courses of more stages, copy them to config stage.<id>.stationCodes of each stage where the code is used
-	// the columns are kept in the table, but they are not used anymore
+	// by courses of more stages, move them to config stage.<id>.stationCodes of each stage where the code is used
 	using quickevent::core::CodeDef;
 	struct CodeFlags
 	{
@@ -277,7 +276,15 @@ bool migrate_31400(const Connection &conn)
 			return false;
 		}
 	}
-	return true;
+	// SQLite cannot alter table while a query is active
+	q.finish();
+	return exec_sql(conn,
+			QStringList {
+			"ALTER TABLE codes DROP COLUMN altCode",
+			"ALTER TABLE codes DROP COLUMN outOfOrder",
+			"ALTER TABLE codes DROP COLUMN radio",
+			},
+			std::nullopt);
 }
 
 // oldest event data version the migrations below can start from
