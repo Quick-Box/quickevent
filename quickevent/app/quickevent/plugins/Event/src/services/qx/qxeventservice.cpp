@@ -375,7 +375,8 @@ void QxEventService::setEventDbMode(const QString &db_mode)
 	}
 	updateQxChangesFeedActive();
 	// the mode is reset on disconnect, so this is done after each connect too
-	if (is_mode_changed && m_eventId > 0 && isEventDbModeReplica()) {
+	auto *event_plugin = qf::gui::framework::getPlugin<EventPlugin>();
+	if (is_mode_changed && m_eventId > 0 && event_plugin->stageCount() > 1 && isEventDbModeReplica()) {
 		syncCurrentStage();
 	}
 }
