@@ -191,6 +191,14 @@ void AppDbConfig::setEventConfig(const EventConfig &config)
 	save(EVENT, changed_values);
 }
 
+void AppDbConfig::createEventConfig(const EventConfig &config)
+{
+	setEventConfig(config);
+	// qxeventd sets the current stage too, the record has to exist, so that its later changes are replicated as updates.
+	// An insert would fail on the server if the record was created there meanwhile.
+	save(EVENT, {{QStringLiteral("currentStageId"), config.currentStageId}});
+}
+
 const services::OResultsConfig& AppDbConfig::oresultsConfig(int stage_id) const
 {
 	if (m_oresultsConfig.contains(stage_id)) {

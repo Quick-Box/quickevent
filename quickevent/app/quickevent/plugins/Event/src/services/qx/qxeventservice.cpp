@@ -361,7 +361,8 @@ void QxEventService::requestEventDbModeChange(const QString &db_mode, QObject *c
 
 void QxEventService::setEventDbMode(const QString &db_mode)
 {
-	if (m_eventDbMode != db_mode) {
+	const bool is_mode_changed = m_eventDbMode != db_mode;
+	if (is_mode_changed) {
 		m_eventDbMode = db_mode;
 		emit eventDbModeChanged(m_eventDbMode);
 	}
@@ -373,6 +374,28 @@ void QxEventService::setEventDbMode(const QString &db_mode)
 		}
 	}
 	updateQxChangesFeedActive();
+	// the mode is reset on disconnect, so this is done after each connect too
+	auto *event_plugin = qf::gui::framework::getPlugin<EventPlugin>();
+	if (is_mode_changed && m_eventId > 0 && event_plugin->stageCount() > 1 && isEventDbModeReplica()) {
+		syncCurrentStage();
+	}
+}
+
+void QxEventService::syncCurrentStage()
+{
+	auto *event_plugin = qf::gui::framework::getPlugin<EventPlugin>();
+	if (!m_rpcConnection || !m_rpcConnection->isBrokerConnected() || !event_plugin->isEventOpen()) {
+		return;
+	}
+	auto *rpc_call = createEventApiRpcCall(eventApiShvPath(), "setCurrentStageId", RpcValue(event_plugin->currentStageId()));
+	connect(rpc_call, &shv::iotqt::rpc::RpcCall::maybeResult, this, [this, event_id = m_eventId](const ::shv::chainpack::RpcValue &result, const shv::chainpack::RpcError &error) {
+		Q_UNUSED(result)
+		if (error.isValid()) {
+			qfWarning() << "Set current stage of event:" << event_id << "on the server error:" << error.toString();
+			setStatusMessage(tr("Event ID: %1, set current stage on the server error: %2").arg(event_id).arg(QString::fromStdString(error.message())), NecroLogLevel::Warning);
+		}
+	});
+	rpc_call->start();
 }
 
 void QxEventService::resetEventState()

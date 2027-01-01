@@ -87,6 +87,9 @@ private: // shv
 	void setEventDbMode(const QString &db_mode);
 	void resetEventState();
 	void updateQxChangesFeedActive();
+	// Sets the current stage in the server event DB to the one of this QE. Its changes made while the service
+	// was not connected, or the event was not in Replica mode, did not get to the server.
+	void syncCurrentStage();
 private: // shv
 	shv::iotqt::rpc::DeviceConnection *m_rpcConnection = nullptr;
 	shv::iotqt::node::ShvRootNode *m_rootNode;

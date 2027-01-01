@@ -28,6 +28,8 @@ public:
 	int dbVersion() const { return m_dbVersion; }
 	const EventConfig &eventConfig() const { return m_eventConfig; }
 	void setEventConfig(const EventConfig &config);
+	/// Saves config of a new event, the current stage is saved even if it has the default value
+	void createEventConfig(const EventConfig &config);
 	const StageConfig &stageConfig(int stage_id) const;
 	void setStageConfig(int stage_id, const StageConfig &config);
 	const services::OResultsConfig &oresultsConfig(int stage_id) const;

@@ -999,7 +999,7 @@ bool EventPlugin::createEvent(const QString &event_name, const EventConfig &even
 	}
 	if(ok) {
 		AppDbConfig cfg;
-		cfg.setEventConfig(new_params.eventConfig);
+		cfg.createEventConfig(new_params.eventConfig);
 		for(int i=0; i<stage_count; i++) {
 			StageConfig stcfg;
 			stcfg.startDateTime = new_params.stageStarts.value(i);
